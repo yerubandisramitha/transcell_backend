@@ -1,5 +1,6 @@
 //@ts-nocheck
 import mongoose from "mongoose";
+import mongoosePaginate from "mongoose-paginate-v2";
 
 const salesExecutiveSchema = new mongoose.Schema(
   {
@@ -11,17 +12,13 @@ const salesExecutiveSchema = new mongoose.Schema(
     primary_phone: { type: String, required: true },
     alternative_phone: { type: String },
     email_address: { type: String, required: true, unique: true },
-    address: {
-      type: {
-        full_address: { type: String, required: true },
-        street_address: { type: String },
-        city: { type: String },
-        state: { type: String },
-        postal_code: { type: String },
-        country: { type: String }
-      },
-      required: true
-    },
+    
+    // Address fields
+    address: { type: String, required: true },
+    pincode: { type: String, required: true },
+    city: { type: String, required: true },
+    state: { type: String, required: true },
+    country: { type: String, required: true },
 
     // Mandatory identity fields
     aadhaar: { type: String, required: true },
@@ -46,6 +43,9 @@ salesExecutiveSchema.pre("save", async function (next) {
   }
   next();
 });
+
+salesExecutiveSchema.index({ id: 1, createdAt: -1 });
+salesExecutiveSchema.plugin(mongoosePaginate);
 
 const SalesExecutive = mongoose.model('SalesExecutive', salesExecutiveSchema);
 export default SalesExecutive;

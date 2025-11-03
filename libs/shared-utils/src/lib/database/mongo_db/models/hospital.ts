@@ -1,34 +1,28 @@
 //@ts-nocheck
 import mongoose from "mongoose";
+import mongoosePaginate from "mongoose-paginate-v2";
 
 
 const hospitalSchema = new mongoose.Schema(
   {
     id: { type: Number, unique: true },
     hospital_name: { type: String, required: true },
-    hospital_address: {
-      type: {
-        full_address: { type: String, required: true },
-        street_address: { type: String },
-        city: { type: String },
-        state: { type: String },
-        postal_code: { type: String },
-        country: { type: String }
-      },
-      required: true
-    },
-    departments: { type: String },
+    hospital_address: { type: String, required: true },
+    departments: { type: String, required: true },
     doctor_name: { type: String, required: true },
     doctor_email: { type: String, required: true },
-    doctor_mobile_number: { type: String, required: true },
-    doctor_alternate_number: { type: String },
-
+    
+    // Hospital contact numbers
+    hospital_primary_phone: { type: String, required: true },
+    hospital_alternate_phone: { type: String },
+    
+    // Doctor contact numbers
+    doctor_primary_phone: { type: String, required: true },
+    doctor_alternate_phone: { type: String },
+    
     hospital_email: { type: String, required: true },
-    hospital_contact: { type: String, required: true },
-    hospital_alternate_contact: { type: String },
- 
+    
     is_active: { type: Boolean, default: true },
-
     created_by_id: { type: Number },
   },
   { timestamps: true }
@@ -45,6 +39,9 @@ hospitalSchema.pre("save", async function (next) {
   }
   next();
 });
+
+hospitalSchema.index({ id: 1, createdAt: -1 });
+hospitalSchema.plugin(mongoosePaginate);
 
 const Hospital = mongoose.model('Hospital', hospitalSchema);
 export default Hospital;

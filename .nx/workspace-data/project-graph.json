@@ -21,23 +21,7 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [
-              "{projectRoot}/**/*.js",
-              "{projectRoot}/**/*.cjs",
-              "{projectRoot}/**/*.mjs",
-              "{projectRoot}/**/*.jsx",
-              "{projectRoot}/**/*.js.map",
-              "{projectRoot}/**/*.jsx.map",
-              "{projectRoot}/**/*.d.ts",
-              "{projectRoot}/**/*.d.cts",
-              "{projectRoot}/**/*.d.mts",
-              "{projectRoot}/**/*.d.ts.map",
-              "{projectRoot}/**/*.d.cts.map",
-              "{projectRoot}/**/*.d.mts.map",
-              "{projectRoot}/tsconfig.tsbuildinfo",
-              "{workspaceRoot}/dist/apps/file_upload_service/**/*.d.ts",
-              "{workspaceRoot}/dist/apps/file_upload_service/tsconfig.app.tsbuildinfo"
-            ],
+            "outputs": [],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -205,23 +189,7 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [
-              "{projectRoot}/**/*.js",
-              "{projectRoot}/**/*.cjs",
-              "{projectRoot}/**/*.mjs",
-              "{projectRoot}/**/*.jsx",
-              "{projectRoot}/**/*.js.map",
-              "{projectRoot}/**/*.jsx.map",
-              "{projectRoot}/**/*.d.ts",
-              "{projectRoot}/**/*.d.cts",
-              "{projectRoot}/**/*.d.mts",
-              "{projectRoot}/**/*.d.ts.map",
-              "{projectRoot}/**/*.d.cts.map",
-              "{projectRoot}/**/*.d.mts.map",
-              "{projectRoot}/tsconfig.tsbuildinfo",
-              "{workspaceRoot}/dist/apps/scellcare_service/**/*.d.ts",
-              "{workspaceRoot}/dist/apps/scellcare_service/tsconfig.app.tsbuildinfo"
-            ],
+            "outputs": [],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -389,23 +357,7 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [
-              "{projectRoot}/**/*.js",
-              "{projectRoot}/**/*.cjs",
-              "{projectRoot}/**/*.mjs",
-              "{projectRoot}/**/*.jsx",
-              "{projectRoot}/**/*.js.map",
-              "{projectRoot}/**/*.jsx.map",
-              "{projectRoot}/**/*.d.ts",
-              "{projectRoot}/**/*.d.cts",
-              "{projectRoot}/**/*.d.mts",
-              "{projectRoot}/**/*.d.ts.map",
-              "{projectRoot}/**/*.d.cts.map",
-              "{projectRoot}/**/*.d.mts.map",
-              "{projectRoot}/tsconfig.tsbuildinfo",
-              "{workspaceRoot}/dist/apps/backend_service/**/*.d.ts",
-              "{workspaceRoot}/dist/apps/backend_service/tsconfig.app.tsbuildinfo"
-            ],
+            "outputs": [],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -573,23 +525,7 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [
-              "{projectRoot}/**/*.js",
-              "{projectRoot}/**/*.cjs",
-              "{projectRoot}/**/*.mjs",
-              "{projectRoot}/**/*.jsx",
-              "{projectRoot}/**/*.js.map",
-              "{projectRoot}/**/*.jsx.map",
-              "{projectRoot}/**/*.d.ts",
-              "{projectRoot}/**/*.d.cts",
-              "{projectRoot}/**/*.d.mts",
-              "{projectRoot}/**/*.d.ts.map",
-              "{projectRoot}/**/*.d.cts.map",
-              "{projectRoot}/**/*.d.mts.map",
-              "{projectRoot}/tsconfig.tsbuildinfo",
-              "{workspaceRoot}/dist/apps/pregen_service/**/*.d.ts",
-              "{workspaceRoot}/dist/apps/pregen_service/tsconfig.app.tsbuildinfo"
-            ],
+            "outputs": [],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -758,21 +694,7 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [
-              "{projectRoot}/**/*.js",
-              "{projectRoot}/**/*.cjs",
-              "{projectRoot}/**/*.mjs",
-              "{projectRoot}/**/*.jsx",
-              "{projectRoot}/**/*.js.map",
-              "{projectRoot}/**/*.jsx.map",
-              "{projectRoot}/**/*.d.ts",
-              "{projectRoot}/**/*.d.cts",
-              "{projectRoot}/**/*.d.mts",
-              "{projectRoot}/**/*.d.ts.map",
-              "{projectRoot}/**/*.d.cts.map",
-              "{projectRoot}/**/*.d.mts.map",
-              "{projectRoot}/tsconfig.tsbuildinfo"
-            ],
+            "outputs": [],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -804,7 +726,10 @@
             },
             "cache": true,
             "inputs": [
-              "production",
+              "{projectRoot}/package.json",
+              "{workspaceRoot}/tsconfig.base.json",
+              "{projectRoot}/tsconfig.lib.json",
+              "{projectRoot}/src/**/*.ts",
               "^production"
             ],
             "outputs": [
@@ -18236,5 +18161,5 @@
   },
   "version": "6.0",
   "errors": [],
-  "computedAt": 1762176930853
+  "computedAt": 1762179601480
 }

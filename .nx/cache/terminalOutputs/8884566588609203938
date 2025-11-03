@@ -1,0 +1,72 @@
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[1m[31mDebugger listening on ws://localhost:9229/c74d2246-7545-4317-8fe8-0e265d66d416[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/c74d2246-7545-4317-8fe8-0e265d66d416[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+Backend_Application:  {
+  PORT: [33m3004[39m,
+  DB_CONNECTION_STRING: [32m'mongodb://localhost:27017/transcell'[39m,
+  JWT_SECRET: [32m'yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw=='[39m,
+  EXPIRY_TIME: [32m'3d'[39m,
+  SSO_ENCRYPTION_KEY: [32m'0123456789abcdxy0123456789abcdxy'[39m,
+  BUCKET_NAME: [32m'sahaj-retail-tech-rba-bkt'[39m,
+  BUCKET_ACCESS_URL: [32m'https://storage.googleapis.com/sahaj-retail-tech-rba-bkt/'[39m,
+  BUCKET_CREDENTIALS: {
+    auth_provider_x509_cert_url: [32m'https://www.googleapis.com/oauth2/v1/certs'[39m,
+    auth_uri: [32m'https://accounts.google.com/o/oauth2/auth'[39m,
+    client_email: [32m'adya-mgmt-service-account@mgmt-stg-12012024.iam.gserviceaccount.com'[39m,
+    client_id: [32m'106644338824202158258'[39m,
+    client_x509_cert_url: [32m'https://www.googleapis.com/robot/v1/metadata/x509/adya-mgmt-service-account%40mgmt-stg-12012024.iam.gserviceaccount.com'[39m,
+    private_key: [32m'-----BEGIN PRIVATE KEY-----\n'[39m +
+      [32m'MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDcxqnMc5nsjHiV\n'[39m +
+      [32m'KeBdC9Bq3tFt8skuHSzaOJxPoXTPaHxiSIC7e5Kjs/yw7pSE9F+HVGvQVmD4z6q3\n'[39m +
+      [32m'mkOTUSkKm7yrFe2rOEqs8G3sFUNV3Y20ZeX6MkfWyimyh8tS5xtaTzAxz8kwu1VB\n'[39m +
+      [32m'geu3dExyYMPAEt329mm+uT3kIz5z+EnCwpI5CLK0t3OaVdHKLXJIn7IJt3IrPiPA\n'[39m +
+      [32m'PshLtTaUFiwHCl1oYF/x5pkqTFjcvr+k041ieJq/q9IwGjS+boMWnW19QDePpnT3\n'[39m +
+      [32m'9zLCYx4BUmS85f+UbYqd05qNUMDwPePeaDvE5YdyS01sAmoOVWRneNnYBdk6D+mv\n'[39m +
+      [32m'YjY6HP2NAgMBAAECggEAKTfP4LNec+rf4l1gnY6EmUdDS2cuBzV8N7uk9zr6D3T+\n'[39m +
+      [32m'7+yAWEBgZr7GORQ51z62jRIGVO2jiiBfS4r5/cmDw47C4SAlcLeAPZxfsVlg6mmE\n'[39m +
+      [32m'OL9jedwkTGYO9d1jaPVrxmcNZOdZtQbsil/irawBT8NgGH6NQTvND0YPV4X69XR3\n'[39m +
+      [32m'I2QWtuly4ijW7f11CVido+c/5Qgkbjg8mCmUiH4w1ZeVpop05LfcJzRQ/PO2/nqN\n'[39m +
+      [32m'ZqY9TIpM7wv1NYCorXiX7cES1j7pAnIo+JFuhrK9UKP9Kh/snz4fTlO4jUyxxpBu\n'[39m +
+      [32m'7ZZMEALtMwICM/03Vqn2bzksWPrS24u+50uBE/QWgwKBgQD1syYc5znSHNLv0In5\n'[39m +
+      [32m'2xt7i2oGqXlCwxNrTJPkazqNshVB3z9Y++tzzuN22CZTO3B/jnSB54ae/ouNq6nC\n'[39m +
+      [32m'MeBj/jDC6jYQAwUjgPLLB0pXlAzAdUdIPMr3gyyszjrDJeBkSrUUE4aqWyZDgWyy\n'[39m +
+      [32m'L4dPufFWnrmWUnGK6UHSJUVaXwKBgQDmCAhKszCEepCU2Aatea4W6Eq2IoJ3n+Qc\n'[39m +
+      [32m'Nqc5fbrKnWOiKw4DYmM5dz9t6LmiCKxlCF77sC5YlM2zg2Kqg72zq73IJFfDEip3\n'[39m +
+      [32m'6oXs5Awl4PqTNwQU5RFL8m103W3dgFYU1ti6qHfZ9r3SkLkyQqRWfzGXiV2WuVMv\n'[39m +
+      [32m'ei3Qxp6HkwKBgA952Uy4w8uYRTEV0ZsLUg/WGDeTNTAfWXnIuQgKOQXz0aL0jOjt\n'[39m +
+      [32m'9Ua2IV26/67+b3eZYX1NOA2Luv6RcX/p5FhoCmo8lmsrxYcW+DQRoX0itirpODQ0\n'[39m +
+      [32m'oBQ3DvlThCAGoruuePlqwXC5jQ9zd4VBuSQscicimE3/o2c8igjSkCvBAoGAEnZa\n'[39m +
+      [32m'lARFxJxBtnCQOKQngNcsB+pFJmzC1jDcwxSARXrUYFOsUEE5TYdwo9Wl8IdZrtI5\n'[39m +
+      [32m'LWI6lgl7aQkGhkEEnMMP/FxOXu26Ut2T2iuDfhbMhbxIq5SnCr1uY47SHpEKV6nW\n'[39m +
+      [32m'w0R6Ohg/rALJmmsW3Ypf5JW12T8OmiToQHVwi9kCgYAuqAmChhBgyjncnfC/KSE2\n'[39m +
+      [32m'G+dR9McwMBIdyQVeaW6dSzh0oChBh7yN+BHrBQiBge21Mv8CP6LHjln2lw23Waa+\n'[39m +
+      [32m'4QojLT3pKMXsk5KUd1IplDzzX4vuvN5GjaH3m2Sh2yWUlqhG/WkAbVQS0qk07UXq\n'[39m +
+      [32m'cMj/HLRcmZxP2iM1rVVF9w==\n'[39m +
+      [32m'-----END PRIVATE KEY-----\n'[39m,
+    private_key_id: [32m'd61294a02dd35d1d3820c7c68a166f232fd3044a'[39m,
+    project_id: [32m'mgmt-stg-12012024'[39m,
+    token_uri: [32m'https://oauth2.googleapis.com/token'[39m,
+    type: [32m'service_account'[39m,
+    universe_domain: [32m'googleapis.com'[39m
+  }
+}
+Generating random alphanumeric string1111111111
+Generated Random String: FD80KCE2
+Connecting to Database...
+MONGODB_URI mongodb://localhost:27017/transcell
+[1m[31m(node:26024) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.[39m[22m
+[1m[31m(Use `node --trace-deprecation ...` to show where the warning was created)[39m[22m
+[1m[31m[39m[22m
+[1m[31m(node:26024) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m[39m[22m
+[1m[31m(node:26024) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m[39m[22m
+Successfully connected to MongoDB.
+Database Connection Established
+Backend_Application server listening on port : 3004
+date: 2025-10-31T13:27:35.964Z, POST /api/v1/transcell/file_upload HTTP/1.1 200
+
+[7m[1m[36m NX [39m[22m[27m [1mProcess exited with code 3221225786, waiting for changes to restart...[22m
+

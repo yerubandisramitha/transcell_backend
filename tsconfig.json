@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/scellcare_service"
+    },
+    {
+      "path": "./apps/pregen_service"
+    },
+    {
+      "path": "./libs/shared-utils"
+    },
+    {
+      "path": "./apps/backend_service"
+    },
+    {
+      "path": "./apps/file_upload_service"
+    }
+  ]
+}

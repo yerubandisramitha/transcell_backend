@@ -1,0 +1,249 @@
+//@ts-nocheck
+import mongoose from "mongoose";
+import mongoosePaginate from "mongoose-paginate-v2";
+const clientPartySchema = new mongoose.Schema({
+    client_title: { type: String },
+    client_full_name: { type: String },
+    relation_title: { type: String },
+    relation_name: { type: String },
+    residence: { type: String },
+    city: { type: String },
+    state: { type: String }
+}, { _id: false });
+
+const motherDetailsSchema = new mongoose.Schema({
+    client_name: { type: String },
+    surname: { type: String },
+    expected_delivery_date: { type: String },
+    occupation: { type: String },
+    telephone_res: { type: String },
+    work_phone: { type: String },
+    cell_phone_1: { type: String },
+    cell_phone_2: { type: String },
+    email_1: { type: String },
+    email_2: { type: String },
+    scheduled_cesarean: { type: String },
+    multiple_births: { type: String },
+    multiple_births_specify: { type: String },
+    permanent_address: { type: String },
+    house_address: { type: String },
+    city: { type: String },
+    state: { type: String },
+    postal_code: { type: String },
+    id_proof: { type: Boolean },
+    address_proof: { type: Boolean },
+    id_proof_copy: { type: String },
+    address_proof_copy: { type: String }
+}, { _id: false });
+
+const fatherDetailsSchema = new mongoose.Schema({
+    first_name: { type: String },
+    middle_name: { type: String },
+    surname: { type: String },
+    occupation: { type: String },
+    telephone_res: { type: String },
+    work_phone: { type: String },
+    cell_phone: { type: String },
+    email_1: { type: String },
+    email_2: { type: String }
+}, { _id: false });
+
+const deliveryDetailsSchema = new mongoose.Schema({
+    hospital_name: { type: String },
+    hospital_location: { type: String },
+    contact_no: { type: String },
+    doctor_name: { type: String },
+    doctor_phone: { type: String }
+}, { _id: false });
+
+const healthQuestionnaireSchema = new mongoose.Schema({
+    feeling_healthy_today: { type: String },
+    complications_this_pregnancy: { type: String },
+    complications_other_pregnancy: { type: String },
+    prior_health_issues: { type: String },
+    maternal_medications: { type: String },
+    donor_conception: { type: String },
+    previous_cord_blood_attempt: { type: String },
+    received_growth_hormones: { type: String },
+    aware_of_cord_stem_cell: { type: String },
+    blood_disorder: { type: String },
+    seizures: { type: String },
+    malaria_rabies: { type: String },
+    blood_donor_refused: { type: String },
+    infections_or_surgery: { type: String },
+    hepatitis_jaundice: { type: String },
+    hla_typed: { type: String },
+    hiv_test: { type: String },
+    aids_complications: { type: String },
+    explanations: { type: String }
+}, { _id: false });
+
+const signaturesSchema = new mongoose.Schema({
+    mother_name: { type: String },
+    mother_signature: { type: String },
+    mother_signature_date: { type: String },
+    father_name: { type: String },
+    father_signature: { type: String },
+    father_signature_date: { type: String }
+}, { _id: false });
+
+// const memorandumOfUnderstandingSchema = new mongoose.Schema({
+//     agreement_date: { type: String },
+//     agreement_name1: { type: String },
+//     agreement_name2: { type: String },
+//     residence: { type: String },
+//     city: { type: String },
+//     state: { type: String }
+// }, { _id: false });
+
+// const consentAcknowledgementsSchema = new mongoose.Schema({
+//     understand_storage: { type: Boolean },
+//     understand_future_disease_uncertain: { type: Boolean },
+//     consent_maternal_blood: { type: Boolean },
+//     understand_ineligibility_risk: { type: Boolean },
+//     understand_no_guarantee: { type: Boolean },
+//     understand_no_discomfort: { type: Boolean },
+//     understand_kit_return: { type: Boolean },
+//     understand_sample_rejection: { type: Boolean },
+//     understand_physician_decision: { type: Boolean },
+//     understand_rights_to_sample: { type: Boolean },
+//     agree_to_pay_fees: { type: Boolean },
+//     understand_limited_liability: { type: Boolean },
+//     agree_to_terms: { type: Boolean }
+// }, { _id: false });
+
+// const agreementDetailsSchema = new mongoose.Schema({
+//     agreement_date: { type: String },
+//     client_party: clientPartySchema,
+//     mother_details: motherDetailsSchema,
+//     father_details: fatherDetailsSchema,
+//     delivery_details: deliveryDetailsSchema,
+//     health_questionnaire: healthQuestionnaireSchema,
+//     signatures: signaturesSchema,
+//     memorandum_of_understanding: memorandumOfUnderstandingSchema,
+//     consent_acknowledgements: consentAcknowledgementsSchema
+// }, { _id: false });
+const documentsDetailsSchema = new mongoose.Schema({
+    aadhaar_father: { type: String },
+    aadhaar_mother: { type: String },
+    photo_father: { type: String },
+    photo_mother: { type: String }
+}, { _id: false });
+const paramedicSchema = new mongoose.Schema({
+    delivery_date: { type: String },
+    hospital_name: { type: String },
+    paramedic_name: { type: String },
+    contact_number_1: { type: String },
+    contact_number_2: { type: String },
+    sms_sent: { type: Boolean }
+}, { _id: false });
+const sampleCollectionSchema = new mongoose.Schema({
+    date_of_delivery: { type: String },
+    time_of_delivery: { type: String },
+    time_interval: { type: String },
+    nature_of_pregnancy: { type: String },
+    nature_of_delivery: { type: String },
+    nature_of_collection: { type: String },
+    sex_of_baby: { type: String },
+    baby_weight: { type: String },
+    hospital_city: { type: String },
+    obstretician_name: { type: String }
+}, { _id: false });
+const technicalProcessingSchema = new mongoose.Schema({
+    cd34_cell_count: { type: String },
+    cd34_viability: { type: String },
+    cryopreservation_date: { type: String },
+    cryopreservation_expiry: { type: String },
+    hiv_test: { type: String },
+    hbsag_test: { type: String },
+    hcv_test: { type: String },
+    vdrl_test: { type: String },
+    cmv_igm_test: { type: String },
+    lepto_igm_test: { type: String },
+    htlv_test: { type: String },
+    malaria_test: { type: String },
+    pre_sterility_test: { type: String },
+    post_sterility_test: { type: String },
+    total_cell_count: { type: String },
+    collected_volume: { type: String },
+    final_storage_volume: { type: String },
+    storage_plan: { type: String },
+    storage_tank_no: { type: String },
+    storage_quadrant_no: { type: String },
+    storage_frame_no: { type: String },
+    storage_slot_no: { type: String },
+    report_generated: { type: Boolean }
+}, { _id: false });
+const addressSchema = new mongoose.Schema({
+    full_address: { type: String },
+    street_address: { type: String },
+    city: { type: String },
+    state: { type: String },
+    postal_code: { type: String },
+    country: { type: String },
+}, { _id: false });
+
+const leadSchema = new mongoose.Schema({
+    id: { type: Number, unique: true },
+    client_unique_id: { type: String },
+
+    user_name : { type: String },
+    password : { type: String },
+    role: { type: String, default: 'SELLCARE_LEAD' },
+
+    mother_name: { type: String },
+    mother_dob: { type: String },
+    mother_age: { type: String },
+    father_name: { type: String },
+    father_dob: { type: String },
+    father_age: { type: String },
+    mobile_number: { type: String },
+    alternate_number: { type: String },
+    email: { type: String },
+    address: addressSchema,
+    delivery_due_date: { type: String },
+    hospital_info: { type: Object },
+    lead_type: { type: String, enum: ['in-person', 'social-media', 'referral', 'other'] },
+    tele_calling_required: { type: String, enum: ['yes', 'no'] },
+    remarks: { type: String },
+    enrollment_date: { type: String },
+    source_data: { type: String },
+    documents: documentsDetailsSchema,
+
+    agreement_date: { type: String },
+    agreement_mother_details: motherDetailsSchema,
+    agreement_father_details: fatherDetailsSchema,
+    agreement_delivery_details: deliveryDetailsSchema,
+    agreement_health_questionnaire: healthQuestionnaireSchema,
+    agreement_signatures: signaturesSchema,
+    agreement_client_party: clientPartySchema,
+
+
+    paramedic_details: paramedicSchema,
+    sample_collection: sampleCollectionSchema,
+    sample_collection_date: { type: String },
+    sample_processed_date: { type: String },
+    technical_processing: technicalProcessingSchema,
+    status: { type: String, default: 'new' },
+    created_by_id: { type: Number },
+    created_at: { type: Date },
+    updated_at: { type: Date },
+}, { timestamps: true, _id: true });
+
+
+leadSchema.pre("save", async function (next) {
+    if (this.isNew) {
+        try {
+            const latestDocument = await this.constructor.findOne({}, {}, { sort: { id: -1 } });
+            this.id = latestDocument ? latestDocument.id + 1 : 1;
+        } catch (error) {
+            return next(error);
+        }
+    }
+    next();
+});
+
+
+const ScellcareLead = mongoose.model('scellcare_lead', leadSchema);
+
+export { ScellcareLead };

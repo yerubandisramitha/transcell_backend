@@ -1,0 +1,577 @@
+{
+  "version": "6.0",
+  "nxVersion": "22.0.1",
+  "pathMappings": {
+    "@transcell-backend/shared-utils": [
+      "libs/shared-utils/src/index.ts"
+    ]
+  },
+  "nxJsonPlugins": [
+    {
+      "name": "@nx/js/typescript",
+      "options": {
+        "typecheck": {
+          "targetName": "typecheck"
+        },
+        "build": {
+          "targetName": "build",
+          "configName": "tsconfig.lib.json",
+          "buildDepsName": "build-deps",
+          "watchDepsName": "watch-deps"
+        }
+      }
+    }
+  ],
+  "fileMap": {
+    "nonProjectFiles": [
+      {
+        "file": "tmp/@transcell-backend/scellcare_service/main-with-require-overrides.js",
+        "hash": "4997890365376503917"
+      },
+      {
+        "file": "tsconfig.json",
+        "hash": "12281995076669434787"
+      },
+      {
+        "file": "nx.json",
+        "hash": "1709265583401136924"
+      },
+      {
+        "file": "tmp/@transcell-backend/file_upload_service/main-with-require-overrides.js",
+        "hash": "8772368799850716974"
+      },
+      {
+        "file": "README.md",
+        "hash": "10484329986379983583"
+      },
+      {
+        "file": "tsconfig.base.json",
+        "hash": "9659358611752528340"
+      },
+      {
+        "file": "package-lock.json",
+        "hash": "5806980828802070161"
+      },
+      {
+        "file": "package.json",
+        "hash": "2115993648040987972"
+      },
+      {
+        "file": "tmp/@transcell-backend/backend_service/main-with-require-overrides.js",
+        "hash": "10190389140415324666"
+      },
+      {
+        "file": ".gitignore",
+        "hash": "18127846154447760154"
+      },
+      {
+        "file": ".vscode/extensions.json",
+        "hash": "3833545590435012078"
+      },
+      {
+        "file": "tmp/@transcell-backend/pregen_service/main-with-require-overrides.js",
+        "hash": "8987961811312479425"
+      },
+      {
+        "file": ".editorconfig",
+        "hash": "5443105041930014821"
+      }
+    ],
+    "projectFileMap": {
+      "@transcell-backend/file_upload_service": [
+        {
+          "file": "apps/file_upload_service/package.json",
+          "hash": "13379690897510564662",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/file_upload_service/src/config/env.ts",
+          "hash": "10665553723865744968"
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/handler.ts",
+          "hash": "7281348481255057293",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/router.ts",
+          "hash": "6867346538049860707",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/service.ts",
+          "hash": "13433840057179160539",
+          "deps": [
+            "npm:uuid",
+            "npm:@google-cloud/storage"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/validation.ts",
+          "hash": "1326320668153387911",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/main.ts",
+          "hash": "1467426770668182904",
+          "deps": [
+            "npm:express",
+            "npm:cookie-parser",
+            "npm:cors",
+            "npm:morgan",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/router.ts",
+          "hash": "7946674806206047877",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/tsconfig.app.json",
+          "hash": "13526920646398463271"
+        },
+        {
+          "file": "apps/file_upload_service/tsconfig.json",
+          "hash": "9843533271136409853"
+        }
+      ],
+      "@transcell-backend/scellcare_service": [
+        {
+          "file": "apps/scellcare_service/package.json",
+          "hash": "5435533891007014811",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/scellcare_service/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/scellcare_service/src/config/env.ts",
+          "hash": "17224060712771071016"
+        },
+        {
+          "file": "apps/scellcare_service/src/controllers/scellcare_lead/handler.ts",
+          "hash": "17090443694556479706",
+          "deps": [
+            "npm:mongoose",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/scellcare_service/src/controllers/scellcare_lead/router.ts",
+          "hash": "3674810380823966572",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/scellcare_service/src/controllers/scellcare_lead/service.ts",
+          "hash": "3609938391366850563",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/scellcare_service/src/controllers/scellcare_lead/validation.ts",
+          "hash": "14276267510873402918",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/scellcare_service/src/main.ts",
+          "hash": "7982882580949605365",
+          "deps": [
+            "npm:express",
+            "npm:cookie-parser",
+            "npm:cors",
+            "npm:morgan",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/scellcare_service/src/router.ts",
+          "hash": "7408168461493384792",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/scellcare_service/tsconfig.app.json",
+          "hash": "1566340010575337030"
+        },
+        {
+          "file": "apps/scellcare_service/tsconfig.json",
+          "hash": "9843533271136409853"
+        }
+      ],
+      "@transcell-backend/shared-utils": [
+        {
+          "file": "libs/shared-utils/README.md",
+          "hash": "13566168492652202750"
+        },
+        {
+          "file": "libs/shared-utils/package.json",
+          "hash": "8382241115226182825",
+          "deps": [
+            "npm:tslib"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/index.ts",
+          "hash": "10839739036140139850"
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/hospital.ts",
+          "hash": "18222267790267846830",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/lookup_code_and_type.ts",
+          "hash": "9484911667076432143",
+          "deps": [
+            "npm:mongoose",
+            "npm:mongoose-paginate-v2"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/module_master.ts",
+          "hash": "15948928604828848422",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/notification_history.ts",
+          "hash": "5011068698529014099",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/notification_template.ts",
+          "hash": "11590712986593709007",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/payout.ts",
+          "hash": "9203860777887956125",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/pregen.ts",
+          "hash": "15773028474241279711",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/pregen_sample_collection.ts",
+          "hash": "9742603089159322971",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/role.ts",
+          "hash": "2270330195324190829",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/role_assign_module.ts",
+          "hash": "9659707526672878653",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/sales_executive.ts",
+          "hash": "5489451679041228",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/scellcare_lead.ts",
+          "hash": "15863591991928494883",
+          "deps": [
+            "npm:mongoose",
+            "npm:mongoose-paginate-v2"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/scellcare_sample_collection.ts",
+          "hash": "17775312990817201904",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/transvidan.ts",
+          "hash": "1144061194480979607",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/user.ts",
+          "hash": "17387670701450177937",
+          "deps": [
+            "npm:mongoose",
+            "npm:mongoose-paginate-v2"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/repository/common_repository.ts",
+          "hash": "17142785886713528581",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/repository/role.ts",
+          "hash": "8088322684699495711"
+        },
+        {
+          "file": "libs/shared-utils/src/lib/db_connectors/mongo_connector.ts",
+          "hash": "3104105726761261788",
+          "deps": [
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/helpers/excelHelper.ts",
+          "hash": "8155320416847446513",
+          "deps": [
+            "npm:exceljs"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/helpers/generate_random_alphanumeric.ts",
+          "hash": "10452607415646207073"
+        },
+        {
+          "file": "libs/shared-utils/src/lib/helpers/generate_random_digits.ts",
+          "hash": "15418159996978999655"
+        },
+        {
+          "file": "libs/shared-utils/src/lib/helpers/getlookupcodeid.ts",
+          "hash": "8828720132180767154"
+        },
+        {
+          "file": "libs/shared-utils/src/lib/helpers/getlookupcodename.ts",
+          "hash": "13173063543273357156"
+        },
+        {
+          "file": "libs/shared-utils/src/lib/helpers/notification_middleware.ts",
+          "hash": "4274127079396587832",
+          "deps": [
+            "npm:axios"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/middleware/api_response_format.ts",
+          "hash": "17859873076004629165"
+        },
+        {
+          "file": "libs/shared-utils/src/lib/middleware/app_live_logs.ts",
+          "hash": "11119461760414634963"
+        },
+        {
+          "file": "libs/shared-utils/src/lib/middleware/authentication.ts",
+          "hash": "18107626327751089104"
+        },
+        {
+          "file": "libs/shared-utils/src/lib/middleware/custom_logger.ts",
+          "hash": "16060117742897410986"
+        },
+        {
+          "file": "libs/shared-utils/src/lib/middleware/jwt_token.ts",
+          "hash": "14115586803135718584",
+          "deps": [
+            "npm:jsonwebtoken"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/middleware/web_logger.ts",
+          "hash": "3585667615043061237"
+        },
+        {
+          "file": "libs/shared-utils/src/lib/shared-utils.ts",
+          "hash": "393383238747502460"
+        },
+        {
+          "file": "libs/shared-utils/src/types/excel4node.d.ts",
+          "hash": "6526468551722592235"
+        },
+        {
+          "file": "libs/shared-utils/tsconfig.json",
+          "hash": "15856989918287211863"
+        },
+        {
+          "file": "libs/shared-utils/tsconfig.lib.json",
+          "hash": "3328221154360548274"
+        }
+      ],
+      "@transcell-backend/pregen_service": [
+        {
+          "file": "apps/pregen_service/package.json",
+          "hash": "9283543698494890316",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/pregen_service/src/config/env.ts",
+          "hash": "17909432359531274091"
+        },
+        {
+          "file": "apps/pregen_service/src/main.ts",
+          "hash": "15915739248839860809",
+          "deps": [
+            "npm:express",
+            "npm:cookie-parser",
+            "npm:cors",
+            "npm:morgan",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/tsconfig.app.json",
+          "hash": "11247905997187987370"
+        },
+        {
+          "file": "apps/pregen_service/tsconfig.json",
+          "hash": "9843533271136409853"
+        }
+      ],
+      "@transcell-backend/backend_service": [
+        {
+          "file": "apps/backend_service/package.json",
+          "hash": "13243772717070468368",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/backend_service/src/config/env.ts",
+          "hash": "10393597463758558688"
+        },
+        {
+          "file": "apps/backend_service/src/controllers/lookup_code/handler.ts",
+          "hash": "2756673949486499355",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/lookup_code/router.ts",
+          "hash": "15902223311699149464",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/lookup_code/service.ts",
+          "hash": "15781968513135022548",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/lookup_code/validation.ts",
+          "hash": "2012199176302789475",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/user/handler.ts",
+          "hash": "9303553464512595161",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/user/router.ts",
+          "hash": "4082060559111897578",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/user/service.ts",
+          "hash": "11635079597031180982",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/main.ts",
+          "hash": "5228778172129514045",
+          "deps": [
+            "npm:express",
+            "npm:cookie-parser",
+            "npm:cors",
+            "npm:morgan",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/router.ts",
+          "hash": "9936056912248697941",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/backend_service/tsconfig.app.json",
+          "hash": "10015889924359362808"
+        },
+        {
+          "file": "apps/backend_service/tsconfig.json",
+          "hash": "4291035291319680906"
+        }
+      ]
+    }
+  },
+  "externalNodesHash": "15136393231516541443"
+}

@@ -1,0 +1,21 @@
+[4m[34mapps\backend_service\src\controllers\user\handler.ts:159:21[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'response' is declared but its value is never read.
+
+[0m [90m 157 | [39m[0m
+[0m [90m 158 | [39m            [36mif[39m (resp) {[0m
+[0m[31m[1m>[22m[39m[90m 159 | [39m                let response [33m=[39m {}[0m
+[0m [90m     | [39m                    [31m[1m^[22m[39m[0m
+[0m [90m 160 | [39m                [36mif[39m (resp[33m?[39m[33m.[39mpassword [33m==[39m body[33m?[39m[33m.[39mpassword) {[0m
+[0m [90m 161 | [39m[0m
+[0m [90m 162 | [39m                    [36mconst[39m data[33m:[39m any [33m=[39m {}[0m
+
+[4m[34mapps\backend_service\src\controllers\user\handler.ts:159:21[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'response' is declared but its value is never read.
+
+[0m [90m 157 | [39m[0m
+[0m [90m 158 | [39m            [36mif[39m (resp) {[0m
+[0m[31m[1m>[22m[39m[90m 159 | [39m                let response [33m=[39m {}[0m
+[0m [90m     | [39m                    [31m[1m^[22m[39m[0m
+[0m [90m 160 | [39m                [36mif[39m (resp[33m?[39m[33m.[39mpassword [33m==[39m body[33m?[39m[33m.[39mpassword) {[0m
+[0m [90m 161 | [39m[0m
+[0m [90m 162 | [39m                    [36mconst[39m data[33m:[39m any [33m=[39m {}[0m
+
+Found 2 errors.

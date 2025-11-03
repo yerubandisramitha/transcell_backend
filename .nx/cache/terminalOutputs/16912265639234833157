@@ -1,0 +1,279 @@
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:2:8[39m[24m - [31m[1merror[22m[39m [90mTS1192[39m: Module '"libs/shared-utils/src/index"' has no default export.
+
+[0m [90m 1 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 2 | [39m[36mimport[39m [33mPayout[39m from [32m'@transcell-backend/shared-utils'[39m[33m;[39m[0m
+[0m [90m   | [39m       [31m[1m^[22m[39m[0m
+[0m [90m 3 | [39m[36mimport[39m {[0m
+[0m [90m 4 | [39m    createDocument[33m,[39m[0m
+[0m [90m 5 | [39m    updateDocument[33m,[39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:10:5[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'getCount' is declared but its value is never read.
+
+[0m [90m  8 | [39m    listDocuments[33m,[39m[0m
+[0m [90m  9 | [39m    getPagination[33m,[39m[0m
+[0m[31m[1m>[22m[39m[90m 10 | [39m    getCount[33m,[39m[0m
+[0m [90m    | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 11 | [39m    upsertDocument[0m
+[0m [90m 12 | [39m} from [32m'@transcell-backend/shared-utils'[39m[33m;[39m[0m
+[0m [90m 13 | [39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:15:18[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'data' implicitly has an 'any' type.
+
+[0m [90m 13 | [39m[0m
+[0m [90m 14 | [39m[36mclass[39m [33mPayoutService[39m {[0m
+[0m[31m[1m>[22m[39m[90m 15 | [39m    async create(data) {[0m
+[0m [90m    | [39m                 [31m[1m^[22m[39m[0m
+[0m [90m 16 | [39m        [36mtry[39m {[0m
+[0m [90m 17 | [39m            [36mreturn[39m await createDocument([33mPayout[39m[33m,[39m data)[33m;[39m[0m
+[0m [90m 18 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:23:18[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'query' implicitly has an 'any' type.
+
+[0m [90m 21 | [39m        }[0m
+[0m [90m 22 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 23 | [39m    async upsert(query[33m,[39m data) {[0m
+[0m [90m    | [39m                 [31m[1m^[22m[39m[0m
+[0m [90m 24 | [39m        [36mtry[39m {[0m
+[0m [90m 25 | [39m            [36mreturn[39m await upsertDocument([33mPayout[39m[33m,[39m query[33m,[39m data)[33m;[39m[0m
+[0m [90m 26 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:23:25[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'data' implicitly has an 'any' type.
+
+[0m [90m 21 | [39m        }[0m
+[0m [90m 22 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 23 | [39m    async upsert(query[33m,[39m data) {[0m
+[0m [90m    | [39m                        [31m[1m^[22m[39m[0m
+[0m [90m 24 | [39m        [36mtry[39m {[0m
+[0m [90m 25 | [39m            [36mreturn[39m await upsertDocument([33mPayout[39m[33m,[39m query[33m,[39m data)[33m;[39m[0m
+[0m [90m 26 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:31:18[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'query' implicitly has an 'any' type.
+
+[0m [90m 29 | [39m        }[0m
+[0m [90m 30 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 31 | [39m    async update(query[33m,[39m data) {[0m
+[0m [90m    | [39m                 [31m[1m^[22m[39m[0m
+[0m [90m 32 | [39m        [36mtry[39m {[0m
+[0m [90m 33 | [39m            [36mreturn[39m await updateDocument([33mPayout[39m[33m,[39m query[33m,[39m data)[33m;[39m[0m
+[0m [90m 34 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:31:25[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'data' implicitly has an 'any' type.
+
+[0m [90m 29 | [39m        }[0m
+[0m [90m 30 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 31 | [39m    async update(query[33m,[39m data) {[0m
+[0m [90m    | [39m                        [31m[1m^[22m[39m[0m
+[0m [90m 32 | [39m        [36mtry[39m {[0m
+[0m [90m 33 | [39m            [36mreturn[39m await updateDocument([33mPayout[39m[33m,[39m query[33m,[39m data)[33m;[39m[0m
+[0m [90m 34 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:39:18[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'query' implicitly has an 'any' type.
+
+[0m [90m 37 | [39m        }[0m
+[0m [90m 38 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 39 | [39m    async [36mdelete[39m(query) {[0m
+[0m [90m    | [39m                 [31m[1m^[22m[39m[0m
+[0m [90m 40 | [39m        [36mtry[39m {[0m
+[0m [90m 41 | [39m            [36mreturn[39m await deleteDocument([33mPayout[39m[33m,[39m query)[33m;[39m[0m
+[0m [90m 42 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:47:15[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'query' implicitly has an 'any' type.
+
+[0m [90m 45 | [39m        }[0m
+[0m [90m 46 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 47 | [39m    async get(query) {[0m
+[0m [90m    | [39m              [31m[1m^[22m[39m[0m
+[0m [90m 48 | [39m        [36mtry[39m {[0m
+[0m [90m 49 | [39m            [36mreturn[39m await getOne([33mPayout[39m[33m,[39m query)[33m;[39m[0m
+[0m [90m 50 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:55:16[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'query' implicitly has an 'any' type.
+
+[0m [90m 53 | [39m        }[0m
+[0m [90m 54 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 55 | [39m    async list(query[33m,[39m per_page[33m,[39m page_no[33m,[39m sort) {[0m
+[0m [90m    | [39m               [31m[1m^[22m[39m[0m
+[0m [90m 56 | [39m        [36mtry[39m {[0m
+[0m [90m 57 | [39m            let pagination [33m=[39m await getPagination([33mPayout[39m[33m,[39m query[33m,[39m per_page[33m,[39m page_no)[0m
+[0m [90m 58 | [39m            let projection [33m=[39m [32m"-__v -_id"[39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:55:23[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'per_page' implicitly has an 'any' type.
+
+[0m [90m 53 | [39m        }[0m
+[0m [90m 54 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 55 | [39m    async list(query[33m,[39m per_page[33m,[39m page_no[33m,[39m sort) {[0m
+[0m [90m    | [39m                      [31m[1m^[22m[39m[0m
+[0m [90m 56 | [39m        [36mtry[39m {[0m
+[0m [90m 57 | [39m            let pagination [33m=[39m await getPagination([33mPayout[39m[33m,[39m query[33m,[39m per_page[33m,[39m page_no)[0m
+[0m [90m 58 | [39m            let projection [33m=[39m [32m"-__v -_id"[39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:55:33[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'page_no' implicitly has an 'any' type.
+
+[0m [90m 53 | [39m        }[0m
+[0m [90m 54 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 55 | [39m    async list(query[33m,[39m per_page[33m,[39m page_no[33m,[39m sort) {[0m
+[0m [90m    | [39m                                [31m[1m^[22m[39m[0m
+[0m [90m 56 | [39m        [36mtry[39m {[0m
+[0m [90m 57 | [39m            let pagination [33m=[39m await getPagination([33mPayout[39m[33m,[39m query[33m,[39m per_page[33m,[39m page_no)[0m
+[0m [90m 58 | [39m            let projection [33m=[39m [32m"-__v -_id"[39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:55:42[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'sort' implicitly has an 'any' type.
+
+[0m [90m 53 | [39m        }[0m
+[0m [90m 54 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 55 | [39m    async list(query[33m,[39m per_page[33m,[39m page_no[33m,[39m sort) {[0m
+[0m [90m    | [39m                                         [31m[1m^[22m[39m[0m
+[0m [90m 56 | [39m        [36mtry[39m {[0m
+[0m [90m 57 | [39m            let pagination [33m=[39m await getPagination([33mPayout[39m[33m,[39m query[33m,[39m per_page[33m,[39m page_no)[0m
+[0m [90m 58 | [39m            let projection [33m=[39m [32m"-__v -_id"[39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:59:84[39m[24m - [31m[1merror[22m[39m [90mTS2345[39m: Argument of type 'string' is not assignable to parameter of type 'AnyObject'.
+
+[0m [90m 57 | [39m            let pagination [33m=[39m await getPagination([33mPayout[39m[33m,[39m query[33m,[39m per_page[33m,[39m page_no)[0m
+[0m [90m 58 | [39m            let projection [33m=[39m [32m"-__v -_id"[39m[0m
+[0m[31m[1m>[22m[39m[90m 59 | [39m            let resp [33m=[39m await listDocuments([33mPayout[39m[33m,[39m query[33m,[39m per_page[33m,[39m page_no[33m,[39m sort[33m,[39m projection)[33m;[39m[0m
+[0m [90m    | [39m                                                                                   [31m[1m^[22m[39m[0m
+[0m [90m 60 | [39m            [36mreturn[39m { resp[33m,[39m pagination }[0m
+[0m [90m 61 | [39m        } [36mcatch[39m (err) {[0m
+[0m [90m 62 | [39m            console[33m.[39mlog([32m"Error ====>>>"[39m[33m,[39m err)[33m;[39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:2:8[39m[24m - [31m[1merror[22m[39m [90mTS1192[39m: Module '"libs/shared-utils/src/index"' has no default export.
+
+[0m [90m 1 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 2 | [39m[36mimport[39m [33mPayout[39m from [32m'@transcell-backend/shared-utils'[39m[33m;[39m[0m
+[0m [90m   | [39m       [31m[1m^[22m[39m[0m
+[0m [90m 3 | [39m[36mimport[39m {[0m
+[0m [90m 4 | [39m    createDocument[33m,[39m[0m
+[0m [90m 5 | [39m    updateDocument[33m,[39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:10:5[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'getCount' is declared but its value is never read.
+
+[0m [90m  8 | [39m    listDocuments[33m,[39m[0m
+[0m [90m  9 | [39m    getPagination[33m,[39m[0m
+[0m[31m[1m>[22m[39m[90m 10 | [39m    getCount[33m,[39m[0m
+[0m [90m    | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 11 | [39m    upsertDocument[0m
+[0m [90m 12 | [39m} from [32m'@transcell-backend/shared-utils'[39m[33m;[39m[0m
+[0m [90m 13 | [39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:15:18[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'data' implicitly has an 'any' type.
+
+[0m [90m 13 | [39m[0m
+[0m [90m 14 | [39m[36mclass[39m [33mPayoutService[39m {[0m
+[0m[31m[1m>[22m[39m[90m 15 | [39m    async create(data) {[0m
+[0m [90m    | [39m                 [31m[1m^[22m[39m[0m
+[0m [90m 16 | [39m        [36mtry[39m {[0m
+[0m [90m 17 | [39m            [36mreturn[39m await createDocument([33mPayout[39m[33m,[39m data)[33m;[39m[0m
+[0m [90m 18 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:23:18[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'query' implicitly has an 'any' type.
+
+[0m [90m 21 | [39m        }[0m
+[0m [90m 22 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 23 | [39m    async upsert(query[33m,[39m data) {[0m
+[0m [90m    | [39m                 [31m[1m^[22m[39m[0m
+[0m [90m 24 | [39m        [36mtry[39m {[0m
+[0m [90m 25 | [39m            [36mreturn[39m await upsertDocument([33mPayout[39m[33m,[39m query[33m,[39m data)[33m;[39m[0m
+[0m [90m 26 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:23:25[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'data' implicitly has an 'any' type.
+
+[0m [90m 21 | [39m        }[0m
+[0m [90m 22 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 23 | [39m    async upsert(query[33m,[39m data) {[0m
+[0m [90m    | [39m                        [31m[1m^[22m[39m[0m
+[0m [90m 24 | [39m        [36mtry[39m {[0m
+[0m [90m 25 | [39m            [36mreturn[39m await upsertDocument([33mPayout[39m[33m,[39m query[33m,[39m data)[33m;[39m[0m
+[0m [90m 26 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:31:18[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'query' implicitly has an 'any' type.
+
+[0m [90m 29 | [39m        }[0m
+[0m [90m 30 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 31 | [39m    async update(query[33m,[39m data) {[0m
+[0m [90m    | [39m                 [31m[1m^[22m[39m[0m
+[0m [90m 32 | [39m        [36mtry[39m {[0m
+[0m [90m 33 | [39m            [36mreturn[39m await updateDocument([33mPayout[39m[33m,[39m query[33m,[39m data)[33m;[39m[0m
+[0m [90m 34 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:31:25[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'data' implicitly has an 'any' type.
+
+[0m [90m 29 | [39m        }[0m
+[0m [90m 30 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 31 | [39m    async update(query[33m,[39m data) {[0m
+[0m [90m    | [39m                        [31m[1m^[22m[39m[0m
+[0m [90m 32 | [39m        [36mtry[39m {[0m
+[0m [90m 33 | [39m            [36mreturn[39m await updateDocument([33mPayout[39m[33m,[39m query[33m,[39m data)[33m;[39m[0m
+[0m [90m 34 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:39:18[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'query' implicitly has an 'any' type.
+
+[0m [90m 37 | [39m        }[0m
+[0m [90m 38 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 39 | [39m    async [36mdelete[39m(query) {[0m
+[0m [90m    | [39m                 [31m[1m^[22m[39m[0m
+[0m [90m 40 | [39m        [36mtry[39m {[0m
+[0m [90m 41 | [39m            [36mreturn[39m await deleteDocument([33mPayout[39m[33m,[39m query)[33m;[39m[0m
+[0m [90m 42 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:47:15[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'query' implicitly has an 'any' type.
+
+[0m [90m 45 | [39m        }[0m
+[0m [90m 46 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 47 | [39m    async get(query) {[0m
+[0m [90m    | [39m              [31m[1m^[22m[39m[0m
+[0m [90m 48 | [39m        [36mtry[39m {[0m
+[0m [90m 49 | [39m            [36mreturn[39m await getOne([33mPayout[39m[33m,[39m query)[33m;[39m[0m
+[0m [90m 50 | [39m        } [36mcatch[39m (err) {[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:55:16[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'query' implicitly has an 'any' type.
+
+[0m [90m 53 | [39m        }[0m
+[0m [90m 54 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 55 | [39m    async list(query[33m,[39m per_page[33m,[39m page_no[33m,[39m sort) {[0m
+[0m [90m    | [39m               [31m[1m^[22m[39m[0m
+[0m [90m 56 | [39m        [36mtry[39m {[0m
+[0m [90m 57 | [39m            let pagination [33m=[39m await getPagination([33mPayout[39m[33m,[39m query[33m,[39m per_page[33m,[39m page_no)[0m
+[0m [90m 58 | [39m            let projection [33m=[39m [32m"-__v -_id"[39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:55:23[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'per_page' implicitly has an 'any' type.
+
+[0m [90m 53 | [39m        }[0m
+[0m [90m 54 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 55 | [39m    async list(query[33m,[39m per_page[33m,[39m page_no[33m,[39m sort) {[0m
+[0m [90m    | [39m                      [31m[1m^[22m[39m[0m
+[0m [90m 56 | [39m        [36mtry[39m {[0m
+[0m [90m 57 | [39m            let pagination [33m=[39m await getPagination([33mPayout[39m[33m,[39m query[33m,[39m per_page[33m,[39m page_no)[0m
+[0m [90m 58 | [39m            let projection [33m=[39m [32m"-__v -_id"[39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:55:33[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'page_no' implicitly has an 'any' type.
+
+[0m [90m 53 | [39m        }[0m
+[0m [90m 54 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 55 | [39m    async list(query[33m,[39m per_page[33m,[39m page_no[33m,[39m sort) {[0m
+[0m [90m    | [39m                                [31m[1m^[22m[39m[0m
+[0m [90m 56 | [39m        [36mtry[39m {[0m
+[0m [90m 57 | [39m            let pagination [33m=[39m await getPagination([33mPayout[39m[33m,[39m query[33m,[39m per_page[33m,[39m page_no)[0m
+[0m [90m 58 | [39m            let projection [33m=[39m [32m"-__v -_id"[39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:55:42[39m[24m - [31m[1merror[22m[39m [90mTS7006[39m: Parameter 'sort' implicitly has an 'any' type.
+
+[0m [90m 53 | [39m        }[0m
+[0m [90m 54 | [39m    }[0m
+[0m[31m[1m>[22m[39m[90m 55 | [39m    async list(query[33m,[39m per_page[33m,[39m page_no[33m,[39m sort) {[0m
+[0m [90m    | [39m                                         [31m[1m^[22m[39m[0m
+[0m [90m 56 | [39m        [36mtry[39m {[0m
+[0m [90m 57 | [39m            let pagination [33m=[39m await getPagination([33mPayout[39m[33m,[39m query[33m,[39m per_page[33m,[39m page_no)[0m
+[0m [90m 58 | [39m            let projection [33m=[39m [32m"-__v -_id"[39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:59:84[39m[24m - [31m[1merror[22m[39m [90mTS2345[39m: Argument of type 'string' is not assignable to parameter of type 'AnyObject'.
+
+[0m [90m 57 | [39m            let pagination [33m=[39m await getPagination([33mPayout[39m[33m,[39m query[33m,[39m per_page[33m,[39m page_no)[0m
+[0m [90m 58 | [39m            let projection [33m=[39m [32m"-__v -_id"[39m[0m
+[0m[31m[1m>[22m[39m[90m 59 | [39m            let resp [33m=[39m await listDocuments([33mPayout[39m[33m,[39m query[33m,[39m per_page[33m,[39m page_no[33m,[39m sort[33m,[39m projection)[33m;[39m[0m
+[0m [90m    | [39m                                                                                   [31m[1m^[22m[39m[0m
+[0m [90m 60 | [39m            [36mreturn[39m { resp[33m,[39m pagination }[0m
+[0m [90m 61 | [39m        } [36mcatch[39m (err) {[0m
+[0m [90m 62 | [39m            console[33m.[39mlog([32m"Error ====>>>"[39m[33m,[39m err)[33m;[39m[0m
+
+Found 28 errors.

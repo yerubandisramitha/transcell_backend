@@ -1,0 +1,1496 @@
+{
+  "apps/backend_service": {
+    "root": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "apps/backend_service/tsconfig.app.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.dependsOn": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.cache": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.inputs": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.outputs": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.syncGenerators": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.executor": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options.cwd": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options.command": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.technologies": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.technologies.0": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.description": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help.command": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help.example": [
+      "apps/backend_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "name": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "projectType": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "tags": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageVersion": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.executor": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.outputs": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.defaultConfiguration": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.platform": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.outputPath": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.format": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.bundle": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.main": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.tsConfig": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.assets": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.esbuildOptions": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.development": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.production": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.production.esbuildOptions": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.dependsOn": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.cache": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.executor": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.outputs": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.options": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.options.buildTarget": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.dependsOn": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.cache": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.outputs": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.executor": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.options": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.options.buildTarget": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune.dependsOn": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune.executor": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.continuous": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.executor": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.defaultConfiguration": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.dependsOn": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options.buildTarget": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options.runBuildTargetDependencies": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.development": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.development.buildTarget": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.production": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.production.buildTarget": [
+      "apps/backend_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.dependsOn": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ]
+  },
+  "apps/file_upload_service": {
+    "root": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "apps/file_upload_service/tsconfig.app.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.dependsOn": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.cache": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.inputs": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.outputs": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.syncGenerators": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.executor": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options.cwd": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options.command": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.technologies": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.technologies.0": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.description": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help.command": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help.example": [
+      "apps/file_upload_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "name": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "projectType": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "tags": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageVersion": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.executor": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.outputs": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.defaultConfiguration": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.platform": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.outputPath": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.format": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.bundle": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.main": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.tsConfig": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.assets": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.esbuildOptions": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.development": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.production": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.production.esbuildOptions": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.dependsOn": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.cache": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.executor": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.outputs": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.options": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.options.buildTarget": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.dependsOn": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.cache": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.outputs": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.executor": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.options": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.options.buildTarget": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune.dependsOn": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune.executor": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.continuous": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.executor": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.defaultConfiguration": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.dependsOn": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options.buildTarget": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options.runBuildTargetDependencies": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.development": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.development.buildTarget": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.production": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.production.buildTarget": [
+      "apps/file_upload_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.dependsOn": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ]
+  },
+  "apps/pregen_service": {
+    "root": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "apps/pregen_service/tsconfig.app.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.dependsOn": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.cache": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.inputs": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.outputs": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.syncGenerators": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.executor": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options.cwd": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options.command": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.technologies": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.technologies.0": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.description": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help.command": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help.example": [
+      "apps/pregen_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "name": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "projectType": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "tags": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageVersion": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.executor": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.outputs": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.defaultConfiguration": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.platform": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.outputPath": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.format": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.bundle": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.main": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.tsConfig": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.assets": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.esbuildOptions": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.development": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.production": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.production.esbuildOptions": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.dependsOn": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.cache": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.executor": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.outputs": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.options": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.options.buildTarget": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.dependsOn": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.cache": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.outputs": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.executor": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.options": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.options.buildTarget": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune.dependsOn": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune.executor": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.continuous": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.executor": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.defaultConfiguration": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.dependsOn": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options.buildTarget": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options.runBuildTargetDependencies": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.development": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.development.buildTarget": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.production": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.production.buildTarget": [
+      "apps/pregen_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.dependsOn": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ]
+  },
+  "apps/scellcare_service": {
+    "root": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "apps/scellcare_service/tsconfig.app.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.dependsOn": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.cache": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.inputs": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.outputs": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.syncGenerators": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.executor": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options.cwd": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options.command": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.technologies": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.technologies.0": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.description": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help.command": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help.example": [
+      "apps/scellcare_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "name": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "projectType": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "tags": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageVersion": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.executor": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.outputs": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.defaultConfiguration": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.platform": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.outputPath": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.format": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.bundle": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.main": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.tsConfig": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.assets": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.esbuildOptions": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.development": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.production": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.production.esbuildOptions": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.dependsOn": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.cache": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.executor": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.outputs": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.options": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.options.buildTarget": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.dependsOn": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.cache": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.outputs": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.executor": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.options": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.options.buildTarget": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune.dependsOn": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune.executor": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.continuous": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.executor": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.defaultConfiguration": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.dependsOn": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options.buildTarget": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options.runBuildTargetDependencies": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.development": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.development.buildTarget": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.production": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.production.buildTarget": [
+      "apps/scellcare_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.dependsOn": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ]
+  },
+  "libs/shared-utils": {
+    "root": [
+      "libs/shared-utils/package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.dependsOn": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.cache": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.inputs": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.outputs": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.syncGenerators": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.executor": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options.cwd": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options.command": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.technologies": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.technologies.0": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.description": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help.command": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help.example": [
+      "libs/shared-utils/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.dependsOn": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.options": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.cache": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.inputs": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.outputs": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.syncGenerators": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.metadata": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.executor": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.options.cwd": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.options.command": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.metadata.technologies": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.metadata.technologies.0": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.metadata.description": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.metadata.help": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.metadata.help.command": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build.metadata.help.example": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build-deps": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.build-deps.dependsOn": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.watch-deps": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.watch-deps.continuous": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.watch-deps.dependsOn": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.watch-deps.executor": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.watch-deps.options": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "targets.watch-deps.options.command": [
+      "libs/shared-utils/tsconfig.lib.json",
+      "@nx/js/typescript"
+    ],
+    "name": [
+      "libs/shared-utils/package.json",
+      "nx/core/package-json"
+    ],
+    "projectType": [
+      "libs/shared-utils/package.json",
+      "nx/core/package-json"
+    ],
+    "tags": [
+      "libs/shared-utils/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "libs/shared-utils/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "libs/shared-utils/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "libs/shared-utils/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "libs/shared-utils/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageVersion": [
+      "libs/shared-utils/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageExports": [
+      "libs/shared-utils/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageMain": [
+      "libs/shared-utils/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "libs/shared-utils/package.json",
+      "nx/core/package-json"
+    ]
+  }
+}

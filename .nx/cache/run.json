@@ -1,0 +1,65 @@
+{
+  "run": {
+    "command": "nx run-many -t build",
+    "startTime": "2025-11-03T08:14:52.846Z",
+    "endTime": "2025-11-03T08:15:13.203Z",
+    "inner": false
+  },
+  "tasks": [
+    {
+      "taskId": "@transcell-backend/shared-utils:build",
+      "target": "build",
+      "projectName": "@transcell-backend/shared-utils",
+      "hash": "2420748384178997315",
+      "startTime": "2025-11-03T08:14:52.887Z",
+      "endTime": "2025-11-03T08:14:53.161Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 0
+    },
+    {
+      "taskId": "@transcell-backend/backend_service:build:production",
+      "target": "build",
+      "projectName": "@transcell-backend/backend_service",
+      "hash": "3785278965004119255",
+      "startTime": "2025-11-03T08:14:53.333Z",
+      "endTime": "2025-11-03T08:15:04.349Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 0
+    },
+    {
+      "taskId": "@transcell-backend/scellcare_service:build:production",
+      "target": "build",
+      "projectName": "@transcell-backend/scellcare_service",
+      "hash": "11704643267839148157",
+      "startTime": "2025-11-03T08:14:53.333Z",
+      "endTime": "2025-11-03T08:15:04.351Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 0
+    },
+    {
+      "taskId": "@transcell-backend/file_upload_service:build:production",
+      "target": "build",
+      "projectName": "@transcell-backend/file_upload_service",
+      "hash": "17120558125279436864",
+      "startTime": "2025-11-03T08:14:53.333Z",
+      "endTime": "2025-11-03T08:15:04.354Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 0
+    },
+    {
+      "taskId": "@transcell-backend/pregen_service:build:production",
+      "target": "build",
+      "projectName": "@transcell-backend/pregen_service",
+      "hash": "6188267496025585232",
+      "startTime": "2025-11-03T08:15:04.467Z",
+      "endTime": "2025-11-03T08:15:13.106Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 0
+    }
+  ]
+}

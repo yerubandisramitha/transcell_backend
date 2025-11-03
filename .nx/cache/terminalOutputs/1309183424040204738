@@ -1,0 +1,21 @@
+[4m[34mapps\backend_service\src\controllers\lookup_code\handler.ts:11:17[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'decoded' is declared but its value is never read.
+
+[0m [90m  9 | [39m        [36mtry[39m {[0m
+[0m [90m 10 | [39m            let { body[33m,[39m headers } [33m=[39m req[0m
+[0m[31m[1m>[22m[39m[90m 11 | [39m            let decoded [33m=[39m await jsonWebToken[33m.[39mverify((headers[33m.[39mauthorization)[33m.[39msplit([32m" "[39m)[[35m1[39m])[33m;[39m[0m
+[0m [90m    | [39m                [31m[1m^[22m[39m[0m
+[0m [90m 12 | [39m            body[33m.[39mis_active [33m=[39m [36mtrue[39m[33m;[39m[0m
+[0m [90m 13 | [39m            [90m// body.created_by_id = decoded.ID;[39m[0m
+[0m [90m 14 | [39m            body[33m.[39mcreatedAt [33m=[39m [36mnew[39m [33mDate[39m()[33m;[39m[0m
+
+[4m[34mapps\backend_service\src\controllers\lookup_code\handler.ts:11:17[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'decoded' is declared but its value is never read.
+
+[0m [90m  9 | [39m        [36mtry[39m {[0m
+[0m [90m 10 | [39m            let { body[33m,[39m headers } [33m=[39m req[0m
+[0m[31m[1m>[22m[39m[90m 11 | [39m            let decoded [33m=[39m await jsonWebToken[33m.[39mverify((headers[33m.[39mauthorization)[33m.[39msplit([32m" "[39m)[[35m1[39m])[33m;[39m[0m
+[0m [90m    | [39m                [31m[1m^[22m[39m[0m
+[0m [90m 12 | [39m            body[33m.[39mis_active [33m=[39m [36mtrue[39m[33m;[39m[0m
+[0m [90m 13 | [39m            [90m// body.created_by_id = decoded.ID;[39m[0m
+[0m [90m 14 | [39m            body[33m.[39mcreatedAt [33m=[39m [36mnew[39m [33mDate[39m()[33m;[39m[0m
+
+Found 2 errors.

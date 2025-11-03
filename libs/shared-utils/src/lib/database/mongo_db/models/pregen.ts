@@ -1,0 +1,137 @@
+//@ts-nocheck
+import mongoose from "mongoose";
+
+const pregenSchema = new mongoose.Schema(
+  {
+    id: { type: Number, unique: true },
+    // Client Demographics
+    first_name: { type: String, required: true },
+    middle_name: { type: String },
+    last_name: { type: String, required: true },
+    dob: { type: Date },
+    gender: { type: String },
+
+    // Contact
+    mobile_number: { type: String, required: true },
+    alternate_number: { type: String },
+    email: { type: String, required: true },
+
+    // Address - keep both full string and parsed parts
+    address: {
+      type: {
+        full_address: { type: String },
+        street_address: { type: String },
+        city: { type: String },
+        state: { type: String },
+        postal_code: { type: String },
+        country: { type: String }
+      },
+      default: {}
+    },
+
+    // Medical Details (from HealthCheck)
+    medical_details: {
+      type: {
+        has_chronic_disease: { type: String },
+        chronic_disease_when: { type: String },
+        chronic_diseases: { type: [String] },
+        other_chronic_diseases: { type: String },
+        chronic_details: { type: String },
+        other_medical_info: { type: String }
+      },
+      default: {}
+    },
+
+    // Biological Details
+    biological_details: {
+      type: {
+        has_genetic_testing: { type: String},
+        genetic_testing_age: { type: String },
+        genetic_testing_report_url: { type: String },
+        relative_genetic_testing: { type: String},
+        relative_genetic_relationship: { type: String }
+      },
+      default: {}
+    },
+
+    // Family History (array of relatives)
+    family_history: {
+      type: [
+        {
+          relationship: { type: String },
+          numbers: { type: Number },
+          chronic_disease: { type: String },
+          age_at_diagnosis: { type: Number },
+          current_age: { type: Number },
+          age_at_death: { type: Number }
+        }
+      ],
+      default: []
+    },
+
+    // Detailed Medical History (from DetailedMedicalHistory.tsx)
+    medical_history: {
+      type: {
+        present_complaints: { type: String },
+        past_medical_history: { type: String },
+        medications: { type: String },
+        past_surgery_history: { type: String },
+        family_health_history: { type: String },
+        allergies: { type: String },
+        diet_lifestyle: { type: String },
+        signature_url: { type: String }
+      },
+      default: {}
+    },
+
+    // Sample Collection Details
+    sample_collection: {
+      type: {
+        sample_type: { type: String, required: true, enum: ['Blood', 'Saliva', 'Tissue'] },
+        collection_date_time: { type: Date, required: true },
+        collection_address: { 
+          type: {
+            full_address: { type: String, required: true },
+            street_address: { type: String },
+            city: { type: String },
+            state: { type: String },
+            postal_code: { type: String }
+          },
+          required: true
+        },
+        storage_condition: { 
+          type: String, 
+          required: true,
+          enum: ['Room temperature', 'Refrigerated', 'Frozen', 'Refrigerated at 4°C']
+        }
+      },
+      default: {}
+    },
+
+    omics_data_url: { type: String },
+    final_report_url: { type: String },
+    report_summary: { type: String },
+
+    // Workflow / metadata
+    source: { type: String },
+    enrollment_step: { type: String },
+    status: { type: String, default: 'new' }
+  },
+  { timestamps: true }
+);
+
+pregenSchema.pre("save", async function (next) {
+  if (this.isNew) {
+    try {
+      const latestDocument = await this.constructor.findOne({}, {}, { sort: { id: -1 } });
+      this.id = latestDocument ? latestDocument.id + 1 : 1;
+    } catch (error) {
+      return next(error);
+    }
+  }
+  next();
+});
+
+const Pregen = mongoose.model('pregen', pregenSchema);
+
+export default Pregen;

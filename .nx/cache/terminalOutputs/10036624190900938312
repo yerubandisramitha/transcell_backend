@@ -1,0 +1,37 @@
+[4m[34mapps\backend_service\src\controllers\user\handler.ts:1:1[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'email' is declared but its value is never read.
+
+[0m[31m[1m>[22m[39m[90m 1 | [39m[36mimport[39m { email } from [32m"zod"[39m[33m;[39m[0m
+[0m [90m   | [39m[31m[1m^[22m[39m[0m
+[0m [90m 2 | [39m[36mimport[39m [33mService[39m from [32m"./service"[39m[33m;[39m[0m
+[0m [90m 3 | [39m[36mconst[39m newService [33m=[39m [36mnew[39m [33mService[39m()[0m
+[0m [90m 4 | [39m[36mimport[39m { apiResponse [33m,[39m[33mJsonWebToken[39m} from [32m"@transcell-backend/shared-utils"[39m[33m;[39m[0m
+
+[4m[34mapps\backend_service\src\controllers\user\handler.ts:136:27[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'params' is declared but its value is never read.
+
+[0m [90m 134 | [39m    async login(req[33m:[39many[33m,[39m res[33m:[39many[33m,[39m next[33m:[39many) {[0m
+[0m [90m 135 | [39m        [36mtry[39m {[0m
+[0m[31m[1m>[22m[39m[90m 136 | [39m            [36mconst[39m { body[33m,[39m params } [33m=[39m req[0m
+[0m [90m     | [39m                          [31m[1m^[22m[39m[0m
+[0m [90m 137 | [39m            [36mconst[39m query [33m=[39m {[0m
+[0m [90m 138 | [39m                $and[33m:[39m [[0m
+[0m [90m 139 | [39m                    { user_name[33m:[39m body[33m?[39m[33m.[39muser_name }[33m,[39m[0m
+
+[4m[34mapps\backend_service\src\controllers\user\handler.ts:1:1[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'email' is declared but its value is never read.
+
+[0m[31m[1m>[22m[39m[90m 1 | [39m[36mimport[39m { email } from [32m"zod"[39m[33m;[39m[0m
+[0m [90m   | [39m[31m[1m^[22m[39m[0m
+[0m [90m 2 | [39m[36mimport[39m [33mService[39m from [32m"./service"[39m[33m;[39m[0m
+[0m [90m 3 | [39m[36mconst[39m newService [33m=[39m [36mnew[39m [33mService[39m()[0m
+[0m [90m 4 | [39m[36mimport[39m { apiResponse [33m,[39m[33mJsonWebToken[39m} from [32m"@transcell-backend/shared-utils"[39m[33m;[39m[0m
+
+[4m[34mapps\backend_service\src\controllers\user\handler.ts:136:27[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'params' is declared but its value is never read.
+
+[0m [90m 134 | [39m    async login(req[33m:[39many[33m,[39m res[33m:[39many[33m,[39m next[33m:[39many) {[0m
+[0m [90m 135 | [39m        [36mtry[39m {[0m
+[0m[31m[1m>[22m[39m[90m 136 | [39m            [36mconst[39m { body[33m,[39m params } [33m=[39m req[0m
+[0m [90m     | [39m                          [31m[1m^[22m[39m[0m
+[0m [90m 137 | [39m            [36mconst[39m query [33m=[39m {[0m
+[0m [90m 138 | [39m                $and[33m:[39m [[0m
+[0m [90m 139 | [39m                    { user_name[33m:[39m body[33m?[39m[33m.[39muser_name }[33m,[39m[0m
+
+Found 4 errors.

@@ -1,0 +1,7 @@
+[2m> [22mtsc --build tsconfig.lib.json
+
+tsconfig.lib.json(3,3): error TS5098: Option 'customConditions' can only be used when 'moduleResolution' is set to 'node16', 'nodenext', or 'bundler'.
+[2m> [22mtsc --build tsconfig.lib.json
+
+tsconfig.lib.json(3,3): error TS5098: Option 'customConditions' can only be used when 'moduleResolution' is set to 'node16', 'nodenext', or 'bundler'.
+Warning: command "tsc --build tsconfig.lib.json" exited with non-zero status code

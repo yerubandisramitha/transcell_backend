@@ -1,0 +1,21 @@
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:10:5[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'getCount' is declared but its value is never read.
+
+[0m [90m  8 | [39m    listDocuments[33m,[39m[0m
+[0m [90m  9 | [39m    getPagination[33m,[39m[0m
+[0m[31m[1m>[22m[39m[90m 10 | [39m    getCount[33m,[39m[0m
+[0m [90m    | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 11 | [39m    upsertDocument[0m
+[0m [90m 12 | [39m} from [32m'@transcell-backend/shared-utils'[39m[33m;[39m[0m
+[0m [90m 13 | [39m[0m
+
+[4m[34mapps\pregen_service\src\controllers\payout\service.ts:10:5[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'getCount' is declared but its value is never read.
+
+[0m [90m  8 | [39m    listDocuments[33m,[39m[0m
+[0m [90m  9 | [39m    getPagination[33m,[39m[0m
+[0m[31m[1m>[22m[39m[90m 10 | [39m    getCount[33m,[39m[0m
+[0m [90m    | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 11 | [39m    upsertDocument[0m
+[0m [90m 12 | [39m} from [32m'@transcell-backend/shared-utils'[39m[33m;[39m[0m
+[0m [90m 13 | [39m[0m
+
+Found 2 errors.

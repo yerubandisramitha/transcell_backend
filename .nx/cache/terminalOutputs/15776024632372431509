@@ -1,0 +1,9 @@
+[2m> [22mtsc --build tsconfig.lib.json
+
+src/lib/database/mongo_db/models/scellcare_lead.ts(89,7): error TS6133: 'memorandumOfUnderstandingSchema' is declared but its value is never read.
+src/lib/database/mongo_db/models/scellcare_lead.ts(98,7): error TS6133: 'consentAcknowledgementsSchema' is declared but its value is never read.
+[2m> [22mtsc --build tsconfig.lib.json
+
+src/lib/database/mongo_db/models/scellcare_lead.ts(89,7): error TS6133: 'memorandumOfUnderstandingSchema' is declared but its value is never read.
+src/lib/database/mongo_db/models/scellcare_lead.ts(98,7): error TS6133: 'consentAcknowledgementsSchema' is declared but its value is never read.
+Warning: command "tsc --build tsconfig.lib.json" exited with non-zero status code

@@ -1,0 +1,21 @@
+[4m[34mapps\scellcare_service\src\controllers\scellcare_lead\handler.ts:3:1[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'mongoose' is declared but its value is never read.
+
+[0m [90m 1 | [39m[36mimport[39m [33mService[39m from [32m"./service"[39m[33m;[39m[0m
+[0m [90m 2 | [39m[36mconst[39m newService [33m=[39m [36mnew[39m [33mService[39m()[0m
+[0m[31m[1m>[22m[39m[90m 3 | [39m[36mimport[39m mongoose from [32m'mongoose'[39m[33m;[39m[0m
+[0m [90m   | [39m[31m[1m^[22m[39m[0m
+[0m [90m 4 | [39m[90m// import { apiResponse ,JsonWebToken} from "@transcell-backend/shared-utils";[39m[0m
+[0m [90m 5 | [39m[36mimport[39m { apiResponse } from [32m"@transcell-backend/shared-utils"[39m[33m;[39m[0m
+[0m [90m 6 | [39m[90m// const jsonWebToken = new JsonWebToken();[39m[0m
+
+[4m[34mapps\scellcare_service\src\controllers\scellcare_lead\handler.ts:3:1[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'mongoose' is declared but its value is never read.
+
+[0m [90m 1 | [39m[36mimport[39m [33mService[39m from [32m"./service"[39m[33m;[39m[0m
+[0m [90m 2 | [39m[36mconst[39m newService [33m=[39m [36mnew[39m [33mService[39m()[0m
+[0m[31m[1m>[22m[39m[90m 3 | [39m[36mimport[39m mongoose from [32m'mongoose'[39m[33m;[39m[0m
+[0m [90m   | [39m[31m[1m^[22m[39m[0m
+[0m [90m 4 | [39m[90m// import { apiResponse ,JsonWebToken} from "@transcell-backend/shared-utils";[39m[0m
+[0m [90m 5 | [39m[36mimport[39m { apiResponse } from [32m"@transcell-backend/shared-utils"[39m[33m;[39m[0m
+[0m [90m 6 | [39m[90m// const jsonWebToken = new JsonWebToken();[39m[0m
+
+Found 2 errors.

@@ -1,0 +1,21 @@
+[4m[34mapps\backend_service\src\controllers\lookup_code\handler.ts:4:7[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'jsonWebToken' is declared but its value is never read.
+
+[0m [90m 2 | [39m[36mconst[39m newService [33m=[39m [36mnew[39m [33mService[39m()[0m
+[0m [90m 3 | [39m[36mimport[39m { apiResponse [33m,[39m[33mJsonWebToken[39m} from [32m"@transcell-backend/shared-utils"[39m[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 4 | [39m[36mconst[39m jsonWebToken [33m=[39m [36mnew[39m [33mJsonWebToken[39m()[33m;[39m[0m
+[0m [90m   | [39m      [31m[1m^[22m[39m[0m
+[0m [90m 5 | [39m[0m
+[0m [90m 6 | [39m[36mclass[39m [33mHandler[39m {[0m
+[0m [90m 7 | [39m[0m
+
+[4m[34mapps\backend_service\src\controllers\lookup_code\handler.ts:4:7[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'jsonWebToken' is declared but its value is never read.
+
+[0m [90m 2 | [39m[36mconst[39m newService [33m=[39m [36mnew[39m [33mService[39m()[0m
+[0m [90m 3 | [39m[36mimport[39m { apiResponse [33m,[39m[33mJsonWebToken[39m} from [32m"@transcell-backend/shared-utils"[39m[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 4 | [39m[36mconst[39m jsonWebToken [33m=[39m [36mnew[39m [33mJsonWebToken[39m()[33m;[39m[0m
+[0m [90m   | [39m      [31m[1m^[22m[39m[0m
+[0m [90m 5 | [39m[0m
+[0m [90m 6 | [39m[36mclass[39m [33mHandler[39m {[0m
+[0m [90m 7 | [39m[0m
+
+Found 2 errors.

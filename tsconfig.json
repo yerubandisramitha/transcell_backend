@@ -17,6 +17,9 @@
     },
     {
       "path": "./apps/file_upload_service"
+    },
+    {
+      "path": "./apps/telephony_service"
     }
   ]
 }

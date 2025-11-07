@@ -21,7 +21,23 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [],
+            "outputs": [
+              "{projectRoot}/**/*.js",
+              "{projectRoot}/**/*.cjs",
+              "{projectRoot}/**/*.mjs",
+              "{projectRoot}/**/*.jsx",
+              "{projectRoot}/**/*.js.map",
+              "{projectRoot}/**/*.jsx.map",
+              "{projectRoot}/**/*.d.ts",
+              "{projectRoot}/**/*.d.cts",
+              "{projectRoot}/**/*.d.mts",
+              "{projectRoot}/**/*.d.ts.map",
+              "{projectRoot}/**/*.d.cts.map",
+              "{projectRoot}/**/*.d.mts.map",
+              "{projectRoot}/tsconfig.tsbuildinfo",
+              "{workspaceRoot}/dist/apps/file_upload_service/**/*.d.ts",
+              "{workspaceRoot}/dist/apps/file_upload_service/tsconfig.app.tsbuildinfo"
+            ],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -189,7 +205,23 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [],
+            "outputs": [
+              "{projectRoot}/**/*.js",
+              "{projectRoot}/**/*.cjs",
+              "{projectRoot}/**/*.mjs",
+              "{projectRoot}/**/*.jsx",
+              "{projectRoot}/**/*.js.map",
+              "{projectRoot}/**/*.jsx.map",
+              "{projectRoot}/**/*.d.ts",
+              "{projectRoot}/**/*.d.cts",
+              "{projectRoot}/**/*.d.mts",
+              "{projectRoot}/**/*.d.ts.map",
+              "{projectRoot}/**/*.d.cts.map",
+              "{projectRoot}/**/*.d.mts.map",
+              "{projectRoot}/tsconfig.tsbuildinfo",
+              "{workspaceRoot}/dist/apps/scellcare_service/**/*.d.ts",
+              "{workspaceRoot}/dist/apps/scellcare_service/tsconfig.app.tsbuildinfo"
+            ],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -336,6 +368,190 @@
         "implicitDependencies": []
       }
     },
+    "@transcell-backend/telephony_service": {
+      "name": "@transcell-backend/telephony_service",
+      "type": "app",
+      "data": {
+        "root": "apps/telephony_service",
+        "targets": {
+          "typecheck": {
+            "dependsOn": [
+              "^typecheck"
+            ],
+            "options": {
+              "cwd": "apps/telephony_service",
+              "command": "tsc --build --emitDeclarationOnly"
+            },
+            "cache": true,
+            "inputs": [
+              "production",
+              {
+                "dependentTasksOutputFiles": "**/*.d.ts"
+              }
+            ],
+            "outputs": [
+              "{projectRoot}/**/*.js",
+              "{projectRoot}/**/*.cjs",
+              "{projectRoot}/**/*.mjs",
+              "{projectRoot}/**/*.jsx",
+              "{projectRoot}/**/*.js.map",
+              "{projectRoot}/**/*.jsx.map",
+              "{projectRoot}/**/*.d.ts",
+              "{projectRoot}/**/*.d.cts",
+              "{projectRoot}/**/*.d.mts",
+              "{projectRoot}/**/*.d.ts.map",
+              "{projectRoot}/**/*.d.cts.map",
+              "{projectRoot}/**/*.d.mts.map",
+              "{projectRoot}/tsconfig.tsbuildinfo",
+              "{workspaceRoot}/dist/apps/telephony_service/**/*.d.ts",
+              "{workspaceRoot}/dist/apps/telephony_service/tsconfig.app.tsbuildinfo"
+            ],
+            "syncGenerators": [
+              "@nx/js:typescript-sync"
+            ],
+            "metadata": {
+              "technologies": [
+                "typescript"
+              ],
+              "description": "Runs type-checking for the project.",
+              "help": {
+                "command": "npx tsc --build --help",
+                "example": {
+                  "args": [
+                    "--force"
+                  ]
+                }
+              }
+            },
+            "executor": "nx:run-commands",
+            "configurations": {},
+            "parallelism": true
+          },
+          "build": {
+            "executor": "@nx/esbuild:esbuild",
+            "outputs": [
+              "{options.outputPath}"
+            ],
+            "defaultConfiguration": "production",
+            "options": {
+              "platform": "node",
+              "outputPath": "dist/apps/telephony_service",
+              "format": [
+                "cjs"
+              ],
+              "bundle": false,
+              "main": "apps/telephony_service/src/main.ts",
+              "tsConfig": "apps/telephony_service/tsconfig.app.json",
+              "assets": [
+                "apps/telephony_service/src/assets"
+              ],
+              "esbuildOptions": {
+                "sourcemap": true,
+                "outExtension": {
+                  ".js": ".js"
+                }
+              }
+            },
+            "configurations": {
+              "development": {},
+              "production": {
+                "esbuildOptions": {
+                  "sourcemap": false,
+                  "outExtension": {
+                    ".js": ".js"
+                  }
+                }
+              }
+            },
+            "parallelism": true,
+            "cache": true,
+            "dependsOn": [
+              "^build"
+            ],
+            "inputs": [
+              "production",
+              "^production"
+            ]
+          },
+          "prune-lockfile": {
+            "dependsOn": [
+              "build"
+            ],
+            "cache": true,
+            "executor": "@nx/js:prune-lockfile",
+            "outputs": [
+              "{workspaceRoot}/apps/telephony_service/dist/package.json",
+              "{workspaceRoot}/apps/telephony_service/dist/package-lock.json"
+            ],
+            "options": {
+              "buildTarget": "build"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "copy-workspace-modules": {
+            "dependsOn": [
+              "build"
+            ],
+            "cache": true,
+            "outputs": [
+              "{workspaceRoot}/apps/telephony_service/dist/workspace_modules"
+            ],
+            "executor": "@nx/js:copy-workspace-modules",
+            "options": {
+              "buildTarget": "build"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "prune": {
+            "dependsOn": [
+              "prune-lockfile",
+              "copy-workspace-modules"
+            ],
+            "executor": "nx:noop",
+            "configurations": {},
+            "options": {},
+            "parallelism": true
+          },
+          "serve": {
+            "continuous": true,
+            "executor": "@nx/js:node",
+            "defaultConfiguration": "development",
+            "dependsOn": [
+              "build"
+            ],
+            "options": {
+              "buildTarget": "@transcell-backend/telephony_service:build",
+              "runBuildTargetDependencies": false
+            },
+            "configurations": {
+              "development": {
+                "buildTarget": "@transcell-backend/telephony_service:build:development"
+              },
+              "production": {
+                "buildTarget": "@transcell-backend/telephony_service:build:production"
+              }
+            },
+            "parallelism": true
+          }
+        },
+        "name": "@transcell-backend/telephony_service",
+        "projectType": "application",
+        "tags": [
+          "npm:private"
+        ],
+        "metadata": {
+          "targetGroups": {},
+          "js": {
+            "packageName": "@transcell-backend/telephony_service",
+            "packageVersion": "0.0.1",
+            "isInPackageManagerWorkspaces": true
+          }
+        },
+        "implicitDependencies": []
+      }
+    },
     "@transcell-backend/backend_service": {
       "name": "@transcell-backend/backend_service",
       "type": "app",
@@ -357,7 +573,23 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [],
+            "outputs": [
+              "{projectRoot}/**/*.js",
+              "{projectRoot}/**/*.cjs",
+              "{projectRoot}/**/*.mjs",
+              "{projectRoot}/**/*.jsx",
+              "{projectRoot}/**/*.js.map",
+              "{projectRoot}/**/*.jsx.map",
+              "{projectRoot}/**/*.d.ts",
+              "{projectRoot}/**/*.d.cts",
+              "{projectRoot}/**/*.d.mts",
+              "{projectRoot}/**/*.d.ts.map",
+              "{projectRoot}/**/*.d.cts.map",
+              "{projectRoot}/**/*.d.mts.map",
+              "{projectRoot}/tsconfig.tsbuildinfo",
+              "{workspaceRoot}/dist/apps/backend_service/**/*.d.ts",
+              "{workspaceRoot}/dist/apps/backend_service/tsconfig.app.tsbuildinfo"
+            ],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -525,7 +757,23 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [],
+            "outputs": [
+              "{projectRoot}/**/*.js",
+              "{projectRoot}/**/*.cjs",
+              "{projectRoot}/**/*.mjs",
+              "{projectRoot}/**/*.jsx",
+              "{projectRoot}/**/*.js.map",
+              "{projectRoot}/**/*.jsx.map",
+              "{projectRoot}/**/*.d.ts",
+              "{projectRoot}/**/*.d.cts",
+              "{projectRoot}/**/*.d.mts",
+              "{projectRoot}/**/*.d.ts.map",
+              "{projectRoot}/**/*.d.cts.map",
+              "{projectRoot}/**/*.d.mts.map",
+              "{projectRoot}/tsconfig.tsbuildinfo",
+              "{workspaceRoot}/dist/apps/pregen_service/**/*.d.ts",
+              "{workspaceRoot}/dist/apps/pregen_service/tsconfig.app.tsbuildinfo"
+            ],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -694,7 +942,21 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [],
+            "outputs": [
+              "{projectRoot}/**/*.js",
+              "{projectRoot}/**/*.cjs",
+              "{projectRoot}/**/*.mjs",
+              "{projectRoot}/**/*.jsx",
+              "{projectRoot}/**/*.js.map",
+              "{projectRoot}/**/*.jsx.map",
+              "{projectRoot}/**/*.d.ts",
+              "{projectRoot}/**/*.d.cts",
+              "{projectRoot}/**/*.d.mts",
+              "{projectRoot}/**/*.d.ts.map",
+              "{projectRoot}/**/*.d.cts.map",
+              "{projectRoot}/**/*.d.mts.map",
+              "{projectRoot}/tsconfig.tsbuildinfo"
+            ],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -726,10 +988,7 @@
             },
             "cache": true,
             "inputs": [
-              "{projectRoot}/package.json",
-              "{workspaceRoot}/tsconfig.base.json",
-              "{projectRoot}/tsconfig.lib.json",
-              "{projectRoot}/src/**/*.ts",
+              "production",
               "^production"
             ],
             "outputs": [
@@ -1936,6 +2195,15 @@
         "hash": "sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw=="
       }
     },
+    "npm:@bufbuild/protobuf": {
+      "type": "npm",
+      "name": "npm:@bufbuild/protobuf",
+      "data": {
+        "version": "1.10.1",
+        "packageName": "@bufbuild/protobuf",
+        "hash": "sha512-wJ8ReQbHxsAfXhrf9ixl0aYbZorRuOWpBNzm8pL8ftmSxQx/wnJD5Eg861NwJU/czy2VXFIebCeZnZrI9rktIQ=="
+      }
+    },
     "npm:@emnapi/core": {
       "type": "npm",
       "name": "npm:@emnapi/core",
@@ -2753,6 +3021,15 @@
         "version": "0.3.31",
         "packageName": "@jridgewell/trace-mapping",
         "hash": "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="
+      }
+    },
+    "npm:@livekit/protocol": {
+      "type": "npm",
+      "name": "npm:@livekit/protocol",
+      "data": {
+        "version": "1.42.2",
+        "packageName": "@livekit/protocol",
+        "hash": "sha512-0jeCwoMJKcwsZICg5S6RZM4xhJoF78qMvQELjACJQn6/VB+jmiySQKOSELTXvPBVafHfEbMlqxUw2UR1jTXs2g=="
       }
     },
     "npm:@mongodb-js/saslprep": {
@@ -4474,6 +4751,15 @@
         "hash": "sha512-L28STB170nwWS63UjtlEOE3dldQApaJXZkOI1uMFfzf3rRuPegHaHesyee+YxQ+W6SvRDQV6UrdOdRiR153wJg=="
       }
     },
+    "npm:camelcase@8.0.0": {
+      "type": "npm",
+      "name": "npm:camelcase@8.0.0",
+      "data": {
+        "version": "8.0.0",
+        "packageName": "camelcase",
+        "hash": "sha512-8WB3Jcas3swSvjIeA2yvCJ+Miyz5l1ZmB6HFb9R1317dt9LCQoswg/BGrmAmkWVEszSrrg4RwmO46qIm2OEnSA=="
+      }
+    },
     "npm:camelcase@6.3.0": {
       "type": "npm",
       "name": "npm:camelcase@6.3.0",
@@ -4481,6 +4767,33 @@
         "version": "6.3.0",
         "packageName": "camelcase",
         "hash": "sha512-Gmy6FhYlCY7uOElZUSbxo2UCDH8owEk996gkbrpsgGtrJLM3J7jGxl9Ic7Qwwj4ivOE5AWZWRMecDdF7hqGjFA=="
+      }
+    },
+    "npm:camelcase-keys": {
+      "type": "npm",
+      "name": "npm:camelcase-keys",
+      "data": {
+        "version": "9.1.3",
+        "packageName": "camelcase-keys",
+        "hash": "sha512-Rircqi9ch8AnZscQcsA1C47NFdaO3wukpmIRzYcDOrmvgt78hM/sj5pZhZNec2NM12uk5vTwRHZ4anGcrC4ZTg=="
+      }
+    },
+    "npm:type-fest@4.41.0": {
+      "type": "npm",
+      "name": "npm:type-fest@4.41.0",
+      "data": {
+        "version": "4.41.0",
+        "packageName": "type-fest",
+        "hash": "sha512-TeTSQ6H5YHvpqVwBRcnLDCBnDOHWYu7IvGbHT6N8AOymcr9PJGjc1GTtiWZTYg0NCgYwvnYWEkVChQAr9bjfwA=="
+      }
+    },
+    "npm:type-fest": {
+      "type": "npm",
+      "name": "npm:type-fest",
+      "data": {
+        "version": "0.21.3",
+        "packageName": "type-fest",
+        "hash": "sha512-t0rzBq87m3fVcduHDUFhKmyyX+9eo6WQjZvf51Ea/M0Q7+T374Jp1aUiyUl0GKxp8M/OETVHSDvmkyPgvX+X2w=="
       }
     },
     "npm:caniuse-lite": {
@@ -6445,6 +6758,15 @@
         "hash": "sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw=="
       }
     },
+    "npm:jose": {
+      "type": "npm",
+      "name": "npm:jose",
+      "data": {
+        "version": "5.10.0",
+        "packageName": "jose",
+        "hash": "sha512-s+3Al/p9g32Iq+oqXxkW//7jk2Vig6FF1CFqzVXoTUXt2qz89YWbL+OwS17NFYEvxC35n0FKeGO2LGYSxeM2Gg=="
+      }
+    },
     "npm:js-tokens": {
       "type": "npm",
       "name": "npm:js-tokens",
@@ -6614,6 +6936,15 @@
         "version": "1.0.1",
         "packageName": "listenercount",
         "hash": "sha512-3mk/Zag0+IJxeDrxSgaDPy4zZ3w05PRZeJNnlWhzFz5OkX49J4krc+A8X2d2M69vGMBEX0uyl8M+W+8gH+kBqQ=="
+      }
+    },
+    "npm:livekit-server-sdk": {
+      "type": "npm",
+      "name": "npm:livekit-server-sdk",
+      "data": {
+        "version": "2.14.0",
+        "packageName": "livekit-server-sdk",
+        "hash": "sha512-7lZBkiVOOnPIYz6XyQ9teVxlkLQVve7JFuiYgLkYQCLZQLSZPjIboqP1ZocbLbPx4ijceYwVfOZHktF0YbfvVw=="
       }
     },
     "npm:lodash.debounce": {
@@ -6875,6 +7206,15 @@
         "version": "1.0.12",
         "packageName": "makeerror",
         "hash": "sha512-JmqCvUhmt43madlpFzG4BQzG2Z3m6tvQDNKdClZnO3VbIudJYmxsT0FNJMeiB2+JTSlTQTSbU8QdesVmwJcmLg=="
+      }
+    },
+    "npm:map-obj": {
+      "type": "npm",
+      "name": "npm:map-obj",
+      "data": {
+        "version": "5.0.0",
+        "packageName": "map-obj",
+        "hash": "sha512-2L3MIgJynYrZ3TYMriLDLWocz15okFakV6J12HXvMXDHui2x/zgChzg1u9mFFGbbGWE+GsLpQByt4POb9Or+uA=="
       }
     },
     "npm:math-intrinsics": {
@@ -7561,6 +7901,15 @@
         "hash": "sha512-iHZWu+q3IdFZFX36ro/lKBkSvfkztY5Y7HMiPlOUjhupPcG2JMfst2KKEpu5XndviX/3UhFbRngUPNKtgvtZiA=="
       }
     },
+    "npm:quick-lru": {
+      "type": "npm",
+      "name": "npm:quick-lru",
+      "data": {
+        "version": "6.1.2",
+        "packageName": "quick-lru",
+        "hash": "sha512-AAFUA5O1d83pIHEhJwWCq/RQcRukCkn/NSm2QsTEMle5f2hP0ChI2+3Xb051PZCkLryI/Ir1MVKviT2FIloaTQ=="
+      }
+    },
     "npm:range-parser": {
       "type": "npm",
       "name": "npm:range-parser",
@@ -8155,15 +8504,6 @@
         "hash": "sha512-0fr/mIH1dlO+x7TlcMy+bIDqKPsw/70tVyeHW787goQjhmqaZe10uwLujubK9q9Lg6Fiho1KUKDYz0Z7k7g5/g=="
       }
     },
-    "npm:type-fest": {
-      "type": "npm",
-      "name": "npm:type-fest",
-      "data": {
-        "version": "0.21.3",
-        "packageName": "type-fest",
-        "hash": "sha512-t0rzBq87m3fVcduHDUFhKmyyX+9eo6WQjZvf51Ea/M0Q7+T374Jp1aUiyUl0GKxp8M/OETVHSDvmkyPgvX+X2w=="
-      }
-    },
     "npm:type-is": {
       "type": "npm",
       "name": "npm:type-is",
@@ -8529,6 +8869,58 @@
       },
       {
         "source": "@transcell-backend/scellcare_service",
+        "target": "npm:morgan",
+        "type": "static"
+      }
+    ],
+    "@transcell-backend/telephony_service": [
+      {
+        "source": "@transcell-backend/telephony_service",
+        "target": "npm:express",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/telephony_service",
+        "target": "npm:livekit-server-sdk",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/telephony_service",
+        "target": "@transcell-backend/shared-utils",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/telephony_service",
+        "target": "npm:axios",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/telephony_service",
+        "target": "npm:form-data",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/telephony_service",
+        "target": "npm:uuid",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/telephony_service",
+        "target": "npm:cors",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/telephony_service",
+        "target": "npm:dotenv",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/telephony_service",
+        "target": "npm:cookie-parser",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/telephony_service",
         "target": "npm:morgan",
         "type": "static"
       }
@@ -11746,6 +12138,13 @@
         "type": "static"
       }
     ],
+    "npm:@livekit/protocol": [
+      {
+        "source": "npm:@livekit/protocol",
+        "target": "npm:@bufbuild/protobuf",
+        "type": "static"
+      }
+    ],
     "npm:@mongodb-js/saslprep": [
       {
         "source": "npm:@mongodb-js/saslprep",
@@ -13511,6 +13910,28 @@
       {
         "source": "npm:call-bound",
         "target": "npm:get-intrinsic",
+        "type": "static"
+      }
+    ],
+    "npm:camelcase-keys": [
+      {
+        "source": "npm:camelcase-keys",
+        "target": "npm:camelcase@8.0.0",
+        "type": "static"
+      },
+      {
+        "source": "npm:camelcase-keys",
+        "target": "npm:map-obj",
+        "type": "static"
+      },
+      {
+        "source": "npm:camelcase-keys",
+        "target": "npm:quick-lru",
+        "type": "static"
+      },
+      {
+        "source": "npm:camelcase-keys",
+        "target": "npm:type-fest@4.41.0",
         "type": "static"
       }
     ],
@@ -16466,6 +16887,28 @@
         "type": "static"
       }
     ],
+    "npm:livekit-server-sdk": [
+      {
+        "source": "npm:livekit-server-sdk",
+        "target": "npm:@bufbuild/protobuf",
+        "type": "static"
+      },
+      {
+        "source": "npm:livekit-server-sdk",
+        "target": "npm:@livekit/protocol",
+        "type": "static"
+      },
+      {
+        "source": "npm:livekit-server-sdk",
+        "target": "npm:camelcase-keys",
+        "type": "static"
+      },
+      {
+        "source": "npm:livekit-server-sdk",
+        "target": "npm:jose",
+        "type": "static"
+      }
+    ],
     "npm:locate-path": [
       {
         "source": "npm:locate-path",
@@ -18161,5 +18604,5 @@
   },
   "version": "6.0",
   "errors": [],
-  "computedAt": 1762179601480
+  "computedAt": 1762532343334
 }

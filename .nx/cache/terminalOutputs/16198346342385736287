@@ -1,0 +1,31 @@
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[1m[31mStarting inspector on localhost:9229 failed: address already in use[39m[22m
+[1m[31m[39m[22m
+ScellcareLead Application:  {
+  PORT: [33m3002[39m,
+  DB_CONNECTION_STRING: [32m'mongodb://localhost:27017/transcell'[39m,
+  JWT_SECRET: [32m'yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw=='[39m,
+  EXPIRY_TIME: [32m'3d'[39m,
+  SSO_ENCRYPTION_KEY: [32m'0123456789abcdxy0123456789abcdxy'[39m
+}
+Generating random alphanumeric string1111111111
+Generated Random String: DYIF0XLO
+Connecting to Database...
+MONGODB_URI mongodb://localhost:27017/transcell
+[1m[31m(node:32248) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m(Use `node --trace-warnings ...` to show where the warning was created)[39m[22m
+[1m[31m[39m[22m
+[1m[31m(node:32248) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m[39m[22m
+Successfully connected to MongoDB.
+Database Connection Established
+ScellcareLead Application server listening on port : 3002
+date: 2025-11-03T17:47:29.418Z, GET /api/v1/transcell/scellcare/scellcare_lead?per_page=-1 HTTP/1.1 200
+date: 2025-11-03T19:16:00.629Z, GET /api/v1/transcell/scellcare/scellcare_lead?per_page=-1 HTTP/1.1 200
+date: 2025-11-03T19:16:02.660Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 200
+date: 2025-11-03T19:16:05.253Z, GET /api/v1/transcell/scellcare/scellcare_lead?per_page=-1 HTTP/1.1 304
+date: 2025-11-03T19:16:06.785Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 200
+date: 2025-11-03T19:16:10.088Z, GET /api/v1/transcell/scellcare/scellcare_lead?per_page=-1 HTTP/1.1 304
+
+[7m[1m[36m NX [39m[22m[27m [1mProcess exited with code 3221225786, waiting for changes to restart...[22m
+

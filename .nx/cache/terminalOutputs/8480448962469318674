@@ -1,0 +1,221 @@
+[4m[34mapps\telephony_service\src\controllers\telephony\exotel.ts:22:41[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'custom_fields' is declared but its value is never read.
+
+[0m [90m 20 | [39m        }[0m
+[0m [90m 21 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 22 | [39m        [36mconst[39m { to_number[33m,[39m from_number[33m,[39m custom_fields [33m=[39m {} } [33m=[39m options [33m||[39m {}[33m;[39m[0m
+[0m [90m    | [39m                                        [31m[1m^[22m[39m[0m
+[0m [90m 23 | [39m        [36mif[39m ([33m![39mto_number) {[0m
+[0m [90m 24 | [39m            [36mthrow[39m [36mnew[39m [33mError[39m([32m'to_number is required'[39m)[33m;[39m[0m
+[0m [90m 25 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\exotel.ts:27:18[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'buildPublicBase' is declared but its value is never read.
+
+[0m [90m 25 | [39m        }[0m
+[0m [90m 26 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 27 | [39m        [36mfunction[39m buildPublicBase(protocolPreference[33m:[39many) {[0m
+[0m [90m    | [39m                 [31m[1m^[22m[39m[0m
+[0m [90m 28 | [39m            [36mconst[39m host [33m=[39m process[33m.[39menv[33m.[39m[33mPUBLIC_HOSTNAME[39m [33m||[39m [32m'localhost'[39m[33m;[39m[0m
+[0m [90m 29 | [39m            [36mreturn[39m protocolPreference [33m===[39m [32m'http'[39m [33m?[39m [32m`https://${host}`[39m [33m:[39m [32m`wss://${host}`[39m[33m;[39m[0m
+[0m [90m 30 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:44:7[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'LIVEKIT_BIT_DEPTH' is declared but its value is never read.
+
+[0m [90m 42 | [39m[36mconst[39m [33mLIVEKIT_SAMPLE_RATE[39m [33m=[39m [35m48000[39m[33m;[39m [90m// LiveKit default is 48kHz[39m[0m
+[0m [90m 43 | [39m[36mconst[39m [33mLIVEKIT_CHANNELS[39m [33m=[39m [35m1[39m[33m;[39m        [90m// Mono[39m[0m
+[0m[31m[1m>[22m[39m[90m 44 | [39m[36mconst[39m [33mLIVEKIT_BIT_DEPTH[39m [33m=[39m [35m16[39m[33m;[39m      [90m// 16-bit signed integers[39m[0m
+[0m [90m    | [39m      [31m[1m^[22m[39m[0m
+[0m [90m 45 | [39m[0m
+[0m [90m 46 | [39m[90m// Global storage[39m[0m
+[0m [90m 47 | [39m[36mconst[39m sessions [33m=[39m [36mnew[39m [33mMap[39m()[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:52:10[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'setPendingAgentAttributes' is declared but its value is never read.
+
+[0m [90m 50 | [39m[36mconst[39m pendingAgentAttributes [33m=[39m [36mnew[39m [33mMap[39m()[33m;[39m[0m
+[0m [90m 51 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 52 | [39m[36mfunction[39m setPendingAgentAttributes(agentId[33m:[39many[33m,[39m attributes[33m:[39many) {[0m
+[0m [90m    | [39m         [31m[1m^[22m[39m[0m
+[0m [90m 53 | [39m    [36mif[39m ([33m![39magentId [33m||[39m [33m![39mattributes) [36mreturn[39m[33m;[39m[0m
+[0m [90m 54 | [39m    [36mconst[39m key [33m=[39m [33mString[39m(agentId)[33m;[39m[0m
+[0m [90m 55 | [39m    [36mconst[39m existing [33m=[39m pendingAgentAttributes[33m.[39mget(key) [33m||[39m {}[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:83:10[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'extractProviderConfigFromMetadata' is declared but its value is never read.
+
+[0m [90m 81 | [39m}[0m
+[0m [90m 82 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 83 | [39m[36mfunction[39m extractProviderConfigFromMetadata(metadata[33m:[39many[33m,[39m providerName[33m:[39many) {[0m
+[0m [90m    | [39m         [31m[1m^[22m[39m[0m
+[0m [90m 84 | [39m    [36mtry[39m {[0m
+[0m [90m 85 | [39m        [36mif[39m ([33m![39mmetadata) [36mreturn[39m [36mnull[39m[33m;[39m[0m
+[0m [90m 86 | [39m        let configuration [33m=[39m metadata[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:114:10[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'getProviderNameFromMetadata' is declared but its value is never read.
+
+[0m [90m 112 | [39m}[0m
+[0m [90m 113 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 114 | [39m[36mfunction[39m getProviderNameFromMetadata(metadata[33m:[39many) {[0m
+[0m [90m     | [39m         [31m[1m^[22m[39m[0m
+[0m [90m 115 | [39m    [36mtry[39m {[0m
+[0m [90m 116 | [39m        [36mif[39m ([33m![39mmetadata) [36mreturn[39m [36mnull[39m[33m;[39m[0m
+[0m [90m 117 | [39m        let configuration [33m=[39m metadata[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:375:19[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'audioTrack' is declared but its value is never read.
+
+[0m [90m 373 | [39m[0m
+[0m [90m 374 | [39m            [90m// Create and publish audio track [39m[0m
+[0m[31m[1m>[22m[39m[90m 375 | [39m            [36mconst[39m audioTrack [33m=[39m await [36mthis[39m[33m.[39mliveKitRoom[33m.[39mlocalParticipant[33m.[39mpublishTrack([0m
+[0m [90m     | [39m                  [31m[1m^[22m[39m[0m
+[0m [90m 376 | [39m                track[33m,[39m[0m
+[0m [90m 377 | [39m                options[0m
+[0m [90m 378 | [39m            )[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1129:17[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'agent_token' is declared but its value is never read.
+
+[0m [90m 1127 | [39mapp[33m.[39mpost([32m'/outgoing-call'[39m[33m,[39m async (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m [90m 1128 | [39m    [36mtry[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1129 | [39m        [36mconst[39m { agent_token[33m,[39m agent_id[33m,[39m provider[33m:[39m providerBody[33m,[39m to_number[33m,[39m from_number[33m,[39m batch_info [33m=[39m [36mnull[39m[33m,[39m custom_fields [33m=[39m {} } [33m=[39m req[33m.[39mbody [33m||[39m {}[33m;[39m[0m
+[0m [90m      | [39m                [31m[1m^[22m[39m[0m
+[0m [90m 1130 | [39m        [36mif[39m ([33m![39mto_number) {[0m
+[0m [90m 1131 | [39m            [36mreturn[39m res[33m.[39mstatus([35m400[39m)[33m.[39mjson({ error[33m:[39m [32m'to_number is required'[39m })[33m;[39m[0m
+[0m [90m 1132 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1129:30[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'agent_id' is declared but its value is never read.
+
+[0m [90m 1127 | [39mapp[33m.[39mpost([32m'/outgoing-call'[39m[33m,[39m async (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m [90m 1128 | [39m    [36mtry[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1129 | [39m        [36mconst[39m { agent_token[33m,[39m agent_id[33m,[39m provider[33m:[39m providerBody[33m,[39m to_number[33m,[39m from_number[33m,[39m batch_info [33m=[39m [36mnull[39m[33m,[39m custom_fields [33m=[39m {} } [33m=[39m req[33m.[39mbody [33m||[39m {}[33m;[39m[0m
+[0m [90m      | [39m                             [31m[1m^[22m[39m[0m
+[0m [90m 1130 | [39m        [36mif[39m ([33m![39mto_number) {[0m
+[0m [90m 1131 | [39m            [36mreturn[39m res[33m.[39mstatus([35m400[39m)[33m.[39mjson({ error[33m:[39m [32m'to_number is required'[39m })[33m;[39m[0m
+[0m [90m 1132 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1129:50[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'providerBody' is declared but its value is never read.
+
+[0m [90m 1127 | [39mapp[33m.[39mpost([32m'/outgoing-call'[39m[33m,[39m async (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m [90m 1128 | [39m    [36mtry[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1129 | [39m        [36mconst[39m { agent_token[33m,[39m agent_id[33m,[39m provider[33m:[39m providerBody[33m,[39m to_number[33m,[39m from_number[33m,[39m batch_info [33m=[39m [36mnull[39m[33m,[39m custom_fields [33m=[39m {} } [33m=[39m req[33m.[39mbody [33m||[39m {}[33m;[39m[0m
+[0m [90m      | [39m                                                 [31m[1m^[22m[39m[0m
+[0m [90m 1130 | [39m        [36mif[39m ([33m![39mto_number) {[0m
+[0m [90m 1131 | [39m            [36mreturn[39m res[33m.[39mstatus([35m400[39m)[33m.[39mjson({ error[33m:[39m [32m'to_number is required'[39m })[33m;[39m[0m
+[0m [90m 1132 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1129:88[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'batch_info' is declared but its value is never read.
+
+[0m [90m 1127 | [39mapp[33m.[39mpost([32m'/outgoing-call'[39m[33m,[39m async (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m [90m 1128 | [39m    [36mtry[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1129 | [39m        [36mconst[39m { agent_token[33m,[39m agent_id[33m,[39m provider[33m:[39m providerBody[33m,[39m to_number[33m,[39m from_number[33m,[39m batch_info [33m=[39m [36mnull[39m[33m,[39m custom_fields [33m=[39m {} } [33m=[39m req[33m.[39mbody [33m||[39m {}[33m;[39m[0m
+[0m [90m      | [39m                                                                                       [31m[1m^[22m[39m[0m
+[0m [90m 1130 | [39m        [36mif[39m ([33m![39mto_number) {[0m
+[0m [90m 1131 | [39m            [36mreturn[39m res[33m.[39mstatus([35m400[39m)[33m.[39mjson({ error[33m:[39m [32m'to_number is required'[39m })[33m;[39m[0m
+[0m [90m 1132 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\exotel.ts:22:41[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'custom_fields' is declared but its value is never read.
+
+[0m [90m 20 | [39m        }[0m
+[0m [90m 21 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 22 | [39m        [36mconst[39m { to_number[33m,[39m from_number[33m,[39m custom_fields [33m=[39m {} } [33m=[39m options [33m||[39m {}[33m;[39m[0m
+[0m [90m    | [39m                                        [31m[1m^[22m[39m[0m
+[0m [90m 23 | [39m        [36mif[39m ([33m![39mto_number) {[0m
+[0m [90m 24 | [39m            [36mthrow[39m [36mnew[39m [33mError[39m([32m'to_number is required'[39m)[33m;[39m[0m
+[0m [90m 25 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\exotel.ts:27:18[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'buildPublicBase' is declared but its value is never read.
+
+[0m [90m 25 | [39m        }[0m
+[0m [90m 26 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 27 | [39m        [36mfunction[39m buildPublicBase(protocolPreference[33m:[39many) {[0m
+[0m [90m    | [39m                 [31m[1m^[22m[39m[0m
+[0m [90m 28 | [39m            [36mconst[39m host [33m=[39m process[33m.[39menv[33m.[39m[33mPUBLIC_HOSTNAME[39m [33m||[39m [32m'localhost'[39m[33m;[39m[0m
+[0m [90m 29 | [39m            [36mreturn[39m protocolPreference [33m===[39m [32m'http'[39m [33m?[39m [32m`https://${host}`[39m [33m:[39m [32m`wss://${host}`[39m[33m;[39m[0m
+[0m [90m 30 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:44:7[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'LIVEKIT_BIT_DEPTH' is declared but its value is never read.
+
+[0m [90m 42 | [39m[36mconst[39m [33mLIVEKIT_SAMPLE_RATE[39m [33m=[39m [35m48000[39m[33m;[39m [90m// LiveKit default is 48kHz[39m[0m
+[0m [90m 43 | [39m[36mconst[39m [33mLIVEKIT_CHANNELS[39m [33m=[39m [35m1[39m[33m;[39m        [90m// Mono[39m[0m
+[0m[31m[1m>[22m[39m[90m 44 | [39m[36mconst[39m [33mLIVEKIT_BIT_DEPTH[39m [33m=[39m [35m16[39m[33m;[39m      [90m// 16-bit signed integers[39m[0m
+[0m [90m    | [39m      [31m[1m^[22m[39m[0m
+[0m [90m 45 | [39m[0m
+[0m [90m 46 | [39m[90m// Global storage[39m[0m
+[0m [90m 47 | [39m[36mconst[39m sessions [33m=[39m [36mnew[39m [33mMap[39m()[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:52:10[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'setPendingAgentAttributes' is declared but its value is never read.
+
+[0m [90m 50 | [39m[36mconst[39m pendingAgentAttributes [33m=[39m [36mnew[39m [33mMap[39m()[33m;[39m[0m
+[0m [90m 51 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 52 | [39m[36mfunction[39m setPendingAgentAttributes(agentId[33m:[39many[33m,[39m attributes[33m:[39many) {[0m
+[0m [90m    | [39m         [31m[1m^[22m[39m[0m
+[0m [90m 53 | [39m    [36mif[39m ([33m![39magentId [33m||[39m [33m![39mattributes) [36mreturn[39m[33m;[39m[0m
+[0m [90m 54 | [39m    [36mconst[39m key [33m=[39m [33mString[39m(agentId)[33m;[39m[0m
+[0m [90m 55 | [39m    [36mconst[39m existing [33m=[39m pendingAgentAttributes[33m.[39mget(key) [33m||[39m {}[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:83:10[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'extractProviderConfigFromMetadata' is declared but its value is never read.
+
+[0m [90m 81 | [39m}[0m
+[0m [90m 82 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 83 | [39m[36mfunction[39m extractProviderConfigFromMetadata(metadata[33m:[39many[33m,[39m providerName[33m:[39many) {[0m
+[0m [90m    | [39m         [31m[1m^[22m[39m[0m
+[0m [90m 84 | [39m    [36mtry[39m {[0m
+[0m [90m 85 | [39m        [36mif[39m ([33m![39mmetadata) [36mreturn[39m [36mnull[39m[33m;[39m[0m
+[0m [90m 86 | [39m        let configuration [33m=[39m metadata[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:114:10[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'getProviderNameFromMetadata' is declared but its value is never read.
+
+[0m [90m 112 | [39m}[0m
+[0m [90m 113 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 114 | [39m[36mfunction[39m getProviderNameFromMetadata(metadata[33m:[39many) {[0m
+[0m [90m     | [39m         [31m[1m^[22m[39m[0m
+[0m [90m 115 | [39m    [36mtry[39m {[0m
+[0m [90m 116 | [39m        [36mif[39m ([33m![39mmetadata) [36mreturn[39m [36mnull[39m[33m;[39m[0m
+[0m [90m 117 | [39m        let configuration [33m=[39m metadata[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:375:19[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'audioTrack' is declared but its value is never read.
+
+[0m [90m 373 | [39m[0m
+[0m [90m 374 | [39m            [90m// Create and publish audio track [39m[0m
+[0m[31m[1m>[22m[39m[90m 375 | [39m            [36mconst[39m audioTrack [33m=[39m await [36mthis[39m[33m.[39mliveKitRoom[33m.[39mlocalParticipant[33m.[39mpublishTrack([0m
+[0m [90m     | [39m                  [31m[1m^[22m[39m[0m
+[0m [90m 376 | [39m                track[33m,[39m[0m
+[0m [90m 377 | [39m                options[0m
+[0m [90m 378 | [39m            )[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1129:17[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'agent_token' is declared but its value is never read.
+
+[0m [90m 1127 | [39mapp[33m.[39mpost([32m'/outgoing-call'[39m[33m,[39m async (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m [90m 1128 | [39m    [36mtry[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1129 | [39m        [36mconst[39m { agent_token[33m,[39m agent_id[33m,[39m provider[33m:[39m providerBody[33m,[39m to_number[33m,[39m from_number[33m,[39m batch_info [33m=[39m [36mnull[39m[33m,[39m custom_fields [33m=[39m {} } [33m=[39m req[33m.[39mbody [33m||[39m {}[33m;[39m[0m
+[0m [90m      | [39m                [31m[1m^[22m[39m[0m
+[0m [90m 1130 | [39m        [36mif[39m ([33m![39mto_number) {[0m
+[0m [90m 1131 | [39m            [36mreturn[39m res[33m.[39mstatus([35m400[39m)[33m.[39mjson({ error[33m:[39m [32m'to_number is required'[39m })[33m;[39m[0m
+[0m [90m 1132 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1129:30[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'agent_id' is declared but its value is never read.
+
+[0m [90m 1127 | [39mapp[33m.[39mpost([32m'/outgoing-call'[39m[33m,[39m async (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m [90m 1128 | [39m    [36mtry[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1129 | [39m        [36mconst[39m { agent_token[33m,[39m agent_id[33m,[39m provider[33m:[39m providerBody[33m,[39m to_number[33m,[39m from_number[33m,[39m batch_info [33m=[39m [36mnull[39m[33m,[39m custom_fields [33m=[39m {} } [33m=[39m req[33m.[39mbody [33m||[39m {}[33m;[39m[0m
+[0m [90m      | [39m                             [31m[1m^[22m[39m[0m
+[0m [90m 1130 | [39m        [36mif[39m ([33m![39mto_number) {[0m
+[0m [90m 1131 | [39m            [36mreturn[39m res[33m.[39mstatus([35m400[39m)[33m.[39mjson({ error[33m:[39m [32m'to_number is required'[39m })[33m;[39m[0m
+[0m [90m 1132 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1129:50[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'providerBody' is declared but its value is never read.
+
+[0m [90m 1127 | [39mapp[33m.[39mpost([32m'/outgoing-call'[39m[33m,[39m async (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m [90m 1128 | [39m    [36mtry[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1129 | [39m        [36mconst[39m { agent_token[33m,[39m agent_id[33m,[39m provider[33m:[39m providerBody[33m,[39m to_number[33m,[39m from_number[33m,[39m batch_info [33m=[39m [36mnull[39m[33m,[39m custom_fields [33m=[39m {} } [33m=[39m req[33m.[39mbody [33m||[39m {}[33m;[39m[0m
+[0m [90m      | [39m                                                 [31m[1m^[22m[39m[0m
+[0m [90m 1130 | [39m        [36mif[39m ([33m![39mto_number) {[0m
+[0m [90m 1131 | [39m            [36mreturn[39m res[33m.[39mstatus([35m400[39m)[33m.[39mjson({ error[33m:[39m [32m'to_number is required'[39m })[33m;[39m[0m
+[0m [90m 1132 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1129:88[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'batch_info' is declared but its value is never read.
+
+[0m [90m 1127 | [39mapp[33m.[39mpost([32m'/outgoing-call'[39m[33m,[39m async (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m [90m 1128 | [39m    [36mtry[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1129 | [39m        [36mconst[39m { agent_token[33m,[39m agent_id[33m,[39m provider[33m:[39m providerBody[33m,[39m to_number[33m,[39m from_number[33m,[39m batch_info [33m=[39m [36mnull[39m[33m,[39m custom_fields [33m=[39m {} } [33m=[39m req[33m.[39mbody [33m||[39m {}[33m;[39m[0m
+[0m [90m      | [39m                                                                                       [31m[1m^[22m[39m[0m
+[0m [90m 1130 | [39m        [36mif[39m ([33m![39mto_number) {[0m
+[0m [90m 1131 | [39m            [36mreturn[39m res[33m.[39mstatus([35m400[39m)[33m.[39mjson({ error[33m:[39m [32m'to_number is required'[39m })[33m;[39m[0m
+[0m [90m 1132 | [39m        }[0m
+
+Found 22 errors.

@@ -1,0 +1,1312 @@
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[1m[31mDebugger listening on ws://localhost:9229/f4e75da7-168b-4fbf-8fbd-b90ca9a3527d[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/f4e75da7-168b-4fbf-8fbd-b90ca9a3527d[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+Telephony Application:  {
+  PORT: [33m3005[39m,
+  DB_CONNECTION_STRING: [32m'mongodb://localhost:27017/transcell'[39m,
+  JWT_SECRET: [32m'yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw=='[39m,
+  EXPIRY_TIME: [32m'3d'[39m,
+  LIVEKIT_URL: [32m'wss://voice-calling-mvy8r9nx.livekit.cloud'[39m,
+  LIVEKIT_API_KEY: [32m'APIQiMzPjwyuwCt'[39m,
+  LIVEKIT_API_SECRET: [32m'5aifQPBV6m8hHRfff2szdiaCWwl06wL3SSeT5rOIQJmH'[39m,
+  SSO_ENCRYPTION_KEY: [32m'0123456789abcdxy0123456789abcdxy'[39m,
+  SUB_DOMAIN: [32m'your-sub-domain.exotel.com'[39m,
+  ACCOUNT_SID: [32m'your-account-sid'[39m,
+  API_KEY: [32m'your-api-key'[39m,
+  API_TOKEN: [32m'your-api-token'[39m,
+  APP_ID: [32m'your-app-id'[39m,
+  DEFAULT_FROM: [32m'your-default-from'[39m
+}
+Connecting to Database...
+MONGODB_URI mongodb://localhost:27017/transcell
+[1m[31m(node:41452) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m(Use `node --trace-warnings ...` to show where the warning was created)[39m[22m
+[1m[31m[39m[22m
+[1m[31m(node:41452) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m[39m[22m
+Successfully connected to MongoDB.
+Database Connection Established
+Telephony Application server listening on port : 3005
+date: 2025-11-06T12:32:58.850Z, POST /api/v1/transcell/telephony/telephony/livekit/token HTTP/1.1 404
+date: 2025-11-06T12:33:21.686Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:33:54.378Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:34:10.004Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:39:12.641Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:39:45.403Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:42:59.149Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:43:14.340Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:43:49.869Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:44:00.533Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:44:24.960Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:44:58.538Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:50:58.582Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:51:10.865Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:52:01.049Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:54:10.785Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:55:41.525Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:55:55.954Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T12:56:08.624Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T13:07:01.628Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1379:1[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomService'.
+
+[0m [90m 1377 | [39m}[0m
+[0m [90m 1378 | [39m[90m// Delete a room[39m[0m
+[0m[31m[1m>[22m[39m[90m 1379 | [39mroomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m[31m[1m^[22m[39m[0m
+[0m [90m 1380 | [39m  console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1381 | [39m})[33m;[39m[0m
+[0m [90m 1382 | [39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1379:1[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomService'.
+
+[0m [90m 1377 | [39m}[0m
+[0m [90m 1378 | [39m[90m// Delete a room[39m[0m
+[0m[31m[1m>[22m[39m[90m 1379 | [39mroomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m[31m[1m^[22m[39m[0m
+[0m [90m 1380 | [39m  console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1381 | [39m})[33m;[39m[0m
+[0m [90m 1382 | [39m[0m
+
+Found 2 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1381:1[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomService'.
+
+[0m [90m 1379 | [39m[0m
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m[31m[1m>[22m[39m[90m 1381 | [39mroomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m[31m[1m^[22m[39m[0m
+[0m [90m 1382 | [39m  console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1383 | [39m})[33m;[39m[0m
+[0m [90m 1384 | [39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1381:1[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomService'.
+
+[0m [90m 1379 | [39m[0m
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m[31m[1m>[22m[39m[90m 1381 | [39mroomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m[31m[1m^[22m[39m[0m
+[0m [90m 1382 | [39m  console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1383 | [39m})[33m;[39m[0m
+[0m [90m 1384 | [39m[0m
+
+Found 2 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+X [ERROR] Unterminated string literal
+
+    apps/telephony_service/src/controllers/telephony/server.ts:1381:10:
+      1381 │ app.get('/
+           ╵           ^
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1381:11[39m[24m - [31m[1merror[22m[39m [90mTS1002[39m: Unterminated string literal.
+
+[0m [90m 1379 | [39m[0m
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m[31m[1m>[22m[39m[90m 1381 | [39mapp[33m.[39mget([32m'/[39m[0m
+[0m [90m      | [39m          [31m[1m^[22m[39m[0m
+[0m [90m 1382 | [39mroomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m 1383 | [39m  console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m})[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1382:1[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m [90m 1381 | [39mapp[33m.[39mget([32m'/[39m[0m
+[0m[31m[1m>[22m[39m[90m 1382 | [39mroomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m[31m[1m^[22m[39m[0m
+[0m [90m 1383 | [39m  console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m})[33m;[39m[0m
+[0m [90m 1385 | [39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1382:1[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomService'.
+
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m [90m 1381 | [39mapp[33m.[39mget([32m'/[39m[0m
+[0m[31m[1m>[22m[39m[90m 1382 | [39mroomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m[31m[1m^[22m[39m[0m
+[0m [90m 1383 | [39m  console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m})[33m;[39m[0m
+[0m [90m 1385 | [39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1384:3[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ')' expected.
+
+[0m [90m 1382 | [39mroomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m 1383 | [39m  console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1384 | [39m})[33m;[39m[0m
+[0m [90m      | [39m  [31m[1m^[22m[39m[0m
+[0m [90m 1385 | [39m[0m
+[0m [90m 1386 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+[0m [90m 1387 | [39msetInterval(cleanupExpiredSessions[33m,[39m [35m10[39m [33m*[39m [35m60[39m [33m*[39m [35m1000[39m)[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1381:11[39m[24m - [31m[1merror[22m[39m [90mTS1002[39m: Unterminated string literal.
+
+[0m [90m 1379 | [39m[0m
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m[31m[1m>[22m[39m[90m 1381 | [39mapp[33m.[39mget([32m'/[39m[0m
+[0m [90m      | [39m          [31m[1m^[22m[39m[0m
+[0m [90m 1382 | [39mroomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m 1383 | [39m  console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m})[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1382:1[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m [90m 1381 | [39mapp[33m.[39mget([32m'/[39m[0m
+[0m[31m[1m>[22m[39m[90m 1382 | [39mroomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m[31m[1m^[22m[39m[0m
+[0m [90m 1383 | [39m  console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m})[33m;[39m[0m
+[0m [90m 1385 | [39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1384:3[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ')' expected.
+
+[0m [90m 1382 | [39mroomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m 1383 | [39m  console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1384 | [39m})[33m;[39m[0m
+[0m [90m      | [39m  [31m[1m^[22m[39m[0m
+[0m [90m 1385 | [39m[0m
+[0m [90m 1386 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+[0m [90m 1387 | [39msetInterval(cleanupExpiredSessions[33m,[39m [35m10[39m [33m*[39m [35m60[39m [33m*[39m [35m1000[39m)[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1382:1[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomService'.
+
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m [90m 1381 | [39mapp[33m.[39mget([32m'/[39m[0m
+[0m[31m[1m>[22m[39m[90m 1382 | [39mroomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m[31m[1m^[22m[39m[0m
+[0m [90m 1383 | [39m  console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m})[33m;[39m[0m
+[0m [90m 1385 | [39m[0m
+
+Found 8 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1382:5[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomService'.
+
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m [90m 1381 | [39mapp[33m.[39mget([32m'/delete-room'[39m[33m,[39m (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1382 | [39m    roomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m [90m 1385 | [39m})[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1382:5[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomService'.
+
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m [90m 1381 | [39mapp[33m.[39mget([32m'/delete-room'[39m[33m,[39m (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1382 | [39m    roomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m [90m 1385 | [39m})[33m;[39m[0m
+
+Found 2 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+X [ERROR] "await" can only be used inside an "async" function
+
+    apps/telephony_service/src/controllers/telephony/server.ts:1385:4:
+      1385 │     await this.roomServiceClient.createRoom(roomOptions);
+           ╵     ~~~~~
+
+  Consider adding the "async" keyword here:
+
+    apps/telephony_service/src/controllers/telephony/server.ts:1381:24:
+      1381 │ app.get('/delete-room', (req:any, res:any) => {
+           │                         ^
+           ╵                         async
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1382:5[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomService'.
+
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m [90m 1381 | [39mapp[33m.[39mget([32m'/delete-room'[39m[33m,[39m (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1382 | [39m    roomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m [90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mcreateRoom(roomOptions)[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1385:5[39m[24m - [31m[1merror[22m[39m [90mTS1308[39m: 'await' expressions are only allowed within async functions and at the top levels of modules.
+
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mcreateRoom(roomOptions)[33m;[39m[0m
+[0m [90m      | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 1386 | [39m})[33m;[39m[0m
+[0m [90m 1387 | [39m[0m
+[0m [90m 1388 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1385:11[39m[24m - [31m[1merror[22m[39m [90mTS2532[39m: Object is possibly 'undefined'.
+
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mcreateRoom(roomOptions)[33m;[39m[0m
+[0m [90m      | [39m          [31m[1m^[22m[39m[0m
+[0m [90m 1386 | [39m})[33m;[39m[0m
+[0m [90m 1387 | [39m[0m
+[0m [90m 1388 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1385:45[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomOptions'.
+
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mcreateRoom(roomOptions)[33m;[39m[0m
+[0m [90m      | [39m                                            [31m[1m^[22m[39m[0m
+[0m [90m 1386 | [39m})[33m;[39m[0m
+[0m [90m 1387 | [39m[0m
+[0m [90m 1388 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1382:5[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomService'.
+
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m [90m 1381 | [39mapp[33m.[39mget([32m'/delete-room'[39m[33m,[39m (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1382 | [39m    roomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m [90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mcreateRoom(roomOptions)[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1385:5[39m[24m - [31m[1merror[22m[39m [90mTS1308[39m: 'await' expressions are only allowed within async functions and at the top levels of modules.
+
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mcreateRoom(roomOptions)[33m;[39m[0m
+[0m [90m      | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 1386 | [39m})[33m;[39m[0m
+[0m [90m 1387 | [39m[0m
+[0m [90m 1388 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1385:11[39m[24m - [31m[1merror[22m[39m [90mTS2532[39m: Object is possibly 'undefined'.
+
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mcreateRoom(roomOptions)[33m;[39m[0m
+[0m [90m      | [39m          [31m[1m^[22m[39m[0m
+[0m [90m 1386 | [39m})[33m;[39m[0m
+[0m [90m 1387 | [39m[0m
+[0m [90m 1388 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1385:45[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomOptions'.
+
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mcreateRoom(roomOptions)[33m;[39m[0m
+[0m [90m      | [39m                                            [31m[1m^[22m[39m[0m
+[0m [90m 1386 | [39m})[33m;[39m[0m
+[0m [90m 1387 | [39m[0m
+[0m [90m 1388 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+
+Found 8 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+X [ERROR] "await" can only be used inside an "async" function
+
+    apps/telephony_service/src/controllers/telephony/server.ts:1385:4:
+      1385 │     await this.roomServiceClient.deleteRoom(roomOptions);
+           ╵     ~~~~~
+
+  Consider adding the "async" keyword here:
+
+    apps/telephony_service/src/controllers/telephony/server.ts:1381:24:
+      1381 │ app.get('/delete-room', (req:any, res:any) => {
+           │                         ^
+           ╵                         async
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1382:5[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomService'.
+
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m [90m 1381 | [39mapp[33m.[39mget([32m'/delete-room'[39m[33m,[39m (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1382 | [39m    roomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m [90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mdeleteRoom(roomOptions)[33m;[39m[0m
+
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1385:5[39m[24m - [31m[1merror[22m[39m [90mTS1308[39m: 'await' expressions are only allowed within async functions and at the top levels of modules.
+
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mdeleteRoom(roomOptions)[33m;[39m[0m
+[0m [90m      | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 1386 | [39m})[33m;[39m[0m
+[0m [90m 1387 | [39m[0m
+[0m [90m 1388 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1385:11[39m[24m - [31m[1merror[22m[39m [90mTS2532[39m: Object is possibly 'undefined'.
+
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mdeleteRoom(roomOptions)[33m;[39m[0m
+[0m [90m      | [39m          [31m[1m^[22m[39m[0m
+[0m [90m 1386 | [39m})[33m;[39m[0m
+[0m [90m 1387 | [39m[0m
+[0m [90m 1388 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1385:45[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomOptions'.
+
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mdeleteRoom(roomOptions)[33m;[39m[0m
+[0m [90m      | [39m                                            [31m[1m^[22m[39m[0m
+[0m [90m 1386 | [39m})[33m;[39m[0m
+[0m [90m 1387 | [39m[0m
+[0m [90m 1388 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1382:5[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomService'.
+
+[0m [90m 1380 | [39m[90m// Delete a room[39m[0m
+[0m [90m 1381 | [39mapp[33m.[39mget([32m'/delete-room'[39m[33m,[39m (req[33m:[39many[33m,[39m res[33m:[39many) [33m=>[39m {[0m
+[0m[31m[1m>[22m[39m[90m 1382 | [39m    roomService[33m.[39mdeleteRoom([32m'myroom'[39m)[33m.[39mthen(() [33m=>[39m {[0m
+[0m [90m      | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m [90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mdeleteRoom(roomOptions)[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1385:5[39m[24m - [31m[1merror[22m[39m [90mTS1308[39m: 'await' expressions are only allowed within async functions and at the top levels of modules.
+
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mdeleteRoom(roomOptions)[33m;[39m[0m
+[0m [90m      | [39m    [31m[1m^[22m[39m[0m
+[0m [90m 1386 | [39m})[33m;[39m[0m
+[0m [90m 1387 | [39m[0m
+[0m [90m 1388 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1385:11[39m[24m - [31m[1merror[22m[39m [90mTS2532[39m: Object is possibly 'undefined'.
+
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mdeleteRoom(roomOptions)[33m;[39m[0m
+[0m [90m      | [39m          [31m[1m^[22m[39m[0m
+[0m [90m 1386 | [39m})[33m;[39m[0m
+[0m [90m 1387 | [39m[0m
+[0m [90m 1388 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\server.ts:1385:45[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'roomOptions'.
+
+[0m [90m 1383 | [39m        console[33m.[39mlog([32m'room deleted'[39m)[33m;[39m[0m
+[0m [90m 1384 | [39m    })[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 1385 | [39m    await [36mthis[39m[33m.[39mroomServiceClient[33m.[39mdeleteRoom(roomOptions)[33m;[39m[0m
+[0m [90m      | [39m                                            [31m[1m^[22m[39m[0m
+[0m [90m 1386 | [39m})[33m;[39m[0m
+[0m [90m 1387 | [39m[0m
+[0m [90m 1388 | [39m[90m// Periodic cleanup every 10 minutes[39m[0m
+
+Found 8 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[1m[31mDebugger listening on ws://localhost:9229/e4b47e35-e6fe-4aac-be12-5c013ccafe93[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/e4b47e35-e6fe-4aac-be12-5c013ccafe93[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+Telephony Application:  {
+  PORT: [33m3005[39m,
+  DB_CONNECTION_STRING: [32m'mongodb://localhost:27017/transcell'[39m,
+  JWT_SECRET: [32m'yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw=='[39m,
+  EXPIRY_TIME: [32m'3d'[39m,
+  LIVEKIT_URL: [32m'wss://voice-calling-mvy8r9nx.livekit.cloud'[39m,
+  LIVEKIT_API_KEY: [32m'APIQiMzPjwyuwCt'[39m,
+  LIVEKIT_API_SECRET: [32m'5aifQPBV6m8hHRfff2szdiaCWwl06wL3SSeT5rOIQJmH'[39m,
+  SSO_ENCRYPTION_KEY: [32m'0123456789abcdxy0123456789abcdxy'[39m,
+  SUB_DOMAIN: [32m'your-sub-domain.exotel.com'[39m,
+  ACCOUNT_SID: [32m'your-account-sid'[39m,
+  API_KEY: [32m'your-api-key'[39m,
+  API_TOKEN: [32m'your-api-token'[39m,
+  APP_ID: [32m'your-app-id'[39m,
+  DEFAULT_FROM: [32m'your-default-from'[39m
+}
+Connecting to Database...
+MONGODB_URI mongodb://localhost:27017/transcell
+[1m[31m(node:24452) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m(Use `node --trace-warnings ...` to show where the warning was created)[39m[22m
+[1m[31m[39m[22m
+[1m[31m(node:24452) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m[39m[22m
+Successfully connected to MongoDB.
+Database Connection Established
+Telephony Application server listening on port : 3005
+date: 2025-11-06T13:35:51.018Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[1m[31mDebugger listening on ws://localhost:9229/5dd720b5-fa93-4930-b54d-bd2627febe7d[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/5dd720b5-fa93-4930-b54d-bd2627febe7d[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/9d59800c-6478-47de-8a0d-bceba5d47ee8[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/9d59800c-6478-47de-8a0d-bceba5d47ee8[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+Telephony Application:  {
+  PORT: [33m3005[39m,
+  DB_CONNECTION_STRING: [32m'mongodb://localhost:27017/transcell'[39m,
+  JWT_SECRET: [32m'yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw=='[39m,
+  EXPIRY_TIME: [32m'3d'[39m,
+  LIVEKIT_URL: [32m'wss://voice-calling-mvy8r9nx.livekit.cloud'[39m,
+  LIVEKIT_API_KEY: [32m'APIQiMzPjwyuwCt'[39m,
+  LIVEKIT_API_SECRET: [32m'5aifQPBV6m8hHRfff2szdiaCWwl06wL3SSeT5rOIQJmH'[39m,
+  SSO_ENCRYPTION_KEY: [32m'0123456789abcdxy0123456789abcdxy'[39m,
+  SUB_DOMAIN: [32m'your-sub-domain.exotel.com'[39m,
+  ACCOUNT_SID: [32m'your-account-sid'[39m,
+  API_KEY: [32m'your-api-key'[39m,
+  API_TOKEN: [32m'your-api-token'[39m,
+  APP_ID: [32m'your-app-id'[39m,
+  DEFAULT_FROM: [32m'your-default-from'[39m
+}
+Connecting to Database...
+MONGODB_URI mongodb://localhost:27017/transcell
+[1m[31m(node:8640) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m(Use `node --trace-warnings ...` to show where the warning was created)[39m[22m
+[1m[31m[39m[22m
+[1m[31m(node:8640) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m[39m[22m
+Successfully connected to MongoDB.
+Database Connection Established
+Telephony Application server listening on port : 3005
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[1m[31mDebugger listening on ws://localhost:9229/e691236a-a53c-4bbd-84cd-6b9849a88439[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/e691236a-a53c-4bbd-84cd-6b9849a88439[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+Telephony Application:  {
+  PORT: [33m3005[39m,
+  DB_CONNECTION_STRING: [32m'mongodb://localhost:27017/transcell'[39m,
+  JWT_SECRET: [32m'yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw=='[39m,
+  EXPIRY_TIME: [32m'3d'[39m,
+  LIVEKIT_URL: [32m'wss://voice-calling-mvy8r9nx.livekit.cloud'[39m,
+  LIVEKIT_API_KEY: [32m'APIQiMzPjwyuwCt'[39m,
+  LIVEKIT_API_SECRET: [32m'5aifQPBV6m8hHRfff2szdiaCWwl06wL3SSeT5rOIQJmH'[39m,
+  SSO_ENCRYPTION_KEY: [32m'0123456789abcdxy0123456789abcdxy'[39m,
+  SUB_DOMAIN: [32m'your-sub-domain.exotel.com'[39m,
+  ACCOUNT_SID: [32m'your-account-sid'[39m,
+  API_KEY: [32m'your-api-key'[39m,
+  API_TOKEN: [32m'your-api-token'[39m,
+  APP_ID: [32m'your-app-id'[39m,
+  DEFAULT_FROM: [32m'your-default-from'[39m
+}
+Connecting to Database...
+MONGODB_URI mongodb://localhost:27017/transcell
+[1m[31m(node:11240) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m(Use `node --trace-warnings ...` to show where the warning was created)[39m[22m
+[1m[31m[39m[22m
+[1m[31m(node:11240) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m[39m[22m
+Successfully connected to MongoDB.
+Database Connection Established
+Telephony Application server listening on port : 3005
+date: 2025-11-06T16:25:29.655Z, POST /api/v1/transcell/telephony/get-websocket-url HTTP/1.1 404
+X [ERROR] Unexpected "const"
+
+    apps/telephony_service/src/router.ts:6:0:
+      6 │ const router = express.Router();
+        ╵ ~~~~~
+
+[4m[34mapps\telephony_service\src\router.ts:6:1[39m[24m - [31m[1merror[22m[39m [90mTS1109[39m: Expression expected.
+
+[0m [90m 4 | [39m[36mimport[39m [0m
+[0m [90m 5 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 6 | [39m[36mconst[39m router [33m=[39m express[33m.[39m[33mRouter[39m()[33m;[39m[0m
+[0m [90m   | [39m[31m[1m^[22m[39m[0m
+[0m [90m 7 | [39m[0m
+[0m [90m 8 | [39m[0m
+[0m [90m 9 | [39mrouter[33m.[39muse([32m'/livekit'[39m[33m,[39m livekitRouter)[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\router.ts:6:1[39m[24m - [31m[1merror[22m[39m [90mTS1109[39m: Expression expected.
+
+[0m [90m 4 | [39m[36mimport[39m [0m
+[0m [90m 5 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 6 | [39m[36mconst[39m router [33m=[39m express[33m.[39m[33mRouter[39m()[33m;[39m[0m
+[0m [90m   | [39m[31m[1m^[22m[39m[0m
+[0m [90m 7 | [39m[0m
+[0m [90m 8 | [39m[0m
+[0m [90m 9 | [39mrouter[33m.[39muse([32m'/livekit'[39m[33m,[39m livekitRouter)[33m;[39m[0m
+
+Found 2 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+X [ERROR] Expected "from" but found "const"
+
+    apps/telephony_service/src/router.ts:6:0:
+      6 │ const router = express.Router();
+        │ ~~~~~
+        ╵ from
+
+[4m[34mapps\telephony_service\src\router.ts:6:1[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: '=' expected.
+
+[0m [90m 4 | [39m[36mimport[39m telephony[0m
+[0m [90m 5 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 6 | [39m[36mconst[39m router [33m=[39m express[33m.[39m[33mRouter[39m()[33m;[39m[0m
+[0m [90m   | [39m[31m[1m^[22m[39m[0m
+[0m [90m 7 | [39m[0m
+[0m [90m 8 | [39m[0m
+[0m [90m 9 | [39mrouter[33m.[39muse([32m'/livekit'[39m[33m,[39m livekitRouter)[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\router.ts:6:1[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: '=' expected.
+
+[0m [90m 4 | [39m[36mimport[39m telephony[0m
+[0m [90m 5 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 6 | [39m[36mconst[39m router [33m=[39m express[33m.[39m[33mRouter[39m()[33m;[39m[0m
+[0m [90m   | [39m[31m[1m^[22m[39m[0m
+[0m [90m 7 | [39m[0m
+[0m [90m 8 | [39m[0m
+[0m [90m 9 | [39mrouter[33m.[39muse([32m'/livekit'[39m[33m,[39m livekitRouter)[33m;[39m[0m
+
+Found 2 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+X [ERROR] Expected "from" but found "const"
+
+    apps/telephony_service/src/router.ts:6:0:
+      6 │ const router = express.Router();
+        │ ~~~~~
+        ╵ from
+
+[4m[34mapps\telephony_service\src\router.ts:6:1[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: '=' expected.
+
+[0m [90m 4 | [39m[36mimport[39m telephonySe[0m
+[0m [90m 5 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 6 | [39m[36mconst[39m router [33m=[39m express[33m.[39m[33mRouter[39m()[33m;[39m[0m
+[0m [90m   | [39m[31m[1m^[22m[39m[0m
+[0m [90m 7 | [39m[0m
+[0m [90m 8 | [39m[0m
+[0m [90m 9 | [39mrouter[33m.[39muse([32m'/livekit'[39m[33m,[39m livekitRouter)[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\router.ts:6:1[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: '=' expected.
+
+[0m [90m 4 | [39m[36mimport[39m telephonySe[0m
+[0m [90m 5 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 6 | [39m[36mconst[39m router [33m=[39m express[33m.[39m[33mRouter[39m()[33m;[39m[0m
+[0m [90m   | [39m[31m[1m^[22m[39m[0m
+[0m [90m 7 | [39m[0m
+[0m [90m 8 | [39m[0m
+[0m [90m 9 | [39mrouter[33m.[39muse([32m'/livekit'[39m[33m,[39m livekitRouter)[33m;[39m[0m
+
+Found 2 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+[4m[34mapps\telephony_service\src\router.ts:4:1[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'telephonyServerRouter' is declared but its value is never read.
+
+[0m [90m 2 | [39m[36mimport[39m livekitRouter from [32m'./controllers/livekit/route'[39m[33m;[39m[0m
+[0m [90m 3 | [39m[36mimport[39m telephonyRouter from [32m'./controllers/telephony/route'[39m[33m;[39m [0m
+[0m[31m[1m>[22m[39m[90m 4 | [39m[36mimport[39m telephonyServerRouter from [32m'./controllers/telephony/server_route'[39m[33m;[39m[0m
+[0m [90m   | [39m[31m[1m^[22m[39m[0m
+[0m [90m 5 | [39m[0m
+[0m [90m 6 | [39m[36mconst[39m router [33m=[39m express[33m.[39m[33mRouter[39m()[33m;[39m[0m
+[0m [90m 7 | [39m[0m
+
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+[4m[34mapps\telephony_service\src\router.ts:4:35[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module './controllers/telephony/server_route' or its corresponding type declarations.
+
+[0m [90m 2 | [39m[36mimport[39m livekitRouter from [32m'./controllers/livekit/route'[39m[33m;[39m[0m
+[0m [90m 3 | [39m[36mimport[39m telephonyRouter from [32m'./controllers/telephony/route'[39m[33m;[39m [0m
+[0m[31m[1m>[22m[39m[90m 4 | [39m[36mimport[39m telephonyServerRouter from [32m'./controllers/telephony/server_route'[39m[33m;[39m[0m
+[0m [90m   | [39m                                  [31m[1m^[22m[39m[0m
+[0m [90m 5 | [39m[0m
+[0m [90m 6 | [39m[36mconst[39m router [33m=[39m express[33m.[39m[33mRouter[39m()[33m;[39m[0m
+[0m [90m 7 | [39m[0m
+
+[4m[34mapps\telephony_service\src\router.ts:4:1[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'telephonyServerRouter' is declared but its value is never read.
+
+[0m [90m 2 | [39m[36mimport[39m livekitRouter from [32m'./controllers/livekit/route'[39m[33m;[39m[0m
+[0m [90m 3 | [39m[36mimport[39m telephonyRouter from [32m'./controllers/telephony/route'[39m[33m;[39m [0m
+[0m[31m[1m>[22m[39m[90m 4 | [39m[36mimport[39m telephonyServerRouter from [32m'./controllers/telephony/server_route'[39m[33m;[39m[0m
+[0m [90m   | [39m[31m[1m^[22m[39m[0m
+[0m [90m 5 | [39m[0m
+[0m [90m 6 | [39m[36mconst[39m router [33m=[39m express[33m.[39m[33mRouter[39m()[33m;[39m[0m
+[0m [90m 7 | [39m[0m
+
+[4m[34mapps\telephony_service\src\router.ts:4:35[39m[24m - [31m[1merror[22m[39m [90mTS2307[39m: Cannot find module './controllers/telephony/server_route' or its corresponding type declarations.
+
+[0m [90m 2 | [39m[36mimport[39m livekitRouter from [32m'./controllers/livekit/route'[39m[33m;[39m[0m
+[0m [90m 3 | [39m[36mimport[39m telephonyRouter from [32m'./controllers/telephony/route'[39m[33m;[39m [0m
+[0m[31m[1m>[22m[39m[90m 4 | [39m[36mimport[39m telephonyServerRouter from [32m'./controllers/telephony/server_route'[39m[33m;[39m[0m
+[0m [90m   | [39m                                  [31m[1m^[22m[39m[0m
+[0m [90m 5 | [39m[0m
+[0m [90m 6 | [39m[36mconst[39m router [33m=[39m express[33m.[39m[33mRouter[39m()[33m;[39m[0m
+[0m [90m 7 | [39m[0m
+
+Found 4 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[1m[31mDebugger listening on ws://localhost:9229/228dbc64-a3dd-4bb9-829d-715f29096a9b[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/228dbc64-a3dd-4bb9-829d-715f29096a9b[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+Telephony Application:  {
+  PORT: [33m3005[39m,
+  DB_CONNECTION_STRING: [32m'mongodb://localhost:27017/transcell'[39m,
+  JWT_SECRET: [32m'yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw=='[39m,
+  EXPIRY_TIME: [32m'3d'[39m,
+  LIVEKIT_URL: [32m'wss://voice-calling-mvy8r9nx.livekit.cloud'[39m,
+  LIVEKIT_API_KEY: [32m'APIQiMzPjwyuwCt'[39m,
+  LIVEKIT_API_SECRET: [32m'5aifQPBV6m8hHRfff2szdiaCWwl06wL3SSeT5rOIQJmH'[39m,
+  SSO_ENCRYPTION_KEY: [32m'0123456789abcdxy0123456789abcdxy'[39m,
+  SUB_DOMAIN: [32m'your-sub-domain.exotel.com'[39m,
+  ACCOUNT_SID: [32m'your-account-sid'[39m,
+  API_KEY: [32m'your-api-key'[39m,
+  API_TOKEN: [32m'your-api-token'[39m,
+  APP_ID: [32m'your-app-id'[39m,
+  DEFAULT_FROM: [32m'your-default-from'[39m
+}
+Connecting to Database...
+MONGODB_URI mongodb://localhost:27017/transcell
+[1m[31m(node:45964) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m(Use `node --trace-warnings ...` to show where the warning was created)[39m[22m
+[1m[31m[39m[22m
+[1m[31m(node:45964) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m[39m[22m
+Successfully connected to MongoDB.
+Database Connection Established
+Telephony Application server listening on port : 3005
+date: 2025-11-06T16:29:19.668Z, POST /get-websocket-url HTTP/1.1 404
+date: 2025-11-06T16:29:40.168Z, POST /api/v1/transcell/telephony/get-websocket-url HTTP/1.1 404
+date: 2025-11-06T16:31:54.676Z, POST /get-websocket-url HTTP/1.1 404
+date: 2025-11-06T16:34:38.243Z, POST /api/v1/transcell/telephony/get-websocket-url HTTP/1.1 404
+X [ERROR] Expected "=>" but found "("
+
+    apps/telephony_service/src/controllers/telephony/handler.ts:34:22:
+      34 │   async getWebsocketUrl(req: any, res: any) {
+         │                        ^
+         ╵                        =>
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:2[39m[24m - [31m[1merror[22m[39m [90mTS1434[39m: Unexpected keyword or identifier.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	[31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:2[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'async'.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	[31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:8[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'getWebsocketUrl'.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	      [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:27[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                         [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:29[39m[24m - [31m[1merror[22m[39m [90mTS2693[39m: 'any' only refers to a type, but is being used as a value here.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                           [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:37[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                   [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:39[39m[24m - [31m[1merror[22m[39m [90mTS2693[39m: 'any' only refers to a type, but is being used as a value here.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                     [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:44[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ';' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                          [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:2[39m[24m - [31m[1merror[22m[39m [90mTS1434[39m: Unexpected keyword or identifier.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	[31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:27[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                         [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:37[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                   [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:44[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ';' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                          [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:2[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'async'.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	[31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:8[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'getWebsocketUrl'.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	      [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:29[39m[24m - [31m[1merror[22m[39m [90mTS2693[39m: 'any' only refers to a type, but is being used as a value here.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                           [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:39[39m[24m - [31m[1merror[22m[39m [90mTS2693[39m: 'any' only refers to a type, but is being used as a value here.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                     [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+Found 16 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+X [ERROR] Expected "=>" but found "("
+
+    apps/telephony_service/src/controllers/telephony/handler.ts:34:22:
+      34 │   async getWebsocketUrl(req: any, res: any) {
+         │                        ^
+         ╵                        =>
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:2[39m[24m - [31m[1merror[22m[39m [90mTS1434[39m: Unexpected keyword or identifier.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	[31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:2[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'async'.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	[31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:8[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'getWebsocketUrl'.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	      [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:27[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                         [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:29[39m[24m - [31m[1merror[22m[39m [90mTS2693[39m: 'any' only refers to a type, but is being used as a value here.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                           [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:37[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                   [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:39[39m[24m - [31m[1merror[22m[39m [90mTS2693[39m: 'any' only refers to a type, but is being used as a value here.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                     [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:44[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ';' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                          [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\route.ts:8:45[39m[24m - [31m[1merror[22m[39m [90mTS2339[39m: Property 'getWebsocketUrl' does not exist on type 'Handler'.
+
+[0m [90m  6 | [39m[0m
+[0m [90m  7 | [39mrouter[33m.[39mpost([32m'/'[39m[33m,[39m authentication[33m,[39m newHandler[33m.[39mcreateToken)[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m  8 | [39mrouter[33m.[39mall([32m'/get-websocket-url'[39m[33m,[39m newHandler[33m.[39mgetWebsocketUrl)[33m;[39m[0m
+[0m [90m    | [39m                                            [31m[1m^[22m[39m[0m
+[0m [90m  9 | [39m[0m
+[0m [90m 10 | [39m[36mexport[39m [36mdefault[39m router[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:2[39m[24m - [31m[1merror[22m[39m [90mTS1434[39m: Unexpected keyword or identifier.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	[31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:27[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                         [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:37[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                   [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:44[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ';' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                          [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:2[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'async'.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	[31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:8[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'getWebsocketUrl'.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	      [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:29[39m[24m - [31m[1merror[22m[39m [90mTS2693[39m: 'any' only refers to a type, but is being used as a value here.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                           [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:39[39m[24m - [31m[1merror[22m[39m [90mTS2693[39m: 'any' only refers to a type, but is being used as a value here.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                     [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\route.ts:8:45[39m[24m - [31m[1merror[22m[39m [90mTS2339[39m: Property 'getWebsocketUrl' does not exist on type 'Handler'.
+
+[0m [90m  6 | [39m[0m
+[0m [90m  7 | [39mrouter[33m.[39mpost([32m'/'[39m[33m,[39m authentication[33m,[39m newHandler[33m.[39mcreateToken)[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m  8 | [39mrouter[33m.[39mall([32m'/get-websocket-url'[39m[33m,[39m newHandler[33m.[39mgetWebsocketUrl)[33m;[39m[0m
+[0m [90m    | [39m                                            [31m[1m^[22m[39m[0m
+[0m [90m  9 | [39m[0m
+[0m [90m 10 | [39m[36mexport[39m [36mdefault[39m router[33m;[39m[0m
+
+Found 18 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+X [ERROR] Expected "=>" but found "("
+
+    apps/telephony_service/src/controllers/telephony/handler.ts:34:22:
+      34 │   async getWebsocketUrl(req: any, res: any) {
+         │                        ^
+         ╵                        =>
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:2[39m[24m - [31m[1merror[22m[39m [90mTS1434[39m: Unexpected keyword or identifier.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	[31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:2[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'async'.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	[31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:8[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'getWebsocketUrl'.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	      [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:27[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                         [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:29[39m[24m - [31m[1merror[22m[39m [90mTS2693[39m: 'any' only refers to a type, but is being used as a value here.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                           [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:37[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                   [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:39[39m[24m - [31m[1merror[22m[39m [90mTS2693[39m: 'any' only refers to a type, but is being used as a value here.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                     [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:44[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ';' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                          [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\route.ts:8:45[39m[24m - [31m[1merror[22m[39m [90mTS2339[39m: Property 'getWebsocketUrl' does not exist on type 'Handler'.
+
+[0m [90m  6 | [39m[0m
+[0m [90m  7 | [39mrouter[33m.[39mpost([32m'/'[39m[33m,[39m authentication[33m,[39m newHandler[33m.[39mcreateToken)[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m  8 | [39mrouter[33m.[39mall([32m'/get-websocket-url'[39m[33m,[39m newHandler[33m.[39mgetWebsocketUrl)[33m;[39m[0m
+[0m [90m    | [39m                                            [31m[1m^[22m[39m[0m
+[0m [90m  9 | [39m[0m
+[0m [90m 10 | [39m[36mexport[39m [36mdefault[39m router[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:2[39m[24m - [31m[1merror[22m[39m [90mTS1434[39m: Unexpected keyword or identifier.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	[31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:27[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                         [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:37[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ',' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                   [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:44[39m[24m - [31m[1merror[22m[39m [90mTS1005[39m: ';' expected.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                          [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:2[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'async'.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	[31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:8[39m[24m - [31m[1merror[22m[39m [90mTS2304[39m: Cannot find name 'getWebsocketUrl'.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	      [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:29[39m[24m - [31m[1merror[22m[39m [90mTS2693[39m: 'any' only refers to a type, but is being used as a value here.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                           [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\handler.ts:34:39[39m[24m - [31m[1merror[22m[39m [90mTS2693[39m: 'any' only refers to a type, but is being used as a value here.
+
+[0m [90m 32 | [39m            }[0m
+[0m [90m 33 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 34 | [39m	async getWebsocketUrl(req[33m:[39m any[33m,[39m res[33m:[39m any) {[0m
+[0m [90m    | [39m	                                     [31m[1m^[22m[39m[0m
+[0m [90m 35 | [39m		[36mtry[39m {[0m
+[0m [90m 36 | [39m			[36mconst[39m payload [33m=[39m req[33m.[39mmethod [33m===[39m [32m'GET'[39m [33m?[39m req[33m.[39mquery [33m:[39m req[33m.[39mbody[33m;[39m[0m
+[0m [90m 37 | [39m			[36mconst[39m providedSessionId [33m=[39m payload[33m.[39msession_id [33m||[39m payload[33m.[39msessionId [33m||[39m payload[33m.[39m[33mSessionId[39m[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\route.ts:8:45[39m[24m - [31m[1merror[22m[39m [90mTS2339[39m: Property 'getWebsocketUrl' does not exist on type 'Handler'.
+
+[0m [90m  6 | [39m[0m
+[0m [90m  7 | [39mrouter[33m.[39mpost([32m'/'[39m[33m,[39m authentication[33m,[39m newHandler[33m.[39mcreateToken)[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m  8 | [39mrouter[33m.[39mall([32m'/get-websocket-url'[39m[33m,[39m newHandler[33m.[39mgetWebsocketUrl)[33m;[39m[0m
+[0m [90m    | [39m                                            [31m[1m^[22m[39m[0m
+[0m [90m  9 | [39m[0m
+[0m [90m 10 | [39m[36mexport[39m [36mdefault[39m router[33m;[39m[0m
+
+Found 18 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+[4m[34mapps\telephony_service\src\controllers\telephony\route.ts:8:45[39m[24m - [31m[1merror[22m[39m [90mTS2339[39m: Property 'getWebsocketUrl' does not exist on type 'Handler'.
+
+[0m [90m  6 | [39m[0m
+[0m [90m  7 | [39mrouter[33m.[39mpost([32m'/'[39m[33m,[39m authentication[33m,[39m newHandler[33m.[39mcreateToken)[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m  8 | [39mrouter[33m.[39mall([32m'/get-websocket-url'[39m[33m,[39m newHandler[33m.[39mgetWebsocketUrl)[33m;[39m[0m
+[0m [90m    | [39m                                            [31m[1m^[22m[39m[0m
+[0m [90m  9 | [39m[0m
+[0m [90m 10 | [39m[36mexport[39m [36mdefault[39m router[33m;[39m[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\route.ts:8:45[39m[24m - [31m[1merror[22m[39m [90mTS2339[39m: Property 'getWebsocketUrl' does not exist on type 'Handler'.
+
+[0m [90m  6 | [39m[0m
+[0m [90m  7 | [39mrouter[33m.[39mpost([32m'/'[39m[33m,[39m authentication[33m,[39m newHandler[33m.[39mcreateToken)[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m  8 | [39mrouter[33m.[39mall([32m'/get-websocket-url'[39m[33m,[39m newHandler[33m.[39mgetWebsocketUrl)[33m;[39m[0m
+[0m [90m    | [39m                                            [31m[1m^[22m[39m[0m
+[0m [90m  9 | [39m[0m
+[0m [90m 10 | [39m[36mexport[39m [36mdefault[39m router[33m;[39m[0m
+
+Found 2 errors.
+[ [31mwatch[39m ] build finished with errors (see above), watching for changes...
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/7433cb22-7813-4ccf-8942-860826561185[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/7433cb22-7813-4ccf-8942-860826561185[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+Telephony Application:  {
+  PORT: [33m3005[39m,
+  DB_CONNECTION_STRING: [32m'mongodb://localhost:27017/transcell'[39m,
+  JWT_SECRET: [32m'yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw=='[39m,
+  EXPIRY_TIME: [32m'3d'[39m,
+  LIVEKIT_URL: [32m'wss://voice-calling-mvy8r9nx.livekit.cloud'[39m,
+  LIVEKIT_API_KEY: [32m'APIQiMzPjwyuwCt'[39m,
+  LIVEKIT_API_SECRET: [32m'5aifQPBV6m8hHRfff2szdiaCWwl06wL3SSeT5rOIQJmH'[39m,
+  SSO_ENCRYPTION_KEY: [32m'0123456789abcdxy0123456789abcdxy'[39m,
+  SUB_DOMAIN: [32m'your-sub-domain.exotel.com'[39m,
+  ACCOUNT_SID: [32m'your-account-sid'[39m,
+  API_KEY: [32m'your-api-key'[39m,
+  API_TOKEN: [32m'your-api-token'[39m,
+  APP_ID: [32m'your-app-id'[39m,
+  DEFAULT_FROM: [32m'your-default-from'[39m
+}
+Connecting to Database...
+MONGODB_URI mongodb://localhost:27017/transcell
+[1m[31m(node:43584) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m(Use `node --trace-warnings ...` to show where the warning was created)[39m[22m
+[1m[31m[39m[22m
+[1m[31m(node:43584) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m[39m[22m
+Successfully connected to MongoDB.
+Database Connection Established
+Telephony Application server listening on port : 3005
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[1m[31mDebugger listening on ws://localhost:9229/b05011a1-82fa-4eaa-80f3-58e81de8fe37[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/b05011a1-82fa-4eaa-80f3-58e81de8fe37[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/3e777061-e23a-4792-94a8-3db2e3dab0cd[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/3e777061-e23a-4792-94a8-3db2e3dab0cd[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/1abd157a-7fbb-47f8-a29e-6605f8996664[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/1abd157a-7fbb-47f8-a29e-6605f8996664[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+Telephony Application:  {
+  PORT: [33m3005[39m,
+  DB_CONNECTION_STRING: [32m'mongodb://localhost:27017/transcell'[39m,
+  JWT_SECRET: [32m'yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw=='[39m,
+  EXPIRY_TIME: [32m'3d'[39m,
+  LIVEKIT_URL: [32m'wss://voice-calling-mvy8r9nx.livekit.cloud'[39m,
+  LIVEKIT_API_KEY: [32m'APIQiMzPjwyuwCt'[39m,
+  LIVEKIT_API_SECRET: [32m'5aifQPBV6m8hHRfff2szdiaCWwl06wL3SSeT5rOIQJmH'[39m,
+  SSO_ENCRYPTION_KEY: [32m'0123456789abcdxy0123456789abcdxy'[39m,
+  SUB_DOMAIN: [32m'your-sub-domain.exotel.com'[39m,
+  ACCOUNT_SID: [32m'your-account-sid'[39m,
+  API_KEY: [32m'your-api-key'[39m,
+  API_TOKEN: [32m'your-api-token'[39m,
+  APP_ID: [32m'your-app-id'[39m,
+  DEFAULT_FROM: [32m'your-default-from'[39m
+}
+Connecting to Database...
+MONGODB_URI mongodb://localhost:27017/transcell
+[1m[31m(node:33068) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m(Use `node --trace-warnings ...` to show where the warning was created)[39m[22m
+[1m[31m[39m[22m
+[1m[31m(node:33068) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m[39m[22m
+Successfully connected to MongoDB.
+Database Connection Established
+Telephony Application server listening on port : 3005
+date: 2025-11-06T19:09:53.242Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+date: 2025-11-06T19:10:50.657Z, POST /api/v1/transcell/telephony/livekit/token HTTP/1.1 200
+
+[7m[1m[36m NX [39m[22m[27m [1mProcess exited with code 3221225786, waiting for changes to restart...[22m
+

@@ -1,0 +1,41 @@
+[4m[34mapps\telephony_service\src\controllers\telephony\exotel.ts:22:41[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'custom_fields' is declared but its value is never read.
+
+[0m [90m 20 | [39m        }[0m
+[0m [90m 21 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 22 | [39m        [36mconst[39m { to_number[33m,[39m from_number[33m,[39m custom_fields [33m=[39m {} } [33m=[39m options [33m||[39m {}[33m;[39m[0m
+[0m [90m    | [39m                                        [31m[1m^[22m[39m[0m
+[0m [90m 23 | [39m        [36mif[39m ([33m![39mto_number) {[0m
+[0m [90m 24 | [39m            [36mthrow[39m [36mnew[39m [33mError[39m([32m'to_number is required'[39m)[33m;[39m[0m
+[0m [90m 25 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\exotel.ts:27:18[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'buildPublicBase' is declared but its value is never read.
+
+[0m [90m 25 | [39m        }[0m
+[0m [90m 26 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 27 | [39m        [36mfunction[39m buildPublicBase(protocolPreference[33m:[39many) {[0m
+[0m [90m    | [39m                 [31m[1m^[22m[39m[0m
+[0m [90m 28 | [39m            [36mconst[39m host [33m=[39m process[33m.[39menv[33m.[39m[33mPUBLIC_HOSTNAME[39m [33m||[39m [32m'localhost'[39m[33m;[39m[0m
+[0m [90m 29 | [39m            [36mreturn[39m protocolPreference [33m===[39m [32m'http'[39m [33m?[39m [32m`https://${host}`[39m [33m:[39m [32m`wss://${host}`[39m[33m;[39m[0m
+[0m [90m 30 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\exotel.ts:22:41[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'custom_fields' is declared but its value is never read.
+
+[0m [90m 20 | [39m        }[0m
+[0m [90m 21 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 22 | [39m        [36mconst[39m { to_number[33m,[39m from_number[33m,[39m custom_fields [33m=[39m {} } [33m=[39m options [33m||[39m {}[33m;[39m[0m
+[0m [90m    | [39m                                        [31m[1m^[22m[39m[0m
+[0m [90m 23 | [39m        [36mif[39m ([33m![39mto_number) {[0m
+[0m [90m 24 | [39m            [36mthrow[39m [36mnew[39m [33mError[39m([32m'to_number is required'[39m)[33m;[39m[0m
+[0m [90m 25 | [39m        }[0m
+
+[4m[34mapps\telephony_service\src\controllers\telephony\exotel.ts:27:18[39m[24m - [31m[1merror[22m[39m [90mTS6133[39m: 'buildPublicBase' is declared but its value is never read.
+
+[0m [90m 25 | [39m        }[0m
+[0m [90m 26 | [39m[0m
+[0m[31m[1m>[22m[39m[90m 27 | [39m        [36mfunction[39m buildPublicBase(protocolPreference[33m:[39many) {[0m
+[0m [90m    | [39m                 [31m[1m^[22m[39m[0m
+[0m [90m 28 | [39m            [36mconst[39m host [33m=[39m process[33m.[39menv[33m.[39m[33mPUBLIC_HOSTNAME[39m [33m||[39m [32m'localhost'[39m[33m;[39m[0m
+[0m [90m 29 | [39m            [36mreturn[39m protocolPreference [33m===[39m [32m'http'[39m [33m?[39m [32m`https://${host}`[39m [33m:[39m [32m`wss://${host}`[39m[33m;[39m[0m
+[0m [90m 30 | [39m        }[0m
+
+Found 4 errors.

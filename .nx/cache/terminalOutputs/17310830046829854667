@@ -1,0 +1,119 @@
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[1m[31mStarting inspector on localhost:9229 failed: address already in use[39m[22m
+[1m[31m[39m[22m
+ScellcareLead Application:  {
+  PORT: [33m3002[39m,
+  DB_CONNECTION_STRING: [32m'mongodb://localhost:27017/transcell'[39m,
+  JWT_SECRET: [32m'yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw=='[39m,
+  EXPIRY_TIME: [32m'3d'[39m,
+  SSO_ENCRYPTION_KEY: [32m'0123456789abcdxy0123456789abcdxy'[39m
+}
+Generating random alphanumeric string1111111111
+Generated Random String: AC9EBA5K
+Connecting to Database...
+MONGODB_URI mongodb://localhost:27017/transcell
+[1m[31m(node:18812) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m(Use `node --trace-warnings ...` to show where the warning was created)[39m[22m
+[1m[31m[39m[22m
+[1m[31m(node:18812) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m[39m[22m
+Successfully connected to MongoDB.
+Database Connection Established
+ScellcareLead Application server listening on port : 3002
+date: 2025-11-06T11:43:17.893Z, GET /api/v1/transcell/scellcare/scellcare_lead?per_page=-1 HTTP/1.1 304
+date: 2025-11-06T11:43:19.940Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:43:22.312Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:43:33.456Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:43:37.138Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:44:14.950Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:44:59.390Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:50:28.990Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:51:17.972Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:52:05.472Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:52:41.955Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:52:48.949Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:52:51.951Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:53:00.949Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:53:08.950Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:53:11.957Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:53:15.955Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:53:24.116Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:53:31.944Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:55:36.172Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:55:38.210Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:58:54.046Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T11:58:57.120Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:29:55.320Z, GET /api/v1/transcell/scellcare/scellcare_lead?per_page=-1 HTTP/1.1 304
+date: 2025-11-06T12:29:56.737Z, GET /api/v1/transcell/scellcare/scellcare_lead?per_page=-1 HTTP/1.1 304
+date: 2025-11-06T12:30:04.547Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:30:07.253Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:31:05.034Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:31:06.447Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:31:34.212Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:31:36.019Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:32:46.252Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:32:48.275Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:32:56.668Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:33:19.669Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:33:52.340Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:34:08.983Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:34:18.351Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 200
+date: 2025-11-06T12:39:05.377Z, GET /api/v1/transcell/scellcare/scellcare_lead?per_page=-1 HTTP/1.1 304
+date: 2025-11-06T12:39:08.580Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 200
+date: 2025-11-06T12:39:10.810Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:39:33.731Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:40:09.813Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:40:14.490Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:42:50.167Z, GET /api/v1/transcell/scellcare/scellcare_lead?per_page=-1 HTTP/1.1 200
+date: 2025-11-06T12:42:52.290Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 200
+date: 2025-11-06T12:42:55.128Z, GET /api/v1/transcell/scellcare/scellcare_lead?per_page=-1 HTTP/1.1 304
+date: 2025-11-06T12:42:56.538Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 200
+date: 2025-11-06T12:42:57.958Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:43:12.997Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:43:48.168Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:43:57.385Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:43:59.272Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:44:08.297Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:44:10.615Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:44:44.967Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:44:44.969Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:44:49.947Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:44:50.942Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:44:55.458Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:45:08.430Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:49:37.965Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:49:38.046Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:50:21.956Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:50:21.978Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:50:41.170Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:50:49.961Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:50:50.996Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:50:54.160Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:50:56.343Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:51:09.313Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:51:59.614Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:54:09.421Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:55:39.676Z, GET /api/v1/transcell/scellcare/scellcare_lead/6 HTTP/1.1 304
+date: 2025-11-06T12:55:50.105Z, GET /api/v1/transcell/scellcare/scellcare_lead?per_page=-1 HTTP/1.1 304
+date: 2025-11-06T12:55:52.529Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:55:54.521Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T12:56:06.624Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T13:06:57.394Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T13:07:00.149Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T13:07:58.604Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T13:10:15.281Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T13:10:49.714Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T13:31:40.433Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T13:35:41.051Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T13:35:44.186Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T13:35:48.982Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T13:36:08.978Z, GET /api/v1/transcell/scellcare/scellcare_lead?per_page=-1 HTTP/1.1 304
+date: 2025-11-06T19:08:25.209Z, GET /api/v1/transcell/scellcare/scellcare_lead?per_page=-1 HTTP/1.1 304
+date: 2025-11-06T19:08:27.575Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T19:09:40.623Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T19:10:46.094Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T19:10:48.747Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+date: 2025-11-06T19:16:29.673Z, GET /api/v1/transcell/scellcare/scellcare_lead/1 HTTP/1.1 304
+
+[7m[1m[36m NX [39m[22m[27m [1mProcess exited with code 3221225786, waiting for changes to restart...[22m
+

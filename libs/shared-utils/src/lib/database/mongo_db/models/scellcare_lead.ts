@@ -217,6 +217,7 @@ const leadSchema = new mongoose.Schema({
     agreement_health_questionnaire: healthQuestionnaireSchema,
     agreement_signatures: signaturesSchema,
     agreement_client_party: clientPartySchema,
+    live_room_name: { type: String },
 
 
     paramedic_details: paramedicSchema,

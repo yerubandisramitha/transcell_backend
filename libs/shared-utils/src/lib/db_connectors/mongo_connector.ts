@@ -24,7 +24,7 @@ const mongoose = require('mongoose');
     } catch (err) {
       console.error('MongoDB connection error:', err);
       console.log('Retrying connection in 5 seconds...');
-    //   setTimeout(connectWithRetry, 5000);
+      setTimeout(() => connectWithRetry(MONGODB_URI), 5000);
     }
   };
   

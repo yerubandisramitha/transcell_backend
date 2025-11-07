@@ -48,4 +48,4 @@ salesExecutiveSchema.index({ id: 1, createdAt: -1 });
 salesExecutiveSchema.plugin(mongoosePaginate);
 
 const SalesExecutive = mongoose.model('SalesExecutive', salesExecutiveSchema);
-export default SalesExecutive;
+export {SalesExecutive};

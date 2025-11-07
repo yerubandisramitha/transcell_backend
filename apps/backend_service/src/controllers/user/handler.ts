@@ -132,6 +132,7 @@ class Handler {
     async login(req:any, res:any, next:any) {
         try {
             const { body } = req
+            console.log("Body in login handler ======>>>> ", body)
             const query = {
                 $and: [
                     { user_name: body?.user_name },

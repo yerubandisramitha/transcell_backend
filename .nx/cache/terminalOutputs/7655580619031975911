@@ -1,0 +1,64 @@
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[1m[31mStarting inspector on localhost:9229 failed: address already in use[39m[22m
+[1m[31m[39m[22m
+Backend_Application:  {
+  PORT: [33m3004[39m,
+  DB_CONNECTION_STRING: [32m'mongodb+srv://kamalnath_db_user:QxTAI3m8GbOcxx58@cluster0.evhwi4q.mongodb.net/transcell'[39m,
+  JWT_SECRET: [32m'yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw=='[39m,
+  EXPIRY_TIME: [32m'3d'[39m,
+  SSO_ENCRYPTION_KEY: [32m'0123456789abcdxy0123456789abcdxy'[39m,
+  BUCKET_NAME: [32m'adya_upload_pdf'[39m,
+  BUCKET_ACCESS_URL: [32m'https://storage.googleapis.com/adya_upload_pdf/'[39m,
+  BUCKET_CREDENTIALS: {
+    type: [32m'service_account'[39m,
+    project_id: [32m'gothic-dreamer-357710'[39m,
+    private_key_id: [32m'ac126e24c8db260e585ff2f2db20e9422cd60043'[39m,
+    private_key: [32m'-----BEGIN PRIVATE KEY-----\n'[39m +
+      [32m'MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC3/DXwMH5Ql1Zp\n'[39m +
+      [32m'FpDHFlhOyxzQvEO2JZCkVU4BxjHbp+nzY4VBTR/wCB3MicDPuK/yOTBCNpjGK4Ju\n'[39m +
+      [32m'sxxDKe51j1Wkh/1YqBN7sFLA0rPQ6sBpEFSGHmbPaAtJq26bgU7JEu15uAjN4lNm\n'[39m +
+      [32m'MVNlpOkPAefFG8YiIAYR0+qwR3oj0Y6Xs7FZytBijxHB9+GtA6WI0rqwFY6jk9dl\n'[39m +
+      [32m'tXST4gwheN519lwzVXZt6lZG5n5i5cWWyXlbV4ipRtIU9Jo48xHXacYyq6sJ/4av\n'[39m +
+      [32m'sZckTxMcOxgdBBsabCKemyMqLm6O68+Bg463ybHmBTAEtOrm1soAfOEs6p2sC8E1\n'[39m +
+      [32m'+oNUesc/AgMBAAECggEAR5Ze9mIoA/uep60cEBrlqWLmh2F5hzn+mbKHc7FGXQ1s\n'[39m +
+      [32m'vkMO6mWz85V04s0GtMxLyZfu6xSLRTBQw/n1GT0Lh7qJvEcdkI11Zz8oM9bIGJX+\n'[39m +
+      [32m'3+J2wOi7YCA/pB6MHv2lRh+TPzUYV+OkR7MRnA8aj7hSEiPIaCbFtdIbExP8tkp+\n'[39m +
+      [32m'qKPilRCag3B0ElbxGzIzG5qgKbqBcSTYVb3JeAjlIs5S68YMQMVzybQXGgMdygRC\n'[39m +
+      [32m'VXKlHTzeQ0czRxLCvOk5FrTTiZ398/VPvWPpsWqwnbpYRrZzSKP3YV/BL9ymiIAX\n'[39m +
+      [32m'8ROq63HvzBN0ZohZi4FzJ9x/5FFKI9coasU1FstugQKBgQDXs8rade4us8D3/gCt\n'[39m +
+      [32m'srM+ekeexEkK2VYE+1l47LCS0STG1rML1dcVMtUH9MzZlX4DAgYfo57sq3rbWOJ2\n'[39m +
+      [32m'TdRkKiwFsZd/b0en+DSzYqdfiaKaWmQ6bw020GQFzfDeWL+dyI9+AY+d+GgaS4zH\n'[39m +
+      [32m'RZEcPOuddmxY4oj8Jra7atME0QKBgQDaW4LjkfM0NvzEkJMjQEY4QYZ0BY2EWxB4\n'[39m +
+      [32m'UVH97Hry/fjg8pQmQKTYLxPaKnu1dMIwmAGHGJmIbvv3O96kGjlnHy/qXQCojY3e\n'[39m +
+      [32m'ctz+hxo/orWBKbhQJ2xAw5UYoCrdyHpVxYbCIj1/sGHEtPkTFjgUOyh1I0QtXUZp\n'[39m +
+      [32m'Um5O9dFPDwKBgCzI6Jo5GA3cRnl25F8sFiknrE0bherZuxFnumjwA61H/THHi/8u\n'[39m +
+      [32m'E+0T08VGH24hqrsnJWxWRX3wEJ8QMlzLxghR9Tftan4L9b27O/3uwr+ETR1tHRhA\n'[39m +
+      [32m'zGaQF+RYoOUZWheBd8F6w33SAJNNElqhaAKL54OW/eHqjvSDeTcqc8uxAoGBAIPS\n'[39m +
+      [32m'zVEv0oCKVc0hbwLQEdRykoZGt+nYxDeu+G3wr0U1WGQNbq0tR5ePzE9gaHDivT1y\n'[39m +
+      [32m'9zElA8OfJRRcG4w8nL0J0faOERCw7J4IACzVSV5zj1ob4r7ZHfx3VvKX92kPV/Oi\n'[39m +
+      [32m'HTnkS/ZjeJK1os0IE/D6yfD1ynoMnq6E6j1XH/a3AoGAZt4yXSG+frgLIGCwI23V\n'[39m +
+      [32m'/4/e4q1iOg7sjepzNdWy5gIY1LI+1bW2hghNbq62GClLt259dFwTsXXuQCekmoGw\n'[39m +
+      [32m'Kj6CaZ8iCwX8Dl/aAUX/+28h4dJzKaY2dpc9uDFxwtohDOKIuKWHqaFA2By2uR8V\n'[39m +
+      [32m'9+EVppEdObqGIIYPo8JFf9A=\n'[39m +
+      [32m'-----END PRIVATE KEY-----\n'[39m,
+    client_email: [32m'gcs-keys@gothic-dreamer-357710.iam.gserviceaccount.com'[39m,
+    client_id: [32m'113855038589735005221'[39m,
+    auth_uri: [32m'https://accounts.google.com/o/oauth2/auth'[39m,
+    token_uri: [32m'https://oauth2.googleapis.com/token'[39m,
+    auth_provider_x509_cert_url: [32m'https://www.googleapis.com/oauth2/v1/certs'[39m,
+    client_x509_cert_url: [32m'https://www.googleapis.com/robot/v1/metadata/x509/gcs-keys%40gothic-dreamer-357710.iam.gserviceaccount.com'[39m,
+    universe_domain: [32m'googleapis.com'[39m
+  }
+}
+Generating random alphanumeric string1111111111
+Generated Random String: P4E4WTN8
+Connecting to Database...
+MONGODB_URI mongodb+srv://kamalnath_db_user:QxTAI3m8GbOcxx58@cluster0.evhwi4q.mongodb.net/transcell
+[1m[31m(node:16304) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m(Use `node --trace-warnings ...` to show where the warning was created)[39m[22m
+[1m[31m[39m[22m
+[1m[31m(node:16304) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m[39m[22m
+Successfully connected to MongoDB.
+Database Connection Established
+Backend_Application server listening on port : 3004

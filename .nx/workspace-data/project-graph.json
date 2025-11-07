@@ -8504,11 +8504,6 @@
       },
       {
         "source": "@transcell-backend/scellcare_service",
-        "target": "npm:mongoose",
-        "type": "static"
-      },
-      {
-        "source": "@transcell-backend/scellcare_service",
         "target": "@transcell-backend/shared-utils",
         "type": "static"
       },
@@ -18161,5 +18156,5 @@
   },
   "version": "6.0",
   "errors": [],
-  "computedAt": 1762179601480
+  "computedAt": 1762516165521
 }

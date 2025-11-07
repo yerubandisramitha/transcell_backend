@@ -1,0 +1,24 @@
+[ [32mwatch[39m ] build succeeded, watching for changes...
+[1m[31mDebugger listening on ws://localhost:9229/666b4af0-f9c2-44c0-a4e0-cc95accd53e0[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/666b4af0-f9c2-44c0-a4e0-cc95accd53e0[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+Backend_Application:  {
+  PORT: [33m3001[39m,
+  DB_CONNECTION_STRING: [32m'mongodb+srv://kamalnath_db_user:QxTAI3m8GbOcxx58@cluster0.evhwi4q.mongodb.net/transcell'[39m,
+  JWT_SECRET: [32m'yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw=='[39m,
+  EXPIRY_TIME: [32m'3d'[39m,
+  SSO_ENCRYPTION_KEY: [32m'0123456789abcdxy0123456789abcdxy'[39m
+}
+Generating random alphanumeric string1111111111
+Generated Random String: XXRT42N4
+Connecting to Database...
+MONGODB_URI mongodb+srv://kamalnath_db_user:QxTAI3m8GbOcxx58@cluster0.evhwi4q.mongodb.net/transcell
+[1m[31m(node:10988) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m(Use `node --trace-warnings ...` to show where the warning was created)[39m[22m
+[1m[31m[39m[22m
+[1m[31m(node:10988) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version[39m[22m
+[1m[31m[39m[22m
+Successfully connected to MongoDB.
+Database Connection Established
+Backend_Application server listening on port : 3001

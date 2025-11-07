@@ -7,7 +7,7 @@ export const createDocument = async (model: Model<any>, data: AnyObject) => {
 };
 
 export const updateDocument = async (model: Model<any>, query: AnyObject, data: AnyObject) => {
-    return await model.findOneAndUpdate(query, data);
+    return await model.findOneAndUpdate(query, { $set: data }, { new: true });
 };
 
 export const deleteDocument = async (model: Model<any>, query: AnyObject) => {
@@ -72,7 +72,7 @@ export const getCount = async (model: Model<any>, query: AnyObject) => {
 };
 
 export const upsertDocument = async (model: Model<any>, query: AnyObject, data: AnyObject) => {
-    return await model.findOneAndUpdate(query, data, { upsert: true });
+    return await model.findOneAndUpdate(query, { $set: data }, { upsert: true, new: true });
 };
 
 

@@ -12,6 +12,7 @@ const userSchemas = new mongoose.Schema(
         password: { type: String, default: "" },
         email: { type: String, default: "" },
         mobile_number: { type: String, default: "" },
+        role:{type:Object,default:{}},
     },
     { _id: true, timestamps: true }
 )

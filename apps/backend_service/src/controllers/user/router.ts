@@ -13,6 +13,8 @@ router.get('/:id', newHandler.get)
 router.get('', newHandler.list)
 
 router.post('/login', newHandler.login)
+router.post('/send-otp', newHandler.sendOTP)
+router.post('/verify-otp', newHandler.verifyOTP)
 
 
 

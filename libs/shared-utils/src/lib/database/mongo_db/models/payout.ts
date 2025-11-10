@@ -4,9 +4,8 @@ import mongoose from "mongoose";
 const payoutSchema = new mongoose.Schema(
   {
     id: { type: Number, unique: true },
-    transaction_id: { type: String, required: true, unique: true },
-    date: { type: Date, required: true },
-    paid_by: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    payment_transaction_id: { type: String, required: true},
+    // paid_by: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     amount: { 
       type: Number, 
       required: true,
@@ -14,22 +13,19 @@ const payoutSchema = new mongoose.Schema(
     },
     payment_type: { 
       type: String, 
-      required: true,
       enum: ['NEFT', 'RTGS', 'UPI', 'CASH', 'CHEQUE', 'OTHER']
     },
     category: { 
       type: String,
       required: true
     },
-    status: { 
+    payment_status: { 
       type: String,
       required: true,
-      enum: ['PENDING', 'COMPLETED', 'FAILED', 'CANCELLED'],
-      default: 'PENDING'
+      default: 'NOT-PAID'
     },
     notes: { type: String },
-    created_by: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-    updated_by: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
+    created_by_id: { type: Number },
   },
   { timestamps: true }
 );

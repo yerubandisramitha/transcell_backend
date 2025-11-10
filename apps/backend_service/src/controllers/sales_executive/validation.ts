@@ -18,6 +18,11 @@ export const createSalesExecutiveSchema = z.object({
   aadhaar: z.string().min(12, "Aadhaar number is required (12 digits)"),
   pan: z.string().min(10, "PAN number is required (10 characters)"),
   passport_photo: z.string().min(1, "Passport size photograph is required"),
+  payment_packages: z.object({
+    emerald: z.number().optional(),
+    sapphire: z.number().optional(),
+    diamond: z.number().optional(),
+  }).optional(),
 });
 
 export const updateSalesExecutiveSchema = z.object({
@@ -40,4 +45,9 @@ export const updateSalesExecutiveSchema = z.object({
   passport_photo: z.string().optional(),
   
   is_active: z.boolean().optional(),
+  payment_packages: z.object({
+    emerald: z.number().optional(),
+    sapphire: z.number().optional(),
+    diamond: z.number().optional(),
+  }).optional(),
 });

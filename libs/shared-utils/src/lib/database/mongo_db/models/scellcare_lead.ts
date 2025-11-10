@@ -207,7 +207,32 @@ const leadSchema = new mongoose.Schema({
     tele_calling_required: { type: String, enum: ['yes', 'no'] },
     remarks: { type: String },
     enrollment_date: { type: String },
-    source_data: { type: String },
+
+    call_outcome: { type: String },
+    follow_up_date: { type: String },
+    assigned_sales_executive: { type: Number },
+    appointment_date: { type: String },
+    appointment_time: { type: String },
+    appointment_address: addressSchema,
+    call_remarks: { type: String },
+
+    payment_package: { type: String },
+    package_amount: { type: Number },
+    package_amount_requested:{type:Number},
+    final_payment_amount:{type:Number},
+
+    amount_approval_status:{type:String,default:''},
+    amount_approval_date:{type:Date},
+    amount_rejected_date:{type:Date},
+    amount_rejected_reason:{type:String},
+
+    amount_approved_by: { type: Number },
+    amount_rejected_by: { type: Number },
+
+    payment_type: { type: String },
+    payment_status: { type: String },
+
+
     documents: documentsDetailsSchema,
 
     agreement_date: { type: String },

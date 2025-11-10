@@ -206,7 +206,34 @@ const ScellcareLeadSchema = z.object({
     tele_calling_required: z.enum(['yes', 'no']).optional(),
     enrollment_date: z.string().optional(),
     remarks: z.string().optional(),
-    source_data: z.string().optional(),
+    
+    call_outcome: z.string().optional(),
+    follow_up_date: z.string().optional(),
+    assigned_sales_executive: z.number().optional(),
+    appointment_date: z.string().optional(),
+    appointment_time: z.string().optional(),
+    appointment_address: AddressSchema.optional(),
+    call_remarks: z.string().optional(),
+
+
+    payment_package: z.string().optional(),
+    package_amount: z.number().optional(),
+    package_amount_requested: z.number().optional(),
+    final_payment_amount: z.number().optional(),
+
+    amount_approval_status: z.string().optional(),
+    amount_approval_date: z.any().optional(),
+    amount_rejected_date: z.any().optional(),
+    amount_rejected_reason: z.string().optional(),
+
+    amount_approved_by: z.number().optional(),
+    amount_rejected_by: z.number().optional(),
+
+    payment_type: z.string().optional(),
+    payment_status: z.string().optional(),
+
+
+    
     documents: DocumentsDetailsSchema.optional(),
 
     agreement_date: z.string().optional(),

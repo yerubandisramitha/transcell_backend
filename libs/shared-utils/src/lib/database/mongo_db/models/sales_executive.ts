@@ -24,6 +24,14 @@ const salesExecutiveSchema = new mongoose.Schema(
     aadhaar: { type: String, required: true },
     pan: { type: String, required: true },
     passport_photo: { type: String, required: true },
+    payment_packages: {
+      type: {
+        "emerald": { type: Number, default: 0 },
+        "sapphire": { type: Number, default: 0 },
+        "diamond": { type: Number, default: 0 },
+      },
+      default: {}
+    },
 
     is_active: { type: Boolean, default: true },
 
@@ -48,4 +56,4 @@ salesExecutiveSchema.index({ id: 1, createdAt: -1 });
 salesExecutiveSchema.plugin(mongoosePaginate);
 
 const SalesExecutive = mongoose.model('SalesExecutive', salesExecutiveSchema);
-export {SalesExecutive};
+export { SalesExecutive };

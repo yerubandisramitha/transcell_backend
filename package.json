@@ -17,6 +17,7 @@
     "mongoose": "^8.19.2",
     "mongoose-paginate-v2": "^1.9.1",
     "morgan": "^1.10.1",
+    "nodemailer": "^7.0.10",
     "uuid": "^13.0.0",
     "zod": "^4.1.12"
   },
@@ -36,6 +37,7 @@
     "@types/mongoose": "^5.11.96",
     "@types/morgan": "^1.9.10",
     "@types/node": "20.19.9",
+    "@types/nodemailer": "^7.0.3",
     "esbuild": "^0.19.2",
     "nx": "22.0.1",
     "tslib": "^2.3.0",

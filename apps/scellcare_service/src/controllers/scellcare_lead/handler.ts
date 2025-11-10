@@ -1,6 +1,5 @@
 import Service from "./service";
 const newService = new Service()
-import mongoose from 'mongoose';
 import { apiResponse ,JsonWebToken, ScellcareLead} from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
@@ -63,7 +62,7 @@ class Handler {
             // body.updated_by_id = decoded.ID;
             body.updatedAt = new Date();
             let query = {
-                _id: new mongoose.Types.ObjectId(params?.id),
+                "id": params?.id,
             }
             let resp = await newService.update(query, body)
 

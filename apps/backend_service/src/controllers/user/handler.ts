@@ -1,10 +1,22 @@
 
 import Service from "./service";
 const newService = new Service()
-import { apiResponse ,JsonWebToken} from "@transcell-backend/shared-utils";
+import { apiResponse ,JsonWebToken, EmailService} from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 import { GlobalEnv } from '../../config/env'
+
+// Initialize email service
+let emailService: EmailService | null = null;
+const getEmailService = () => {
+    if (!emailService) {
+        emailService = new EmailService({
+            email: GlobalEnv.GMAIL_EMAIL,
+            appPassword: GlobalEnv.GMAIL_APP_PASSWORD
+        });
+    }
+    return emailService;
+};
 
 class Handler {
 
@@ -132,6 +144,7 @@ class Handler {
     async login(req:any, res:any, next:any) {
         try {
             const { body } = req
+            console.log("Body in login handler ======>>>> ", body)
             const query = {
                 $and: [
                     { user_name: body?.user_name },
@@ -212,6 +225,187 @@ class Handler {
                 name: "Handler Error",
                 message: `${err}`
             }, "Handler error"))
+        }
+    }
+
+    async sendOTP(req: any, res: any, next: any) {
+        try {
+            const { body } = req;
+            const { email, role } = body;
+
+            if (!email || !role) {
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Validation Error",
+                    message: "Email and role are required"
+                }, "Email and role are required"));
+            }
+
+            // Check if user exists based on role
+            let user: any;
+            if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
+                user = await newService.getScellcareLead({ email: email });
+            } else {
+                user = await newService.get({ email: email });
+            }
+
+            if (!user) {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "User Not Found",
+                    message: "No record found with this email"
+                }, "No record found"));
+            }
+
+            if (user.is_active === false) {
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Inactive User",
+                    message: "User account is inactive"
+                }, "User account is inactive"));
+            }
+
+            // Use default OTP
+            const otp = GlobalEnv.DEFAULT_OTP;
+            
+            // Calculate expiry time
+            const expiresAt = new Date();
+            expiresAt.setMinutes(expiresAt.getMinutes() + GlobalEnv.OTP_EXPIRY_MINUTES);
+
+            // Save OTP to database
+            await newService.createOTP({
+                email: email,
+                otp: otp,
+                role: role.toUpperCase(),
+                expiresAt: expiresAt,
+                isUsed: false
+            });
+
+            // Send OTP via email using nodemailer
+            const userName = user.mother_name || user.first_name || "User";
+            
+            try {
+                const emailSvc = getEmailService();
+                await emailSvc.sendOTPEmail(
+                    email,
+                    otp,
+                    userName,
+                    GlobalEnv.OTP_EXPIRY_MINUTES
+                );
+            } catch (emailError) {
+                console.error("Error sending email:", emailError);
+                // Continue even if email fails for now
+            }
+
+            return res.status(200).json(apiResponse.SUCCESS_RESP({
+                email: email,
+                expiresIn: GlobalEnv.OTP_EXPIRY_MINUTES
+            }, "OTP sent successfully to your email"));
+
+        } catch (err) {
+            console.error("Error in sendOTP:", err);
+            return res.status(500).json(apiResponse.FAILURE_RESP({}, {
+                name: "Server Error",
+                message: `${err}`
+            }, "Failed to send OTP"));
+        }
+    }
+
+    async verifyOTP(req: any, res: any, next: any) {
+        try {
+            const { body } = req;
+            const { email, otp, role, keep_logged_in } = body;
+
+            if (!email || !otp || !role) {
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Validation Error",
+                    message: "Email, OTP, and role are required"
+                }, "Email, OTP, and role are required"));
+            }
+
+            // Find OTP record
+            const otpRecord: any = await newService.getOTP({
+                email: email,
+                otp: otp,
+                role: role.toUpperCase(),
+                isUsed: false
+            });
+
+            if (!otpRecord) {
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Invalid OTP",
+                    message: "Invalid or expired OTP"
+                }, "Invalid or expired OTP"));
+            }
+
+            // Check if OTP is expired
+            if (new Date() > new Date(otpRecord.expiresAt)) {
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Expired OTP",
+                    message: "OTP has expired"
+                }, "OTP has expired"));
+            }
+
+            // Mark OTP as used
+            await newService.updateOTP(
+                { _id: otpRecord._id },
+                { isUsed: true }
+            );
+
+            // Get user details
+            let user: any;
+            if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
+                user = await newService.getScellcareLead({ email: email });
+            } else {
+                user = await newService.get({ email: email });
+            }
+
+            if (!user) {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "User Not Found",
+                    message: "User not found"
+                }, "User not found"));
+            }
+
+            // Generate token
+            const data: any = {}
+            let final_name = '';
+            if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
+                final_name = user.mother_name || "";
+            } else {
+                final_name = (user.first_name || "") + " " + (user.last_name || "");
+            }
+
+            data.payload = {
+                ID: user.id,
+                role: user.role,
+                name: final_name,
+                email: user.email,
+                mobile_number: user.mobile_number
+            }
+
+            if (keep_logged_in) {
+                data.exp = "30d"
+            } else {
+                data.exp = GlobalEnv.EXPIRY_TIME
+            }
+
+            const token = await jsonWebToken.sign(data);
+            
+            const response = {
+                id: user.id,
+                role: user.role,
+                name: final_name,
+                email: user.email,
+                mobile_number: user.mobile_number,
+                token: token
+            }
+
+            return res.status(200).json(apiResponse.SUCCESS_RESP(response, "Login successful"));
+
+        } catch (err) {
+            console.error("Error in verifyOTP:", err);
+            return res.status(500).json(apiResponse.FAILURE_RESP({}, {
+                name: "Server Error",
+                message: `${err}`
+            }, "Failed to verify OTP"));
         }
     }
 }

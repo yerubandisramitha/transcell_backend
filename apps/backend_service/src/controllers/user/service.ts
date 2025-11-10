@@ -1,5 +1,5 @@
 
-import {User,ScellcareLead} from '@transcell-backend/shared-utils';
+import {User,ScellcareLead,OTP} from '@transcell-backend/shared-utils';
 
 import {
     createDocument,
@@ -69,6 +69,33 @@ class LookupCodeService {
             return await getOne(ScellcareLead, query);
         } catch (err) {
             console.log("Error ====>>>", err);
+            throw err
+        }
+    }
+
+    async createOTP(data: any) {
+        try {
+            return await createDocument(OTP, data);
+        } catch (err) {
+            console.log("Error creating OTP ====>>>", err);
+            throw err
+        }
+    }
+
+    async getOTP(query: any) {
+        try {
+            return await getOne(OTP, query);
+        } catch (err) {
+            console.log("Error getting OTP ====>>>", err);
+            throw err
+        }
+    }
+
+    async updateOTP(query: any, data: any) {
+        try {
+            return await updateDocument(OTP, query, data);
+        } catch (err) {
+            console.log("Error updating OTP ====>>>", err);
             throw err
         }
     }

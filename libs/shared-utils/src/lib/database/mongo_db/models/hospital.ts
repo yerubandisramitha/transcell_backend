@@ -44,4 +44,4 @@ hospitalSchema.index({ id: 1, createdAt: -1 });
 hospitalSchema.plugin(mongoosePaginate);
 
 const Hospital = mongoose.model('Hospital', hospitalSchema);
-export default Hospital;
+export {Hospital};

@@ -4,6 +4,8 @@ export * from './lib/db_connectors/mongo_connector';
 
 //helpers
 export * from './lib/helpers/generate_random_alphanumeric';
+export * from './lib/helpers/notification_middleware';
+export * from './lib/helpers/email_service';
 
 
 //middleware
@@ -18,8 +20,9 @@ export * from './lib/database/mongo_db/models/role';
 export * from './lib/database/mongo_db/models/payout';
 export * from './lib/database/mongo_db/models/scellcare_lead';
 export * from './lib/database/mongo_db/models/lookup_code_and_type';
-export { default as Hospital } from './lib/database/mongo_db/models/hospital';
-export { default as SalesExecutive } from './lib/database/mongo_db/models/sales_executive';
+export * from './lib/database/mongo_db/models/hospital';
+export * from './lib/database/mongo_db/models/sales_executive';
+export * from './lib/database/mongo_db/models/otp';
 
 
 //repository

@@ -231,6 +231,7 @@ const ScellcareLeadSchema = z.object({
 
     payment_type: z.string().optional(),
     payment_status: z.string().optional(),
+    remaining_amount: z.number().optional(),
 
 
     

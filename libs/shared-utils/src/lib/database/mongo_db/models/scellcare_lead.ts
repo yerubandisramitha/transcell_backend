@@ -230,7 +230,8 @@ const leadSchema = new mongoose.Schema({
     amount_rejected_by: { type: Number },
 
     payment_type: { type: String },
-    payment_status: { type: String },
+    payment_status: { type: String,default:'NOT-PAID' },
+    remaining_amount: { type: Number },
 
 
     documents: documentsDetailsSchema,

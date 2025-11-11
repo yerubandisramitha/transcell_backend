@@ -14,7 +14,7 @@ interface GlobalEnvConfig {
 
 export let GlobalEnv: GlobalEnvConfig = {
     PORT: 3001,
-    DB_CONNECTION_STRING: "mongodb://localhost:27017/transcell",
+    DB_CONNECTION_STRING: "mongodb://mZYsnZRt:uAhi3ddXxJy@localhost:27020/transcell_server",
     JWT_SECRET: "yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw==",
     EXPIRY_TIME: "3d",
     SSO_ENCRYPTION_KEY: "0123456789abcdxy0123456789abcdxy",

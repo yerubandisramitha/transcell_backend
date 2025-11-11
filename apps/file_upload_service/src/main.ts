@@ -60,8 +60,8 @@ export default async function init(app: any) {
       });
     });
 
-    app.listen(GlobalEnv?.PORT || 3003, () => {
-      console.log(`Backend_Application server listening on port : ${GlobalEnv?.PORT}`);
+    app.listen(GlobalEnv?.PORT || 3004, () => {
+      console.log(`File Upload server listening on port : ${GlobalEnv?.PORT}`);
     });
   } catch (err) {
     console.log("App Error =====>>>>", err)

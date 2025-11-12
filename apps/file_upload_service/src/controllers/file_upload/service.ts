@@ -1,6 +1,9 @@
 import { GlobalEnv } from '../../config/env';
 import { v4 as uuidv4 } from 'uuid';
 import { Storage } from "@google-cloud/storage";
+import ReportService from './reportService';
+import { ScellcareLead, getOne } from '@transcell-backend/shared-utils';
+const reportService = new ReportService();
 // import xl from 'excel4node';
 // import { generateRandomAlphanumeric } from '@transcell-backend/shared-utils';
 
@@ -735,6 +738,74 @@ class FileUploadService {
 //           throw err;
 //       }
 //   }
+
+    async generateAndUploadReport(lead_id: string, filetype: string = 'reports', module: string = 'documents') {
+        try {
+            if (!lead_id) {
+                throw new Error('lead_id is required');
+            }
+
+            // Fetch lead data
+            const lead: any = await getOne(ScellcareLead, { id: lead_id });
+            
+            if (!lead || Array.isArray(lead)) {
+                throw new Error(`Lead not found with id: ${lead_id}`);
+            }
+
+            // Extract lead data
+            const leadData = {
+                mother_name: (lead as any).mother_name,
+                father_name: (lead as any).father_name,
+                date_of_delivery: (lead as any).date_of_delivery,
+                client_unique_id: (lead as any).client_unique_id,
+                delivery_hospital_name: (lead as any).delivery_hospital_name,
+                time_of_delivery: (lead as any).time_of_delivery,
+                sample_received_date: (lead as any).sample_received_date,
+            };
+
+            const reportData = {
+                sample_received_date: (lead as any).sample_received_date || '',
+                sample_processed_date: (lead as any).sample_processed_date || '',
+                technical_processing: (lead as any).technical_processing || {},
+                sample_collection: (lead as any).sample_collection || {}
+            };
+
+            console.log("reportData", reportData);
+
+            // Generate combined report (all 3 reports in one PDF)
+            const combinedReport = await reportService.generateCombinedReport(reportData, leadData);
+
+            // Upload to GCP
+            const BUCKET_NAME = `${GlobalEnv.BUCKET_NAME}`;
+            const BUCKET_ACCESS_URL = `${GlobalEnv.BUCKET_ACCESS_URL}`;
+            const storage = new Storage({
+                credentials: GlobalEnv?.BUCKET_CREDENTIALS,
+            });
+            const bucket = storage.bucket(BUCKET_NAME);
+
+            const clientId = leadData.client_unique_id || 'report';
+            const uniqueId = uuidv4();
+            const extension = '.pdf';
+            const filename = `Complete_Report_${clientId}-${uniqueId}${extension}`;
+
+            const file = bucket.file(filetype + "/" + module + "/" + filename);
+            await file.save(combinedReport);
+
+            const link = BUCKET_ACCESS_URL + filetype + "/" + module + "/" + filename;
+
+            return {
+                status_code: 200,
+                details: {
+                    link: link,
+                    filename: filename
+                }
+            };
+
+        } catch (err) {
+            console.error("Report Generation Error ======================", err);
+            throw err;
+        }
+    }
 }
 
 export default FileUploadService

@@ -8,6 +8,7 @@ const newHandler = new Handler();
 const router = express.Router();
 
 router.post('/',authentication, validateFileUpload, newHandler.file_upload)
+router.get('/sellcare_lead/:lead_id/generate_report', authentication, newHandler.generateReport)
 
 
 export default router

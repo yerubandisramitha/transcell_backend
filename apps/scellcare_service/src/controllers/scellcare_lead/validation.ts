@@ -158,6 +158,7 @@ const SampleCollectionSchema = z.object({
     nature_of_collection: z.string().optional(),
     sex_of_baby: z.string().optional(),
     baby_weight: z.string().optional(),
+    hostpital_name: z.string().optional(),
     hospital_city: z.string().optional(),
     obstretician_name: z.string().optional(),
 });
@@ -249,6 +250,7 @@ const ScellcareLeadSchema = z.object({
     sample_collection: SampleCollectionSchema.optional(),
     sample_collection_date: z.string().optional(),
     sample_processed_date: z.string().optional(),
+    sample_received_date: z.string().optional(),
     technical_processing: TechnicalProcessingSchema.optional(),
     status: z.string().optional(),
     created_at: z.any().optional(),

@@ -161,7 +161,7 @@ class Handler {
                 }
 
                 let create_payout = {
-                    amount: amount,
+                    amount: amount/100,
                     payment_status: 'NOT-PAID',
                     payment_transaction_id: razorpayOrderDetails?.id,
                     created_by_id: decoded.ID,

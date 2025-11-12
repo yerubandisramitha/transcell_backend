@@ -44,6 +44,38 @@ class Handler {
         }
     }
 
+    async generateReport(req: any, res: any, next: any) {
+        try {
+            const { lead_id } = req.params;
+
+            if (!lead_id) {
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Missing Lead ID",
+                    message: "lead_id is required in params"
+                }, "Missing Lead ID"));
+            }
+
+            const result = await newService.generateAndUploadReport(lead_id);
+
+            res.status(200).json({
+                "meta": {
+                    "status": true,
+                    "message": "Combined report generated and uploaded successfully"
+                },
+                "data": {
+                    "link": result.details.link,
+                    "filename": result.details.filename
+                }
+            });
+
+        } catch (err: any) {
+            return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                name: "Error occurred during report generation",
+                message: err.message || err
+            }, "Error occurred during report generation"));
+        }
+    }
+
 
 }
 

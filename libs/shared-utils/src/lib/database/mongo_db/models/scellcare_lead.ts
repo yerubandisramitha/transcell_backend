@@ -146,6 +146,7 @@ const sampleCollectionSchema = new mongoose.Schema({
     nature_of_collection: { type: String },
     sex_of_baby: { type: String },
     baby_weight: { type: String },
+    hospital_name: { type: String },
     hospital_city: { type: String },
     obstretician_name: { type: String }
 }, { _id: false });
@@ -250,6 +251,7 @@ const leadSchema = new mongoose.Schema({
     sample_collection: sampleCollectionSchema,
     sample_collection_date: { type: String },
     sample_processed_date: { type: String },
+    sample_received_date: { type: String },
     technical_processing: technicalProcessingSchema,
     status: { type: String, default: 'new' },
     created_by_id: { type: Number },

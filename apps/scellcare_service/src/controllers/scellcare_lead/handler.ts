@@ -120,8 +120,9 @@ class Handler {
            if (query?.search) {
                 filterQuery.$or = [
                     { "mother_name": { $regex: query.search, $options: "i" } },
-                    { "contact_number": { $regex: query.search, $options: "i" } },
-                    { "email": { $regex: query.search, $options: "i" } }
+                    { "mobile_number": { $regex: query.search, $options: "i" } },
+                    { "email": { $regex: query.search, $options: "i" } },
+                    { "client_unique_id": { $regex: query.search, $options: "i" } }
                 ]
                 delete query?.search
             }

@@ -33,6 +33,7 @@ interface ReportData {
     sample_collection: {
         baby_weight: string;
         date_of_delivery: string;
+        hospital_name: string;
         hospital_city: string;
         nature_of_collection: string;
         nature_of_delivery: string;   
@@ -802,7 +803,7 @@ class ReportService {
                 const infoData3 = [
                     ['MOTHER NAME:', leadData.mother_name || 'N/A'],
                     ['UNIQUE ID:', leadData.client_unique_id || 'N/A'],
-                    ['Delivery Hospital Name:', leadData.delivery_hospital_name || 'N/A'],
+                    ['Delivery Hospital Name:', data.sample_collection?.hospital_name || 'N/A'],
                     ['Date of Delivery:', this.formatDate(data.sample_collection?.date_of_delivery || '')],
                     ['Time of Delivery:', data.sample_collection?.time_of_delivery || 'N/A'],
                     ['Sample Received Date:', this.formatDate(data.sample_received_date || '')],

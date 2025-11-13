@@ -253,6 +253,7 @@ const leadSchema = new mongoose.Schema({
     sample_processed_date: { type: String },
     sample_received_date: { type: String },
     technical_processing: technicalProcessingSchema,
+    technical_report_link: { type: String},
     status: { type: String, default: 'new' },
     created_by_id: { type: Number },
     created_at: { type: Date },

@@ -60,11 +60,11 @@ class Handler {
             res.status(200).json({
                 "meta": {
                     "status": true,
-                    "message": "Combined report generated and uploaded successfully"
+                    "message": "Report generated successfully"
                 },
                 "data": {
                     "link": result.details.link,
-                    "filename": result.details.filename
+                    "filename": "Client Report"
                 }
             });
 

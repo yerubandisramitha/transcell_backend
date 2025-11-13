@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse, JsonWebToken } from "@transcell-backend/shared-utils";
+import { apiResponse, JsonWebToken, ScellcareLead, getOne } from "@transcell-backend/shared-utils";
 import { GlobalEnv } from "../../config/env";
 import { v4 as uuidv4 } from 'uuid';
 import razorpay from 'razorpay'
@@ -100,15 +100,22 @@ class Handler {
     async list(req: any, res: any, next: any) {
         try {
             let { query } = req
-            let filterQuery: any = {}
+            let filterQuery: any = {
+                payment_status: 'PAID'
+            }
             let and_conditions: any = []
 
-            if (!(typeof query?.is_active === 'undefined')) {
-                filterQuery.is_active = query?.is_active
+
+            if (!(typeof query?.payment_transaction_id === 'undefined')) {
+                filterQuery.payment_transaction_id = query?.payment_transaction_id
             }
 
-            if (!(typeof query?.lookup_type === 'undefined')) {
-                filterQuery.lookup_type = query?.lookup_type
+            if(!(typeof query?.created_by_id === 'undefined')) {
+                filterQuery.created_by_id = query?.created_by_id
+            }
+
+            if(!(typeof query?.category === 'undefined')) {
+                filterQuery.category = query?.category
             }
 
             let sort = { "createdAt": -1 }
@@ -122,6 +129,17 @@ class Handler {
                 filterQuery = { "$and": and_conditions }
 
             let resp = await newService.list(filterQuery, per_page, page_no, sort)
+
+            for(let i = 0; i < resp?.resp?.length; i++) {
+                let payout = resp?.resp[i]
+
+                if(payout?.created_by_id && payout?.category === 'SCELLCARE') {
+                   const lead: any = await getOne(ScellcareLead, { id:  payout?.created_by_id });
+                    if (lead && resp && resp.resp && resp.resp[i]) {
+                        resp.resp[i].created_by_name = lead.mother_name;
+                    }
+                }
+            }
 
             return res.status(200).json(apiResponse.SUCCESS_RESP_WITH_PAGINATION(resp?.pagination, resp?.resp, "LookupCode retrieved Successfully"))
         } catch (err) {
@@ -161,7 +179,7 @@ class Handler {
                 }
 
                 let create_payout = {
-                    amount: amount/100,
+                    amount: amount,
                     payment_status: 'NOT-PAID',
                     payment_transaction_id: razorpayOrderDetails?.id,
                     created_by_id: decoded.ID,

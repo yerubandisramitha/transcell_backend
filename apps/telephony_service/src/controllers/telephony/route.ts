@@ -6,4 +6,13 @@ const router = express.Router();
 
 router.post('/', authentication, newHandler.createToken);
 
+// Server API routes from server.ts
+router.all('/get-websocket-url', newHandler.getWebSocketUrl);
+router.get('/session/:sessionId', newHandler.getSession);
+router.get('/sessions', newHandler.getAllSessions);
+router.post('/exotel/callback', newHandler.exotelCallback);
+router.get('/health', newHandler.health);
+router.all('/test-exotel', newHandler.testExotel);
+router.post('/outgoing-call', newHandler.outgoingCall);
+
 export default router;

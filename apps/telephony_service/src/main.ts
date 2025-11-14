@@ -1,8 +1,10 @@
 import express from 'express';
+import http from 'http';
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import logger from "morgan";
 import router from './router'
+import { setupWebSocketServer } from './controllers/telephony/websocket_setup';
 
 import { GlobalEnv } from './config/env'
 import {  connectWithRetry } from '@transcell-backend/shared-utils';
@@ -59,8 +61,15 @@ export default async function init(app: any) {
       });
     });
 
-    app.listen(GlobalEnv?.PORT || 3005, () => {
+    // Create HTTP server
+    const server = http.createServer(app);
+    
+    // Setup WebSocket server on the HTTP server
+    setupWebSocketServer(server);
+    
+    server.listen(GlobalEnv?.PORT || 3005, () => {
       console.log(`Telephony Application server listening on port : ${GlobalEnv?.PORT}`);
+      console.log(`WebSocket server ready for audio streaming`);
     });
   } catch (err) {
     console.log("App Error =====>>>>", err)

@@ -5,167 +5,10 @@
       "type": "app",
       "data": {
         "root": "apps/file_upload_service",
-        "targets": {
-          "typecheck": {
-            "dependsOn": [
-              "^typecheck"
-            ],
-            "options": {
-              "cwd": "apps/file_upload_service",
-              "command": "tsc --build --emitDeclarationOnly"
-            },
-            "cache": true,
-            "inputs": [
-              "production",
-              {
-                "dependentTasksOutputFiles": "**/*.d.ts"
-              }
-            ],
-            "outputs": [],
-            "syncGenerators": [
-              "@nx/js:typescript-sync"
-            ],
-            "metadata": {
-              "technologies": [
-                "typescript"
-              ],
-              "description": "Runs type-checking for the project.",
-              "help": {
-                "command": "npx tsc --build --help",
-                "example": {
-                  "args": [
-                    "--force"
-                  ]
-                }
-              }
-            },
-            "executor": "nx:run-commands",
-            "configurations": {},
-            "parallelism": true
-          },
-          "build": {
-            "executor": "@nx/esbuild:esbuild",
-            "outputs": [
-              "{options.outputPath}"
-            ],
-            "defaultConfiguration": "production",
-            "options": {
-              "platform": "node",
-              "outputPath": "dist/apps/file_upload_service",
-              "format": [
-                "cjs"
-              ],
-              "bundle": false,
-              "main": "apps/file_upload_service/src/main.ts",
-              "tsConfig": "apps/file_upload_service/tsconfig.app.json",
-              "assets": [
-                "apps/file_upload_service/src/assets"
-              ],
-              "esbuildOptions": {
-                "sourcemap": true,
-                "outExtension": {
-                  ".js": ".js"
-                }
-              }
-            },
-            "configurations": {
-              "development": {},
-              "production": {
-                "esbuildOptions": {
-                  "sourcemap": false,
-                  "outExtension": {
-                    ".js": ".js"
-                  }
-                }
-              }
-            },
-            "parallelism": true,
-            "cache": true,
-            "dependsOn": [
-              "^build"
-            ],
-            "inputs": [
-              "production",
-              "^production"
-            ]
-          },
-          "prune-lockfile": {
-            "dependsOn": [
-              "build"
-            ],
-            "cache": true,
-            "executor": "@nx/js:prune-lockfile",
-            "outputs": [
-              "{workspaceRoot}/apps/file_upload_service/dist/package.json",
-              "{workspaceRoot}/apps/file_upload_service/dist/package-lock.json"
-            ],
-            "options": {
-              "buildTarget": "build"
-            },
-            "configurations": {},
-            "parallelism": true
-          },
-          "copy-workspace-modules": {
-            "dependsOn": [
-              "build"
-            ],
-            "cache": true,
-            "outputs": [
-              "{workspaceRoot}/apps/file_upload_service/dist/workspace_modules"
-            ],
-            "executor": "@nx/js:copy-workspace-modules",
-            "options": {
-              "buildTarget": "build"
-            },
-            "configurations": {},
-            "parallelism": true
-          },
-          "prune": {
-            "dependsOn": [
-              "prune-lockfile",
-              "copy-workspace-modules"
-            ],
-            "executor": "nx:noop",
-            "configurations": {},
-            "options": {},
-            "parallelism": true
-          },
-          "serve": {
-            "continuous": true,
-            "executor": "@nx/js:node",
-            "defaultConfiguration": "development",
-            "dependsOn": [
-              "build"
-            ],
-            "options": {
-              "buildTarget": "@transcell-backend/file_upload_service:build",
-              "runBuildTargetDependencies": false
-            },
-            "configurations": {
-              "development": {
-                "buildTarget": "@transcell-backend/file_upload_service:build:development"
-              },
-              "production": {
-                "buildTarget": "@transcell-backend/file_upload_service:build:production"
-              }
-            },
-            "parallelism": true
-          }
-        },
+        "targets": {},
         "name": "@transcell-backend/file_upload_service",
-        "projectType": "application",
-        "tags": [
-          "npm:private"
-        ],
-        "metadata": {
-          "targetGroups": {},
-          "js": {
-            "packageName": "@transcell-backend/file_upload_service",
-            "packageVersion": "0.0.1",
-            "isInPackageManagerWorkspaces": true
-          }
-        },
-        "implicitDependencies": []
+        "implicitDependencies": [],
+        "tags": []
       }
     },
     "@transcell-backend/scellcare_service": {
@@ -10386,53 +10229,7 @@
     }
   },
   "dependencies": {
-    "@transcell-backend/file_upload_service": [
-      {
-        "source": "@transcell-backend/file_upload_service",
-        "target": "npm:express",
-        "type": "static"
-      },
-      {
-        "source": "@transcell-backend/file_upload_service",
-        "target": "@transcell-backend/shared-utils",
-        "type": "static"
-      },
-      {
-        "source": "@transcell-backend/file_upload_service",
-        "target": "npm:pdfkit",
-        "type": "static"
-      },
-      {
-        "source": "@transcell-backend/file_upload_service",
-        "target": "npm:uuid",
-        "type": "static"
-      },
-      {
-        "source": "@transcell-backend/file_upload_service",
-        "target": "npm:@google-cloud/storage",
-        "type": "static"
-      },
-      {
-        "source": "@transcell-backend/file_upload_service",
-        "target": "npm:zod",
-        "type": "static"
-      },
-      {
-        "source": "@transcell-backend/file_upload_service",
-        "target": "npm:cookie-parser",
-        "type": "static"
-      },
-      {
-        "source": "@transcell-backend/file_upload_service",
-        "target": "npm:cors",
-        "type": "static"
-      },
-      {
-        "source": "@transcell-backend/file_upload_service",
-        "target": "npm:morgan",
-        "type": "static"
-      }
-    ],
+    "@transcell-backend/file_upload_service": [],
     "@transcell-backend/scellcare_service": [
       {
         "source": "@transcell-backend/scellcare_service",
@@ -10582,6 +10379,16 @@
       },
       {
         "source": "@transcell-backend/pregen_service",
+        "target": "@transcell-backend/shared-utils",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/pregen_service",
+        "target": "npm:zod",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/pregen_service",
         "target": "npm:cookie-parser",
         "type": "static"
       },
@@ -10593,11 +10400,6 @@
       {
         "source": "@transcell-backend/pregen_service",
         "target": "npm:morgan",
-        "type": "static"
-      },
-      {
-        "source": "@transcell-backend/pregen_service",
-        "target": "@transcell-backend/shared-utils",
         "type": "static"
       }
     ],
@@ -23643,5 +23445,5 @@
   },
   "version": "6.0",
   "errors": [],
-  "computedAt": 1763369477680
+  "computedAt": 1763383772325
 }

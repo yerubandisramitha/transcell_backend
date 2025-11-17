@@ -2,16 +2,17 @@ import express from 'express';
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import logger from "morgan";
-// import controller from './controllers/router'
+import router from './router'
 
 import { GlobalEnv } from './config/env'
-import {  generateRandomAlphanumeric} from '@transcell-backend/shared-utils';
+import { generateRandomAlphanumeric, connectWithRetry } from '@transcell-backend/shared-utils';
+
 
 
 export default async function init(app: any) {
 
 
-  function customLogger(tokens:any, req:any, res:any) {
+  function customLogger(tokens: any, req: any, res: any) {
     const date = new Date().toISOString(); // Current timestamp
     const method = tokens.method(req, res); // HTTP method
     const url = tokens.url(req, res); // URL requested
@@ -27,6 +28,11 @@ export default async function init(app: any) {
     const nums = await generateRandomAlphanumeric(8)
     console.log(`Generated Random String: ${nums}`);
 
+    if (GlobalEnv?.DB_CONNECTION_STRING) {
+      console.log('Connecting to Database...');
+      await connectWithRetry(GlobalEnv?.DB_CONNECTION_STRING);
+      console.log('Database Connection Established');
+    }
 
     app.use(cors());
     app.options("*", cors());
@@ -35,14 +41,14 @@ export default async function init(app: any) {
     app.use(express.urlencoded({ limit: "50mb", extended: true }));
     app.use(logger(customLogger));
 
-    app.get('/', (req:any, res:any) => {
+    app.get('/', (req: any, res: any) => {
       res.send({ message: 'Pregen Application Working fine' });
     });
     // app.get('/logs', logsAuth, live_logs);
 
-    // app.use('/api/v1/onest/backend', controller)
+    app.use('/api/v1/transcell/pregen', router);
 
-    app.get("*", (req:any, res:any) => {
+    app.get("*", (req: any, res: any) => {
       res.status(404).json({
         "meta": {
           "status": false,

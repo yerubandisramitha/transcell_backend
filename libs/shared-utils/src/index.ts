@@ -19,6 +19,8 @@ export * from './lib/database/mongo_db/models/user';
 export * from './lib/database/mongo_db/models/role';
 export * from './lib/database/mongo_db/models/payout';
 export * from './lib/database/mongo_db/models/scellcare_lead';
+export * from './lib/database/mongo_db/models/pregen';
+export * from './lib/database/mongo_db/models/pregen_sample_collection';
 export * from './lib/database/mongo_db/models/lookup_code_and_type';
 export * from './lib/database/mongo_db/models/hospital';
 export * from './lib/database/mongo_db/models/sales_executive';

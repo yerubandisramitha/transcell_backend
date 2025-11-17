@@ -134,4 +134,5 @@ pregenSchema.pre("save", async function (next) {
 
 const Pregen = mongoose.model('pregen', pregenSchema);
 
+export { Pregen };
 export default Pregen;

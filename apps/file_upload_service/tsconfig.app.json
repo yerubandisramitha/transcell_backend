@@ -5,11 +5,11 @@
     "types": [
       "node"
     ],
-    "rootDir": "src",
+    "rootDir": "../pregen_service/file_upload_service/src",
     "tsBuildInfoFile": "../../dist/apps/file_upload_service/tsconfig.app.tsbuildinfo"
   },
   "include": [
-    "src/**/*.ts",
+    "../pregen_service/file_upload_service/src/**/*.ts",
     "../../libs/shared-utils/src/**/*.ts"
   ],
   "exclude": [],

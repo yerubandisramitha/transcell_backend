@@ -13,6 +13,7 @@ interface GlobalEnvConfig {
     API_TOKEN: string;
     APP_ID: string;
     DEFAULT_FROM: string;
+    PUBLIC_HOSTNAME:string;
     // STATUS_CALLBACK: string;
     // TIME_LIMIT: number;
     // TIME_OUT: number;
@@ -35,6 +36,7 @@ export let GlobalEnv: GlobalEnvConfig = {
     API_TOKEN: "your-api-token",
     APP_ID: "your-app-id",
     DEFAULT_FROM: "your-default-from",
+    PUBLIC_HOSTNAME: "localhost",
 };
 
 export function setEnv(env_data: GlobalEnvConfig) {

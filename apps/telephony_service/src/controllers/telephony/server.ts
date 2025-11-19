@@ -11,7 +11,7 @@ const { AccessToken, RoomServiceClient } = require('livekit-server-sdk');
 const { Room, RoomEvent, TrackKind, AudioSource, AudioStream, AudioFrame,  TrackPublishOptions, TrackSource} = require('@livekit/rtc-node');
 const winston = require('winston');
 const { ExotelProvider } = require('./exotel');
-
+import { GlobalEnv } from '../../config/env';
 // Configure logging
 const logger = winston.createLogger({
     level: 'info', 
@@ -27,9 +27,9 @@ const logger = winston.createLogger({
 });
 
 // Configuration
-const LIVEKIT_URL = process.env.LIVEKIT_URL;
-const LIVEKIT_API_KEY = process.env.LIVEKIT_API_KEY;
-const LIVEKIT_API_SECRET = process.env.LIVEKIT_API_SECRET;
+const LIVEKIT_URL = GlobalEnv.LIVEKIT_URL;
+const LIVEKIT_API_KEY = GlobalEnv.LIVEKIT_API_KEY;
+const LIVEKIT_API_SECRET = GlobalEnv.LIVEKIT_API_SECRET;
 
 const LIVEKIT_SAMPLE_RATE = 48000; // LiveKit default is 48kHz
 const LIVEKIT_CHANNELS = 1;        // Mono

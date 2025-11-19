@@ -4,6 +4,7 @@ import { ExotelProvider } from './exotel';
 import { TelephonySession } from './server';
 const { v4: uuidv4 } = require('uuid');
 const winston = require('winston');
+import { GlobalEnv } from '../../config/env';
 
 // Configure logging
 export const logger = winston.createLogger({
@@ -25,7 +26,7 @@ export const activeSessions = new Map();
 
 // Helpers to build public URLs
 function buildPublicBase(protocolPreference: any) {
-    const host = process.env.PUBLIC_HOSTNAME || 'localhost';
+    const host = GlobalEnv.PUBLIC_HOSTNAME || 'localhost';
     if (protocolPreference === 'ws') {
         return `wss://${host}`;
     } else {

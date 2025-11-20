@@ -29,13 +29,19 @@ export let GlobalEnv: GlobalEnvConfig = {
     LIVEKIT_URL: "wss://voice-calling-mvy8r9nx.livekit.cloud",
     LIVEKIT_API_KEY: "APIQiMzPjwyuwCt",
     LIVEKIT_API_SECRET: "5aifQPBV6m8hHRfff2szdiaCWwl06wL3SSeT5rOIQJmH",
+
+    //transcell livekit details
+    // LIVEKIT_URL:"wss://voice-calling-o4cr141v.livekit.cloud",
+    // LIVEKIT_API_KEY:"APIFJUFeQHre7BU",
+    // LIVEKIT_API_SECRET:"knyRfxffgsZyYIhCdfV1uulwUObineYnFE5YU6gJS5eM",
+
     SSO_ENCRYPTION_KEY: "0123456789abcdxy0123456789abcdxy",
-    SUB_DOMAIN: "your-sub-domain.exotel.com",
-    ACCOUNT_SID: "your-account-sid",
-    API_KEY: "your-api-key",
-    API_TOKEN: "your-api-token",
-    APP_ID: "your-app-id",
-    DEFAULT_FROM: "your-default-from",
+    SUB_DOMAIN: "api.exotel.com",
+    ACCOUNT_SID: "transcellbiosciences1",
+    API_KEY: "a01c2a6bfac729e83773d278125d45b54dca625550401e19",
+    API_TOKEN: "8285b286a379e75390f555672007b6eb5687193cc70b8b43",
+    APP_ID: "1112834",
+    DEFAULT_FROM: "9513886363",
     PUBLIC_HOSTNAME: "localhost",
 };
 

@@ -42,7 +42,7 @@ export let GlobalEnv: GlobalEnvConfig = {
     API_TOKEN: "8285b286a379e75390f555672007b6eb5687193cc70b8b43",
     APP_ID: "1112834",
     DEFAULT_FROM: "9513886363",
-    PUBLIC_HOSTNAME: "localhost",
+    PUBLIC_HOSTNAME: "35.200.139.58:3005",
 };
 
 export function setEnv(env_data: GlobalEnvConfig) {

@@ -6,6 +6,7 @@ import dashboardRouter from './controllers/dashboard/router';
 import hospitalRouter from './controllers/hospital/router';
 import salesExecutiveRouter from './controllers/sales_executive/router';
 import payoutRouter from './controllers/payout/router';
+import accessModuleRouter from './controllers/access_module/router';
 
 const router = express.Router();
 
@@ -15,6 +16,7 @@ router.use('/dashboard',dashboardRouter)
 router.use('/hospital', hospitalRouter);
 router.use('/sales_executive', salesExecutiveRouter);
 router.use('/payout', payoutRouter);
+router.use('/access_module', accessModuleRouter);
 
 
 export default router;

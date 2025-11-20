@@ -29,7 +29,7 @@ roleSchema.pre("save", async function (next) {
 
 const Role = mongoose.model('role', roleSchema);
 
-export default Role;
+export { Role };
 
 
 

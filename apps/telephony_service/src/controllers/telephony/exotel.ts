@@ -144,9 +144,14 @@ export const ExotelProvider = {
         }
 
         const { to_number, from_number = {} } = options || {};
-        if (!to_number) {
+        if (!to_number || typeof to_number !== 'string' || !to_number.trim()) {
             throw new Error('to_number is required');
         }
+
+		const callerId =
+            typeof from_number === 'string' && from_number.trim().length > 0
+                ? from_number.trim()
+                : default_from;
 
         // function buildPublicBase(protocolPreference:any) {
         //     const host = process.env.PUBLIC_HOSTNAME || 'localhost';
@@ -155,7 +160,7 @@ export const ExotelProvider = {
 
         const payload = {
             From: to_number,
-            CallerId: from_number || default_from,
+            CallerId: callerId,
             Url: `http://my.exotel.com/${account_sid}/exoml/start_voice/${app_id}`,
             // StatusCallback: status_callback || `${buildPublicBase('http')}/exotel/callback`, //opt
             // StatusCallbackEvent: 'initiated ringing answered completed failed', //opt

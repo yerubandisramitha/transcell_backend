@@ -27,8 +27,8 @@ rolePermissionSchema.pre("save", async function (next) {
   next();
 });
 
-const RolePermission = mongoose.model('RolePermission', rolePermissionSchema);
+const RolePermission = mongoose.model('role_permission', rolePermissionSchema);
 
-export default RolePermission;
+export { RolePermission };
 
 

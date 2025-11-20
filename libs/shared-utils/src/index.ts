@@ -17,6 +17,8 @@ export * from './lib/middleware/authentication';
 //models
 export * from './lib/database/mongo_db/models/user';
 export * from './lib/database/mongo_db/models/role';
+export * from './lib/database/mongo_db/models/module_master';
+export * from './lib/database/mongo_db/models/role_assign_module';
 export * from './lib/database/mongo_db/models/payout';
 export * from './lib/database/mongo_db/models/scellcare_lead';
 export * from './lib/database/mongo_db/models/lookup_code_and_type';

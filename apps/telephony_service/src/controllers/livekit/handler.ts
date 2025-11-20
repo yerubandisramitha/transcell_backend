@@ -1,12 +1,15 @@
 const { AccessToken } = require("livekit-server-sdk");
 import { GlobalEnv } from '../../config/env';
 import { apiResponse} from "@transcell-backend/shared-utils";
+import axios from "axios";
+import Service from "./service";
+const newService = new Service()
 
 class Handler {
 
     async createToken(req: any, res: any) {
         try {
-            // const { agent_id, company_id } = req.body;
+            const { lead_id,mobile_number } = req.body;
 
             // if (!agent_id) {
             //     return res.status(400).json({ error: 'Agent ID is required' });
@@ -55,7 +58,15 @@ class Handler {
                 url: GlobalEnv.LIVEKIT_URL,
             };
 
+            await newService.updateLead({ id: lead_id }, {live_room_name: roomName });
+             axios.post(`http://localhost:3005/api/v1/transcell/telephony/outgoing-call`, {
+                to_number: mobile_number,
+                
+
+                //room name passing
+            });
             return res.status(200).json(apiResponse.SUCCESS_RESP(result, "Token Retrieved Successfully"))
+
         } catch (error:any) {
             console.error('Error in createToken handler:', error);
             res.status(500).json({ error: error.message });

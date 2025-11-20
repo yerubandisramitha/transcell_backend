@@ -27,7 +27,7 @@ moduleMasterSchema.pre("save", async function (next) {
   next();
 });
 
-const ModuleMaster = mongoose.model('ModuleMaster', moduleMasterSchema);
+const ModuleMaster = mongoose.model('module_master', moduleMasterSchema);
 
-export default ModuleMaster;
+export { ModuleMaster };
 

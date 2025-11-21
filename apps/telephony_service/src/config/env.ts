@@ -26,14 +26,14 @@ export let GlobalEnv: GlobalEnvConfig = {
     DB_CONNECTION_STRING: "mongodb://mZYsnZRt:uAhi3ddXxJy@localhost:27020/transcell_server",
     JWT_SECRET: "yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw==",
     EXPIRY_TIME: "3d",
-    // LIVEKIT_URL: "wss://voice-calling-mvy8r9nx.livekit.cloud",
-    // LIVEKIT_API_KEY: "APIQiMzPjwyuwCt",
-    // LIVEKIT_API_SECRET: "5aifQPBV6m8hHRfff2szdiaCWwl06wL3SSeT5rOIQJmH",
+    LIVEKIT_URL: "wss://voice-calling-mvy8r9nx.livekit.cloud",
+    LIVEKIT_API_KEY: "APIQiMzPjwyuwCt",
+    LIVEKIT_API_SECRET: "5aifQPBV6m8hHRfff2szdiaCWwl06wL3SSeT5rOIQJmH",
 
     //transcell livekit details
-    LIVEKIT_URL:"wss://voice-calling-o4cr141v.livekit.cloud",
-    LIVEKIT_API_KEY:"APIFJUFeQHre7BU",
-    LIVEKIT_API_SECRET:"knyRfxffgsZyYIhCdfV1uulwUObineYnFE5YU6gJS5eM",
+    // LIVEKIT_URL:"wss://voice-calling-o4cr141v.livekit.cloud",
+    // LIVEKIT_API_KEY:"APIFJUFeQHre7BU",
+    // LIVEKIT_API_SECRET:"knyRfxffgsZyYIhCdfV1uulwUObineYnFE5YU6gJS5eM",
 
     SSO_ENCRYPTION_KEY: "0123456789abcdxy0123456789abcdxy",
     SUB_DOMAIN: "api.exotel.com",

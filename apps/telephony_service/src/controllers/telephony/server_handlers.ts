@@ -28,9 +28,9 @@ export const activeSessions = new Map();
 function buildPublicBase(protocolPreference: any) {
     const host = GlobalEnv.PUBLIC_HOSTNAME || 'localhost';
     if (protocolPreference === 'ws') {
-        return `wss://${host}`;
+        return `ws://${host}`;
     } else {
-        return `https://${host}`;
+        return `http://${host}`;
     }
 }
 

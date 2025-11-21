@@ -8,7 +8,7 @@ const { performance } = require('perf_hooks');
 const WebSocket = require('ws');
 const { AccessToken, RoomServiceClient } = require('livekit-server-sdk');
 // Replace livekit-client with @livekit/rtc-node for server-side usage
-const { Room, RoomEvent, TrackKind, AudioSource, AudioStream, AudioFrame,  TrackPublishOptions, TrackSource} = require('@livekit/rtc-node');
+const { Room, RoomEvent, TrackKind, AudioSource, AudioStream, AudioFrame, TrackPublishOptions, TrackSource, LocalAudioTrack} = require('@livekit/rtc-node');
 const winston = require('winston');
 const { ExotelProvider } = require('./exotel');
 import { GlobalEnv } from '../../config/env';
@@ -324,17 +324,18 @@ export class TelephonySession {
             // Create audio source for Node.js
             this.audioSource = new AudioSource(LIVEKIT_SAMPLE_RATE, LIVEKIT_CHANNELS);
 
-            // const track = LocalAudioTrack.createAudioTrack('human-audio', this.audioSource);
+            // Create audio track from the source
+            const track = LocalAudioTrack.createAudioTrack('human-audio', this.audioSource);
             const options = new TrackPublishOptions();
             options.source = TrackSource.SOURCE_MICROPHONE;
 
-            // Create and publish audio track 
-            // const audioTrack = await this.liveKitRoom.localParticipant.publishTrack(
-            //     track,
-            //     options
-            // );
+            // Create and publish audio track to LiveKit room
+            const audioTrack = await this.liveKitRoom.localParticipant.publishTrack(
+                track,
+                options
+            );
 
-            logger.info('Audio publishing setup complete');
+            logger.info(`Audio publishing setup complete - Track SID: ${audioTrack.sid}`);
 
         } catch (error:any) {
             logger.error(`Error setting up audio publishing: ${error.message}`);

@@ -47,7 +47,17 @@ export async function createWebSocketSession(requestData: any) {
         const providerAdapter = ExotelProvider;
         const agentId = null;
 
-        let lead: any = await getOne(ScellcareLead, { "mobile_number": requestData.CallTo });
+        const sanitizePhoneNumber = (phone: any) => {
+            if (typeof phone !== 'string') return phone;
+            return phone.replace(/^0+/, '');
+        };
+
+        const sanitizedCallFrom = sanitizePhoneNumber(requestData.CallFrom);
+
+        let lead: any = await getOne(ScellcareLead, { "mobile_number": sanitizedCallFrom });
+
+
+        console.log('lead roomName', lead?.live_room_name);
 
         // Generate or reuse session ID and room name
         const providedSessionId = requestData.session_id || requestData.sessionId;

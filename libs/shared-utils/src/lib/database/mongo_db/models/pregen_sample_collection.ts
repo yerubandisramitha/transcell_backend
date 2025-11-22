@@ -51,4 +51,5 @@ pregenSampleCollectionSchema.pre("save", async function (next) {
 
 const PregenSampleCollection = mongoose.model('pregen_sample_collection', pregenSampleCollectionSchema);
 
+export { PregenSampleCollection };
 export default PregenSampleCollection;

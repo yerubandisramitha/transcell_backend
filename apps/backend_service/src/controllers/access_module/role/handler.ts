@@ -104,8 +104,8 @@ class Handler {
                 filterQuery.is_active = query?.is_active
             }
 
-            if (!(typeof query?.lookup_type === 'undefined')) {
-                filterQuery.lookup_type = query?.lookup_type
+            if (!(typeof query?.role === 'undefined')) {
+                filterQuery.code = query?.role
             }
 
             let sort = { "createdAt": -1 }

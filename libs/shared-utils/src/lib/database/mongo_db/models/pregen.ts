@@ -87,25 +87,23 @@ const pregenSchema = new mongoose.Schema(
     // Sample Collection Details
     sample_collection: {
       type: {
-        sample_type: { type: String, required: true, enum: ['Blood', 'Saliva', 'Tissue'] },
-        collection_date_time: { type: Date, required: true },
+        sample_type: { type: String, enum: ['Blood', 'Saliva', 'Tissue'] },
+        collection_date_time: { type: Date },
         collection_address: { 
           type: {
-            full_address: { type: String, required: true },
+            full_address: { type: String },
             street_address: { type: String },
             city: { type: String },
             state: { type: String },
             postal_code: { type: String }
-          },
-          required: true
+          }
         },
         storage_condition: { 
           type: String, 
-          required: true,
           enum: ['Room temperature', 'Refrigerated', 'Frozen', 'Refrigerated at 4°C']
         }
       },
-      default: {}
+      default: undefined
     },
 
     omics_data_url: { type: String },

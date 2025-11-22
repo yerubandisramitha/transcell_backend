@@ -25,40 +25,16 @@
   "fileMap": {
     "nonProjectFiles": [
       {
-        "file": "package.json",
-        "hash": "4888011737624493140"
-      },
-      {
-        "file": "tmp/@transcell-backend/scellcare_service/main-with-require-overrides.js",
-        "hash": "4997890365376503917"
-      },
-      {
-        "file": "tmp/@transcell-backend/backend_service/main-with-require-overrides.js",
-        "hash": "10190389140415324666"
-      },
-      {
-        "file": ".editorconfig",
-        "hash": "11532813898455409296"
-      },
-      {
-        "file": ".gitignore",
-        "hash": "12423880286024505079"
-      },
-      {
-        "file": "nx.json",
-        "hash": "15915193536321241564"
+        "file": "tsconfig.base.json",
+        "hash": "3396439686833636021"
       },
       {
         "file": "tsconfig.json",
         "hash": "14267457625940917179"
       },
       {
-        "file": ".vscode/extensions.json",
-        "hash": "10765520025180859680"
-      },
-      {
-        "file": "tmp/@transcell-backend/telephony_service/main-with-require-overrides.js",
-        "hash": "9661943075966642784"
+        "file": ".editorconfig",
+        "hash": "11532813898455409296"
       },
       {
         "file": "tmp/@transcell-backend/file_upload_service/main-with-require-overrides.js",
@@ -69,20 +45,44 @@
         "hash": "1099279222300353320"
       },
       {
-        "file": "tmp/@transcell-backend/pregen_service/main-with-require-overrides.js",
-        "hash": "8987961811312479425"
+        "file": ".gitignore",
+        "hash": "12423880286024505079"
       },
       {
-        "file": "tsconfig.base.json",
-        "hash": "3396439686833636021"
+        "file": "tmp/@transcell-backend/telephony_service/main-with-require-overrides.js",
+        "hash": "9661943075966642784"
       },
       {
-        "file": ".vscode/launch.json",
-        "hash": "14030169811098717120"
+        "file": "tmp/@transcell-backend/scellcare_service/main-with-require-overrides.js",
+        "hash": "4997890365376503917"
+      },
+      {
+        "file": "package.json",
+        "hash": "4888011737624493140"
+      },
+      {
+        "file": ".vscode/extensions.json",
+        "hash": "10765520025180859680"
       },
       {
         "file": "package-lock.json",
         "hash": "6539017898826076929"
+      },
+      {
+        "file": "tmp/@transcell-backend/pregen_service/main-with-require-overrides.js",
+        "hash": "8987961811312479425"
+      },
+      {
+        "file": "tmp/@transcell-backend/backend_service/main-with-require-overrides.js",
+        "hash": "10190389140415324666"
+      },
+      {
+        "file": "nx.json",
+        "hash": "15915193536321241564"
+      },
+      {
+        "file": ".vscode/launch.json",
+        "hash": "14030169811098717120"
       }
     ],
     "projectFileMap": {
@@ -288,6 +288,78 @@
           "hash": "10125623067872887523"
         }
       ],
+      "@transcell-backend/pregen_service": [
+        {
+          "file": "apps/pregen_service/package.json",
+          "hash": "11407659210000309474",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/pregen_service/src/config/env.ts",
+          "hash": "13067574275907856914"
+        },
+        {
+          "file": "apps/pregen_service/src/controllers/pregen/handler.ts",
+          "hash": "8464400324033067524",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/controllers/pregen/router.ts",
+          "hash": "12528495887918051965",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/controllers/pregen/service.ts",
+          "hash": "7071160362306402305",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/controllers/pregen/validation.ts",
+          "hash": "4223185532820145944",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/main.ts",
+          "hash": "13279717783490921784",
+          "deps": [
+            "npm:express",
+            "npm:cookie-parser",
+            "npm:cors",
+            "npm:morgan",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/router.ts",
+          "hash": "5218553491859018130",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/tsconfig.app.json",
+          "hash": "8891373110895972845"
+        },
+        {
+          "file": "apps/pregen_service/tsconfig.json",
+          "hash": "17917765043100859761"
+        }
+      ],
       "@transcell-backend/telephony_service": [
         {
           "file": "apps/telephony_service/package.json",
@@ -408,78 +480,6 @@
           "hash": "17917765043100859761"
         }
       ],
-      "@transcell-backend/pregen_service": [
-        {
-          "file": "apps/pregen_service/package.json",
-          "hash": "11407659210000309474",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/assets/.gitkeep",
-          "hash": "3244421341483603138"
-        },
-        {
-          "file": "apps/pregen_service/src/config/env.ts",
-          "hash": "13067574275907856914"
-        },
-        {
-          "file": "apps/pregen_service/src/controllers/pregen/handler.ts",
-          "hash": "8464400324033067524",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/controllers/pregen/router.ts",
-          "hash": "12528495887918051965",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/controllers/pregen/service.ts",
-          "hash": "7071160362306402305",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/controllers/pregen/validation.ts",
-          "hash": "4223185532820145944",
-          "deps": [
-            "npm:zod",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/main.ts",
-          "hash": "13279717783490921784",
-          "deps": [
-            "npm:express",
-            "npm:cookie-parser",
-            "npm:cors",
-            "npm:morgan",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/router.ts",
-          "hash": "5218553491859018130",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/tsconfig.app.json",
-          "hash": "8891373110895972845"
-        },
-        {
-          "file": "apps/pregen_service/tsconfig.json",
-          "hash": "17917765043100859761"
-        }
-      ],
       "@transcell-backend/shared-utils": [
         {
           "file": "libs/shared-utils/README.md",
@@ -549,7 +549,7 @@
         },
         {
           "file": "libs/shared-utils/src/lib/database/mongo_db/models/pregen.ts",
-          "hash": "3871171155989162456",
+          "hash": "13116231137413664541",
           "deps": [
             "npm:mongoose"
           ]
@@ -714,8 +714,96 @@
       ],
       "@transcell-backend/file_upload_service": [
         {
+          "file": "apps/file_upload_service/package.json",
+          "hash": "16242928810887818323",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/file_upload_service/src/assets/TRANSCELL BIOSCIENCES.png",
+          "hash": "7121912343667746573"
+        },
+        {
+          "file": "apps/file_upload_service/src/assets/cdsco.png",
+          "hash": "11944627711995480351"
+        },
+        {
+          "file": "apps/file_upload_service/src/assets/iso9001.png",
+          "hash": "16509774921678675574"
+        },
+        {
+          "file": "apps/file_upload_service/src/config/env.ts",
+          "hash": "18084621652093499922"
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/handler.ts",
+          "hash": "4367822959282329062",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/reportService.ts",
+          "hash": "13875484017149397959",
+          "deps": [
+            "npm:pdfkit"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/router.ts",
+          "hash": "7686885418059546425",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/service.ts",
+          "hash": "17711276912109975826",
+          "deps": [
+            "npm:uuid",
+            "npm:@google-cloud/storage",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/validation.ts",
+          "hash": "1326320668153387911",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/main.ts",
+          "hash": "10001210239581667242",
+          "deps": [
+            "npm:express",
+            "npm:cookie-parser",
+            "npm:cors",
+            "npm:morgan",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/router.ts",
+          "hash": "7946674806206047877",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
           "file": "apps/file_upload_service/tsconfig.app.json",
-          "hash": "4617817996393418183"
+          "hash": "15773410608453289176"
+        },
+        {
+          "file": "apps/file_upload_service/tsconfig.json",
+          "hash": "17917765043100859761"
         }
       ],
       "@transcell-backend/scellcare_service": [
@@ -732,7 +820,7 @@
         },
         {
           "file": "apps/scellcare_service/src/config/env.ts",
-          "hash": "774386074310450666"
+          "hash": "6610272179313123788"
         },
         {
           "file": "apps/scellcare_service/src/controllers/scellcare_lead/handler.ts",

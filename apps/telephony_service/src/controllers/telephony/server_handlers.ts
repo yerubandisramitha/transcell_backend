@@ -1,5 +1,5 @@
 import { ScellcareLead } from '@transcell-backend/shared-utils';
-import { getOne } from '@transcell-backend/shared-utils';
+import { getOne,updateDocument } from '@transcell-backend/shared-utils';
 import { ExotelProvider } from './exotel';
 import { TelephonySession } from './server';
 const { v4: uuidv4 } = require('uuid');
@@ -55,6 +55,8 @@ export async function createWebSocketSession(requestData: any) {
         const sanitizedCallFrom = sanitizePhoneNumber(requestData.CallFrom);
 
         let lead: any = await getOne(ScellcareLead, { "mobile_number": sanitizedCallFrom });
+
+        await updateDocument(ScellcareLead, { "mobile_number": sanitizedCallFrom }, { call_sid: requestData.CallSid });
 
 
         console.log('lead roomName', lead?.live_room_name);
@@ -158,6 +160,57 @@ export function getSessions() {
         active_sessions: activeSessions.size,
         sessions: Object.fromEntries(sessions)
     };
+}
+
+/**
+ * End/terminate a call session
+ * @param {string} sessionId - Session ID to end
+ * @param {string} callId - Optional call ID (CallSid) to find session
+ */
+export async function endCall(sessionId?: string, callId?: string) {
+    try {
+        let targetSessionId = sessionId;
+
+        // If sessionId not provided, try to find by callId
+        if (!targetSessionId && callId) {
+            for (const [sid, sessionData] of sessions.entries()) {
+                if (sessionData.call_id === callId || 
+                    sessionData.exotel_data?.CallSid === callId) {
+                    targetSessionId = sid;
+                    break;
+                }
+            }
+        }
+
+        if (!targetSessionId) {
+            throw new Error('Session not found. Please provide sessionId or callId');
+        }
+
+        // Get active session and close it
+        const activeSession = activeSessions.get(targetSessionId);
+        if (activeSession) {
+            await activeSession.close();
+            activeSessions.delete(targetSessionId);
+            logger.info(`Ended active session: ${targetSessionId}`);
+        }
+
+        // Update session data status
+        const sessionData = sessions.get(targetSessionId);
+        if (sessionData) {
+            sessionData.status = 'ended';
+            sessionData.ended_at = new Date().toISOString();
+            logger.info(`Marked session as ended: ${targetSessionId}`);
+        }
+
+        return {
+            success: true,
+            session_id: targetSessionId,
+            message: 'Call ended successfully'
+        };
+    } catch (error: any) {
+        logger.error(`Error ending call: ${error.message}`);
+        throw error;
+    }
 }
 
 /**

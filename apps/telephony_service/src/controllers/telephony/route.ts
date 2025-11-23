@@ -14,5 +14,8 @@ router.post('/exotel/callback', newHandler.exotelCallback);
 router.get('/health', newHandler.health);
 router.all('/test-exotel', newHandler.testExotel);
 router.post('/outgoing-call', newHandler.outgoingCall);
+router.post('/end-call', newHandler.endCall);
+router.post('/end-call/:sessionId', newHandler.endCall);
+router.delete('/session/:sessionId', newHandler.endCall);
 
 export default router;

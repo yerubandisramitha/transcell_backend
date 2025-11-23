@@ -1,6 +1,6 @@
 const { AccessToken } = require("livekit-server-sdk");
 import { GlobalEnv } from '../../config/env';
-import { createWebSocketSession, getSessionData, getSessions, logger } from './server_handlers';
+import { createWebSocketSession, getSessionData, getSessions, endCall, logger } from './server_handlers';
 import { ExotelProvider } from './exotel';
 
 class Handler {
@@ -158,6 +158,42 @@ class Handler {
             });
         } catch (error: any) {
             logger.error(`/outgoing-call error: ${error.message}`);
+            res.status(500).json({ error: error.message });
+        }
+    }
+
+    // End/terminate a call
+    async endCall(req: any, res: any) {
+        try {
+            // Support both GET (query params) and POST (body)
+            const queryParams = req.query || {};
+            const bodyParams = req.body || {};
+            const params = req.params || {};
+            
+            // Combine all sources
+            const allParams = { ...queryParams, ...bodyParams, ...params };
+            
+            // Extract sessionId from various possible field names
+            const targetSessionId = params.sessionId || 
+                                   allParams.session_id || 
+                                   allParams.sessionId;
+            
+            // Extract callId/CallSid from various possible field names
+            const targetCallId = allParams.CallSid ||  // Exotel format
+                                allParams.callSid ||   // camelCase variant
+                                allParams.call_id || 
+                                allParams.callId;
+
+            if (!targetSessionId && !targetCallId) {
+                return res.status(400).json({ 
+                    error: 'session_id or CallSid/call_id is required' 
+                });
+            }
+
+            const result = await endCall(targetSessionId, targetCallId);
+            return res.json(result);
+        } catch (error: any) {
+            logger.error(`/end-call error: ${error.message}`);
             res.status(500).json({ error: error.message });
         }
     }

@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse ,JsonWebToken, ScellcareLead} from "@transcell-backend/shared-utils";
+import { apiResponse ,JsonWebToken, ScellcareLead,Role, User, getOne,createDocument} from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 class Handler {
@@ -8,6 +8,17 @@ class Handler {
     async create(req: any, res: any, next: any) {
         try {
             let { body, headers } = req
+
+            let lead_query = {or: [{email: body?.email}, {mobile_number: body?.contact_number}]}
+
+            let lead_resp = await newService.get(lead_query)
+            if (lead_resp) {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Lead Already Exists",
+                    message: `Lead Already Exists`
+                }, "Lead Already Exists"))
+            }
+
             let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
             body.is_active = true;
             body.created_by_id = decoded.ID;
@@ -26,6 +37,29 @@ class Handler {
                 const seq = String(countThisMonth + 1).padStart(3, '0');
                 body.client_unique_id = `${prefix}${seq}`;
             }
+
+           let role_data:any= await getOne(Role, {code: "SCELLCARE_LEAD"});
+
+           if(role_data){
+            let role:any = {
+                id: role_data?.id,
+                name: role_data?.name,
+                code: role_data?.code,
+            };
+
+            let user_payload={
+                role: role,
+                first_name:body?.mother_name || '',
+                email:body?.email,
+                mobile_number:body?.contact_number,
+            }
+
+            await createDocument(User, user_payload);
+
+           }
+
+
+            
             let resp = await newService.create(body)
 
             return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'ScellcareLead Created Successfully'));
@@ -41,10 +75,6 @@ class Handler {
             // body.updated_by_id = decoded.ID;
             body.updatedAt = new Date();
             let query = {
-                "$and": [
-                    { "lookup_code": body?.lookup_code },
-                    {"lookup_type": body?.lookup_type}
-                ]
             }
              let resp = await newService.upsert(query, body)
 
@@ -109,7 +139,10 @@ class Handler {
 
     async list(req: any, res: any, next: any) {
         try {
-            let { query } = req
+            let { query, headers} = req
+            let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+
+            let decoded_role:any = decoded.role === 'SCELLCARE_LEAD' ? 'SCELLCARE_LEAD' : decoded.role?.code;
             let filterQuery: any = {}
             let and_conditions: any = []
 
@@ -117,7 +150,37 @@ class Handler {
                 filterQuery.is_active = query?.is_active
             }
 
-           if (query?.search) {
+            if( decoded.role === 'SCELLCARE_LEAD' ){
+                and_conditions.push( { "id": decoded.ID } )
+            }
+
+            // Role-based status filters
+            if (decoded_role === 'SALES_EXECUTIVE') {
+                // Sales Executive can view: Paramedic Assignment, Sample Collection, Technical Processing, Generated PDF
+                and_conditions.push({
+                    "status": { 
+                        $in: ["Paramedic Assignment", "Sample Collection", "Technical Processing", "Generated PDF"]
+                    }
+                })
+            }
+
+            if (decoded_role === 'SCELLCARE_TECHNICAL') {
+                // Technical can view: Sample Collection, Technical Processing, Generated PDF
+                and_conditions.push({
+                    "status": { 
+                        $in: ["Sample Collection", "Technical Processing", "Generated PDF"]
+                    }
+                })
+            }
+
+            if (decoded_role === 'SALES_HEAD') {
+                // Sales Head can view records where amount_approval_status is not empty
+                and_conditions.push({
+                    "amount_approval_status": { $ne: '', $exists: true }
+                })
+            }
+
+            if (query?.search) {
                 filterQuery.$or = [
                     { "mother_name": { $regex: query.search, $options: "i" } },
                     { "mobile_number": { $regex: query.search, $options: "i" } },
@@ -134,8 +197,23 @@ class Handler {
                 page_no = parseInt(query?.page_no)
             }
 
-            if (and_conditions.length > 0)
-                filterQuery = { "$and": and_conditions }
+            // Merge all conditions properly
+            if (and_conditions.length > 0) {
+                if (Object.keys(filterQuery).length > 0) {
+                    // If filterQuery has other conditions, merge them with $and
+                    filterQuery = { 
+                        "$and": [
+                            ...and_conditions,
+                            filterQuery
+                        ]
+                    }
+                } else {
+                    // If filterQuery is empty, just use $and
+                    filterQuery = { "$and": and_conditions }
+                }
+            }
+
+            console.log(filterQuery);
 
             let resp = await newService.list(filterQuery, per_page, page_no, sort)
 

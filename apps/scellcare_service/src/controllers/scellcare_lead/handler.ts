@@ -9,7 +9,7 @@ class Handler {
         try {
             let { body, headers } = req
 
-            let lead_query = {or: [{email: body?.email}, {mobile_number: body?.contact_number}]}
+            let lead_query = {or: [{email: body?.email}, {mobile_number: body?.mobile_number}]}
 
             let lead_resp = await newService.get(lead_query)
             if (lead_resp) {
@@ -51,7 +51,7 @@ class Handler {
                 role: role,
                 first_name:body?.mother_name || '',
                 email:body?.email,
-                mobile_number:body?.contact_number,
+                mobile_number:body?.mobile_number,
             }
 
             await createDocument(User, user_payload);

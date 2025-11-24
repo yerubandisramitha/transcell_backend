@@ -118,9 +118,8 @@ class Handler {
                 filterQuery.is_active = query?.is_active
             }
 
-            if (!(typeof query?.lookup_type === 'undefined')) {
-                filterQuery.lookup_type = query?.lookup_type
-            }
+            // Exclude records where role.code is SCELLCARE_LEAD
+            and_conditions.push({ "role.code": { "$ne": "SCELLCARE_LEAD" } })
 
             let sort = { "createdAt": -1 }
             let per_page = parseInt(query?.per_page) || -1
@@ -129,8 +128,14 @@ class Handler {
                 page_no = parseInt(query?.page_no)
             }
 
-            if (and_conditions.length > 0)
-                filterQuery = { "$and": and_conditions }
+            // Merge all conditions properly
+            if (and_conditions.length > 0) {
+                // If filterQuery already has conditions, add them to and_conditions
+                if (Object.keys(filterQuery).length > 0) {
+                    and_conditions.push(filterQuery);
+                }
+                filterQuery = { "$and": and_conditions };
+            }
 
             let resp = await newService.list(filterQuery, per_page, page_no, sort)
 

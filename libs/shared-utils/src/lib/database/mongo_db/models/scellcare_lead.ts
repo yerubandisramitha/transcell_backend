@@ -190,7 +190,7 @@ const leadSchema = new mongoose.Schema({
 
     user_name : { type: String },
     password : { type: String },
-    role: { type: String, default: 'SELLCARE_LEAD' },
+    role: { type: String, default: 'SCELLCARE_LEAD' },
 
     mother_name: { type: String },
     mother_dob: { type: String },

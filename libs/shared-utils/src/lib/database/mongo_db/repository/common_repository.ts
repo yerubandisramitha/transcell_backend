@@ -75,4 +75,8 @@ export const upsertDocument = async (model: Model<any>, query: AnyObject, data: 
     return await model.findOneAndUpdate(query, { $set: data }, { upsert: true, new: true });
 };
 
+export const updateMany = async (model: Model<any>, query: AnyObject, data: AnyObject) => {
+    return await model.updateMany(query, { $set: data });
+};
+
 

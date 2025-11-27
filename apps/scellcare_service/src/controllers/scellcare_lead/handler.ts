@@ -101,7 +101,7 @@ class Handler {
             }
             let resp = await newService.update(query, body)
 
-             return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'ScellcareLead Updated Successfully'));
+            return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'ScellcareLead Updated Successfully'));
         } catch (err) {
             next(err);
         }

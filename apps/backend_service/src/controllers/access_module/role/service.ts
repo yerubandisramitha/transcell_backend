@@ -51,9 +51,9 @@ class LookupCodeService {
     }
     async list(query: any, per_page: any, page_no: any, sort: any) {
         try {
-            console.log("Query in service:", query, per_page, page_no, sort);
+            // console.log("Query in service:", query, per_page, page_no, sort);
             const { data, pagination } = await ListRole(query, per_page, page_no, sort);
-            console.log("Data and Pagination:", data, pagination);
+            // console.log("Data and Pagination:", data, pagination);
             return { resp: data, pagination }
         } catch (err) {
             console.log("Error ====>>>", err);

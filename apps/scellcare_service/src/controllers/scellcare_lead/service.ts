@@ -1,5 +1,5 @@
 
-import {ScellcareLead} from '@transcell-backend/shared-utils';
+import {ScellcareLead,User} from '@transcell-backend/shared-utils';
 import {
     createDocument,
     updateDocument,
@@ -9,6 +9,8 @@ import {
     getPagination,
     upsertDocument
 } from '@transcell-backend/shared-utils';
+
+import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
 
 class ScellcareLeadService {
     async create(data: any) {
@@ -29,7 +31,16 @@ class ScellcareLeadService {
     }
     async update(query: any, data: any) {
         try {
-            return await updateDocument(ScellcareLead, query, data);
+            let update_record = await updateDocument(ScellcareLead, query, data);
+            if(data?.amount_approval_status == 'PENDING'){
+              let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
+              SendEmailOrSMS('SALES_HEAD_APPROVAL_REQUEST','SALES_HEAD',sales_head?.id,query?.id,'')
+            }else if(data?.amount_approval_status == 'APPROVED'){
+                SendEmailOrSMS('SALES_HEAD_APPROVAL','SCELLCARE_LEAD',0,query?.id,'')
+            }else if(data?.amount_approval_status == 'REJECTED'){
+
+            }
+            return update_record;
         } catch (err) {
             console.log("Error ====>>>", err);
             throw err

@@ -36,7 +36,7 @@ notificationTemplateSchema.pre("save", async function (next) {
   next();
 });
 
-const NotificationTemplate = mongoose.model('NotificationTemplate', notificationTemplateSchema);
+const NotificationTemplate = mongoose.model('notification_template', notificationTemplateSchema);
 
-export default NotificationTemplate;
+export { NotificationTemplate };
 

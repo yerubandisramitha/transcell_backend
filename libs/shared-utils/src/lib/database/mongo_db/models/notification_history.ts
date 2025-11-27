@@ -6,6 +6,8 @@ const notificationHistorySchema = new mongoose.Schema(
     id: { type: Number, unique: true },
     message: { type: String },
     user_id: { type: Number },
+    lead_id: { type: Number },
+    user_type: { type: String },
     user_details: { type: Object },
     read_message: { type: Boolean, default: false },
     subject: { type: String }
@@ -25,9 +27,9 @@ notificationHistorySchema.pre("save", async function (next) {
   next();
 });
 
-const NotificationHistory = mongoose.model('NotificationHistory', notificationHistorySchema);
+const NotificationHistory = mongoose.model('notification_history', notificationHistorySchema);
 
-export default NotificationHistory;
+export { NotificationHistory };
 
 
 

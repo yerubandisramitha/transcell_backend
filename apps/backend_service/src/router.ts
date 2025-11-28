@@ -8,6 +8,7 @@ import salesExecutiveRouter from './controllers/sales_executive/router';
 import payoutRouter from './controllers/payout/router';
 import accessModuleRouter from './controllers/access_module/router';
 import NotificationHistoryRouter from './controllers/notification_history/router';
+import csvRouter from './controllers/csv/router';
 
 const router = express.Router();
 
@@ -19,6 +20,7 @@ router.use('/sales_executive', salesExecutiveRouter);
 router.use('/payout', payoutRouter);
 router.use('/access_module', accessModuleRouter);
 router.use('/notification_history', NotificationHistoryRouter);
+router.use('/csv', csvRouter);
 
 
 export default router;

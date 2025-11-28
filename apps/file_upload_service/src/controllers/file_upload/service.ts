@@ -2,9 +2,13 @@ import { GlobalEnv } from '../../config/env';
 import { v4 as uuidv4 } from 'uuid';
 import { Storage } from "@google-cloud/storage";
 import ReportService from './reportService';
-import { ScellcareLead, getOne } from '@transcell-backend/shared-utils';
+import { ScellcareLead, Role, User, Csv, 
+    SalesExecutive,
+    Hospital,
+    getOne, createDocument, 
+    ExcelHelper } from '@transcell-backend/shared-utils';
 const reportService = new ReportService();
-// import xl from 'excel4node';
+const excel4node = require('excel4node');
 // import { generateRandomAlphanumeric } from '@transcell-backend/shared-utils';
 
 class FileUploadService {
@@ -48,697 +52,6 @@ class FileUploadService {
         }
     }
 
-//     colName(n: number): string {
-//         let ordA = 'A'.charCodeAt(0);
-//         let ordZ = 'Z'.charCodeAt(0);
-//         let len = ordZ - ordA + 1;
-
-//         let s = "";
-//         while (n >= 0) {
-//             s = String.fromCharCode(n % len + ordA) + s;
-//             n = Math.floor(n / len) - 1;
-//         }
-//         return s;
-//     }
-
-//     downloadJobDescriptionExcel = async (query: any, body: any, error_data: any, create_error_json: any) => {
-//         try {
-//             var wb = new xl.Workbook();
-
-//             var styleHeading = wb.createStyle({
-//                 alignment: {
-//                     horizontal: ['center']
-//                 },
-//                 font: {
-//                     size: 14,
-//                     bold: true
-//                 },
-//                 border: {
-//                     left: {
-//                         style: 'thin',
-//                         color: 'black',
-//                     },
-//                     right: {
-//                         style: 'thin',
-//                         color: 'black',
-//                     },
-//                     top: {
-//                         style: 'thin',
-//                         color: 'black',
-//                     },
-//                     bottom: {
-//                         style: 'thin',
-//                         color: 'black',
-//                     },
-//                     outline: false,
-//                 },
-//                 fill: {
-//                     type: "pattern",
-//                     patternType: 'solid',
-//                     fgColor: '#99ff99'
-//                 }
-//             });
-//             var styleSubHeading = wb.createStyle({
-//                 alignment: {
-//                     horizontal: ['center']
-//                 },
-//                 font: {
-//                     size: 14,
-//                     bold: true
-//                 },
-//                 border: {
-//                     left: {
-//                         style: 'thin',
-//                         color: 'black',
-//                     },
-//                     right: {
-//                         style: 'thin',
-//                         color: 'black',
-//                     },
-//                     top: {
-//                         style: 'thin',
-//                         color: 'black',
-//                     },
-//                     bottom: {
-//                         style: 'thin',
-//                         color: 'black',
-//                     },
-//                     outline: false,
-//                 },
-//                 fill: {
-//                     type: "pattern",
-//                     patternType: 'solid',
-//                     fgColor: '#ffff66'
-//                 }
-//             });
-
-//             var csvScema: any = await this.scellcareLeadSchemaForCSV();
-
-//             await Promise.all([
-//                 this.jobDescriptionTemplateSheet(wb, styleHeading, styleSubHeading, csvScema?.scellcare_lead_schema, error_data),
-//                 this.jobDescriptionErrorSheet(wb, styleHeading, create_error_json),
-//             ]);
-
-//             const wb_buffer = await wb.writeToBuffer();
-//             const wb_buffer_base64 = wb_buffer.toString('base64');
-
-//             let fileupload_data = {
-//                 filetype: "excel",
-//                 module: "excel",
-//                 base64_data: wb_buffer_base64,
-//                 extension: ".xlsx"
-//             }
-
-//             var uploadFileResp = await this.file_upload(fileupload_data);
-//             let response = { url: uploadFileResp }
-//             return response
-//         } catch (err) {
-//             console.error("Service Error ======================", err)
-//             throw err;
-//         }
-//     }
-
-
-//     async jobDescriptionTemplateSheet(wb: any, styleHeading: any, styleSubHeading: any, csvScema: any, error_data: any) {
-//         var ws = wb.addWorksheet('Scellcare Lead');
-
-//         var totalColumns = csvScema.map((o: any) => o.section_fields.length).reduce((sum: any, item: any) => sum + item);
-
-//         console.log("----total columns---", totalColumns)
-
-
-//         ws.cell(1, 1, 1, 1, true, true)
-//             .string(`Disclaimer:Please do not edit the headers i.e, from rows 1 to 3`)
-//             .style(styleHeading);
-//         ws.cell(1, 2, 1, totalColumns, true)
-//             .string(`Scellcare Leads`)
-//             .style(styleHeading);
-
-
-//         let et = 0;
-//         for (var i = 0; i < csvScema.length; i++) {
-//             let item = csvScema[i];
-//             let st = et + 1;
-//             if (item.section_fields.length > 0) {
-//                 et += item.section_fields.length;
-//                 ws.cell(2, st, 2, et, true).string(item.section_name)
-//                     .style(styleSubHeading);
-
-//                 for (var j = 0; j < item.section_fields.length; j++) {
-//                     let sitem = item.section_fields[j];
-//                     let popup = Array.isArray(sitem?.comments) ? sitem?.comments[0] : sitem?.comments
-//                     let string_val = sitem.field_name
-//                     if (sitem?.mandatory) {
-//                         string_val = "*" + string_val
-//                     }
-//                     ws.cell(3, (st + j), 3, (st + j), true)
-//                         .string(string_val)
-//                         .style(styleSubHeading).comment(popup?.heading + "\n" + popup?.comment_text + "\n" + JSON.stringify(popup?.key_details));
-//                     // console.log("${this.colName((st+j)-1)}4",this.colName((st+j)-1));
-
-//                     switch (sitem.type) {
-//                         case "text": {
-//                             ws.addDataValidation({
-//                                 type: 'textLength',
-//                                 allowBlank: true,
-//                                 prompt: sitem.input_info,
-//                                 errorTitle: 'Invalid Option',
-//                                 operator: 'greaterThanOrEqual',
-//                                 formulas: [sitem?.min, sitem?.max],
-//                                 error: sitem.error_info,
-//                                 sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`
-//                             });
-//                             break;
-//                         }
-//                         case "dropdown": {
-//                             // console.log("-----------",st,sitem.type)
-//                             ws.addDataValidation({
-//                                 type: 'list',
-//                                 allowBlank: true,
-//                                 prompt: sitem.input_info,
-//                                 errorTitle: 'Invalid Option',
-//                                 error: sitem.error_info,
-//                                 showDropDown: true,
-//                                 sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`,
-//                                 formulas: [sitem.dropdown.slice(0, 40).toString()],
-//                             });
-//                             break;
-
-//                         }
-//                         case "decimal": {
-//                             // console.log("-----------",st,sitem.type)
-//                             ws.addDataValidation({
-//                                 type: 'decimal',
-//                                 allowBlank: true,
-//                                 prompt: sitem.input_info,
-//                                 errorTitle: 'Invalid Option',
-//                                 error: sitem.error_info,
-//                                 showDropDown: true,
-//                                 sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`,
-//                                 formulas: [sitem?.min, 999999],
-//                                 // formulas: [sitem.dropdown.slice(0, 15).toString()],
-//                             });
-//                             break;
-//                         }
-//                         case "phone": {
-//                             ws.addDataValidation({
-//                                 type: 'textLength',
-//                                 allowBlank: true,
-//                                 prompt: sitem.input_info,
-//                                 errorTitle: 'Invalid Option',
-//                                 operator: 'equal',
-//                                 formulas: [10],
-//                                 // formulas:[`AND(ISNUMBER(VALUE(${this.colName((st+j)-1)}4:${this.colName((st+j)-1)}100)))`],
-//                                 error: sitem.error_info,
-//                                 sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`
-//                             });
-//                             break;
-//                         }
-//                         case "date": {
-//                             ws.addDataValidation({
-//                                 type: 'date',
-//                                 allowBlank: false, // Allow empty cells
-//                                 prompt: sitem.input_info, // Prompt message for the input
-//                                 errorTitle: 'Invalid Date',
-//                                 error: sitem.error_info, // Error message for invalid dates
-//                                 formula1: 'AND(ISDATE(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100), ' +
-//                                     'ISNUMBER(VALUE(MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 1, 4))), ' +
-//                                     'MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 5, 1) = "-", ' +
-//                                     'ISNUMBER(VALUE(MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 6, 2))), ' +
-//                                     'MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 8, 1) = "-", ' +
-//                                     'ISNUMBER(VALUE(MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 9, 2)))',
-//                                 sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100` // Range of cells to apply validation
-//                             });
-//                             break;
-//                         }
-//                     }
-//                 }
-//             }
-//         }
-
-
-//         for (var i = 1; i <= totalColumns; i++) {
-//             ws.column(i).setWidth(50);
-//         }
-
-//         const redColor = '#FF0000';
-//         if (error_data && error_data.length > 0) {
-//             // Iterate over each record in error_data and write it to the worksheet
-//             for (let i = 0; i < error_data.length; i++) {
-//                 let rowData = error_data[i]; // Get the current record from error_data
-//                 // Write rowData to the worksheet starting from row number 5
-//                 for (let col = 1; col <= rowData.length; col++) {
-//                     console.log(5 + i, col, rowData[col - 1])
-//                     let value = rowData[col - 1];
-//                     let cell = ws.cell(4 + i, col);
-//                     if (value === null) {
-//                         cell.style({
-//                             fill: {
-//                                 type: 'pattern',
-//                                 patternType: 'solid',
-//                                 fgColor: redColor
-//                             }
-//                         });
-//                     } else if (typeof value === 'string') {
-//                         cell.string(value); // Write string value to the cell
-//                     } else if (typeof value === 'number') {
-//                         cell.number(value); // Write number value to the cell
-//                     } else if (typeof value === 'boolean') {
-//                         cell.bool(value);
-//                     } else if (value?.hyperlink) {
-//                         cell.string(value?.hyperlink); // Write string value to the cell
-//                     } else if (typeof value === 'object') {
-//                         // console.log("ddddddddddddd",JSON.stringify(value))
-//                         // cell.string(JSON.stringify(value)); 
-//                         if (value instanceof Date) {
-//                             cell.date(value); // Write date object directly to the cell
-//                         }
-//                     } else {
-//                         // Handle other data types here, or simply leave the cell empty
-//                         cell.string(''); // Empty string for unsupported types
-//                     }
-
-//                 }
-//             }
-//         }
-
-//         ws.column(4).freeze(4);
-
-
-//     }
-
-//     async jobDescriptionErrorSheet(wb: any, styleHeading: any, create_error_json: any) {
-//         console.log("create_error_json ==> ", JSON.stringify(create_error_json))
-
-
-//         if (create_error_json?.length > 0) {
-//             var create_errors = wb.addWorksheet('errors');
-//             for (let i = 0; i < create_error_json.length; i++) {
-//                 let ErrorObj = create_error_json[i];
-
-
-//                 console.log("cccccccccccccccccccccccccc", ErrorObj);
-
-
-//                 create_errors.cell(1, 1).string('S.no').style(styleHeading);
-//                 create_errors.cell(1, 2).string('Client Unique ID').style(styleHeading);
-//                 create_errors.cell(1, 3).string('Error').style(styleHeading);
-
-//                 create_errors.cell(i + 2, 1).number(i + 1);
-//                 create_errors.cell(i + 2, 2).string(ErrorObj?.client_unique_id || ErrorObj?.course_id || '');
-//                 create_errors.cell(i + 2, 3).string(ErrorObj.error);
-
-//                 // for (let j = 0; j < ErrorObj?.courses.length; j++) {
-//                 //     let ErrorObj1 = ErrorObj?.courses[j];
-
-//                 //     console.log("cccccccccccccccccccccccccc",ErrorObj1);
-
-
-//                 //     create_errors.cell(1, 1).string('S.no').style(styleHeading);
-//                 //     create_errors.cell(1, 2).string('Course Id').style(styleHeading);
-//                 //     create_errors.cell(1, 3).string('Error').style(styleHeading);
-
-//                 //     create_errors.cell(j + 2, 1).number(j + 1); // Assuming 'Row' property exists in the error object
-//                 //     create_errors.cell(j + 2, 2).string(ErrorObj1?.course_id); // Assuming 'Row' property exists in the error object
-//                 //     create_errors.cell(j + 2, 3).string(ErrorObj1.error); // Assuming 'error' property exists in the error object
-//                 // }
-
-//             }
-
-
-//         }
-//     }
-
-//     async scellcareLeadSchemaForCSV() {
-
-//         let ScellcareLeadCsvSchema = [
-//             {
-//                 section_name: 'Mother Information',
-//                 section_fields: [
-//                     {
-//                         field_name: 'Mother Name',
-//                         type: 'text',
-//                         min: 2,
-//                         max: 100,
-//                         mandatory: true,
-//                         input_info: 'Please enter the Mother Name',
-//                         error_info: 'Mother Name should contain atleast 2 characters',
-//                         comments: {
-//                             heading: 'Rules',
-//                             comment_text: 'Mother Name should contain atleast 2 characters',
-//                             key_details: { model: 'scellcare_lead', field_key: 'mother_name' },
-//                         },
-//                         prompt: 'enter the mother name',
-//                         dropdown: [],
-//                     },
-//                     {
-//                         field_name: 'Mother Date of Birth',
-//                         type: 'date',
-//                         min: 0,
-//                         max: 0,
-//                         mandatory: true,
-//                         input_info: 'Please enter the Mother Date of Birth (YYYY-MM-DD)',
-//                         error_info: 'Please enter a valid date in YYYY-MM-DD format',
-//                         comments: {
-//                             heading: 'Rules',
-//                             comment_text: 'Date format should be YYYY-MM-DD',
-//                             key_details: { model: 'scellcare_lead', field_key: 'mother_dob' },
-//                         },
-//                         prompt: 'enter the date of birth',
-//                         dropdown: [],
-//                     }
-//                 ]
-//             },
-//             {
-//                 section_name: 'Father Information',
-//                 section_fields: [
-//                     {
-//                         field_name: 'Father Name',
-//                         type: 'text',
-//                         min: 2,
-//                         max: 100,
-//                         mandatory: true,
-//                         input_info: 'Please enter the Father Name',
-//                         error_info: 'Father Name should contain atleast 2 characters',
-//                         comments: {
-//                             heading: 'Rules',
-//                             comment_text: 'Father Name should contain atleast 2 characters',
-//                             key_details: { model: 'scellcare_lead', field_key: 'father_name' },
-//                         },
-//                         prompt: 'enter the father name',
-//                         dropdown: [],
-//                     },
-//                     {
-//                         field_name: 'Father Date of Birth',
-//                         type: 'date',
-//                         min: 0,
-//                         max: 0,
-//                         mandatory: true,
-//                         input_info: 'Please enter the Father Date of Birth (YYYY-MM-DD)',
-//                         error_info: 'Please enter a valid date in YYYY-MM-DD format',
-//                         comments: {
-//                             heading: 'Rules',
-//                             comment_text: 'Date format should be YYYY-MM-DD',
-//                             key_details: { model: 'scellcare_lead', field_key: 'father_dob' },
-//                         },
-//                         prompt: 'enter the date of birth',
-//                         dropdown: [],
-//                     }
-//                 ]
-//             },
-//             {
-//                 section_name: 'Contact Information',
-//                 section_fields: [
-//                     {
-//                         field_name: 'Mobile Number',
-//                         type: 'phone',
-//                         min: 10,
-//                         max: 10,
-//                         mandatory: true,
-//                         input_info: 'Please enter the Mobile Number',
-//                         error_info: 'Mobile Number should be 10 digits',
-//                         comments: {
-//                             heading: 'Rules',
-//                             comment_text: 'Mobile Number should be 10 digits',
-//                             key_details: { model: 'scellcare_lead', field_key: 'mobile_number' },
-//                         },
-//                         prompt: 'enter the mobile number',
-//                         dropdown: [],
-//                     },
-//                     {
-//                         field_name: 'Alternate Number',
-//                         type: 'phone',
-//                         min: 10,
-//                         max: 10,
-//                         mandatory: true,
-//                         input_info: 'Please enter the Alternate Number',
-//                         error_info: 'Alternate Number should be 10 digits',
-//                         comments: {
-//                             heading: 'Rules',
-//                             comment_text: 'Alternate Number should be 10 digits',
-//                             key_details: { model: 'scellcare_lead', field_key: 'alternate_number' },
-//                         },
-//                         prompt: 'enter the alternate number',
-//                         dropdown: [],
-//                     },
-//                     {
-//                         field_name: 'Email',
-//                         type: 'text',
-//                         min: 5,
-//                         max: 100,
-//                         mandatory: true,
-//                         input_info: 'Please enter the Email',
-//                         error_info: 'Email should be a valid email address',
-//                         comments: {
-//                             heading: 'Rules',
-//                             comment_text: 'Email should be a valid email address',
-//                             key_details: { model: 'scellcare_lead', field_key: 'email' },
-//                         },
-//                         prompt: 'enter the email',
-//                         dropdown: [],
-//                     }
-//                 ]
-//             },
-//             {
-//                 section_name: 'Lead Information',
-//                 section_fields: [
-//                     {
-//                         field_name: 'Delivery Due Date',
-//                         type: 'date',
-//                         min: 0,
-//                         max: 0,
-//                         mandatory: true,
-//                         input_info: 'Please enter the Delivery Due Date (YYYY-MM-DD)',
-//                         error_info: 'Please enter a valid date in YYYY-MM-DD format',
-//                         comments: {
-//                             heading: 'Rules',
-//                             comment_text: 'Date format should be YYYY-MM-DD',
-//                             key_details: { model: 'scellcare_lead', field_key: 'delivery_due_date' },
-//                         },
-//                         prompt: 'enter the delivery due date',
-//                         dropdown: [],
-//                     },
-//                     {
-//                         field_name: 'Lead Type',
-//                         type: 'dropdown',
-//                         min: 0,
-//                         max: 0,
-//                         mandatory: true,
-//                         input_info: 'Please select the Lead Type',
-//                         error_info: 'Please select a valid Lead Type',
-//                         comments: {
-//                             heading: 'Rules',
-//                             comment_text: 'Select from available options',
-//                             key_details: { model: 'scellcare_lead', field_key: 'lead_type' },
-//                         },
-//                         prompt: 'select the lead type',
-//                         dropdown: ['in-person', 'social-media', 'referral', 'other'],
-//                     },
-//                     {
-//                         field_name: 'Tele Calling Required',
-//                         type: 'dropdown',
-//                         min: 0,
-//                         max: 0,
-//                         mandatory: true,
-//                         input_info: 'Please select if Tele Calling is Required',
-//                         error_info: 'Please select yes or no',
-//                         comments: {
-//                             heading: 'Rules',
-//                             comment_text: 'Select yes or no',
-//                             key_details: { model: 'scellcare_lead', field_key: 'tele_calling_required' },
-//                         },
-//                         prompt: 'select yes or no',
-//                         dropdown: ['yes', 'no'],
-//                     },
-//                     {
-//                         field_name: 'Remarks',
-//                         type: 'text',
-//                         min: 0,
-//                         max: 500,
-//                         mandatory: true,
-//                         input_info: 'Please enter any Remarks',
-//                         error_info: 'Remarks should not exceed 500 characters',
-//                         comments: {
-//                             heading: 'Rules',
-//                             comment_text: 'Remarks should not exceed 500 characters',
-//                             key_details: { model: 'scellcare_lead', field_key: 'remarks' },
-//                         },
-//                         prompt: 'enter the remarks',
-//                         dropdown: [],
-//                     }
-//                 ]
-//             }
-//         ];
-
-
-//         let response = {
-//             scellcare_lead_schema: ScellcareLeadCsvSchema
-//         }
-
-//         return response;
-
-//     }
-
-//     uploadJobDescriptionExcel = async (query:any,body:any) => {
-//       try{
-//           // const { body, params, headers } = req;
-//           // let decoded = await jwtInstance.verify(headers.authorization.split(" ")[1]);
-//           console.log("qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",query);
-          
-//           let uploaded_link=body?.link
-//           const excelHelper = new ExcelHelper();
-//           var excel_to_json:any = await excelHelper.readExcelFile(uploaded_link);
-//           console.log("Disclaimer", excel_to_json.length);
-//           var csvScema:any = await this.scellcareLeadSchemaForCSV();
-//           console.log("ssssssssssssss", csvScema);
-
-//           var allCourseColumnsFromcsvScema: any[] = [];
-          
-//           // Iterate over course_schema
-//           for (var a = 0; a < csvScema?.job_description_schema.length; a++) {
-//             for (var j = 0; j < csvScema?.job_description_schema[a].section_fields.length; j++) {
-              
-//               allCourseColumnsFromcsvScema.push(
-//                 csvScema?.job_description_schema[a].section_fields[j]
-//               );
-//             }
-//           }
-          
-          
-
-//         console.log("allCourseColumnsFromcsvScema",allCourseColumnsFromcsvScema);
-//         var jobDescriptionModels=[];
-//         var errors=[];
-//         var success=[];
-//         let error_json_data = []
-//         let create_error_json_data=[]
-
-//         let success_records=[]
-
-
-//         for(var i=0; i<1; i++){
-//           // console.log("111111111111111111111111111111111111111111");
-          
-//           for(var j=3; j<excel_to_json[i].length; j++){
-//             // console.log("excel_to_json[i]",excel_to_json[i][j]);
-//             let mandatory_flag=false
-//             var course_row:any={}
-//             for(var k=0; k<excel_to_json[i][j].length; k++){
-//               var CoursekeyInfo=allCourseColumnsFromcsvScema[k]?.comments?.key_details || allCourseColumnsFromcsvScema[k]?.comments[0]?.key_details;
-
-//               // console.log("vvvvvvvvvvvvvvv",excel_to_json[i][j][k]);
-//               // console.log("CoursekeyInfo",CoursekeyInfo);
-//               console.log("allCourseColumnsFromcsvScema[k]?.mandatory",excel_to_json[i][j][k], allCourseColumnsFromcsvScema[k]?.mandatory);
-              
-
-//               if(allCourseColumnsFromcsvScema[k]?.mandatory==true && (excel_to_json[i][j][k]==undefined || excel_to_json[i][j][k]==null)){
-//                 console.log("errrrrrrrrrrrr");
-                
-//                 mandatory_flag=true
-//                 errors.push({Row:j-3, error:`${allCourseColumnsFromcsvScema[k]?.field_name} cannot be null`})
-//                 create_error_json_data.push({Row:j-3,course_id:excel_to_json[i][j][1], error:`${allCourseColumnsFromcsvScema[k]?.field_name} cannot be null`})
-                
-//             }else{
-//                 if(excel_to_json[i][j][k]==undefined || excel_to_json[i][j][k]==null || excel_to_json[i][j][k]==""){
-//                    excel_to_json[i][j][k]="" 
-//                 }
-//             }
-
-//            switch(CoursekeyInfo?.model){
-//               case "job_description":{
-//                 if(CoursekeyInfo?.field_key == 'name' && excel_to_json[i][j][k]!=null){
-//                   course_row[CoursekeyInfo?.field_key]=excel_to_json[i][j][k];
-//                 }else if(CoursekeyInfo?.field_key == 'description' && excel_to_json[i][j][k]!=null){
-//                   course_row[CoursekeyInfo?.field_key]=excel_to_json[i][j][k];
-//                 }
-
-//                 break;
-
-//               }
-//             }
-              
-//             }
-
-//             console.log("mandatory_flag",mandatory_flag);
-//             console.log("course_row",course_row);
-            
-            
-//           if(mandatory_flag==false){      
-//               jobDescriptionModels.push(course_row);
-//           }
-
-//           if(mandatory_flag){
-//             error_json_data.push(excel_to_json[i][j])
-//               console.log("skipped that record...")
-//               continue
-//           }else{
-//              success_records.push(excel_to_json[i][j])  
-//           }
-            
-
-//           }
-
-//         }
-//       console.log("jobDescriptionModels",jobDescriptionModels);
-
-//       for(var i=0; i<jobDescriptionModels.length; i++){
-//         try{
-//           var job_description_data=jobDescriptionModels[i];
-//           job_description_data.company_id = 1;
-//           job_description_data.created_by_id = query?.created_by_id;
-//           job_description_data.code = await generateRandomAlphanumeric(8)
-//         //   let job_description_create = await job_description_service.create(job_description_data)
-//         //   console.log("created----------",job_description_create);
-         
-          
-//           success.push(i);
-//         }catch(err){
-//           errors.push({Row:i, error:err});
-//           // create_error_json_data.push({Row:i,sku_id:data.sku_id, error:err});
-//           console.log("--------error in error log-------",err)
-//           continue;
-//       }
-//       }
-
-            
-
-//       console.log("error_json_data",JSON.stringify(error_json_data));
-//       console.log("create_error_json_data",JSON.stringify(create_error_json_data));
-    
-
-
-//       try {
-//         // var select = { id: true };
-//         var payload:any = {
-//           uploaded_file: uploaded_link,
-//           succes_count: success.length,
-//           failure_count: error_json_data.length,
-//           total: excel_to_json[0]?.length - 3,
-//           module_name: 'JOB_DESCRIPTION',
-//           created_by_id: query?.created_by_id,
-//           company_id: 1,
-//         };
-  
-//         if (error_json_data.length > 0) {
-//           let resp_url = await this.downloadJobDescriptionExcel({},{},error_json_data,create_error_json_data)
-//           console.log('url=============>', resp_url?.url);
-//           payload['error_log_file'] = resp_url?.url;
-//         } else {
-//           console.log('no errossss------------');
-//         }
-  
-//         // this.csvRepo.create(DBNAMES.DATABASE_URL, GlobalEnv.DATABASE_URL, select, payload);
-//       } catch (err) {}
-
-
-//          return {}
-           
-//       } catch (err) {
-//           console.error("Service Error ======================", err)
-//           throw err;
-//       }
-//   }
-
     async generateAndUploadReport(lead_id: string, filetype: string = 'reports', module: string = 'documents') {
         try {
             if (!lead_id) {
@@ -747,7 +60,7 @@ class FileUploadService {
 
             // Fetch lead data
             const lead: any = await getOne(ScellcareLead, { id: lead_id });
-            
+
             if (!lead || Array.isArray(lead)) {
                 throw new Error(`Lead not found with id: ${lead_id}`);
             }
@@ -803,6 +116,2502 @@ class FileUploadService {
 
         } catch (err) {
             console.error("Report Generation Error ======================", err);
+            throw err;
+        }
+    }
+
+    colName(n: number): string {
+        let ordA = 'A'.charCodeAt(0);
+        let ordZ = 'Z'.charCodeAt(0);
+        let len = ordZ - ordA + 1;
+
+        let s = "";
+        while (n >= 0) {
+            s = String.fromCharCode(n % len + ordA) + s;
+            n = Math.floor(n / len) - 1;
+        }
+        return s;
+    }
+
+    downloadScellcareLeadExcel = async (query: any, body: any, error_data: any, create_error_json: any) => {
+        try {
+            var wb = new excel4node.Workbook();
+
+            var styleHeading = wb.createStyle({
+                alignment: {
+                    horizontal: 'center'
+                },
+                font: {
+                    size: 14,
+                    bold: true
+                },
+                border: {
+                    left: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    right: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    top: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    bottom: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    outline: false,
+                },
+                fill: {
+                    type: "pattern",
+                    patternType: 'solid',
+                    fgColor: '#99ff99'
+                }
+            });
+            var styleSubHeading = wb.createStyle({
+                alignment: {
+                    horizontal: 'center'
+                },
+                font: {
+                    size: 14,
+                    bold: true
+                },
+                border: {
+                    left: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    right: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    top: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    bottom: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    outline: false,
+                },
+                fill: {
+                    type: "pattern",
+                    patternType: 'solid',
+                    fgColor: '#ffff66'
+                }
+            });
+
+            var csvScema: any = await this.scellcareLeadSchemaForCSV();
+
+            await Promise.all([
+                this.scellcareLeadTemplateSheet(wb, styleHeading, styleSubHeading, csvScema?.scellcare_lead_schema, error_data),
+                this.scellcareLeadErrorSheet(wb, styleHeading, create_error_json),
+            ]);
+
+            const wb_buffer = await wb.writeToBuffer();
+            const wb_buffer_base64 = wb_buffer.toString('base64');
+
+            let fileupload_data = {
+                filetype: "excel",
+                module: "LEAD",
+                base64_data: wb_buffer_base64,
+                extension: ".xlsx"
+            }
+
+            var uploadFileResp = await this.file_upload(fileupload_data);
+            let response = { url: uploadFileResp?.details?.data }
+            return response
+        } catch (err) {
+            console.error("Service Error ======================", err)
+            throw err;
+        }
+    }
+
+
+    async scellcareLeadTemplateSheet(wb: any, styleHeading: any, styleSubHeading: any, csvScema: any, error_data: any) {
+        var ws = wb.addWorksheet('Scellcare Lead');
+
+        var totalColumns = csvScema.map((o: any) => o.section_fields.length).reduce((sum: any, item: any) => sum + item);
+
+        console.log("----total columns---", totalColumns)
+
+
+        ws.cell(1, 1, 1, 1, true, true)
+            .string(`Disclaimer:Please do not edit the headers i.e, from rows 1 to 3`)
+            .style(styleHeading);
+        ws.cell(1, 2, 1, totalColumns, true)
+            .string(`Scellcare Leads`)
+            .style(styleHeading);
+
+
+        let et = 0;
+        for (var i = 0; i < csvScema.length; i++) {
+            let item = csvScema[i];
+            let st = et + 1;
+            if (item.section_fields.length > 0) {
+                et += item.section_fields.length;
+                ws.cell(2, st, 2, et, true).string(item.section_name)
+                    .style(styleSubHeading);
+
+                for (var j = 0; j < item.section_fields.length; j++) {
+                    let sitem = item.section_fields[j];
+                    let popup = Array.isArray(sitem?.comments) ? sitem?.comments[0] : sitem?.comments
+                    let string_val = sitem.field_name
+                    if (sitem?.mandatory) {
+                        string_val = "*" + string_val
+                    }
+                    ws.cell(3, (st + j), 3, (st + j), true)
+                        .string(string_val)
+                        .style(styleSubHeading).comment(popup?.heading + "\n" + popup?.comment_text + "\n" + JSON.stringify(popup?.key_details));
+                    // console.log("${this.colName((st+j)-1)}4",this.colName((st+j)-1));
+
+                    switch (sitem.type) {
+                        case "text": {
+                            ws.addDataValidation({
+                                type: 'textLength',
+                                allowBlank: true,
+                                prompt: sitem.input_info,
+                                errorTitle: 'Invalid Option',
+                                operator: 'greaterThanOrEqual',
+                                formulas: [sitem?.min, sitem?.max],
+                                error: sitem.error_info,
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`
+                            });
+                            break;
+                        }
+                        case "dropdown": {
+                            // console.log("-----------",st,sitem.type)
+                            ws.addDataValidation({
+                                type: 'list',
+                                allowBlank: true,
+                                prompt: sitem.input_info,
+                                errorTitle: 'Invalid Option',
+                                error: sitem.error_info,
+                                showDropDown: true,
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`,
+                                formulas: [sitem.dropdown.slice(0, 40).toString()],
+                            });
+                            break;
+
+                        }
+                        case "decimal": {
+                            // console.log("-----------",st,sitem.type)
+                            ws.addDataValidation({
+                                type: 'decimal',
+                                allowBlank: true,
+                                prompt: sitem.input_info,
+                                errorTitle: 'Invalid Option',
+                                error: sitem.error_info,
+                                showDropDown: true,
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`,
+                                formulas: [sitem?.min, 999999],
+                                // formulas: [sitem.dropdown.slice(0, 15).toString()],
+                            });
+                            break;
+                        }
+                        case "phone": {
+                            ws.addDataValidation({
+                                type: 'textLength',
+                                allowBlank: true,
+                                prompt: sitem.input_info,
+                                errorTitle: 'Invalid Option',
+                                operator: 'equal',
+                                formulas: [10],
+                                // formulas:[`AND(ISNUMBER(VALUE(${this.colName((st+j)-1)}4:${this.colName((st+j)-1)}100)))`],
+                                error: sitem.error_info,
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`
+                            });
+                            break;
+                        }
+                        case "date": {
+                            ws.addDataValidation({
+                                type: 'date',
+                                allowBlank: false, // Allow empty cells
+                                prompt: sitem.input_info, // Prompt message for the input
+                                errorTitle: 'Invalid Date',
+                                error: sitem.error_info, // Error message for invalid dates
+                                formula1: 'AND(ISDATE(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100), ' +
+                                    'ISNUMBER(VALUE(MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 1, 4))), ' +
+                                    'MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 5, 1) = "-", ' +
+                                    'ISNUMBER(VALUE(MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 6, 2))), ' +
+                                    'MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 8, 1) = "-", ' +
+                                    'ISNUMBER(VALUE(MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 9, 2)))',
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100` // Range of cells to apply validation
+                            });
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+
+        for (var i = 1; i <= totalColumns; i++) {
+            ws.column(i).setWidth(50);
+        }
+
+        const redColor = '#FF0000';
+        if (error_data && error_data.length > 0) {
+            // console.log("error_data==================>", error_data.length)
+            // console.log("error_data==================>", JSON.stringify(error_data))
+            // Iterate over each record in error_data and write it to the worksheet
+            for (let i = 0; i < error_data.length; i++) {
+                let rowData = error_data[i]; // Get the current record from error_data
+                // Write rowData to the worksheet starting from row number 5
+                console.log("rowData==================>", JSON.stringify(rowData))
+                for (let col = 1; col <= rowData.length; col++) {
+                    // console.log(5 + i, col, rowData[col - 1])
+                    let value = rowData[col - 1];
+                    let cell = ws.cell(4 + i, col);
+                    if (value === null) {
+                        cell.style({
+                            fill: {
+                                type: 'pattern',
+                                patternType: 'solid',
+                                fgColor: redColor
+                            }
+                        });
+                    } else if (typeof value === 'string') {
+                        cell.string(value); // Write string value to the cell
+                    } else if (typeof value === 'number') {
+                        cell.number(value); // Write number value to the cell
+                    } else if (typeof value === 'boolean') {
+                        cell.bool(value);
+                    } else if (value?.hyperlink) {
+                        cell.string(value?.hyperlink); // Write string value to the cell
+                    } else if (typeof value === 'object') {
+                        // console.log("ddddddddddddd",JSON.stringify(value))
+                        // cell.string(JSON.stringify(value)); 
+                        if (value instanceof Date) {
+                            cell.date(value); // Write date object directly to the cell
+                        }
+                    } else {
+                        // Handle other data types here, or simply leave the cell empty
+                        cell.string(''); // Empty string for unsupported types
+                    }
+
+                }
+            }
+        }
+
+        ws.column(4).freeze(4);
+
+
+    }
+
+    async scellcareLeadErrorSheet(wb: any, styleHeading: any, create_error_json: any) {
+        // console.log("create_error_json ==> ", JSON.stringify(create_error_json))
+        if (create_error_json?.length > 0) {
+            var create_errors = wb.addWorksheet('errors');
+            for (let i = 0; i < create_error_json.length; i++) {
+                let ErrorObj = create_error_json[i];
+                // console.log("cccccccccccccccccccccccccc", ErrorObj);
+                create_errors.cell(1, 1).string('S.no').style(styleHeading);
+                create_errors.cell(1, 2).string('Mother Name').style(styleHeading);
+                create_errors.cell(1, 3).string('Error').style(styleHeading);
+
+                create_errors.cell(i + 2, 1).number(i + 1);
+                create_errors.cell(i + 2, 2).string(ErrorObj?.mother_name || '');
+                create_errors.cell(i + 2, 3).string(ErrorObj.error);
+            }
+        }
+    }
+
+    async scellcareLeadSchemaForCSV() {
+
+        let ScellcareLeadCsvSchema = [
+            {
+                section_name: 'Mother Information',
+                section_fields: [
+                    {
+                        field_name: 'Mother Name',
+                        type: 'text',
+                        min: 2,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter the Mother Name',
+                        error_info: 'Mother Name should contain atleast 2 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Mother Name should contain atleast 2 characters',
+                            key_details: { model: 'scellcare_lead', field_key: 'mother_name' },
+                        },
+                        prompt: 'enter the mother name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Mother Date of Birth',
+                        type: 'date',
+                        min: 0,
+                        max: 0,
+                        mandatory: true,
+                        input_info: 'Please enter the Mother Date of Birth (YYYY-MM-DD)',
+                        error_info: 'Please enter a valid date in YYYY-MM-DD format',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Date format should be YYYY-MM-DD',
+                            key_details: { model: 'scellcare_lead', field_key: 'mother_dob' },
+                        },
+                        prompt: 'enter the date of birth',
+                        dropdown: [],
+                    }
+                ]
+            },
+            {
+                section_name: 'Father Information',
+                section_fields: [
+                    {
+                        field_name: 'Father Name',
+                        type: 'text',
+                        min: 2,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter the Father Name',
+                        error_info: 'Father Name should contain atleast 2 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Father Name should contain atleast 2 characters',
+                            key_details: { model: 'scellcare_lead', field_key: 'father_name' },
+                        },
+                        prompt: 'enter the father name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Father Date of Birth',
+                        type: 'date',
+                        min: 0,
+                        max: 0,
+                        mandatory: true,
+                        input_info: 'Please enter the Father Date of Birth (YYYY-MM-DD)',
+                        error_info: 'Please enter a valid date in YYYY-MM-DD format',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Date format should be YYYY-MM-DD',
+                            key_details: { model: 'scellcare_lead', field_key: 'father_dob' },
+                        },
+                        prompt: 'enter the date of birth',
+                        dropdown: [],
+                    }
+                ]
+            },
+            {
+                section_name: 'Contact Information',
+                section_fields: [
+                    {
+                        field_name: 'Mobile Number',
+                        type: 'phone',
+                        min: 10,
+                        max: 10,
+                        mandatory: true,
+                        input_info: 'Please enter the Mobile Number',
+                        error_info: 'Mobile Number should be 10 digits',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Mobile Number should be 10 digits',
+                            key_details: { model: 'scellcare_lead', field_key: 'mobile_number' },
+                        },
+                        prompt: 'enter the mobile number',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Alternate Number',
+                        type: 'phone',
+                        min: 10,
+                        max: 10,
+                        mandatory: false,
+                        input_info: 'Please enter the Alternate Number',
+                        error_info: 'Alternate Number should be 10 digits',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Alternate Number should be 10 digits',
+                            key_details: { model: 'scellcare_lead', field_key: 'alternate_number' },
+                        },
+                        prompt: 'enter the alternate number',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Email',
+                        type: 'text',
+                        min: 5,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter the Email',
+                        error_info: 'Email should be a valid email address',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Email should be a valid email address',
+                            key_details: { model: 'scellcare_lead', field_key: 'email' },
+                        },
+                        prompt: 'enter the email',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Address',
+                        type: 'text',
+                        min: 5,
+                        max: 500,
+                        mandatory: true,
+                        input_info: 'Please enter the Address',
+                        error_info: 'Address should not exceed 500 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Address should not exceed 500 characters',
+                            key_details: { model: 'scellcare_lead', field_key: 'address' },
+                        },
+                        prompt: 'enter the address',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Delivery due date',
+                        type: 'date',
+                        min: 0,
+                        max: 0,
+                        mandatory: true,
+                        input_info: 'Please enter the Delivery due date (YYYY-MM-DD)',
+                        error_info: 'Please enter a valid date in YYYY-MM-DD format',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Date format should be YYYY-MM-DD',
+                            key_details: { model: 'scellcare_lead', field_key: 'delivery_due_date' },
+                        },
+                        prompt: 'enter the delivery due date',
+                        dropdown: [],
+                    },
+                ]
+            },
+            {
+                section_name: 'Hospital Information',
+                section_fields: [
+                    {
+                        field_name: 'Hospital Name',
+                        type: 'text',
+                        min: 2,
+                        max: 150,
+                        mandatory: true,
+                        input_info: 'Please enter the Hospital Name',
+                        error_info: 'Hospital Name should contain atleast 2 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Hospital Name should contain atleast 2 characters',
+                            key_details: { model: 'scellcare_lead', field_key: 'hospital_name' },
+                        },
+                        prompt: 'enter the hospital name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Phone Number of Hospital',
+                        type: 'phone',
+                        min: 10,
+                        max: 10,
+                        mandatory: true,
+                        input_info: 'Please enter the Hospital Phone Number',
+                        error_info: 'Hospital Phone Number should be 10 digits',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Hospital Phone Number should be 10 digits',
+                            key_details: { model: 'scellcare_lead', field_key: 'hospital_phone' },
+                        },
+                        prompt: 'enter the hospital phone number',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Hospital Email Id',
+                        type: 'text',
+                        min: 5,
+                        max: 120,
+                        mandatory: true,
+                        input_info: 'Please enter the Hospital Email Id',
+                        error_info: 'Hospital Email should be a valid email address',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Hospital Email should be a valid email address',
+                            key_details: { model: 'scellcare_lead', field_key: 'hospital_email' },
+                        },
+                        prompt: 'enter the hospital email id',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Hospital Address',
+                        type: 'text',
+                        min: 5,
+                        max: 500,
+                        mandatory: true,
+                        input_info: 'Please enter the Hospital Address',
+                        error_info: 'Hospital Address should not exceed 500 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Hospital Address should not exceed 500 characters',
+                            key_details: { model: 'scellcare_lead', field_key: 'hospital_address' },
+                        },
+                        prompt: 'enter the hospital address',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Hospital City',
+                        type: 'text',
+                        min: 2,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter the Hospital City',
+                        error_info: 'Hospital City should contain atleast 2 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Hospital City should contain atleast 2 characters',
+                            key_details: { model: 'scellcare_lead', field_key: 'hospital_city' },
+                        },
+                        prompt: 'enter the hospital city',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Hospital State',
+                        type: 'text',
+                        min: 2,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter the Hospital State',
+                        error_info: 'Hospital State should contain atleast 2 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Hospital State should contain atleast 2 characters',
+                            key_details: { model: 'scellcare_lead', field_key: 'hospital_state' },
+                        },
+                        prompt: 'enter the hospital state',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Hospital Pincode',
+                        type: 'text',
+                        min: 5,
+                        max: 10,
+                        mandatory: true,
+                        input_info: 'Please enter the Hospital Pincode',
+                        error_info: 'Hospital Pincode should be between 5 and 10 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Hospital Pincode should be between 5 and 10 characters',
+                            key_details: { model: 'scellcare_lead', field_key: 'hospital_pincode' },
+                        },
+                        prompt: 'enter the hospital pincode',
+                        dropdown: [],
+                    }
+                ]
+            },
+            {
+                section_name: 'Lead Information',
+                section_fields: [
+                    {
+                        field_name: 'Delivery Due Date',
+                        type: 'date',
+                        min: 0,
+                        max: 0,
+                        mandatory: true,
+                        input_info: 'Please enter the Delivery Due Date (YYYY-MM-DD)',
+                        error_info: 'Please enter a valid date in YYYY-MM-DD format',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Date format should be YYYY-MM-DD',
+                            key_details: { model: 'scellcare_lead', field_key: 'delivery_due_date' },
+                        },
+                        prompt: 'enter the delivery due date',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Lead Type',
+                        type: 'dropdown',
+                        min: 0,
+                        max: 0,
+                        mandatory: true,
+                        input_info: 'Please select the Lead Type',
+                        error_info: 'Please select a valid Lead Type',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Select from available options',
+                            key_details: { model: 'scellcare_lead', field_key: 'lead_type' },
+                        },
+                        prompt: 'select the lead type',
+                        dropdown: ['in-person', 'social-media', 'referral', 'other'],
+                    },
+                    {
+                        field_name: 'Tele Calling Required',
+                        type: 'dropdown',
+                        min: 0,
+                        max: 0,
+                        mandatory: true,
+                        input_info: 'Please select if Tele Calling is Required',
+                        error_info: 'Please select yes or no',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Select yes or no',
+                            key_details: { model: 'scellcare_lead', field_key: 'tele_calling_required' },
+                        },
+                        prompt: 'select yes or no',
+                        dropdown: ['yes', 'no'],
+                    },
+                    {
+                        field_name: 'Remarks',
+                        type: 'text',
+                        min: 0,
+                        max: 500,
+                        mandatory: false,
+                        input_info: 'Please enter any Remarks',
+                        error_info: 'Remarks should not exceed 500 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Remarks should not exceed 500 characters',
+                            key_details: { model: 'scellcare_lead', field_key: 'remarks' },
+                        },
+                        prompt: 'enter the remarks',
+                        dropdown: [],
+                    }
+                ]
+            }
+        ];
+
+        let response = {
+            scellcare_lead_schema: ScellcareLeadCsvSchema
+        }
+
+        return response;
+
+    }
+
+    async uploadScellcareLeadExcel(query: any, uploaded_link_url: any) {
+        try {
+            // const { body, params, headers } = req;
+            // let decoded = await jwtInstance.verify(headers.authorization.split(" ")[1]);
+            // console.log("qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq", query);
+
+            let uploaded_link = uploaded_link_url
+            // console.log("uploaded_link", uploaded_link);
+            const excelHelper = new ExcelHelper();
+            var excel_to_json: any = await excelHelper.readExcelFile(uploaded_link);
+
+            var csvScema: any = await this.scellcareLeadSchemaForCSV();
+            // console.log("ssssssssssssss", csvScema);
+
+            var allScellcareLeadColumnsFromcsvSchema: any[] = [];
+
+            // Iterate over course_schema
+            for (var a = 0; a < csvScema?.scellcare_lead_schema.length; a++) {
+                for (var j = 0; j < csvScema?.scellcare_lead_schema[a].section_fields.length; j++) {
+
+                    allScellcareLeadColumnsFromcsvSchema.push(
+                        csvScema?.scellcare_lead_schema[a].section_fields[j]
+                    );
+                }
+            }
+
+
+
+            // console.log("allScellcareLeadColumnsFromcsvSchema",allScellcareLeadColumnsFromcsvSchema);
+            var scellcareLeadModels = [];
+            var errors = [];
+            var success = [];
+            let error_json_data = []
+            let create_error_json_data = []
+
+            let success_records = []
+
+            console.log("excel_to_json length--------", excel_to_json.length);
+
+            // console.log("excel_to_json ----------", JSON.stringify(excel_to_json))
+            for (var i = 3; i < excel_to_json.length; i++) {
+                //   console.log("111111111111111111111111111111111111111111",i);
+                // console.log("excel_to_json[i]", excel_to_json[i]);
+
+                let mandatory_flag = false
+                var lead_row: any = {}
+                // Iterate through all expected columns from schema, not just the Excel row length
+                for (var j = 0; j < allScellcareLeadColumnsFromcsvSchema.length; j++) {
+                    // Get the cell value, defaulting to null/undefined if the Excel row is shorter
+                    var cellValue = j < excel_to_json[i].length ? excel_to_json[i][j] : null;
+                    // console.log("excel_to_json[i][j]", cellValue);
+                    var keyInfo = allScellcareLeadColumnsFromcsvSchema[j]?.comments?.key_details || allScellcareLeadColumnsFromcsvSchema[j]?.comments[0]?.key_details;
+                    // console.log("---------2",allScellcareLeadColumnsFromcsvSchema[j]?.field_name,allScellcareLeadColumnsFromcsvSchema[j]?.mandatory)
+                    if (allScellcareLeadColumnsFromcsvSchema[j]?.mandatory == true && (cellValue == undefined || cellValue == null || cellValue == "")) {
+                        // console.log("errrrrrrrrrrrr", allScellcareLeadColumnsFromcsvSchema[j]?.field_name, cellValue);
+                        mandatory_flag = true
+                        // Mark this specific cell as null in the row so template can highlight it in red
+                        excel_to_json[i][j] = null;
+                        errors.push({ Row: i - 3, error: `${allScellcareLeadColumnsFromcsvSchema[j]?.field_name} cannot be null` })
+                        create_error_json_data.push({ Row: i - 3, mother_name: excel_to_json[i][0] || '', error: `${allScellcareLeadColumnsFromcsvSchema[j]?.field_name} cannot be null` })
+
+                    } else {
+                        if (cellValue == undefined || cellValue == null || cellValue == "") {
+                            cellValue = ""
+                        }
+                        // Update the Excel row array if needed for consistency
+                        if (j < excel_to_json[i].length) {
+                            excel_to_json[i][j] = cellValue;
+                        }
+                    }
+                    switch (keyInfo?.model) {
+                        case "scellcare_lead": {
+                            if (keyInfo?.field_key && cellValue != null && cellValue !== "" && cellValue !== undefined) {
+                                lead_row[keyInfo?.field_key] = cellValue;
+                            }
+                            break;
+                        }
+                    }
+                }
+                // console.log("lead_row", lead_row, mandatory_flag);
+
+                if (mandatory_flag == false) {
+                    scellcareLeadModels.push(lead_row);
+                }
+
+                if (mandatory_flag) {
+                    error_json_data.push(excel_to_json[i])
+                    console.log("skipped that record...")
+                    continue
+                } else {
+                    success_records.push(excel_to_json[i])
+                }
+
+            }
+            let error_count = error_json_data.length;
+            console.log("scellcareLeadModels", scellcareLeadModels);
+
+            // Helper function to format date to YYYY-MM-DD string
+            const formatDate = (date: any): string => {
+                if (!date) return '';
+                if (date instanceof Date) {
+                    const year = date.getFullYear();
+                    const month = String(date.getMonth() + 1).padStart(2, '0');
+                    const day = String(date.getDate()).padStart(2, '0');
+                    return `${year}-${month}-${day}`;
+                }
+                return String(date);
+            };
+
+            // Helper function to calculate age from date of birth
+            const calculateAge = (date: any): string => {
+                if (!date) return '';
+                const birthDate = date instanceof Date ? date : new Date(date);
+                if (isNaN(birthDate.getTime())) return '';
+
+                const today = new Date();
+                let age = today.getFullYear() - birthDate.getFullYear();
+                const monthDiff = today.getMonth() - birthDate.getMonth();
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                    age--;
+                }
+                return age.toString();
+            };
+
+            // Helper function to extract email from object or string
+            const extractEmail = (email: any): string => {
+                if (!email) return '';
+                if (typeof email === 'object' && email.text) {
+                    return email.text;
+                }
+                return String(email);
+            };
+
+            for (var i = 0; i < scellcareLeadModels.length; i++) {
+                try {
+                    var leadData = scellcareLeadModels[i];
+
+                    // First, check if lead already exists (similar to handler logic)
+                    const emailForCheck = extractEmail(leadData.email);
+                    const mobileForCheck = String(leadData.mobile_number || '');
+                    const existingLeadQuery = {
+                        $or: [
+                            { email: emailForCheck },
+                            { mobile_number: mobileForCheck }
+                        ]
+                    };
+                    const existingLead = await getOne(ScellcareLead, existingLeadQuery);
+                    if (existingLead) {
+                        errors.push({ Row: i, error: 'Lead Already Exists' });
+                        create_error_json_data.push({
+                            Row: i,
+                            mother_name: leadData.mother_name || '',
+                            error: 'Lead Already Exists'
+                        });
+                        error_count += 1
+                        continue;
+                    }
+
+                    // Transform flat structure to nested structure
+                    var transformedData: any = {
+                        mother_name: leadData.mother_name || '',
+                        mother_dob: formatDate(leadData.mother_dob),
+                        mother_age: calculateAge(leadData.mother_dob),
+                        father_name: leadData.father_name || '',
+                        father_dob: formatDate(leadData.father_dob),
+                        father_age: calculateAge(leadData.father_dob),
+                        mobile_number: mobileForCheck,
+                        email: emailForCheck,
+                        delivery_due_date: formatDate(leadData.delivery_due_date),
+                        lead_type: leadData.lead_type || '',
+                        tele_calling_required: leadData.tele_calling_required || '',
+                        remarks: leadData.remarks || '',
+                        amount_approval_status: '',
+                        payment_status: 'NOT-PAID',
+                        status: 'new',
+                        created_by_id: query?.created_by_id || 1,
+                        is_active: true,
+                        role: 'SCELLCARE_LEAD'
+                    };
+
+                    // Build address object
+                    // Note: Currently Excel only has one address field, so we put it in full_address
+                    // If separate address fields are added to schema later, they can be mapped here
+                    if (leadData.address) {
+                        transformedData.address = {
+                            full_address: String(leadData.address || ''),
+                            city: '',
+                            state: '',
+                            postal_code: ''
+                        };
+                    }
+
+                    // Build hospital_info object
+                    transformedData.hospital_info = {
+                        name: leadData.hospital_name || '',
+                        address: leadData.hospital_address || '',
+                        city: leadData.hospital_city || '',
+                        state: leadData.hospital_state || '',
+                        pincode: String(leadData.hospital_pincode || ''),
+                        phone: String(leadData.hospital_phone || ''),
+                        email: extractEmail(leadData.hospital_email)
+                    };
+
+                    // Add alternate_number if present
+                    if (leadData.alternate_number) {
+                        transformedData.alternate_number = String(leadData.alternate_number);
+                    }
+
+                    // Generate client_unique_id if missing (same pattern as handler)
+                    if (!transformedData.client_unique_id) {
+                        const now = new Date();
+                        const year = now.getFullYear();
+                        const month = String(now.getMonth() + 1).padStart(2, '0');
+                        const prefix = `CB-${year}-${month}-`;
+                        const monthStart = new Date(year, now.getMonth(), 1, 0, 0, 0, 0);
+                        const nextMonthStart = new Date(year, now.getMonth() + 1, 1, 0, 0, 0, 0);
+                        const countThisMonth = await ScellcareLead.countDocuments({
+                            createdAt: { $gte: monthStart, $lt: nextMonthStart }
+                        });
+                        const seq = String(countThisMonth + 1).padStart(3, '0');
+                        transformedData.client_unique_id = `${prefix}${seq}`;
+                    }
+
+                    // Create core user with SCELLCARE_LEAD role (same as handler)
+                    const role_data: any = await getOne(Role, { code: 'SCELLCARE_LEAD' });
+                    if (role_data) {
+                        const role: any = {
+                            id: role_data?.id,
+                            name: role_data?.name,
+                            code: role_data?.code
+                        };
+
+                        const user_payload = {
+                            role: role,
+                            first_name: transformedData.mother_name || '',
+                            email: transformedData.email,
+                            mobile_number: transformedData.mobile_number
+                        };
+
+                        await createDocument(User, user_payload);
+                    }
+
+                    // Finally, create the ScellcareLead document
+                    await createDocument(ScellcareLead, transformedData);
+
+                    console.log('created lead from upload ----------', transformedData.client_unique_id);
+                    success.push(i);
+                } catch (err) {
+                    errors.push({ Row: i, error: err });
+                    console.log("--------error in error log-------", err)
+                    continue;
+                }
+            }
+
+
+
+            console.log("error_json_data", JSON.stringify(error_json_data));
+            console.log("create_error_json_data", JSON.stringify(create_error_json_data));
+
+
+
+            try {
+                // var select = { id: true };
+                var csv_payload: any = {
+                    uploaded_file: uploaded_link,
+                    succes_count: success.length,
+                    failure_count: error_count,
+                    total: excel_to_json?.length - 3,
+                    module_name: 'Scellcare Lead Upload',
+                    created_by_id: query?.created_by_id,
+                    company_id: 1,
+                };
+
+
+
+
+                if (error_json_data.length > 0) {
+                    let resp_url = await this.downloadScellcareLeadExcel({}, {}, error_json_data, create_error_json_data)
+                    console.log('url=============>', resp_url?.url);
+                    csv_payload['error_log_file'] = resp_url?.url;
+                } else {
+                    console.log('no errossss------------');
+                }
+                console.log("csv_payload=============>", csv_payload);
+                await createDocument(Csv, csv_payload);
+
+
+
+                // this.csvRepo.create(DBNAMES.DATABASE_URL, GlobalEnv.DATABASE_URL, select, payload);
+            } catch (err) { }
+
+
+            return {}
+
+        } catch (err) {
+            console.error("Service Error ======================", err)
+            throw err;
+        }
+    }
+
+
+
+
+
+    downloadSalesExecutiveExcel = async (query: any, body: any, error_data: any, create_error_json: any) => {
+        try {
+            var wb = new excel4node.Workbook();
+
+            var styleHeading = wb.createStyle({
+                alignment: {
+                    horizontal: 'center'
+                },
+                font: {
+                    size: 14,
+                    bold: true
+                },
+                border: {
+                    left: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    right: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    top: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    bottom: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    outline: false,
+                },
+                fill: {
+                    type: "pattern",
+                    patternType: 'solid',
+                    fgColor: '#99ff99'
+                }
+            });
+            var styleSubHeading = wb.createStyle({
+                alignment: {
+                    horizontal: 'center'
+                },
+                font: {
+                    size: 14,
+                    bold: true
+                },
+                border: {
+                    left: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    right: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    top: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    bottom: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    outline: false,
+                },
+                fill: {
+                    type: "pattern",
+                    patternType: 'solid',
+                    fgColor: '#ffff66'
+                }
+            });
+
+            var csvScema: any = await this.salesExecutiveSchemaForCSV();
+
+            await Promise.all([
+                this.salesExecutiveTemplateSheet(wb, styleHeading, styleSubHeading, csvScema?.sales_executive_schema, error_data),
+                this.salesExecutiveErrorSheet(wb, styleHeading, create_error_json),
+            ]);
+
+            const wb_buffer = await wb.writeToBuffer();
+            const wb_buffer_base64 = wb_buffer.toString('base64');
+
+            let fileupload_data = {
+                filetype: "excel",
+                module: "Sales Executive",
+                base64_data: wb_buffer_base64,
+                extension: ".xlsx"
+            }
+
+            var uploadFileResp = await this.file_upload(fileupload_data);
+            let response = { url: uploadFileResp?.details?.data || "" }
+            return response
+        } catch (err) {
+            console.error("Service Error ======================", err)
+            throw err;
+        }
+    }
+
+
+    async salesExecutiveTemplateSheet(wb: any, styleHeading: any, styleSubHeading: any, csvScema: any, error_data: any) {
+        var ws = wb.addWorksheet('Sales Executive');
+
+        var totalColumns = csvScema.map((o: any) => o.section_fields.length).reduce((sum: any, item: any) => sum + item);
+
+        console.log("----total columns---", totalColumns)
+
+
+        ws.cell(1, 1, 1, 1, true, true)
+            .string(`Disclaimer:Please do not edit the headers i.e, from rows 1 to 3`)
+            .style(styleHeading);
+        ws.cell(1, 2, 1, totalColumns, true)
+            .string(`Sales Executives`)
+            .style(styleHeading);
+
+
+        let et = 0;
+        for (var i = 0; i < csvScema.length; i++) {
+            let item = csvScema[i];
+            let st = et + 1;
+            if (item.section_fields.length > 0) {
+                et += item.section_fields.length;
+                ws.cell(2, st, 2, et, true).string(item.section_name)
+                    .style(styleSubHeading);
+
+                for (var j = 0; j < item.section_fields.length; j++) {
+                    let sitem = item.section_fields[j];
+                    let popup = Array.isArray(sitem?.comments) ? sitem?.comments[0] : sitem?.comments
+                    let string_val = sitem.field_name
+                    if (sitem?.mandatory) {
+                        string_val = "*" + string_val
+                    }
+                    ws.cell(3, (st + j), 3, (st + j), true)
+                        .string(string_val)
+                        .style(styleSubHeading).comment(popup?.heading + "\n" + popup?.comment_text + "\n" + JSON.stringify(popup?.key_details));
+                    // console.log("${this.colName((st+j)-1)}4",this.colName((st+j)-1));
+
+                    switch (sitem.type) {
+                        case "text": {
+                            ws.addDataValidation({
+                                type: 'textLength',
+                                allowBlank: true,
+                                prompt: sitem.input_info,
+                                errorTitle: 'Invalid Option',
+                                operator: 'greaterThanOrEqual',
+                                formulas: [sitem?.min, sitem?.max],
+                                error: sitem.error_info,
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`
+                            });
+                            break;
+                        }
+                        case "dropdown": {
+                            // console.log("-----------",st,sitem.type)
+                            ws.addDataValidation({
+                                type: 'list',
+                                allowBlank: true,
+                                prompt: sitem.input_info,
+                                errorTitle: 'Invalid Option',
+                                error: sitem.error_info,
+                                showDropDown: true,
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`,
+                                formulas: [sitem.dropdown.slice(0, 40).toString()],
+                            });
+                            break;
+
+                        }
+                        case "decimal": {
+                            // console.log("-----------",st,sitem.type)
+                            ws.addDataValidation({
+                                type: 'decimal',
+                                allowBlank: true,
+                                prompt: sitem.input_info,
+                                errorTitle: 'Invalid Option',
+                                error: sitem.error_info,
+                                showDropDown: true,
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`,
+                                formulas: [sitem?.min, 999999],
+                                // formulas: [sitem.dropdown.slice(0, 15).toString()],
+                            });
+                            break;
+                        }
+                        case "phone": {
+                            ws.addDataValidation({
+                                type: 'textLength',
+                                allowBlank: true,
+                                prompt: sitem.input_info,
+                                errorTitle: 'Invalid Option',
+                                operator: 'equal',
+                                formulas: [10],
+                                // formulas:[`AND(ISNUMBER(VALUE(${this.colName((st+j)-1)}4:${this.colName((st+j)-1)}100)))`],
+                                error: sitem.error_info,
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`
+                            });
+                            break;
+                        }
+                        case "date": {
+                            ws.addDataValidation({
+                                type: 'date',
+                                allowBlank: false, // Allow empty cells
+                                prompt: sitem.input_info, // Prompt message for the input
+                                errorTitle: 'Invalid Date',
+                                error: sitem.error_info, // Error message for invalid dates
+                                formula1: 'AND(ISDATE(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100), ' +
+                                    'ISNUMBER(VALUE(MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 1, 4))), ' +
+                                    'MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 5, 1) = "-", ' +
+                                    'ISNUMBER(VALUE(MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 6, 2))), ' +
+                                    'MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 8, 1) = "-", ' +
+                                    'ISNUMBER(VALUE(MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 9, 2)))',
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100` // Range of cells to apply validation
+                            });
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+
+        for (var i = 1; i <= totalColumns; i++) {
+            ws.column(i).setWidth(50);
+        }
+
+        const redColor = '#FF0000';
+        if (error_data && error_data.length > 0) {
+            // console.log("error_data==================>", error_data.length)
+            // console.log("error_data==================>", JSON.stringify(error_data))
+            // Iterate over each record in error_data and write it to the worksheet
+            for (let i = 0; i < error_data.length; i++) {
+                let rowData = error_data[i]; // Get the current record from error_data
+                // Write rowData to the worksheet starting from row number 5
+                console.log("rowData==================>", JSON.stringify(rowData))
+                for (let col = 1; col <= rowData.length; col++) {
+                    // console.log(5 + i, col, rowData[col - 1])
+                    let value = rowData[col - 1];
+                    let cell = ws.cell(4 + i, col);
+                    if (value === null) {
+                        cell.style({
+                            fill: {
+                                type: 'pattern',
+                                patternType: 'solid',
+                                fgColor: redColor
+                            }
+                        });
+                    } else if (typeof value === 'string') {
+                        cell.string(value); // Write string value to the cell
+                    } else if (typeof value === 'number') {
+                        cell.number(value); // Write number value to the cell
+                    } else if (typeof value === 'boolean') {
+                        cell.bool(value);
+                    } else if (value?.hyperlink) {
+                        cell.string(value?.hyperlink); // Write string value to the cell
+                    } else if (typeof value === 'object') {
+                        // console.log("ddddddddddddd",JSON.stringify(value))
+                        // cell.string(JSON.stringify(value)); 
+                        if (value instanceof Date) {
+                            cell.date(value); // Write date object directly to the cell
+                        }
+                    } else {
+                        // Handle other data types here, or simply leave the cell empty
+                        cell.string(''); // Empty string for unsupported types
+                    }
+
+                }
+            }
+        }
+
+        ws.column(4).freeze(4);
+
+
+    }
+
+    async salesExecutiveErrorSheet(wb: any, styleHeading: any, create_error_json: any) {
+        // console.log("create_error_json ==> ", JSON.stringify(create_error_json))
+        if (create_error_json?.length > 0) {
+            var create_errors = wb.addWorksheet('errors');
+            for (let i = 0; i < create_error_json.length; i++) {
+                let ErrorObj = create_error_json[i];
+                // console.log("cccccccccccccccccccccccccc", ErrorObj);
+                create_errors.cell(1, 1).string('S.no').style(styleHeading);
+                create_errors.cell(1, 2).string('CHP Code').style(styleHeading);
+                create_errors.cell(1, 3).string('Error').style(styleHeading);
+
+                create_errors.cell(i + 2, 1).number(i + 1);
+                create_errors.cell(i + 2, 2).string(ErrorObj?.chp_code || '');
+                create_errors.cell(i + 2, 3).string(ErrorObj.error);
+            }
+        }
+    }
+
+    async salesExecutiveSchemaForCSV() {
+
+        let SalesExecutiveCsvSchema = [
+            {
+                section_name: 'Personal Information',
+                section_fields: [
+                    {
+                        field_name: 'Full Name',
+                        type: 'text',
+                        min: 2,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter the Full Name',
+                        error_info: 'Full Name should contain atleast 2 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Full Name should contain atleast 2 characters',
+                            key_details: { model: 'sales_executive', field_key: 'full_name' },
+                        },
+                        prompt: 'enter the full name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'CHP Code',
+                        type: 'text',
+                        min: 1,
+                        max: 50,
+                        mandatory: true,
+                        input_info: 'Please enter the CHP Code (e.g., CHP001)',
+                        error_info: 'CHP Code is required',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'CHP Code should be unique (e.g., CHP001)',
+                            key_details: { model: 'sales_executive', field_key: 'chp_code' },
+                        },
+                        prompt: 'enter the CHP code',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Territory',
+                        type: 'text',
+                        min: 2,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter the Territory (e.g., Mumbai Central)',
+                        error_info: 'Territory should contain atleast 2 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Territory should contain atleast 2 characters',
+                            key_details: { model: 'sales_executive', field_key: 'territory' },
+                        },
+                        prompt: 'enter the territory',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Join Date',
+                        type: 'date',
+                        min: 0,
+                        max: 0,
+                        mandatory: true,
+                        input_info: 'Please enter the Join Date (YYYY-MM-DD)',
+                        error_info: 'Please enter a valid date in YYYY-MM-DD format',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Date format should be YYYY-MM-DD',
+                            key_details: { model: 'sales_executive', field_key: 'join_date' },
+                        },
+                        prompt: 'enter the join date',
+                        dropdown: [],
+                    }
+                ]
+            },
+            {
+                section_name: 'Contact Information',
+                section_fields: [
+                    {
+                        field_name: 'Primary Phone',
+                        type: 'phone',
+                        min: 10,
+                        max: 10,
+                        mandatory: true,
+                        input_info: 'Please enter the Primary Phone Number',
+                        error_info: 'Primary Phone Number should be 10 digits',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Primary Phone Number should be 10 digits',
+                            key_details: { model: 'sales_executive', field_key: 'primary_phone' },
+                        },
+                        prompt: 'enter the primary phone number',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Alternative Phone',
+                        type: 'phone',
+                        min: 10,
+                        max: 10,
+                        mandatory: false,
+                        input_info: 'Please enter the Alternative Phone Number',
+                        error_info: 'Alternative Phone Number should be 10 digits',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Alternative Phone Number should be 10 digits',
+                            key_details: { model: 'sales_executive', field_key: 'alternative_phone' },
+                        },
+                        prompt: 'enter the alternative phone number',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Email Address',
+                        type: 'text',
+                        min: 5,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter the Email Address',
+                        error_info: 'Email should be a valid email address',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Email should be a valid email address',
+                            key_details: { model: 'sales_executive', field_key: 'email_address' },
+                        },
+                        prompt: 'enter the email address',
+                        dropdown: [],
+                    }
+                ]
+            },
+            {
+                section_name: 'Address Information',
+                section_fields: [
+                    {
+                        field_name: 'Address',
+                        type: 'text',
+                        min: 5,
+                        max: 500,
+                        mandatory: true,
+                        input_info: 'Please enter the Street Address',
+                        error_info: 'Address should not exceed 500 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Address should not exceed 500 characters',
+                            key_details: { model: 'sales_executive', field_key: 'address' },
+                        },
+                        prompt: 'enter the street address',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'City',
+                        type: 'text',
+                        min: 2,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter the City',
+                        error_info: 'City should contain atleast 2 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'City should contain atleast 2 characters',
+                            key_details: { model: 'sales_executive', field_key: 'city' },
+                        },
+                        prompt: 'enter the city',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Pincode',
+                        type: 'text',
+                        min: 6,
+                        max: 6,
+                        mandatory: true,
+                        input_info: 'Please enter the 6-digit Pincode',
+                        error_info: 'Pincode should be 6 digits',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Pincode should be 6 digits',
+                            key_details: { model: 'sales_executive', field_key: 'pincode' },
+                        },
+                        prompt: 'enter the 6-digit pincode',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'State',
+                        type: 'text',
+                        min: 2,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter the State',
+                        error_info: 'State should contain atleast 2 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'State should contain atleast 2 characters',
+                            key_details: { model: 'sales_executive', field_key: 'state' },
+                        },
+                        prompt: 'enter the state',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Country',
+                        type: 'text',
+                        min: 2,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter the Country',
+                        error_info: 'Country should contain atleast 2 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Country should contain atleast 2 characters (default: India)',
+                            key_details: { model: 'sales_executive', field_key: 'country' },
+                        },
+                        prompt: 'enter the country',
+                        dropdown: [],
+                    }
+                ]
+            },
+            {
+                section_name: 'Payment Packages',
+                section_fields: [
+                    {
+                        field_name: 'Emerald (₹)',
+                        type: 'decimal',
+                        min: 0,
+                        max: 999999,
+                        mandatory: true,
+                        input_info: 'Please enter the Emerald package amount',
+                        error_info: 'Emerald amount should be a valid number',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Enter the Emerald package amount in rupees',
+                            key_details: { model: 'sales_executive', field_key: 'payment_packages.emerald' },
+                        },
+                        prompt: 'enter the emerald package amount',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Sapphire (Life Time) (₹)',
+                        type: 'decimal',
+                        min: 0,
+                        max: 999999,
+                        mandatory: true,
+                        input_info: 'Please enter the Sapphire package amount',
+                        error_info: 'Sapphire amount should be a valid number',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Enter the Sapphire (Life Time) package amount in rupees',
+                            key_details: { model: 'sales_executive', field_key: 'payment_packages.sapphire' },
+                        },
+                        prompt: 'enter the sapphire package amount',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Diamond (Life Time and Genomics) (₹)',
+                        type: 'decimal',
+                        min: 0,
+                        max: 999999,
+                        mandatory: true,
+                        input_info: 'Please enter the Diamond package amount',
+                        error_info: 'Diamond amount should be a valid number',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Enter the Diamond (Life Time and Genomics) package amount in rupees',
+                            key_details: { model: 'sales_executive', field_key: 'payment_packages.diamond' },
+                        },
+                        prompt: 'enter the diamond package amount',
+                        dropdown: [],
+                    }
+                ]
+            },
+            {
+                section_name: 'Documents (Mandatory)',
+                section_fields: [
+                    {
+                        field_name: 'Aadhaar Number',
+                        type: 'text',
+                        min: 12,
+                        max: 12,
+                        mandatory: true,
+                        input_info: 'Please enter the 12-digit Aadhaar Number',
+                        error_info: 'Aadhaar Number should be 12 digits',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Aadhaar Number should be exactly 12 digits',
+                            key_details: { model: 'sales_executive', field_key: 'aadhaar' },
+                        },
+                        prompt: 'enter the 12-digit aadhaar number',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'PAN Number',
+                        type: 'text',
+                        min: 10,
+                        max: 10,
+                        mandatory: true,
+                        input_info: 'Please enter the 10-character PAN Number',
+                        error_info: 'PAN Number should be 10 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'PAN Number should be exactly 10 characters',
+                            key_details: { model: 'sales_executive', field_key: 'pan' },
+                        },
+                        prompt: 'enter the 10-character PAN number',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Passport Size Photograph',
+                        type: 'text',
+                        min: 0,
+                        max: 0,
+                        mandatory: true,
+                        input_info: 'Please provide the image link of Front View in .jpg/.png format',
+                        error_info: 'Invalid format. Please provide the image link in .jpg/.png format',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Please provide the image link of Front View in .jpg/.png format',
+                            key_details: { model: 'sales_executive', field_key: 'passport_photo' },
+                        },
+                        prompt: 'enter the passport photo in .jpg/.png format',
+                        dropdown: [],
+                    }
+                ]
+            }
+        ];
+
+        let response = {
+            sales_executive_schema: SalesExecutiveCsvSchema
+        }
+
+        return response;
+
+    }
+
+    async uploadSalesExecutiveExcel(query: any, uploaded_link_url: any) {
+        try {
+            // const { body, params, headers } = req;
+            // let decoded = await jwtInstance.verify(headers.authorization.split(" ")[1]);
+            // console.log("qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq", query);
+
+            let uploaded_link = uploaded_link_url
+            // console.log("uploaded_link", uploaded_link);
+            const excelHelper = new ExcelHelper();
+            var excel_to_json: any = await excelHelper.readExcelFile(uploaded_link);
+
+            var csvScema: any = await this.salesExecutiveSchemaForCSV();
+            // console.log("ssssssssssssss", csvScema);
+
+            var allSalesExecutiveColumnsFromcsvSchema: any[] = [];
+
+            // Iterate over course_schema
+            for (var a = 0; a < csvScema?.sales_executive_schema.length; a++) {
+                for (var j = 0; j < csvScema?.sales_executive_schema[a].section_fields.length; j++) {
+
+                    allSalesExecutiveColumnsFromcsvSchema.push(
+                        csvScema?.sales_executive_schema[a].section_fields[j]
+                    );
+                }
+            }
+
+
+
+            // console.log("allSalesExecutiveColumnsFromcsvSchema",allSalesExecutiveColumnsFromcsvSchema);
+            var salesExecutiveModels = [];
+            var errors = [];
+            var success = [];
+            let error_json_data = []
+            let create_error_json_data = []
+
+            let success_records = []
+
+            console.log("excel_to_json length--------", excel_to_json.length);
+
+            // console.log("excel_to_json ----------", JSON.stringify(excel_to_json))
+            for (var i = 3; i < excel_to_json.length; i++) {
+                //   console.log("111111111111111111111111111111111111111111",i);
+                // console.log("excel_to_json[i]", excel_to_json[i]);
+
+                let mandatory_flag = false
+                var sales_executive_row: any = {}
+                // Iterate through all expected columns from schema, not just the Excel row length
+                for (var j = 0; j < allSalesExecutiveColumnsFromcsvSchema.length; j++) {
+                    // Get the cell value, defaulting to null/undefined if the Excel row is shorter
+                    var cellValue = j < excel_to_json[i].length ? excel_to_json[i][j] : null;
+                    // console.log("excel_to_json[i][j]", cellValue);
+                    var keyInfo = allSalesExecutiveColumnsFromcsvSchema[j]?.comments?.key_details || allSalesExecutiveColumnsFromcsvSchema[j]?.comments[0]?.key_details;
+                    // console.log("---------2",allSalesExecutiveColumnsFromcsvSchema[j]?.field_name,allSalesExecutiveColumnsFromcsvSchema[j]?.mandatory)
+                    if (allSalesExecutiveColumnsFromcsvSchema[j]?.mandatory == true && (cellValue == undefined || cellValue == null || cellValue == "")) {
+                        // console.log("errrrrrrrrrrrr", allSalesExecutiveColumnsFromcsvSchema[j]?.field_name, cellValue);
+                        mandatory_flag = true
+                        // Mark this specific cell as null in the row so template can highlight it in red
+                        excel_to_json[i][j] = null;
+                        errors.push({ Row: i - 3, error: `${allSalesExecutiveColumnsFromcsvSchema[j]?.field_name} cannot be null` })
+                        create_error_json_data.push({ Row: i - 3, chp_code: excel_to_json[i][1] || '', error: `${allSalesExecutiveColumnsFromcsvSchema[j]?.field_name} cannot be null` })
+
+                    } else {
+                        if (cellValue == undefined || cellValue == null || cellValue == "") {
+                            cellValue = ""
+                        }
+                        // Update the Excel row array if needed for consistency
+                        if (j < excel_to_json[i].length) {
+                            excel_to_json[i][j] = cellValue;
+                        }
+                    }
+                    switch (keyInfo?.model) {
+                        case "sales_executive": {
+                            if (keyInfo?.field_key && cellValue != null && cellValue !== "" && cellValue !== undefined) {
+                                sales_executive_row[keyInfo?.field_key] = cellValue;
+                            }
+                            break;
+                        }
+                    }
+                }
+                // console.log("sales_executive_row", sales_executive_row, mandatory_flag);
+
+                if (mandatory_flag == false) {
+                    salesExecutiveModels.push(sales_executive_row);
+                }
+
+                if (mandatory_flag) {
+                    error_json_data.push(excel_to_json[i])
+                    console.log("skipped that record...")
+                    continue
+                } else {
+                    success_records.push(excel_to_json[i])
+                }
+
+            }
+            let error_count = error_json_data.length;
+            console.log("salesExecutiveModels", salesExecutiveModels);
+
+            // Helper function to format date to Date object
+            const formatDate = (date: any): Date | null => {
+                if (!date) return null;
+                if (date instanceof Date) {
+                    return date;
+                }
+                const parsedDate = new Date(date);
+                if (isNaN(parsedDate.getTime())) return null;
+                return parsedDate;
+            };
+
+            // Helper function to extract email from object or string
+            const extractEmail = (email: any): string => {
+                if (!email) return '';
+                if (typeof email === 'object' && email.text) {
+                    return email.text;
+                }
+                return String(email);
+            };
+
+            for (var i = 0; i < salesExecutiveModels.length; i++) {
+                try {
+                    var salesExecutiveData = salesExecutiveModels[i];
+
+                    // First, check if sales executive already exists by chp_code
+                    const chpCodeForCheck = String(salesExecutiveData.chp_code || '').trim();
+                    if (chpCodeForCheck) {
+                        const existingSalesExecutive = await getOne(SalesExecutive, { chp_code: chpCodeForCheck });
+                        if (existingSalesExecutive) {
+                            errors.push({ Row: i, error: 'Sales Executive with this CHP Code Already Exists' });
+                            create_error_json_data.push({
+                                Row: i,
+                                chp_code: salesExecutiveData.chp_code || '',
+                                error: 'Sales Executive with this CHP Code Already Exists'
+                            });
+                            error_count += 1;
+                            continue;
+                        }
+                    }
+
+                    // Transform flat structure to SalesExecutive model structure
+                    var transformedData: any = {
+                        full_name: salesExecutiveData.full_name || '',
+                        chp_code: chpCodeForCheck,
+                        territory: salesExecutiveData.territory || '',
+                        join_date: formatDate(salesExecutiveData.join_date),
+                        primary_phone: String(salesExecutiveData.primary_phone || ''),
+                        email_address: extractEmail(salesExecutiveData.email_address),
+                        address: salesExecutiveData.address || '',
+                        pincode: String(salesExecutiveData.pincode || ''),
+                        city: salesExecutiveData.city || '',
+                        state: salesExecutiveData.state || '',
+                        country: salesExecutiveData.country || '',
+                        aadhaar: String(salesExecutiveData.aadhaar || ''),
+                        pan: String(salesExecutiveData.pan || ''),
+                        passport_photo: salesExecutiveData.passport_photo || '',
+                        payment_packages: {
+                            emerald: salesExecutiveData['payment_packages.emerald'] || salesExecutiveData.payment_packages?.emerald || 0,
+                            sapphire: salesExecutiveData['payment_packages.sapphire'] || salesExecutiveData.payment_packages?.sapphire || 0,
+                            diamond: salesExecutiveData['payment_packages.diamond'] || salesExecutiveData.payment_packages?.diamond || 0
+                        },
+                        is_active: true,
+                        created_by_id: query?.created_by_id || 1
+                    };
+
+                    // Add alternative_phone if present (can come as alternate_phone or alternative_phone)
+                    if (salesExecutiveData.alternative_phone) {
+                        transformedData.alternative_phone = String(salesExecutiveData.alternative_phone);
+                    } else if (salesExecutiveData.alternate_phone) {
+                        transformedData.alternative_phone = String(salesExecutiveData.alternate_phone);
+                    }
+
+                    // Finally, create the SalesExecutive document
+                    await createDocument(SalesExecutive, transformedData);
+
+                    console.log('created sales executive from upload ----------', transformedData.chp_code);
+                    success.push(i);
+                } catch (err) {
+                    errors.push({ Row: i, error: err });
+                    console.log("--------error in error log-------", err)
+                    continue;
+                }
+            }
+
+
+
+            console.log("error_json_data", JSON.stringify(error_json_data));
+            console.log("create_error_json_data", JSON.stringify(create_error_json_data));
+
+
+
+            try {
+                // var select = { id: true };
+                var csv_payload: any = {
+                    uploaded_file: uploaded_link,
+                    succes_count: success.length,
+                    failure_count: error_count,
+                    total: excel_to_json?.length - 3,
+                    module_name: 'Sales Executive Upload',
+                    created_by_id: query?.created_by_id,
+                    company_id: 1,
+                };
+
+
+
+
+                if (error_json_data.length > 0) {
+                    let resp_url = await this.downloadSalesExecutiveExcel({}, {}, error_json_data, create_error_json_data)
+                    console.log('url=============>', resp_url?.url);
+                    csv_payload['error_log_file'] = resp_url?.url;
+                } else {
+                    console.log('no errossss------------');
+                }
+                console.log("csv_payload=============>", csv_payload);
+                await createDocument(Csv, csv_payload);
+
+
+
+                // this.csvRepo.create(DBNAMES.DATABASE_URL, GlobalEnv.DATABASE_URL, select, payload);
+            } catch (err) { }
+
+
+            return {}
+
+        } catch (err) {
+            console.error("Service Error ======================", err)
+            throw err;
+        }
+    }
+
+
+        downloadHospitalExcel = async (query: any, body: any, error_data: any, create_error_json: any) => {
+        try {
+            var wb = new excel4node.Workbook();
+
+            var styleHeading = wb.createStyle({
+                alignment: {
+                    horizontal: 'center'
+                },
+                font: {
+                    size: 14,
+                    bold: true
+                },
+                border: {
+                    left: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    right: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    top: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    bottom: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    outline: false,
+                },
+                fill: {
+                    type: "pattern",
+                    patternType: 'solid',
+                    fgColor: '#99ff99'
+                }
+            });
+            var styleSubHeading = wb.createStyle({
+                alignment: {
+                    horizontal: 'center'
+                },
+                font: {
+                    size: 14,
+                    bold: true
+                },
+                border: {
+                    left: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    right: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    top: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    bottom: {
+                        style: 'thin',
+                        color: 'black',
+                    },
+                    outline: false,
+                },
+                fill: {
+                    type: "pattern",
+                    patternType: 'solid',
+                    fgColor: '#ffff66'
+                }
+            });
+
+            var csvScema: any = await this.hospitalSchemaForCSV();
+
+            await Promise.all([
+                this.hospitalTemplateSheet(wb, styleHeading, styleSubHeading, csvScema?.hospital_schema, error_data),
+                this.hospitalErrorSheet(wb, styleHeading, create_error_json),
+            ]);
+
+            const wb_buffer = await wb.writeToBuffer();
+            const wb_buffer_base64 = wb_buffer.toString('base64');
+
+            let fileupload_data = {
+                filetype: "excel",
+                module: "Hospital",
+                base64_data: wb_buffer_base64,
+                extension: ".xlsx"
+            }
+
+            var uploadFileResp = await this.file_upload(fileupload_data);
+            let response = { url: uploadFileResp?.details?.data }
+            return response
+        } catch (err) {
+            console.error("Service Error ======================", err)
+            throw err;
+        }
+    }
+
+
+    async hospitalTemplateSheet(wb: any, styleHeading: any, styleSubHeading: any, csvScema: any, error_data: any) {
+        var ws = wb.addWorksheet('Hospital');
+
+        var totalColumns = csvScema.map((o: any) => o.section_fields.length).reduce((sum: any, item: any) => sum + item);
+
+        console.log("----total columns---", totalColumns)
+
+
+        ws.cell(1, 1, 1, 1, true, true)
+            .string(`Disclaimer:Please do not edit the headers i.e, from rows 1 to 3`)
+            .style(styleHeading);
+        ws.cell(1, 2, 1, totalColumns, true)
+            .string(`Hospitals`)
+            .style(styleHeading);
+
+
+        let et = 0;
+        for (var i = 0; i < csvScema.length; i++) {
+            let item = csvScema[i];
+            let st = et + 1;
+            if (item.section_fields.length > 0) {
+                et += item.section_fields.length;
+                ws.cell(2, st, 2, et, true).string(item.section_name)
+                    .style(styleSubHeading);
+
+                for (var j = 0; j < item.section_fields.length; j++) {
+                    let sitem = item.section_fields[j];
+                    let popup = Array.isArray(sitem?.comments) ? sitem?.comments[0] : sitem?.comments
+                    let string_val = sitem.field_name
+                    if (sitem?.mandatory) {
+                        string_val = "*" + string_val
+                    }
+                    ws.cell(3, (st + j), 3, (st + j), true)
+                        .string(string_val)
+                        .style(styleSubHeading).comment(popup?.heading + "\n" + popup?.comment_text + "\n" + JSON.stringify(popup?.key_details));
+                    // console.log("${this.colName((st+j)-1)}4",this.colName((st+j)-1));
+
+                    switch (sitem.type) {
+                        case "text": {
+                            ws.addDataValidation({
+                                type: 'textLength',
+                                allowBlank: true,
+                                prompt: sitem.input_info,
+                                errorTitle: 'Invalid Option',
+                                operator: 'greaterThanOrEqual',
+                                formulas: [sitem?.min, sitem?.max],
+                                error: sitem.error_info,
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`
+                            });
+                            break;
+                        }
+                        case "dropdown": {
+                            // console.log("-----------",st,sitem.type)
+                            ws.addDataValidation({
+                                type: 'list',
+                                allowBlank: true,
+                                prompt: sitem.input_info,
+                                errorTitle: 'Invalid Option',
+                                error: sitem.error_info,
+                                showDropDown: true,
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`,
+                                formulas: [sitem.dropdown.slice(0, 40).toString()],
+                            });
+                            break;
+
+                        }
+                        case "decimal": {
+                            // console.log("-----------",st,sitem.type)
+                            ws.addDataValidation({
+                                type: 'decimal',
+                                allowBlank: true,
+                                prompt: sitem.input_info,
+                                errorTitle: 'Invalid Option',
+                                error: sitem.error_info,
+                                showDropDown: true,
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`,
+                                formulas: [sitem?.min, 999999],
+                                // formulas: [sitem.dropdown.slice(0, 15).toString()],
+                            });
+                            break;
+                        }
+                        case "phone": {
+                            ws.addDataValidation({
+                                type: 'textLength',
+                                allowBlank: true,
+                                prompt: sitem.input_info,
+                                errorTitle: 'Invalid Option',
+                                operator: 'equal',
+                                formulas: [10],
+                                // formulas:[`AND(ISNUMBER(VALUE(${this.colName((st+j)-1)}4:${this.colName((st+j)-1)}100)))`],
+                                error: sitem.error_info,
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100`
+                            });
+                            break;
+                        }
+                        case "date": {
+                            ws.addDataValidation({
+                                type: 'date',
+                                allowBlank: false, // Allow empty cells
+                                prompt: sitem.input_info, // Prompt message for the input
+                                errorTitle: 'Invalid Date',
+                                error: sitem.error_info, // Error message for invalid dates
+                                formula1: 'AND(ISDATE(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100), ' +
+                                    'ISNUMBER(VALUE(MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 1, 4))), ' +
+                                    'MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 5, 1) = "-", ' +
+                                    'ISNUMBER(VALUE(MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 6, 2))), ' +
+                                    'MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 8, 1) = "-", ' +
+                                    'ISNUMBER(VALUE(MID(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100, 9, 2)))',
+                                sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100` // Range of cells to apply validation
+                            });
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+
+        for (var i = 1; i <= totalColumns; i++) {
+            ws.column(i).setWidth(50);
+        }
+
+        const redColor = '#FF0000';
+        if (error_data && error_data.length > 0) {
+            // console.log("error_data==================>", error_data.length)
+            // console.log("error_data==================>", JSON.stringify(error_data))
+            // Iterate over each record in error_data and write it to the worksheet
+            for (let i = 0; i < error_data.length; i++) {
+                let rowData = error_data[i]; // Get the current record from error_data
+                // Write rowData to the worksheet starting from row number 5
+                console.log("rowData==================>", JSON.stringify(rowData))
+                for (let col = 1; col <= rowData.length; col++) {
+                    // console.log(5 + i, col, rowData[col - 1])
+                    let value = rowData[col - 1];
+                    let cell = ws.cell(4 + i, col);
+                    if (value === null) {
+                        cell.style({
+                            fill: {
+                                type: 'pattern',
+                                patternType: 'solid',
+                                fgColor: redColor
+                            }
+                        });
+                    } else if (typeof value === 'string') {
+                        cell.string(value); // Write string value to the cell
+                    } else if (typeof value === 'number') {
+                        cell.number(value); // Write number value to the cell
+                    } else if (typeof value === 'boolean') {
+                        cell.bool(value);
+                    } else if (value?.hyperlink) {
+                        cell.string(value?.hyperlink); // Write string value to the cell
+                    } else if (typeof value === 'object') {
+                        // console.log("ddddddddddddd",JSON.stringify(value))
+                        // cell.string(JSON.stringify(value)); 
+                        if (value instanceof Date) {
+                            cell.date(value); // Write date object directly to the cell
+                        }
+                    } else {
+                        // Handle other data types here, or simply leave the cell empty
+                        cell.string(''); // Empty string for unsupported types
+                    }
+
+                }
+            }
+        }
+
+        ws.column(4).freeze(4);
+
+
+    }
+
+    async hospitalErrorSheet(wb: any, styleHeading: any, create_error_json: any) {
+        // console.log("create_error_json ==> ", JSON.stringify(create_error_json))
+        if (create_error_json?.length > 0) {
+            var create_errors = wb.addWorksheet('errors');
+            for (let i = 0; i < create_error_json.length; i++) {
+                let ErrorObj = create_error_json[i];
+                // console.log("cccccccccccccccccccccccccc", ErrorObj);
+                create_errors.cell(1, 1).string('S.no').style(styleHeading);
+                create_errors.cell(1, 2).string('Hospital Name').style(styleHeading);
+                create_errors.cell(1, 3).string('Error').style(styleHeading);
+
+                create_errors.cell(i + 2, 1).number(i + 1);
+                create_errors.cell(i + 2, 2).string(ErrorObj?.hospital_name || '');
+                create_errors.cell(i + 2, 3).string(ErrorObj.error);
+            }
+        }
+    }
+
+    async hospitalSchemaForCSV() {
+
+        let HospitalCsvSchema = [
+            {
+                section_name: 'Hospital Information',
+                section_fields: [
+                    {
+                        field_name: 'Hospital Name',
+                        type: 'text',
+                        min: 2,
+                        max: 150,
+                        mandatory: true,
+                        input_info: 'Please enter the Hospital Name',
+                        error_info: 'Hospital Name should contain atleast 2 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Hospital Name should contain atleast 2 characters',
+                            key_details: { model: 'hospital', field_key: 'hospital_name' },
+                        },
+                        prompt: 'enter the hospital name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Hospital Address',
+                        type: 'text',
+                        min: 5,
+                        max: 500,
+                        mandatory: true,
+                        input_info: 'Please enter the Hospital Address',
+                        error_info: 'Hospital Address should not exceed 500 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Hospital Address should not exceed 500 characters',
+                            key_details: { model: 'hospital', field_key: 'hospital_address' },
+                        },
+                        prompt: 'enter the hospital address',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Departments',
+                        type: 'text',
+                        min: 2,
+                        max: 500,
+                        mandatory: true,
+                        input_info: 'Please enter the Departments (e.g., Cardiology, Neurology, Orthopedics)',
+                        error_info: 'Departments should contain atleast 2 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Departments should contain atleast 2 characters (e.g., Cardiology, Neurology, Orthopedics)',
+                            key_details: { model: 'hospital', field_key: 'departments' },
+                        },
+                        prompt: 'enter the departments',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Hospital Email',
+                        type: 'text',
+                        min: 5,
+                        max: 120,
+                        mandatory: true,
+                        input_info: 'Please enter the Hospital Email',
+                        error_info: 'Hospital Email should be a valid email address',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Hospital Email should be a valid email address',
+                            key_details: { model: 'hospital', field_key: 'hospital_email' },
+                        },
+                        prompt: 'enter the hospital email',
+                        dropdown: [],
+                    }
+                ]
+            },
+            {
+                section_name: 'Hospital Contact Numbers',
+                section_fields: [
+                    {
+                        field_name: 'Primary Phone',
+                        type: 'phone',
+                        min: 10,
+                        max: 10,
+                        mandatory: true,
+                        input_info: 'Please enter the Primary Phone (10-digit number)',
+                        error_info: 'Primary Phone should be 10 digits',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Primary Phone should be 10 digits',
+                            key_details: { model: 'hospital', field_key: 'hospital_primary_phone' },
+                        },
+                        prompt: 'enter the primary phone',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Alternate Phone',
+                        type: 'phone',
+                        min: 10,
+                        max: 10,
+                        mandatory: false,
+                        input_info: 'Please enter the Alternate Phone (10-digit number)',
+                        error_info: 'Alternate Phone should be 10 digits',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Alternate Phone should be 10 digits',
+                            key_details: { model: 'hospital', field_key: 'hospital_alternate_phone' },
+                        },
+                        prompt: 'enter the alternate phone',
+                        dropdown: [],
+                    }
+                ]
+            },
+            {
+                section_name: 'Doctor Information',
+                section_fields: [
+                    {
+                        field_name: 'Doctor Name',
+                        type: 'text',
+                        min: 2,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter the Doctor Name (Dr. Full Name)',
+                        error_info: 'Doctor Name should contain atleast 2 characters',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Doctor Name should contain atleast 2 characters',
+                            key_details: { model: 'hospital', field_key: 'doctor_name' },
+                        },
+                        prompt: 'enter the doctor name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Doctor Email',
+                        type: 'text',
+                        min: 5,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter the Doctor Email',
+                        error_info: 'Doctor Email should be a valid email address',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Doctor Email should be a valid email address',
+                            key_details: { model: 'hospital', field_key: 'doctor_email' },
+                        },
+                        prompt: 'enter the doctor email',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Doctor Primary Phone',
+                        type: 'phone',
+                        min: 10,
+                        max: 10,
+                        mandatory: true,
+                        input_info: 'Please enter the Doctor Primary Phone (10-digit number)',
+                        error_info: 'Doctor Primary Phone should be 10 digits',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Doctor Primary Phone should be 10 digits',
+                            key_details: { model: 'hospital', field_key: 'doctor_primary_phone' },
+                        },
+                        prompt: 'enter the doctor primary phone',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Doctor Alternate Phone',
+                        type: 'phone',
+                        min: 10,
+                        max: 10,
+                        mandatory: false,
+                        input_info: 'Please enter the Doctor Alternate Phone (10-digit number)',
+                        error_info: 'Doctor Alternate Phone should be 10 digits',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Doctor Alternate Phone should be 10 digits',
+                            key_details: { model: 'hospital', field_key: 'doctor_alternate_phone' },
+                        },
+                        prompt: 'enter the doctor alternate phone',
+                        dropdown: [],
+                    }
+                ]
+            }
+        ];
+
+        let response = {
+            hospital_schema: HospitalCsvSchema
+        }
+
+        return response;
+
+    }
+
+    async uploadHospitalExcel(query: any, uploaded_link_url: any) {
+        try {
+            // const { body, params, headers } = req;
+            // let decoded = await jwtInstance.verify(headers.authorization.split(" ")[1]);
+            // console.log("qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq", query);
+
+            let uploaded_link = uploaded_link_url
+            // console.log("uploaded_link", uploaded_link);
+            const excelHelper = new ExcelHelper();
+            var excel_to_json: any = await excelHelper.readExcelFile(uploaded_link);
+
+            var csvScema: any = await this.hospitalSchemaForCSV();
+            // console.log("ssssssssssssss", csvScema);
+
+            var allHospitalColumnsFromcsvSchema: any[] = [];
+
+            // Iterate over course_schema
+            for (var a = 0; a < csvScema?.hospital_schema.length; a++) {
+                for (var j = 0; j < csvScema?.hospital_schema[a].section_fields.length; j++) {
+
+                    allHospitalColumnsFromcsvSchema.push(
+                        csvScema?.hospital_schema[a].section_fields[j]
+                    );
+                }
+            }
+
+
+
+            // console.log("allHospitalColumnsFromcsvSchema",allHospitalColumnsFromcsvSchema);
+            var hospitalModels = [];
+            var errors = [];
+            var success = [];
+            let error_json_data = []
+            let create_error_json_data = []
+
+            let success_records = []
+
+            console.log("excel_to_json length--------", excel_to_json.length);
+
+            // console.log("excel_to_json ----------", JSON.stringify(excel_to_json))
+            for (var i = 3; i < excel_to_json.length; i++) {
+                //   console.log("111111111111111111111111111111111111111111",i);
+                // console.log("excel_to_json[i]", excel_to_json[i]);
+
+                let mandatory_flag = false
+                var hospital_row: any = {}
+                // Iterate through all expected columns from schema, not just the Excel row length
+                for (var j = 0; j < allHospitalColumnsFromcsvSchema.length; j++) {
+                    // Get the cell value, defaulting to null/undefined if the Excel row is shorter
+                    var cellValue = j < excel_to_json[i].length ? excel_to_json[i][j] : null;
+                    // console.log("excel_to_json[i][j]", cellValue);
+                    var keyInfo = allHospitalColumnsFromcsvSchema[j]?.comments?.key_details || allHospitalColumnsFromcsvSchema[j]?.comments[0]?.key_details;
+                    // console.log("---------2",allHospitalColumnsFromcsvSchema[j]?.field_name,allHospitalColumnsFromcsvSchema[j]?.mandatory)
+                    if (allHospitalColumnsFromcsvSchema[j]?.mandatory == true && (cellValue == undefined || cellValue == null || cellValue == "")) {
+                        // console.log("errrrrrrrrrrrr", allHospitalColumnsFromcsvSchema[j]?.field_name, cellValue);
+                        mandatory_flag = true
+                        // Mark this specific cell as null in the row so template can highlight it in red
+                        excel_to_json[i][j] = null;
+                        errors.push({ Row: i - 3, error: `${allHospitalColumnsFromcsvSchema[j]?.field_name} cannot be null` })
+                        create_error_json_data.push({ Row: i - 3, hospital_name: excel_to_json[i][0] || '', error: `${allHospitalColumnsFromcsvSchema[j]?.field_name} cannot be null` })
+
+                    } else {
+                        if (cellValue == undefined || cellValue == null || cellValue == "") {
+                            cellValue = ""
+                        }
+                        // Update the Excel row array if needed for consistency
+                        if (j < excel_to_json[i].length) {
+                            excel_to_json[i][j] = cellValue;
+                        }
+                    }
+                    switch (keyInfo?.model) {
+                        case "hospital": {
+                            if (keyInfo?.field_key && cellValue != null && cellValue !== "" && cellValue !== undefined) {
+                                hospital_row[keyInfo?.field_key] = cellValue;
+                            }
+                            break;
+                        }
+                    }
+                }
+                // console.log("hospital_row", hospital_row, mandatory_flag);
+
+                if (mandatory_flag == false) {
+                    hospitalModels.push(hospital_row);
+                }
+
+                if (mandatory_flag) {
+                    error_json_data.push(excel_to_json[i])
+                    console.log("skipped that record...")
+                    continue
+                } else {
+                    success_records.push(excel_to_json[i])
+                }
+
+            }
+            let error_count = error_json_data.length;
+            console.log("hospitalModels", hospitalModels);
+
+            // Helper function to extract email from object or string
+            const extractEmail = (email: any): string => {
+                if (!email) return '';
+                if (typeof email === 'object' && email.text) {
+                    return email.text;
+                }
+                return String(email);
+            };
+
+            for (var i = 0; i < hospitalModels.length; i++) {
+                try {
+                    var hospitalData = hospitalModels[i];
+
+                    // First, check if hospital already exists (by hospital_email or hospital_primary_phone)
+                    const emailForCheck = extractEmail(hospitalData.hospital_email);
+                    const phoneForCheck = String(hospitalData.hospital_primary_phone || '');
+                    const existingHospitalQuery = {
+                        $or: [
+                            { hospital_email: emailForCheck },
+                            { hospital_primary_phone: phoneForCheck }
+                        ]
+                    };
+                    const existingHospital = await getOne(Hospital, existingHospitalQuery);
+                    if (existingHospital) {
+                        errors.push({ Row: i, error: 'Hospital Already Exists' });
+                        create_error_json_data.push({
+                            Row: i,
+                            hospital_name: hospitalData.hospital_name || '',
+                            error: 'Hospital Already Exists'
+                        });
+                        error_count += 1
+                        continue;
+                    }
+
+                    // Transform flat structure to Hospital model structure
+                    var transformedData: any = {
+                        hospital_name: hospitalData.hospital_name || '',
+                        hospital_address: hospitalData.hospital_address || '',
+                        departments: hospitalData.departments || '',
+                        hospital_email: extractEmail(hospitalData.hospital_email),
+                        hospital_primary_phone: String(hospitalData.hospital_primary_phone || ''),
+                        doctor_name: hospitalData.doctor_name || '',
+                        doctor_email: extractEmail(hospitalData.doctor_email),
+                        doctor_primary_phone: String(hospitalData.doctor_primary_phone || ''),
+                        created_by_id: query?.created_by_id || 1,
+                        is_active: true
+                    };
+
+                    // Add optional fields if present
+                    if (hospitalData.hospital_alternate_phone) {
+                        transformedData.hospital_alternate_phone = String(hospitalData.hospital_alternate_phone);
+                    }
+
+                    if (hospitalData.doctor_alternate_phone) {
+                        transformedData.doctor_alternate_phone = String(hospitalData.doctor_alternate_phone);
+                    }
+
+                    // Finally, create the Hospital document
+                    await createDocument(Hospital, transformedData);
+
+                    console.log('created hospital from upload ----------', transformedData.hospital_name);
+                    success.push(i);
+                } catch (err) {
+                    errors.push({ Row: i, error: err });
+                    create_error_json_data.push({
+                        Row: i,
+                        hospital_name: hospitalModels[i]?.hospital_name || '',
+                        error: String(err)
+                    });
+                    error_count += 1;
+                    console.log("--------error in error log-------", err)
+                    continue;
+                }
+            }
+
+
+
+            console.log("error_json_data", JSON.stringify(error_json_data));
+            console.log("create_error_json_data", JSON.stringify(create_error_json_data));
+
+
+
+            try {
+                // var select = { id: true };
+                var csv_payload: any = {
+                    uploaded_file: uploaded_link,
+                    succes_count: success.length,
+                    failure_count: error_count,
+                    total: excel_to_json?.length - 3,
+                    module_name: 'Hospital Upload',
+                    created_by_id: query?.created_by_id,
+                    company_id: 1,
+                };
+
+
+
+
+                if (error_json_data.length > 0) {
+                    let resp_url = await this.downloadHospitalExcel({}, {}, error_json_data, create_error_json_data)
+                    console.log('url=============>', resp_url?.url);
+                    csv_payload['error_log_file'] = resp_url?.url;
+                } else {
+                    console.log('no errossss------------');
+                }
+                console.log("csv_payload=============>", csv_payload);
+                await createDocument(Csv, csv_payload);
+
+
+
+                // this.csvRepo.create(DBNAMES.DATABASE_URL, GlobalEnv.DATABASE_URL, select, payload);
+            } catch (err) { }
+
+
+            return {}
+
+        } catch (err) {
+            console.error("Service Error ======================", err)
             throw err;
         }
     }

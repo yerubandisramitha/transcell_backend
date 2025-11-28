@@ -6,6 +6,7 @@ export * from './lib/db_connectors/mongo_connector';
 export * from './lib/helpers/generate_random_alphanumeric';
 export * from './lib/helpers/notification_middleware';
 export * from './lib/helpers/email_service';
+export * from './lib/helpers/excelHelper';
 
 
 //middleware
@@ -28,6 +29,7 @@ export * from './lib/database/mongo_db/models/hospital';
 export * from './lib/database/mongo_db/models/sales_executive';
 export * from './lib/database/mongo_db/models/otp';
 export * from './lib/database/mongo_db/models/payout';
+export * from './lib/database/mongo_db/models/csv';
 export * from './lib/database/mongo_db/models/notification_template';
 export * from './lib/database/mongo_db/models/notification_history';
 export * from './lib/database/mongo_db/models/user_server_settings';

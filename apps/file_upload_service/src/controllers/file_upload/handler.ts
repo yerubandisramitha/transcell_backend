@@ -1,10 +1,9 @@
 
 import Service from "./service";
 const newService = new Service()
-// import { apiResponse ,JsonWebToken} from "@transcell-backend/shared-utils";
-import { apiResponse} from "@transcell-backend/shared-utils";
+import { apiResponse ,JsonWebToken} from "@transcell-backend/shared-utils";
 
-// const jsonWebToken = new JsonWebToken();
+const jsonWebToken = new JsonWebToken();
 
 class Handler {
 
@@ -76,6 +75,116 @@ class Handler {
         }
     }
 
+    async downloadScellcareLeadExcel  (req:any, res:any) {
+      try {
+        // let { body } = req
+        // let resp = await newService.downloadScellcareLeadExcel({},body,{},{})
+        let resp = { url: "https://storage.googleapis.com/transcell-bucket/excel/excel/file-0e52dc9b-817f-49e8-98c5-195812db4d2a.xlsx" }
+        res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Downloaded Successfully"));
+           
+      } catch (err) {
+          console.error("Service Error ======================", err)
+          throw err;
+      }
+    }
+
+    async UploadScellcareLeadExcel(req:any, res:any, next:any){
+        try {
+            let { body, headers } = req
+            let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+            const{ link}=body;
+            
+            console.log("link", link);
+
+            newService.uploadScellcareLeadExcel({created_by_id: decoded.ID}, link);
+             
+            res.status(200).json({
+                "meta": {
+                    "status": true,
+                    "message": "Upload In-Progress, please wait some time...",
+                },
+                "data": {}
+            });
+
+        } catch (err) {
+            console.log("Handler Error ===========>>>> ", err)
+            next(err);
+        }
+    }
+
+    async downloadSalesExecutiveExcel  (req:any, res:any) {
+      try {
+        let { body } = req
+        let resp = await newService.downloadSalesExecutiveExcel({},body,{},{})
+        // let resp = { url: "https://storage.googleapis.com/transcell-bucket/excel/Sales Executive/file-5123acbb-bb20-4221-a9c2-e146c6555ffa.xlsx" }
+        res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Downloaded Successfully"));
+           
+      } catch (err) {
+          console.error("Service Error ======================", err)
+          throw err;
+      }
+    }
+
+    async UploadSalesExecutiveExcel(req:any, res:any, next:any){
+        try {
+            let { body, headers } = req
+            let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+            const{ link}=body;
+            
+            console.log("link", link);
+
+            newService.uploadSalesExecutiveExcel({created_by_id: decoded.ID}, link);
+             
+            res.status(200).json({
+                "meta": {
+                    "status": true,
+                    "message": "Upload In-Progress, please wait some time...",
+                },
+                "data": {}
+            });
+
+        } catch (err) {
+            console.log("Handler Error ===========>>>> ", err)
+            next(err);
+        }
+    }
+
+    async downloadHospitalExcel  (req:any, res:any) {
+      try {
+        let { body } = req
+        let resp = await newService.downloadHospitalExcel({},body,{},{})
+        // let resp = { url: "https://storage.googleapis.com/transcell-bucket/excel/Sales Executive/file-5123acbb-bb20-4221-a9c2-e146c6555ffa.xlsx" }
+        res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Downloaded Successfully"));
+           
+      } catch (err) {
+          console.error("Service Error ======================", err)
+          throw err;
+      }
+    }
+
+    async UploadHospitalExcel(req:any, res:any, next:any){
+        try {
+            let { body, headers } = req
+            let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+            const{ link}=body;
+            
+            // console.log("hospitalink", link);
+
+            newService.uploadHospitalExcel({created_by_id: decoded.ID}, link);
+             
+            res.status(200).json({
+                "meta": {
+                    "status": true,
+                    "message": "Upload In-Progress, please wait some time...",
+                },
+                "data": {}
+            });
+
+        } catch (err) {
+            console.log("Handler Error ===========>>>> ", err)
+            next(err);
+        }
+    }
 
 }
 

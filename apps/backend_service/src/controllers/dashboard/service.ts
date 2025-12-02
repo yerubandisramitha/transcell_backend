@@ -39,8 +39,13 @@ class LookupCodeService {
                     // Statuses before current are completed
                     statusMap[status] = "Completed";
                 } else if (index === statusIndex) {
-                    // Current status is in-progress
-                    statusMap[status] = "In-progress";
+                    // If the current status is the final one (Generated PDF), mark it as Completed
+                    if (status === "Generated PDF") {
+                        statusMap[status] = "Completed";
+                    } else {
+                        // Other current statuses are in-progress
+                        statusMap[status] = "In-progress";
+                    }
                 } else {
                     // Statuses after current are not started
                     statusMap[status] = "Not-Started";

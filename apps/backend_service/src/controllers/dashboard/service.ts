@@ -8,7 +8,7 @@ class LookupCodeService {
 
     async leadData(query: any) {
         try {
-            let leadData: any = await getOne(ScellcareLead, query, { status: 1 });
+            let leadData: any = await getOne(ScellcareLead, query, { status: 1,client_unique_id:1});
 
             // Define the ordered status list
             const statusOrder = [

@@ -20,6 +20,9 @@
     },
     {
       "path": "./apps/telephony_service"
+    },
+    {
+      "path": "./apps/transvidan_service"
     }
   ]
 }

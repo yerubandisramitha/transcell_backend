@@ -113,7 +113,8 @@ const pregenSchema = new mongoose.Schema(
     // Workflow / metadata
     source: { type: String },
     enrollment_step: { type: String },
-    status: { type: String, default: 'new' }
+    status: { type: String, default: 'new' },
+    payment_status: { type: String, enum: ['pending', 'completed', 'failed'], default: 'pending' }
   },
   { timestamps: true }
 );

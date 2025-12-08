@@ -134,4 +134,5 @@ transvidanSchema.pre("save", async function (next) {
 
 const Transvidan = mongoose.model('transvidan', transvidanSchema);
 
+export { Transvidan };
 export default Transvidan;

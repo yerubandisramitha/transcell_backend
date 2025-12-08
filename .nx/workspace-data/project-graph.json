@@ -21,7 +21,23 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [],
+            "outputs": [
+              "{projectRoot}/**/*.js",
+              "{projectRoot}/**/*.cjs",
+              "{projectRoot}/**/*.mjs",
+              "{projectRoot}/**/*.jsx",
+              "{projectRoot}/**/*.js.map",
+              "{projectRoot}/**/*.jsx.map",
+              "{projectRoot}/**/*.d.ts",
+              "{projectRoot}/**/*.d.cts",
+              "{projectRoot}/**/*.d.mts",
+              "{projectRoot}/**/*.d.ts.map",
+              "{projectRoot}/**/*.d.cts.map",
+              "{projectRoot}/**/*.d.mts.map",
+              "{projectRoot}/tsconfig.tsbuildinfo",
+              "{workspaceRoot}/dist/apps/file_upload_service/**/*.d.ts",
+              "{workspaceRoot}/dist/apps/file_upload_service/tsconfig.app.tsbuildinfo"
+            ],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -168,6 +184,190 @@
         "implicitDependencies": []
       }
     },
+    "@transcell-backend/transvidan_service": {
+      "name": "@transcell-backend/transvidan_service",
+      "type": "app",
+      "data": {
+        "root": "apps/transvidan_service",
+        "targets": {
+          "typecheck": {
+            "dependsOn": [
+              "^typecheck"
+            ],
+            "options": {
+              "cwd": "apps/transvidan_service",
+              "command": "tsc --build --emitDeclarationOnly"
+            },
+            "cache": true,
+            "inputs": [
+              "production",
+              {
+                "dependentTasksOutputFiles": "**/*.d.ts"
+              }
+            ],
+            "outputs": [
+              "{projectRoot}/**/*.js",
+              "{projectRoot}/**/*.cjs",
+              "{projectRoot}/**/*.mjs",
+              "{projectRoot}/**/*.jsx",
+              "{projectRoot}/**/*.js.map",
+              "{projectRoot}/**/*.jsx.map",
+              "{projectRoot}/**/*.d.ts",
+              "{projectRoot}/**/*.d.cts",
+              "{projectRoot}/**/*.d.mts",
+              "{projectRoot}/**/*.d.ts.map",
+              "{projectRoot}/**/*.d.cts.map",
+              "{projectRoot}/**/*.d.mts.map",
+              "{projectRoot}/tsconfig.tsbuildinfo",
+              "{workspaceRoot}/dist/apps/transvidan_service/**/*.d.ts",
+              "{workspaceRoot}/dist/apps/transvidan_service/tsconfig.app.tsbuildinfo"
+            ],
+            "syncGenerators": [
+              "@nx/js:typescript-sync"
+            ],
+            "metadata": {
+              "technologies": [
+                "typescript"
+              ],
+              "description": "Runs type-checking for the project.",
+              "help": {
+                "command": "npx tsc --build --help",
+                "example": {
+                  "args": [
+                    "--force"
+                  ]
+                }
+              }
+            },
+            "executor": "nx:run-commands",
+            "configurations": {},
+            "parallelism": true
+          },
+          "build": {
+            "executor": "@nx/esbuild:esbuild",
+            "outputs": [
+              "{options.outputPath}"
+            ],
+            "defaultConfiguration": "production",
+            "options": {
+              "platform": "node",
+              "outputPath": "dist/apps/transvidan_service",
+              "format": [
+                "cjs"
+              ],
+              "bundle": false,
+              "main": "apps/transvidan_service/src/main.ts",
+              "tsConfig": "apps/transvidan_service/tsconfig.app.json",
+              "assets": [
+                "apps/transvidan_service/src/assets"
+              ],
+              "esbuildOptions": {
+                "sourcemap": true,
+                "outExtension": {
+                  ".js": ".js"
+                }
+              }
+            },
+            "configurations": {
+              "development": {},
+              "production": {
+                "esbuildOptions": {
+                  "sourcemap": false,
+                  "outExtension": {
+                    ".js": ".js"
+                  }
+                }
+              }
+            },
+            "parallelism": true,
+            "cache": true,
+            "dependsOn": [
+              "^build"
+            ],
+            "inputs": [
+              "production",
+              "^production"
+            ]
+          },
+          "prune-lockfile": {
+            "dependsOn": [
+              "build"
+            ],
+            "cache": true,
+            "executor": "@nx/js:prune-lockfile",
+            "outputs": [
+              "{workspaceRoot}/apps/transvidan_service/dist/package.json",
+              "{workspaceRoot}/apps/transvidan_service/dist/package-lock.json"
+            ],
+            "options": {
+              "buildTarget": "build"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "copy-workspace-modules": {
+            "dependsOn": [
+              "build"
+            ],
+            "cache": true,
+            "outputs": [
+              "{workspaceRoot}/apps/transvidan_service/dist/workspace_modules"
+            ],
+            "executor": "@nx/js:copy-workspace-modules",
+            "options": {
+              "buildTarget": "build"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "prune": {
+            "dependsOn": [
+              "prune-lockfile",
+              "copy-workspace-modules"
+            ],
+            "executor": "nx:noop",
+            "configurations": {},
+            "options": {},
+            "parallelism": true
+          },
+          "serve": {
+            "continuous": true,
+            "executor": "@nx/js:node",
+            "defaultConfiguration": "development",
+            "dependsOn": [
+              "build"
+            ],
+            "options": {
+              "buildTarget": "@transcell-backend/transvidan_service:build",
+              "runBuildTargetDependencies": false
+            },
+            "configurations": {
+              "development": {
+                "buildTarget": "@transcell-backend/transvidan_service:build:development"
+              },
+              "production": {
+                "buildTarget": "@transcell-backend/transvidan_service:build:production"
+              }
+            },
+            "parallelism": true
+          }
+        },
+        "name": "@transcell-backend/transvidan_service",
+        "projectType": "application",
+        "tags": [
+          "npm:private"
+        ],
+        "metadata": {
+          "targetGroups": {},
+          "js": {
+            "packageName": "@transcell-backend/transvidan_service",
+            "packageVersion": "0.0.1",
+            "isInPackageManagerWorkspaces": true
+          }
+        },
+        "implicitDependencies": []
+      }
+    },
     "@transcell-backend/scellcare_service": {
       "name": "@transcell-backend/scellcare_service",
       "type": "app",
@@ -189,7 +389,23 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [],
+            "outputs": [
+              "{projectRoot}/**/*.js",
+              "{projectRoot}/**/*.cjs",
+              "{projectRoot}/**/*.mjs",
+              "{projectRoot}/**/*.jsx",
+              "{projectRoot}/**/*.js.map",
+              "{projectRoot}/**/*.jsx.map",
+              "{projectRoot}/**/*.d.ts",
+              "{projectRoot}/**/*.d.cts",
+              "{projectRoot}/**/*.d.mts",
+              "{projectRoot}/**/*.d.ts.map",
+              "{projectRoot}/**/*.d.cts.map",
+              "{projectRoot}/**/*.d.mts.map",
+              "{projectRoot}/tsconfig.tsbuildinfo",
+              "{workspaceRoot}/dist/apps/scellcare_service/**/*.d.ts",
+              "{workspaceRoot}/dist/apps/scellcare_service/tsconfig.app.tsbuildinfo"
+            ],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -357,7 +573,23 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [],
+            "outputs": [
+              "{projectRoot}/**/*.js",
+              "{projectRoot}/**/*.cjs",
+              "{projectRoot}/**/*.mjs",
+              "{projectRoot}/**/*.jsx",
+              "{projectRoot}/**/*.js.map",
+              "{projectRoot}/**/*.jsx.map",
+              "{projectRoot}/**/*.d.ts",
+              "{projectRoot}/**/*.d.cts",
+              "{projectRoot}/**/*.d.mts",
+              "{projectRoot}/**/*.d.ts.map",
+              "{projectRoot}/**/*.d.cts.map",
+              "{projectRoot}/**/*.d.mts.map",
+              "{projectRoot}/tsconfig.tsbuildinfo",
+              "{workspaceRoot}/dist/apps/telephony_service/**/*.d.ts",
+              "{workspaceRoot}/dist/apps/telephony_service/tsconfig.app.tsbuildinfo"
+            ],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -525,7 +757,23 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [],
+            "outputs": [
+              "{projectRoot}/**/*.js",
+              "{projectRoot}/**/*.cjs",
+              "{projectRoot}/**/*.mjs",
+              "{projectRoot}/**/*.jsx",
+              "{projectRoot}/**/*.js.map",
+              "{projectRoot}/**/*.jsx.map",
+              "{projectRoot}/**/*.d.ts",
+              "{projectRoot}/**/*.d.cts",
+              "{projectRoot}/**/*.d.mts",
+              "{projectRoot}/**/*.d.ts.map",
+              "{projectRoot}/**/*.d.cts.map",
+              "{projectRoot}/**/*.d.mts.map",
+              "{projectRoot}/tsconfig.tsbuildinfo",
+              "{workspaceRoot}/dist/apps/backend_service/**/*.d.ts",
+              "{workspaceRoot}/dist/apps/backend_service/tsconfig.app.tsbuildinfo"
+            ],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -693,7 +941,23 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [],
+            "outputs": [
+              "{projectRoot}/**/*.js",
+              "{projectRoot}/**/*.cjs",
+              "{projectRoot}/**/*.mjs",
+              "{projectRoot}/**/*.jsx",
+              "{projectRoot}/**/*.js.map",
+              "{projectRoot}/**/*.jsx.map",
+              "{projectRoot}/**/*.d.ts",
+              "{projectRoot}/**/*.d.cts",
+              "{projectRoot}/**/*.d.mts",
+              "{projectRoot}/**/*.d.ts.map",
+              "{projectRoot}/**/*.d.cts.map",
+              "{projectRoot}/**/*.d.mts.map",
+              "{projectRoot}/tsconfig.tsbuildinfo",
+              "{workspaceRoot}/dist/apps/pregen_service/**/*.d.ts",
+              "{workspaceRoot}/dist/apps/pregen_service/tsconfig.app.tsbuildinfo"
+            ],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -862,7 +1126,21 @@
                 "dependentTasksOutputFiles": "**/*.d.ts"
               }
             ],
-            "outputs": [],
+            "outputs": [
+              "{projectRoot}/**/*.js",
+              "{projectRoot}/**/*.cjs",
+              "{projectRoot}/**/*.mjs",
+              "{projectRoot}/**/*.jsx",
+              "{projectRoot}/**/*.js.map",
+              "{projectRoot}/**/*.jsx.map",
+              "{projectRoot}/**/*.d.ts",
+              "{projectRoot}/**/*.d.cts",
+              "{projectRoot}/**/*.d.mts",
+              "{projectRoot}/**/*.d.ts.map",
+              "{projectRoot}/**/*.d.cts.map",
+              "{projectRoot}/**/*.d.mts.map",
+              "{projectRoot}/tsconfig.tsbuildinfo"
+            ],
             "syncGenerators": [
               "@nx/js:typescript-sync"
             ],
@@ -894,10 +1172,7 @@
             },
             "cache": true,
             "inputs": [
-              "{projectRoot}/package.json",
-              "{workspaceRoot}/tsconfig.base.json",
-              "{projectRoot}/tsconfig.lib.json",
-              "{projectRoot}/src/**/*.ts",
+              "production",
               "^production"
             ],
             "outputs": [
@@ -6631,6 +6906,15 @@
         "hash": "sha512-28HqgMZAmih1Czt9ny7qr6ek2qddF4FclbMzwhCREB6OFfH+rXAnuNCwo1/wFvrtbgsQDb4kSbX9de9lFbrXnA=="
       }
     },
+    "npm:express-validator": {
+      "type": "npm",
+      "name": "npm:express-validator",
+      "data": {
+        "version": "7.3.1",
+        "packageName": "express-validator",
+        "hash": "sha512-IGenaSf+DnWc69lKuqlRE9/i/2t5/16VpH5bXoqdxWz1aCpRvEdrBuu1y95i/iL5QP8ZYVATiwLFhwk3EDl5vg=="
+      }
+    },
     "npm:extend": {
       "type": "npm",
       "name": "npm:extend",
@@ -8150,6 +8434,15 @@
         "version": "2.14.0",
         "packageName": "livekit-server-sdk",
         "hash": "sha512-7lZBkiVOOnPIYz6XyQ9teVxlkLQVve7JFuiYgLkYQCLZQLSZPjIboqP1ZocbLbPx4ijceYwVfOZHktF0YbfvVw=="
+      }
+    },
+    "npm:lodash": {
+      "type": "npm",
+      "name": "npm:lodash",
+      "data": {
+        "version": "4.17.21",
+        "packageName": "lodash",
+        "hash": "sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg=="
       }
     },
     "npm:lodash.debounce": {
@@ -10177,6 +10470,15 @@
         "hash": "sha512-kiGUalWN+rgBJ/1OHZsBtU4rXZOfj/7rKQxULKlIzwzQSvMJUUNgPwJEEh7gU6xEVxC0ahoOBvN2YI8GH6FNgA=="
       }
     },
+    "npm:validator": {
+      "type": "npm",
+      "name": "npm:validator",
+      "data": {
+        "version": "13.15.23",
+        "packageName": "validator",
+        "hash": "sha512-4yoz1kEWqUjzi5zsPbAS/903QXSYp0UOtHsPpp7p9rHAw/W+dkInskAE386Fat3oKRROwO98d9ZB0G4cObgUyw=="
+      }
+    },
     "npm:vary": {
       "type": "npm",
       "name": "npm:vary",
@@ -10434,6 +10736,38 @@
       },
       {
         "source": "@transcell-backend/file_upload_service",
+        "target": "npm:morgan",
+        "type": "static"
+      }
+    ],
+    "@transcell-backend/transvidan_service": [
+      {
+        "source": "@transcell-backend/transvidan_service",
+        "target": "npm:express",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/transvidan_service",
+        "target": "@transcell-backend/shared-utils",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/transvidan_service",
+        "target": "npm:zod",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/transvidan_service",
+        "target": "npm:cookie-parser",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/transvidan_service",
+        "target": "npm:cors",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/transvidan_service",
         "target": "npm:morgan",
         "type": "static"
       }
@@ -19209,6 +19543,18 @@
         "type": "static"
       }
     ],
+    "npm:express-validator": [
+      {
+        "source": "npm:express-validator",
+        "target": "npm:lodash",
+        "type": "static"
+      },
+      {
+        "source": "npm:express-validator",
+        "target": "npm:validator",
+        "type": "static"
+      }
+    ],
     "npm:fast-csv": [
       {
         "source": "npm:fast-csv",
@@ -23653,5 +23999,5 @@
   },
   "version": "6.0",
   "errors": [],
-  "computedAt": 1764852522879
+  "computedAt": 1765187440232
 }

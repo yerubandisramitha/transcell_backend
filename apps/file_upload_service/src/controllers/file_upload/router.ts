@@ -20,9 +20,6 @@ router.post('/sales_executive_create/upload_excel',authentication,newHandler.Upl
 router.post('/hospital_create/download_excel',authentication,newHandler.downloadHospitalExcel);
 router.post('/hospital_create/upload_excel',authentication,newHandler.UploadHospitalExcel);
 
-// Batch Testing endpoints (no authentication required for now)
-router.post('/batch_testing/elisa_data', validateFileUpload, newHandler.uploadElisaData);
-router.post('/batch_testing/flow_data', validateFileUpload, newHandler.uploadFlowData);
 
 export default router
 

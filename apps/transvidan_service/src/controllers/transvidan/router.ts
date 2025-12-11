@@ -4,11 +4,11 @@ import validateTransvidan from './validation';
 const newHandler = new Handler();
 const router = express.Router();
 
-router.post('/create', validateTransvidan, newHandler.create)
-router.post('/:id/update', validateTransvidan, newHandler.update)
-router.post('/upsert', validateTransvidan, newHandler.upsert)
-router.delete('/:id/delete', newHandler.delete)
-router.get('/:id', newHandler.get)
 router.get('', newHandler.list)
+router.post('/create', validateTransvidan, newHandler.create)
+router.post('/upsert', validateTransvidan, newHandler.upsert)
+router.get('/:id', newHandler.get)
+router.post('/:id/update', validateTransvidan, newHandler.update)
+router.delete('/:id/delete', newHandler.delete)
 
 export default router

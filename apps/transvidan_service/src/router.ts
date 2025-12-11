@@ -3,6 +3,6 @@ import transvidanRouter from './controllers/transvidan/router';
 
 const router = express.Router();
 
-router.use('/transvidan', transvidanRouter);
+router.use('', transvidanRouter);
 
 export default router;

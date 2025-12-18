@@ -96,18 +96,22 @@ class Handler {
             let filterQuery: any = {}
             let and_conditions: any = []
 
-            if (!(typeof query?.status === 'undefined')) {
-                filterQuery.status = query?.status
+            if (query?.search) {
+                and_conditions.push({
+                    $or: [
+                        { "first_name": { $regex: query.search, $options: "i" } },
+                        { "last_name": { $regex: query.search, $options: "i" } },
+                        { "mobile_number": { $regex: query.search, $options: "i" } },
+                        { "email": { $regex: query.search, $options: "i" } }
+                    ]
+                })
+                delete query?.search
             }
 
-            if (query?.search) {
-                filterQuery.$or = [
-                    { "first_name": { $regex: query.search, $options: "i" } },
-                    { "last_name": { $regex: query.search, $options: "i" } },
-                    { "mobile_number": { $regex: query.search, $options: "i" } },
-                    { "email": { $regex: query.search, $options: "i" } }
-                ]
-                delete query?.search
+            if (!(typeof query?.status === 'undefined')) {
+                // Filter by enrollment_step field instead of status
+                and_conditions.push({ "enrollment_step": query?.status })
+                delete query?.status
             }
 
             let sort = { "createdAt": -1 }
@@ -117,14 +121,61 @@ class Handler {
                 page_no = parseInt(query?.page_no)
             }
 
-            if (and_conditions.length > 0)
-                filterQuery = { "$and": and_conditions }
+            // Merge all conditions properly
+            if (and_conditions.length > 0) {
+                if (Object.keys(filterQuery).length > 0) {
+                    // If filterQuery has other conditions, merge them with $and
+                    filterQuery = { 
+                        "$and": [
+                            ...and_conditions,
+                            filterQuery
+                        ]
+                    }
+                } else {
+                    // If filterQuery is empty, just use $and
+                    filterQuery = { "$and": and_conditions }
+                }
+            }
 
             let resp = await newService.list(filterQuery, per_page, page_no, sort)
+            
+            // Calculate summary statistics
+            const clients = resp.resp || []
+            let total = clients.length
+            let paymentPending = 0
+            let reportGenerated = 0
+            let completed = 0
 
-            return res.status(200).json(apiResponse.SUCCESS_RESP_WITH_PAGINATION(resp?.pagination, resp?.resp, "Pregen Clients retrieved Successfully"))
+            clients.forEach((client) => {
+                const normalizedStatus = (client.status || "").toLowerCase()
+                if (
+                    normalizedStatus.includes("complete") ||
+                    normalizedStatus.includes("report") ||
+                    client.enrollment_step === "report"
+                ) {
+                    completed += 1
+                    reportGenerated += 1
+                    return
+                }
+                if (
+                    normalizedStatus.includes("pending") ||
+                    client.enrollment_step === "payment"
+                ) {
+                    paymentPending += 1
+                    return
+                }
+            })
+
+            const summary = {
+                total,
+                paymentPending,
+                reportGenerated,
+                completed
+            }
+
+            return res.status(200).json(apiResponse.SUCCESS_RESP_WITH_PAGINATION_AND_SUMMARY(resp?.pagination, resp?.resp, summary, "Pregen Clients retrieved Successfully"))
         } catch (err) {
-            next(err);
+            next(err)
         }
     }
 }

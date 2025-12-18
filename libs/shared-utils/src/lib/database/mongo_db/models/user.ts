@@ -1,4 +1,3 @@
-
 //@ts-nocheck
 import mongoose from "mongoose";
 import mongoosePaginate from "mongoose-paginate-v2";
@@ -8,11 +7,12 @@ const userSchemas = new mongoose.Schema(
         id: { type: Number, unique: true },
         first_name: { type: String, default: "" },
         last_name: { type: String, default: "" },
-        user_name: { type: String, default: "" },
+        user_name: { type: String, unique: true, sparse: true, default: "" },
         password: { type: String, default: "" },
         email: { type: String, default: "" },
         mobile_number: { type: String, default: "" },
         role:{type:Object,default:{}},
+        profile_image: { type: String, default: "" },
     },
     { _id: true, timestamps: true }
 )

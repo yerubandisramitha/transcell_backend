@@ -3,17 +3,24 @@ import { z } from "zod";
 export const createHospitalSchema = z.object({
   hospital_name: z.string().min(1, "Hospital name is required"),
   hospital_address: z.string().min(1, "Hospital address is required"),
-  departments: z.string().min(1, "Departments are required"),
-  doctor_name: z.string().min(1, "Doctor name is required"),
-  doctor_email: z.string().email("Valid doctor email is required"),
+  departments: z.string().optional(),
+  doctor_name: z.string().optional(),
+  doctor_email: z.string().optional().refine((val) => !val || val === "" || z.string().email().safeParse(val).success, {
+    message: "Invalid doctor email format"
+  }),
   
-  hospital_primary_phone: z.string().min(10, "Hospital primary phone is required"),
+  hospital_primary_phone: z.string().optional().refine((val) => !val || val === "" || (val.length >= 10 && /^\d+$/.test(val)), {
+    message: "Hospital primary phone must be at least 10 digits"
+  }),
   hospital_alternate_phone: z.string().optional(),
   
-  doctor_primary_phone: z.string().min(10, "Doctor primary phone is required"),
+  doctor_primary_phone: z.string().optional().refine((val) => !val || val === "" || (val.length >= 10 && /^\d+$/.test(val)), {
+    message: "Doctor primary phone must be at least 10 digits"
+  }),
   doctor_alternate_phone: z.string().optional(),
   
-  hospital_email: z.string().email("Valid hospital email is required"),
+  hospital_email: z.string().email("Hospital email is required and must be valid"),
+  isAdminCreated: z.boolean().optional(),
 });
 
 export const updateHospitalSchema = z.object({
@@ -21,14 +28,20 @@ export const updateHospitalSchema = z.object({
   hospital_address: z.string().optional(),
   departments: z.string().optional(),
   doctor_name: z.string().optional(),
-  doctor_email: z.string().email().optional(),
+  doctor_email: z.string().optional().refine((val) => !val || val === "" || z.string().email().safeParse(val).success, {
+    message: "Invalid doctor email format"
+  }),
   
-  hospital_primary_phone: z.string().optional(),
+  hospital_primary_phone: z.string().optional().refine((val) => !val || val === "" || (val.length >= 10 && /^\d+$/.test(val)), {
+    message: "Hospital primary phone must be at least 10 digits"
+  }),
   hospital_alternate_phone: z.string().optional(),
   
-  doctor_primary_phone: z.string().optional(),
+  doctor_primary_phone: z.string().optional().refine((val) => !val || val === "" || (val.length >= 10 && /^\d+$/.test(val)), {
+    message: "Doctor primary phone must be at least 10 digits"
+  }),
   doctor_alternate_phone: z.string().optional(),
   
-  hospital_email: z.string().email().optional(),
+  hospital_email: z.string().email("Hospital email is required and must be valid"),
   is_active: z.boolean().optional(),
 });

@@ -99,6 +99,29 @@ class LookupCodeService {
             throw err
         }
     }
+
+    async updateProfile(userId: any, data: any) {
+        try {
+            return await updateDocument(User, { id: userId }, data);
+        } catch (err) {
+            console.log("Error updating profile ====>>>", err);
+            throw err
+        }
+    }
+
+    async checkUsernameExists(user_name: string, excludeUserId?: number) {
+        try {
+            const query: any = { user_name: user_name };
+            if (excludeUserId) {
+                query.id = { $ne: excludeUserId };
+            }
+            const existingUser = await getOne(User, query);
+            return !!existingUser;
+        } catch (err) {
+            console.log("Error checking username exists ====>>>", err);
+            throw err
+        }
+    }
 }
 
 export default LookupCodeService

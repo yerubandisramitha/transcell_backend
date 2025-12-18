@@ -109,6 +109,7 @@ const pregenSchema = new mongoose.Schema(
     omics_data_url: { type: String },
     final_report_url: { type: String },
     report_summary: { type: String },
+    consent_signature_url: { type: String },
 
     // Workflow / metadata
     source: { type: String },

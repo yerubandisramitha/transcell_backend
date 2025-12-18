@@ -135,7 +135,14 @@ const paramedicSchema = new mongoose.Schema({
     paramedic_name: { type: String },
     contact_number_1: { type: String },
     contact_number_2: { type: String },
-    sms_sent: { type: Boolean }
+    sms_sent: { type: Boolean },
+    doctor_name: { type: String },
+    hospital_location: { type: String },
+    kitbox_number: { type: String },
+    time_of_delivery: { type: String },
+    obstetrician_name: { type: String },
+    sample_dispatch_method: { type: String, enum: ['by-road', 'by-air'] },
+    sample_dispatch_details: { type: String }
 }, { _id: false });
 const sampleCollectionSchema = new mongoose.Schema({
     date_of_delivery: { type: String },
@@ -209,11 +216,12 @@ const leadSchema = new mongoose.Schema({
     remarks: { type: String },
     enrollment_date: { type: String },
 
-    call_outcome: { type: String },
+    call_outcome: { type: String, enum: ['interested', 'not-interested', 'rejected', 'follow-up'] },
     follow_up_date: { type: String },
     assigned_sales_executive: { type: Number },
     appointment_date: { type: String },
     appointment_time: { type: String },
+    appointment_type: { type: String, enum: ['in-person', 'on-call'] },
     appointment_address: addressSchema,
     call_remarks: { type: String },
 

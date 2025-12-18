@@ -301,7 +301,12 @@ class Handler {
 
             return res.status(200).json(apiResponse.SUCCESS_RESP({
                 email: email,
-                expiresIn: GlobalEnv.OTP_EXPIRY_MINUTES
+                expiresIn: GlobalEnv.OTP_EXPIRY_MINUTES,
+                username: user.user_name || "",
+                profile_image: user.profile_image || "",
+                name: user.first_name && user.last_name 
+                    ? `${user.first_name} ${user.last_name}`.trim()
+                    : user.first_name || user.mother_name || "User"
             }, "OTP sent successfully to your email"));
 
         } catch (err) {
@@ -400,6 +405,8 @@ class Handler {
                 name: final_name,
                 email: user.email,
                 mobile_number: user.mobile_number,
+                username: user.user_name || "",
+                profile_image: user.profile_image || "",
                 token: token
             }
 
@@ -411,6 +418,90 @@ class Handler {
                 name: "Server Error",
                 message: `${err}`
             }, "Failed to verify OTP"));
+        }
+    }
+
+    async updateProfile(req: any, res: any, next: any) {
+        try {
+            const { body } = req;
+            const { user_name, profile_image } = body;
+            
+            // Get user ID from token
+            const token = req.headers.authorization?.split(" ")[1];
+            const decoded = await jsonWebToken.verify(token);
+            const userId = decoded.ID;
+
+            // Check if user_name is unique (if provided)
+            if (user_name && user_name.trim()) {
+                const usernameExists = await newService.checkUsernameExists(user_name.trim(), userId);
+                if (usernameExists) {
+                    return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                        name: "Username Exists",
+                        message: "Username is already taken"
+                    }, "Username already exists"));
+                }
+            }
+
+            // Prepare update data
+            const updateData: any = {};
+            if (user_name && user_name.trim()) {
+                updateData.user_name = user_name.trim();
+            }
+            // Handle profile_image - include empty string to remove image
+            if (profile_image !== undefined) {
+                updateData.profile_image = profile_image;
+            }
+            updateData.updatedAt = new Date();
+
+            // Update profile
+            const resp = await newService.updateProfile(userId, updateData);
+
+            return res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Profile updated successfully"));
+
+        } catch (err) {
+            console.error("Error in updateProfile:", err);
+            return res.status(500).json(apiResponse.FAILURE_RESP({}, {
+                name: "Server Error",
+                message: `${err}`
+            }, "Failed to update profile"));
+        }
+    }
+
+    async getProfile(req: any, res: any, next: any) {
+        try {
+            // Get user ID from token
+            const token = req.headers.authorization?.split(" ")[1];
+            const decoded = await jsonWebToken.verify(token);
+            const userId = decoded.ID;
+
+            const resp = await newService.get({ id: userId });
+            
+            if (resp && !Array.isArray(resp)) {
+                // Return only necessary profile fields
+                const profileData = {
+                    id: (resp as any).id,
+                    username: (resp as any).user_name || "",
+                    profile_image: (resp as any).profile_image || "",
+                    email: (resp as any).email || "",
+                    mobile_number: (resp as any).mobile_number || "",
+                    role: (resp as any).role || {},
+                    first_name: (resp as any).first_name || "",
+                    last_name: (resp as any).last_name || ""
+                };
+                
+                return res.status(200).json(apiResponse.SUCCESS_RESP(profileData, "Profile retrieved successfully"));
+            } else {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "User Not Found",
+                    message: "User not found"
+                }, "User not found"));
+            }
+        } catch (err) {
+            console.error("Error in getProfile:", err);
+            return res.status(500).json(apiResponse.FAILURE_RESP({}, {
+                name: "Server Error",
+                message: `${err}`
+            }, "Failed to get profile"));
         }
     }
 }

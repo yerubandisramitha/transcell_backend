@@ -150,17 +150,27 @@ class Handler {
         try {
             const { body } = req
             console.log("Body in login handler ======>>>> ", body)
-            const query = {
-                $and: [
+            
+            // Try to find user by user_name first, then by email
+            let userQuery = {
+                $or: [
                     { user_name: body?.user_name },
-                    { password: body?.password }
-                ],  
+                    { email: body?.user_name }
+                ]
             };
+            
             let resp: any 
             if (body?.role && body?.role != "" && body?.role != "SCELLCARE_LEAD") {
-                resp = await newService.get(query)
+                resp = await newService.get(userQuery)
             } else if (body?.role && body?.role == "SCELLCARE_LEAD") {
-                resp = await newService.getScellcareLead(query)
+                resp = await newService.getScellcareLead(userQuery)
+            }
+
+            if (!resp) {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "User Not Found",
+                    message: `User not found`
+                }, "User not found"))
             }
 
             if (resp?.is_active == false) {
@@ -170,60 +180,49 @@ class Handler {
                 }, "User Not Found"))
             }
 
-
-            if (resp) {
-                if (resp?.password == body?.password) {
-
-                    const data: any = {}
-                    let final_name =''
-                    if(body?.role != "SCELLCARE_LEAD"){
-                        final_name = resp?.first_name + " " + resp?.last_name
-                    }else{
-                        final_name = resp?.mother_name
-                    }
-                    data.payload = {
-                        ID: resp?.id,
-                        role: resp?.role,
-                        name: final_name,
-                        email: resp?.email,
-                        mobile_number: resp?.mobile_number
-                    }
-
-                    if(body?.keep_logged_in){
-                        data.exp = "30d"
-                    }else{
-                        const expirationTime = GlobalEnv.EXPIRY_TIME
-                        data.exp = expirationTime
-                    }
-
-                    const token = await jsonWebToken.sign(data)
-                    const response = {
-                        id: resp?.id,
-                        role:resp?.role,
-                        name: final_name,
-                        email: resp?.email,
-                        mobile_number: resp?.mobile_number,
-                        token: token
-                    }
-
-                    return res.status(200).json(apiResponse.SUCCESS_RESP(response, "Login Successfully"))
-
-                } else {
-                    return res.status(500).json(apiResponse.FAILURE_RESP({}, {
-                        name: "Invalid Credential",
-                        message: `Invalid Username or Password`
-                    }, "Invalid Username or Password"))
-                }
-            
-            } else {
-
-                 return res.status(404).json(apiResponse.FAILURE_RESP({}, {
-                    name: "Record Not Found Error",
-                    message: `Record Not Found`
-                }, "Record Not Found"))
-
-
+            // Check password separately
+            if (resp?.password !== body?.password) {
+                return res.status(500).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Invalid Credential",
+                    message: `Invalid Username or Password`
+                }, "Invalid Username or Password"))
             }
+
+            const data: any = {}
+            let final_name = ''
+            if(body?.role != "SCELLCARE_LEAD"){
+                final_name = resp?.first_name + " " + resp?.last_name
+            }else{
+                final_name = resp?.mother_name
+            }
+            data.payload = {
+                ID: resp?.id,
+                role: resp?.role,
+                name: final_name,
+                email: resp?.email,
+                mobile_number: resp?.mobile_number
+            }
+
+            if(body?.keep_logged_in){
+                data.exp = "30d"
+            }else{
+                const expirationTime = GlobalEnv.EXPIRY_TIME
+                data.exp = expirationTime
+            }
+
+            const token = await jsonWebToken.sign(data)
+            const response = {
+                id: resp?.id,
+                role:resp?.role,
+                name: final_name,
+                email: resp?.email,
+                mobile_number: resp?.mobile_number,
+                username: resp?.user_name || "",
+                profile_image: resp?.profile_image || "",
+                token: token
+            }
+
+            return res.status(200).json(apiResponse.SUCCESS_RESP(response, "Login Successfully"))
         } catch (err) {
             console.log("Handler Error in login===========>>>> ", err)
             return res.status(500).json(apiResponse.FAILURE_RESP({}, {
@@ -301,12 +300,7 @@ class Handler {
 
             return res.status(200).json(apiResponse.SUCCESS_RESP({
                 email: email,
-                expiresIn: GlobalEnv.OTP_EXPIRY_MINUTES,
-                username: user.user_name || "",
-                profile_image: user.profile_image || "",
-                name: user.first_name && user.last_name 
-                    ? `${user.first_name} ${user.last_name}`.trim()
-                    : user.first_name || user.mother_name || "User"
+                expiresIn: GlobalEnv.OTP_EXPIRY_MINUTES
             }, "OTP sent successfully to your email"));
 
         } catch (err) {

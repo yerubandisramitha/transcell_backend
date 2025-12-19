@@ -45,6 +45,7 @@ class Handler {
                     first_name: body?.first_name || '',
                     email: body?.email,
                     mobile_number: body?.mobile_number,
+                    pregen_id: resp?.id,
                 }
 
                 await createDocument(User, user_payload);
@@ -190,9 +191,8 @@ class Handler {
             clients.forEach((client) => {
                 const normalizedStatus = (client.status || "").toLowerCase()
                 if (
-                    normalizedStatus.includes("complete") ||
-                    normalizedStatus.includes("report") ||
-                    client.enrollment_step === "report"
+                    normalizedStatus.includes("report generated") ||
+                    client?.enrollment_step === "report-generated"
                 ) {
                     completed += 1
                     reportGenerated += 1

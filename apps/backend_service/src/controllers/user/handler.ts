@@ -389,6 +389,12 @@ class Handler {
                 mobile_number: user.mobile_number
             }
 
+            if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
+               data.payload.scellcare_id = user.scellcare_id;
+            }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
+                data.payload.pregen_id = user.pregen_id;
+            }
+
             if (keep_logged_in) {
                 data.exp = "30d"
             } else {

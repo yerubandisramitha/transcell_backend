@@ -13,6 +13,9 @@ const userSchemas = new mongoose.Schema(
         mobile_number: { type: String, default: "" },
         role:{type:Object,default:{}},
         profile_image: { type: String, default: "" },
+        scellcare_id: { type: Number },
+        pregen_id: { type: Number },
+        transvidan_id: { type: Number },
     },
     { _id: true, timestamps: true }
 )

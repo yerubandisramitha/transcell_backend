@@ -10,6 +10,8 @@ router.get('/lead_data/:id',authentication, newHandler.leadData)
 
 router.get('/admin_dashboard',authentication, newHandler.adminDashboard)
 
+router.get('/pregen_count_summary',authentication, newHandler.leadCountSummary)
+
 export default router
 
 

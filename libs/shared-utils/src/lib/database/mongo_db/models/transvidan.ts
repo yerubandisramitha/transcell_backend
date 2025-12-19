@@ -110,6 +110,7 @@ const transvidanSchema = new mongoose.Schema(
 
         // Terms and Status
         terms_accepted: { type: Boolean, required: true },
+        consent_signature: { type: String },
         status: {type: String},
         submitted_at: { type: Date },
 
@@ -134,4 +135,5 @@ transvidanSchema.pre("save", async function (next) {
 
 const Transvidan = mongoose.model('transvidan', transvidanSchema);
 
+export { Transvidan };
 export default Transvidan;

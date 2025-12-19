@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 const pregenSchema = new mongoose.Schema(
   {
     id: { type: Number, unique: true },
+    role: { type: String, default: 'PREGEN' },
     // Client Demographics
     first_name: { type: String, required: true },
     middle_name: { type: String },
@@ -109,11 +110,13 @@ const pregenSchema = new mongoose.Schema(
     omics_data_url: { type: String },
     final_report_url: { type: String },
     report_summary: { type: String },
+    consent_signature_url: { type: String },
 
     // Workflow / metadata
     source: { type: String },
     enrollment_step: { type: String },
-    status: { type: String, default: 'new' }
+    status: { type: String, default: 'new' },
+    payment_status: { type: String, enum: ['pending', 'completed', 'failed'], default: 'pending' }
   },
   { timestamps: true }
 );

@@ -45,6 +45,28 @@ class ApiResponseFormat {
         };
     }
 
+    SUCCESS_RESP_WITH_PAGINATION_AND_SUMMARY(pagination:any, data:any, summary:any, message:any) {
+        return {
+            meta: {
+                status: true,
+                message: message || "",
+                pagination: pagination || {
+                    per_page: 0,
+                    page_no: 0,
+                    total_rows: 0,
+                    total_pages: 0
+                },
+                summary: summary || {
+                    total: 0,
+                    paymentPending: 0,
+                    reportGenerated: 0,
+                    completed: 0
+                }
+            },
+            data: data ||  this.dataArr
+        };
+    }
+
     ONEST_ONDC_SUCCESS_RESP() {
         return {
             "message": {

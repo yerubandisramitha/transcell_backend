@@ -8,7 +8,7 @@ interface GlobalEnvConfig {
 
 export let GlobalEnv: GlobalEnvConfig = {
     PORT: 3003,
-    DB_CONNECTION_STRING: "mongodb+srv://mithreshvarmsa:dQef6Nab7NFeCP3Q@cluster0.vyw9a.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0",
+    DB_CONNECTION_STRING: "mongodb://mZYsnZRt:uAhi3ddXxJy@localhost:27020/transcell_server",
     JWT_SECRET: "yNVrBBM+oAOWOEcXPFjJuvXXpUq/4XR1KuSGX/i+slF+oE/geu2uW25PXjfWS9pwjmTry3WXn7q0DH7I+vNSjw==",
     EXPIRY_TIME: "3d",
     SSO_ENCRYPTION_KEY: "0123456789abcdxy0123456789abcdxy",

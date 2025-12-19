@@ -8,21 +8,22 @@ const hospitalSchema = new mongoose.Schema(
     id: { type: Number, unique: true },
     hospital_name: { type: String, required: true },
     hospital_address: { type: String, required: true },
-    departments: { type: String, required: true },
-    doctor_name: { type: String, required: true },
-    doctor_email: { type: String, required: true },
+    departments: { type: String },
+    doctor_name: { type: String },
+    doctor_email: { type: String },
     
     // Hospital contact numbers
-    hospital_primary_phone: { type: String, required: true },
+    hospital_primary_phone: { type: String },
     hospital_alternate_phone: { type: String },
     
     // Doctor contact numbers
-    doctor_primary_phone: { type: String, required: true },
+    doctor_primary_phone: { type: String },
     doctor_alternate_phone: { type: String },
     
-    hospital_email: { type: String, required: true },
+    hospital_email: { type: String },
     
     is_active: { type: Boolean, default: true },
+    isAdminCreated: { type: Boolean, default: false },
     created_by_id: { type: Number },
   },
   { timestamps: true }

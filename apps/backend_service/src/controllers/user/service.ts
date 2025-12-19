@@ -1,5 +1,5 @@
 
-import {User,ScellcareLead,OTP} from '@transcell-backend/shared-utils';
+import {User,ScellcareLead,OTP, Pregen} from '@transcell-backend/shared-utils';
 
 import {
     createDocument,
@@ -73,6 +73,15 @@ class LookupCodeService {
         }
     }
 
+    async getPregen(query: any) {
+        try {
+            return await getOne(Pregen, query);
+        } catch (err) {
+            console.log("Error ====>>>", err);
+            throw err
+        }
+    }
+
     async createOTP(data: any) {
         try {
             return await createDocument(OTP, data);
@@ -96,6 +105,29 @@ class LookupCodeService {
             return await updateDocument(OTP, query, data);
         } catch (err) {
             console.log("Error updating OTP ====>>>", err);
+            throw err
+        }
+    }
+
+    async updateProfile(userId: any, data: any) {
+        try {
+            return await updateDocument(User, { id: userId }, data);
+        } catch (err) {
+            console.log("Error updating profile ====>>>", err);
+            throw err
+        }
+    }
+
+    async checkUsernameExists(user_name: string, excludeUserId?: number) {
+        try {
+            const query: any = { user_name: user_name };
+            if (excludeUserId) {
+                query.id = { $ne: excludeUserId };
+            }
+            const existingUser = await getOne(User, query);
+            return !!existingUser;
+        } catch (err) {
+            console.log("Error checking username exists ====>>>", err);
             throw err
         }
     }

@@ -1,8 +1,8 @@
 {
   "run": {
-    "command": "nx serve telephony_service",
-    "startTime": "2025-11-06T07:36:15.535Z",
-    "endTime": "2025-11-06T07:36:20.549Z",
+    "command": "nx serve backend_service",
+    "startTime": "2025-12-15T04:42:38.883Z",
+    "endTime": "2025-12-15T04:42:44.350Z",
     "inner": false
   },
   "tasks": [
@@ -10,20 +10,20 @@
       "taskId": "@transcell-backend/shared-utils:build",
       "target": "build",
       "projectName": "@transcell-backend/shared-utils",
-      "hash": "13776675922327002433",
-      "startTime": "2025-11-06T07:36:15.569Z",
-      "endTime": "2025-11-06T07:36:15.596Z",
+      "hash": "15410323460599000866",
+      "startTime": "2025-12-15T04:42:38.894Z",
+      "endTime": "2025-12-15T04:42:38.988Z",
       "params": "",
       "cacheStatus": "local-cache-hit",
       "status": 0
     },
     {
-      "taskId": "@transcell-backend/telephony_service:build:production",
+      "taskId": "@transcell-backend/backend_service:build:production",
       "target": "build",
-      "projectName": "@transcell-backend/telephony_service",
-      "hash": "13831547344513598748",
-      "startTime": "2025-11-06T07:36:15.617Z",
-      "endTime": "2025-11-06T07:36:20.536Z",
+      "projectName": "@transcell-backend/backend_service",
+      "hash": "11402609022034675831",
+      "startTime": "2025-12-15T04:42:39.000Z",
+      "endTime": "2025-12-15T04:42:44.344Z",
       "params": "",
       "cacheStatus": "cache-miss",
       "status": 1

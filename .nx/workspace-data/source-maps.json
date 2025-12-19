@@ -1589,6 +1589,324 @@
       "nx/target-defaults"
     ]
   },
+  "apps/transvidan_service": {
+    "root": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "apps/transvidan_service/tsconfig.app.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.dependsOn": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.cache": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.inputs": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.outputs": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.syncGenerators": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.executor": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options.cwd": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.options.command": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.technologies": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.technologies.0": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.description": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help.command": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "targets.typecheck.metadata.help.example": [
+      "apps/transvidan_service/tsconfig.json",
+      "@nx/js/typescript"
+    ],
+    "name": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "projectType": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "tags": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageVersion": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.executor": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.outputs": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.defaultConfiguration": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.platform": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.outputPath": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.format": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.bundle": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.main": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.tsConfig": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.assets": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.options.esbuildOptions": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.development": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.production": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.configurations.production.esbuildOptions": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.dependsOn": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.cache": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.executor": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.outputs": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.options": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune-lockfile.options.buildTarget": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.dependsOn": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.cache": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.outputs": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.executor": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.options": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.copy-workspace-modules.options.buildTarget": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune.dependsOn": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.prune.executor": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.continuous": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.executor": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.defaultConfiguration": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.dependsOn": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options.buildTarget": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.options.runBuildTargetDependencies": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.development": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.development.buildTarget": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.production": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.serve.configurations.production.buildTarget": [
+      "apps/transvidan_service/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.build.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.dependsOn": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ]
+  },
   "libs/shared-utils": {
     "root": [
       "libs/shared-utils/package.json",

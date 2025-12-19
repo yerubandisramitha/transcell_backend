@@ -33,6 +33,7 @@ export * from './lib/database/mongo_db/models/csv';
 export * from './lib/database/mongo_db/models/notification_template';
 export * from './lib/database/mongo_db/models/notification_history';
 export * from './lib/database/mongo_db/models/user_server_settings';
+export * from './lib/database/mongo_db/models/transvidan';
 
 
 //repository

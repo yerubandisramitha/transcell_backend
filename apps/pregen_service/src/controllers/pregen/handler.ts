@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse, JsonWebToken } from "@transcell-backend/shared-utils";
+import { apiResponse ,JsonWebToken,Role, User, getOne,createDocument} from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 class Handler {
@@ -9,11 +9,48 @@ class Handler {
         try {
             let { body, headers } = req;
             let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+
+            let lead_query = {
+                $or: [
+                    { email: body?.email },
+                    { mobile_number: body?.mobile_number }
+                ]
+            }
+
+            let user = await newService.get(lead_query)
+            if (user) {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "User Already Exists",
+                    message: `User Already Exists`
+                }, "User Already Exists"))
+            }
             body.created_by_id = decoded.ID;
             body.source = body.source || 'portal';
             body.status = body.status || 'new';
             body.createdAt = new Date();
             let resp = await newService.create(body)
+
+
+            let role_data: any = await getOne(Role, { code: "PREGEN" });
+
+            if (role_data) {
+                let role: any = {
+                    id: role_data?.id,
+                    name: role_data?.name,
+                    code: role_data?.code,
+                };
+
+                let user_payload = {
+                    role: role,
+                    first_name: body?.first_name || '',
+                    email: body?.email,
+                    mobile_number: body?.mobile_number,
+                    pregen_id: resp?.id,
+                }
+
+                await createDocument(User, user_payload);
+
+            }
 
             return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'Pregen Client Created Successfully'));
         } catch (err) {
@@ -92,22 +129,27 @@ class Handler {
 
     async list(req: any, res: any, next: any) {
         try {
-            let { query } = req
+            let { query, headers } = req
+            let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
             let filterQuery: any = {}
             let and_conditions: any = []
 
-            if (!(typeof query?.status === 'undefined')) {
-                filterQuery.status = query?.status
+            if (query?.search) {
+                and_conditions.push({
+                    $or: [
+                        { "first_name": { $regex: query.search, $options: "i" } },
+                        { "last_name": { $regex: query.search, $options: "i" } },
+                        { "mobile_number": { $regex: query.search, $options: "i" } },
+                        { "email": { $regex: query.search, $options: "i" } }
+                    ]
+                })
+                delete query?.search
             }
 
-            if (query?.search) {
-                filterQuery.$or = [
-                    { "first_name": { $regex: query.search, $options: "i" } },
-                    { "last_name": { $regex: query.search, $options: "i" } },
-                    { "mobile_number": { $regex: query.search, $options: "i" } },
-                    { "email": { $regex: query.search, $options: "i" } }
-                ]
-                delete query?.search
+            if (!(typeof query?.status === 'undefined')) {
+                // Filter by enrollment_step field instead of status
+                and_conditions.push({ "enrollment_step": query?.status })
+                delete query?.status
             }
 
             let sort = { "createdAt": -1 }
@@ -117,14 +159,64 @@ class Handler {
                 page_no = parseInt(query?.page_no)
             }
 
-            if (and_conditions.length > 0)
-                filterQuery = { "$and": and_conditions }
+             if( decoded.role === 'PREGEN' ){
+                and_conditions.push( { "id": decoded.ID } )
+            }
+
+            // Merge all conditions properly
+            if (and_conditions.length > 0) {
+                if (Object.keys(filterQuery).length > 0) {
+                    // If filterQuery has other conditions, merge them with $and
+                    filterQuery = {
+                        "$and": [
+                            ...and_conditions,
+                            filterQuery
+                        ]
+                    }
+                } else {
+                    // If filterQuery is empty, just use $and
+                    filterQuery = { "$and": and_conditions }
+                }
+            }
 
             let resp = await newService.list(filterQuery, per_page, page_no, sort)
+            
+            // Calculate summary statistics
+            const clients = resp.resp || []
+            let total = clients.length
+            let paymentPending = 0
+            let reportGenerated = 0
+            let completed = 0
 
-            return res.status(200).json(apiResponse.SUCCESS_RESP_WITH_PAGINATION(resp?.pagination, resp?.resp, "Pregen Clients retrieved Successfully"))
+            clients.forEach((client) => {
+                const normalizedStatus = (client.status || "").toLowerCase()
+                if (
+                    normalizedStatus.includes("report generated") ||
+                    client?.enrollment_step === "report-generated"
+                ) {
+                    completed += 1
+                    reportGenerated += 1
+                    return
+                }
+                if (
+                    normalizedStatus.includes("pending") ||
+                    client.enrollment_step === "payment"
+                ) {
+                    paymentPending += 1
+                    return
+                }
+            })
+
+            const summary = {
+                total,
+                paymentPending,
+                reportGenerated,
+                completed
+            }
+
+            return res.status(200).json(apiResponse.SUCCESS_RESP_WITH_PAGINATION_AND_SUMMARY(resp?.pagination, resp?.resp, summary, "Pregen Clients retrieved Successfully"))
         } catch (err) {
-            next(err);
+            next(err)
         }
     }
 }

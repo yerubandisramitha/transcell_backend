@@ -150,17 +150,27 @@ class Handler {
         try {
             const { body } = req
             console.log("Body in login handler ======>>>> ", body)
-            const query = {
-                $and: [
+            
+            // Try to find user by user_name first, then by email
+            let userQuery = {
+                $or: [
                     { user_name: body?.user_name },
-                    { password: body?.password }
-                ],  
+                    { email: body?.user_name }
+                ]
             };
+            
             let resp: any 
             if (body?.role && body?.role != "" && body?.role != "SCELLCARE_LEAD") {
-                resp = await newService.get(query)
+                resp = await newService.get(userQuery)
             } else if (body?.role && body?.role == "SCELLCARE_LEAD") {
-                resp = await newService.getScellcareLead(query)
+                resp = await newService.getScellcareLead(userQuery)
+            }
+
+            if (!resp) {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "User Not Found",
+                    message: `User not found`
+                }, "User not found"))
             }
 
             if (resp?.is_active == false) {
@@ -170,60 +180,49 @@ class Handler {
                 }, "User Not Found"))
             }
 
-
-            if (resp) {
-                if (resp?.password == body?.password) {
-
-                    const data: any = {}
-                    let final_name =''
-                    if(body?.role != "SCELLCARE_LEAD"){
-                        final_name = resp?.first_name + " " + resp?.last_name
-                    }else{
-                        final_name = resp?.mother_name
-                    }
-                    data.payload = {
-                        ID: resp?.id,
-                        role: resp?.role,
-                        name: final_name,
-                        email: resp?.email,
-                        mobile_number: resp?.mobile_number
-                    }
-
-                    if(body?.keep_logged_in){
-                        data.exp = "30d"
-                    }else{
-                        const expirationTime = GlobalEnv.EXPIRY_TIME
-                        data.exp = expirationTime
-                    }
-
-                    const token = await jsonWebToken.sign(data)
-                    const response = {
-                        id: resp?.id,
-                        role:resp?.role,
-                        name: final_name,
-                        email: resp?.email,
-                        mobile_number: resp?.mobile_number,
-                        token: token
-                    }
-
-                    return res.status(200).json(apiResponse.SUCCESS_RESP(response, "Login Successfully"))
-
-                } else {
-                    return res.status(500).json(apiResponse.FAILURE_RESP({}, {
-                        name: "Invalid Credential",
-                        message: `Invalid Username or Password`
-                    }, "Invalid Username or Password"))
-                }
-            
-            } else {
-
-                 return res.status(404).json(apiResponse.FAILURE_RESP({}, {
-                    name: "Record Not Found Error",
-                    message: `Record Not Found`
-                }, "Record Not Found"))
-
-
+            // Check password separately
+            if (resp?.password !== body?.password) {
+                return res.status(500).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Invalid Credential",
+                    message: `Invalid Username or Password`
+                }, "Invalid Username or Password"))
             }
+
+            const data: any = {}
+            let final_name = ''
+            if(body?.role != "SCELLCARE_LEAD"){
+                final_name = resp?.first_name + " " + resp?.last_name
+            }else{
+                final_name = resp?.mother_name
+            }
+            data.payload = {
+                ID: resp?.id,
+                role: resp?.role,
+                name: final_name,
+                email: resp?.email,
+                mobile_number: resp?.mobile_number
+            }
+
+            if(body?.keep_logged_in){
+                data.exp = "30d"
+            }else{
+                const expirationTime = GlobalEnv.EXPIRY_TIME
+                data.exp = expirationTime
+            }
+
+            const token = await jsonWebToken.sign(data)
+            const response = {
+                id: resp?.id,
+                role:resp?.role,
+                name: final_name,
+                email: resp?.email,
+                mobile_number: resp?.mobile_number,
+                username: resp?.user_name || "",
+                profile_image: resp?.profile_image || "",
+                token: token
+            }
+
+            return res.status(200).json(apiResponse.SUCCESS_RESP(response, "Login Successfully"))
         } catch (err) {
             console.log("Handler Error in login===========>>>> ", err)
             return res.status(500).json(apiResponse.FAILURE_RESP({}, {
@@ -249,6 +248,8 @@ class Handler {
             let user: any;
             if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
                 user = await newService.getScellcareLead({ email: email });
+            }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
+                user = await newService.getPregen({ email: email });
             } else {
                 user = await newService.get({ email: email });
             }
@@ -358,6 +359,8 @@ class Handler {
             let user: any;
             if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
                 user = await newService.getScellcareLead({ email: email });
+            }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
+                user = await newService.getPregen({ email: email });
             } else {
                 user = await newService.get({ email: email });
             }
@@ -386,6 +389,12 @@ class Handler {
                 mobile_number: user.mobile_number
             }
 
+            if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
+               data.payload.scellcare_id = user.scellcare_id;
+            }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
+                data.payload.pregen_id = user.pregen_id;
+            }
+
             if (keep_logged_in) {
                 data.exp = "30d"
             } else {
@@ -400,6 +409,8 @@ class Handler {
                 name: final_name,
                 email: user.email,
                 mobile_number: user.mobile_number,
+                username: user.user_name || "",
+                profile_image: user.profile_image || "",
                 token: token
             }
 
@@ -411,6 +422,90 @@ class Handler {
                 name: "Server Error",
                 message: `${err}`
             }, "Failed to verify OTP"));
+        }
+    }
+
+    async updateProfile(req: any, res: any, next: any) {
+        try {
+            const { body } = req;
+            const { user_name, profile_image } = body;
+            
+            // Get user ID from token
+            const token = req.headers.authorization?.split(" ")[1];
+            const decoded = await jsonWebToken.verify(token);
+            const userId = decoded.ID;
+
+            // Check if user_name is unique (if provided)
+            if (user_name && user_name.trim()) {
+                const usernameExists = await newService.checkUsernameExists(user_name.trim(), userId);
+                if (usernameExists) {
+                    return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                        name: "Username Exists",
+                        message: "Username is already taken"
+                    }, "Username already exists"));
+                }
+            }
+
+            // Prepare update data
+            const updateData: any = {};
+            if (user_name && user_name.trim()) {
+                updateData.user_name = user_name.trim();
+            }
+            // Handle profile_image - include empty string to remove image
+            if (profile_image !== undefined) {
+                updateData.profile_image = profile_image;
+            }
+            updateData.updatedAt = new Date();
+
+            // Update profile
+            const resp = await newService.updateProfile(userId, updateData);
+
+            return res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Profile updated successfully"));
+
+        } catch (err) {
+            console.error("Error in updateProfile:", err);
+            return res.status(500).json(apiResponse.FAILURE_RESP({}, {
+                name: "Server Error",
+                message: `${err}`
+            }, "Failed to update profile"));
+        }
+    }
+
+    async getProfile(req: any, res: any, next: any) {
+        try {
+            // Get user ID from token
+            const token = req.headers.authorization?.split(" ")[1];
+            const decoded = await jsonWebToken.verify(token);
+            const userId = decoded.ID;
+
+            const resp = await newService.get({ id: userId });
+            
+            if (resp && !Array.isArray(resp)) {
+                // Return only necessary profile fields
+                const profileData = {
+                    id: (resp as any).id,
+                    username: (resp as any).user_name || "",
+                    profile_image: (resp as any).profile_image || "",
+                    email: (resp as any).email || "",
+                    mobile_number: (resp as any).mobile_number || "",
+                    role: (resp as any).role || {},
+                    first_name: (resp as any).first_name || "",
+                    last_name: (resp as any).last_name || ""
+                };
+                
+                return res.status(200).json(apiResponse.SUCCESS_RESP(profileData, "Profile retrieved successfully"));
+            } else {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "User Not Found",
+                    message: "User not found"
+                }, "User not found"));
+            }
+        } catch (err) {
+            console.error("Error in getProfile:", err);
+            return res.status(500).json(apiResponse.FAILURE_RESP({}, {
+                name: "Server Error",
+                message: `${err}`
+            }, "Failed to get profile"));
         }
     }
 }

@@ -195,6 +195,11 @@ class Handler {
                 delete query?.search
             }
 
+            if (query?.status) {
+                and_conditions.push({ "status": query.status })
+                delete query?.status
+            }
+
             let sort = { "createdAt": -1 }
             let per_page = parseInt(query?.per_page) || -1
             let page_no = 1

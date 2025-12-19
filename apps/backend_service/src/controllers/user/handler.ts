@@ -248,6 +248,8 @@ class Handler {
             let user: any;
             if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
                 user = await newService.getScellcareLead({ email: email });
+            }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
+                user = await newService.getPregen({ email: email });
             } else {
                 user = await newService.get({ email: email });
             }
@@ -357,6 +359,8 @@ class Handler {
             let user: any;
             if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
                 user = await newService.getScellcareLead({ email: email });
+            }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
+                user = await newService.getPregen({ email: email });
             } else {
                 user = await newService.get({ email: email });
             }

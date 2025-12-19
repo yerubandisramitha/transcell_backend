@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 const pregenSchema = new mongoose.Schema(
   {
     id: { type: Number, unique: true },
+    role: { type: String, default: 'PREGEN' },
     // Client Demographics
     first_name: { type: String, required: true },
     middle_name: { type: String },

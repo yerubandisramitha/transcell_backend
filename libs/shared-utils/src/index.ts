@@ -27,6 +27,7 @@ export * from './lib/database/mongo_db/models/pregen_sample_collection';
 export * from './lib/database/mongo_db/models/lookup_code_and_type';
 export * from './lib/database/mongo_db/models/hospital';
 export * from './lib/database/mongo_db/models/sales_executive';
+export * from './lib/database/mongo_db/models/inventory';
 export * from './lib/database/mongo_db/models/otp';
 export * from './lib/database/mongo_db/models/payout';
 export * from './lib/database/mongo_db/models/csv';

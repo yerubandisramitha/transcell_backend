@@ -25,143 +25,71 @@
   "fileMap": {
     "nonProjectFiles": [
       {
-        "file": "tmp/@transcell-backend/file_upload_service/main-with-require-overrides.js",
-        "hash": "8772368799850716974"
-      },
-      {
-        "file": "package-lock.json",
-        "hash": "2111033723872580992"
-      },
-      {
-        "file": "tmp/@transcell-backend/scellcare_service/main-with-require-overrides.js",
-        "hash": "4997890365376503917"
-      },
-      {
-        "file": "README.md",
-        "hash": "1099279222300353320"
+        "file": ".vscode/launch.json",
+        "hash": "7397717048805084791"
       },
       {
         "file": "tmp/@transcell-backend/backend_service/main-with-require-overrides.js",
         "hash": "10190389140415324666"
       },
       {
-        "file": "tmp/@transcell-backend/pregen_service/main-with-require-overrides.js",
-        "hash": "8987961811312479425"
-      },
-      {
-        "file": ".vscode/launch.json",
-        "hash": "7397717048805084791"
-      },
-      {
-        "file": "nx.json",
-        "hash": "15915193536321241564"
-      },
-      {
-        "file": "tsconfig.json",
-        "hash": "5186122961036017353"
-      },
-      {
-        "file": "tmp/@transcell-backend/transvidan_service/main-with-require-overrides.js",
-        "hash": "5790383469877978701"
+        "file": ".editorconfig",
+        "hash": "11532813898455409296"
       },
       {
         "file": ".gitignore",
-        "hash": "12423880286024505079"
-      },
-      {
-        "file": "package.json",
-        "hash": "4888011737624493140"
+        "hash": "7796719312266272237"
       },
       {
         "file": "tsconfig.base.json",
         "hash": "3396439686833636021"
       },
       {
-        "file": ".editorconfig",
-        "hash": "11532813898455409296"
+        "file": "nx.json",
+        "hash": "15915193536321241564"
+      },
+      {
+        "file": "tmp/@transcell-backend/transvidan_service/main-with-require-overrides.js",
+        "hash": "5790383469877978701"
+      },
+      {
+        "file": "tmp/@transcell-backend/scellcare_service/main-with-require-overrides.js",
+        "hash": "4997890365376503917"
+      },
+      {
+        "file": "tmp/@transcell-backend/pregen_service/main-with-require-overrides.js",
+        "hash": "8987961811312479425"
+      },
+      {
+        "file": "package-lock.json",
+        "hash": "2111033723872580992"
+      },
+      {
+        "file": "tmp/@transcell-backend/telephony_service/main-with-require-overrides.js",
+        "hash": "9661943075966642784"
       },
       {
         "file": ".vscode/extensions.json",
         "hash": "10765520025180859680"
       },
       {
-        "file": "tmp/@transcell-backend/telephony_service/main-with-require-overrides.js",
-        "hash": "9661943075966642784"
+        "file": "tmp/@transcell-backend/file_upload_service/main-with-require-overrides.js",
+        "hash": "8772368799850716974"
+      },
+      {
+        "file": "package.json",
+        "hash": "4888011737624493140"
+      },
+      {
+        "file": "README.md",
+        "hash": "1099279222300353320"
+      },
+      {
+        "file": "tsconfig.json",
+        "hash": "5186122961036017353"
       }
     ],
     "projectFileMap": {
-      "@transcell-backend/pregen_service": [
-        {
-          "file": "apps/pregen_service/package.json",
-          "hash": "11407659210000309474",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/assets/.gitkeep",
-          "hash": "3244421341483603138"
-        },
-        {
-          "file": "apps/pregen_service/src/config/env.ts",
-          "hash": "17909432359531274091"
-        },
-        {
-          "file": "apps/pregen_service/src/controllers/pregen/handler.ts",
-          "hash": "15007654579398289283",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/controllers/pregen/router.ts",
-          "hash": "12528495887918051965",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/controllers/pregen/service.ts",
-          "hash": "7071160362306402305",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/controllers/pregen/validation.ts",
-          "hash": "4223185532820145944",
-          "deps": [
-            "npm:zod",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/main.ts",
-          "hash": "13279717783490921784",
-          "deps": [
-            "npm:express",
-            "npm:cookie-parser",
-            "npm:cors",
-            "npm:morgan",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/router.ts",
-          "hash": "5218553491859018130",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/tsconfig.app.json",
-          "hash": "8891373110895972845"
-        },
-        {
-          "file": "apps/pregen_service/tsconfig.json",
-          "hash": "17917765043100859761"
-        }
-      ],
       "@transcell-backend/shared-utils": [
         {
           "file": "libs/shared-utils/README.md",
@@ -176,7 +104,7 @@
         },
         {
           "file": "libs/shared-utils/src/index.ts",
-          "hash": "13955827852782761764"
+          "hash": "3945980959441712807"
         },
         {
           "file": "libs/shared-utils/src/lib/database/mongo_db/models/csv.ts",
@@ -188,6 +116,14 @@
         {
           "file": "libs/shared-utils/src/lib/database/mongo_db/models/hospital.ts",
           "hash": "1312315759067907989",
+          "deps": [
+            "npm:mongoose",
+            "npm:mongoose-paginate-v2"
+          ]
+        },
+        {
+          "file": "libs/shared-utils/src/lib/database/mongo_db/models/inventory.ts",
+          "hash": "17217500623091018739",
           "deps": [
             "npm:mongoose",
             "npm:mongoose-paginate-v2"
@@ -238,7 +174,7 @@
         },
         {
           "file": "libs/shared-utils/src/lib/database/mongo_db/models/pregen.ts",
-          "hash": "17016719492517031148",
+          "hash": "12504592479128379996",
           "deps": [
             "npm:mongoose"
           ]
@@ -296,7 +232,7 @@
         },
         {
           "file": "libs/shared-utils/src/lib/database/mongo_db/models/user.ts",
-          "hash": "10081110628348141239",
+          "hash": "7045800156684287613",
           "deps": [
             "npm:mongoose",
             "npm:mongoose-paginate-v2"
@@ -410,6 +346,365 @@
         {
           "file": "libs/shared-utils/tsconfig.lib.json",
           "hash": "10845432937797359095"
+        }
+      ],
+      "@transcell-backend/file_upload_service": [
+        {
+          "file": "apps/file_upload_service/package.json",
+          "hash": "16242928810887818323",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/file_upload_service/src/assets/cdsco.png",
+          "hash": "11944627711995480351"
+        },
+        {
+          "file": "apps/file_upload_service/src/assets/iso9001.png",
+          "hash": "16509774921678675574"
+        },
+        {
+          "file": "apps/file_upload_service/src/config/env.ts",
+          "hash": "8711244188853558505"
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/handler.ts",
+          "hash": "3199408994758918913",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/reportService.ts",
+          "hash": "13875484017149397959",
+          "deps": [
+            "npm:pdfkit"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/router.ts",
+          "hash": "1940979628444424954",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/service.ts",
+          "hash": "9035841764946073149",
+          "deps": [
+            "npm:uuid",
+            "npm:@google-cloud/storage",
+            "@transcell-backend/shared-utils",
+            "npm:excel4node"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/controllers/file_upload/validation.ts",
+          "hash": "1326320668153387911",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/main.ts",
+          "hash": "10001210239581667242",
+          "deps": [
+            "npm:express",
+            "npm:cookie-parser",
+            "npm:cors",
+            "npm:morgan",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/src/router.ts",
+          "hash": "7946674806206047877",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/file_upload_service/tsconfig.app.json",
+          "hash": "15773410608453289176"
+        },
+        {
+          "file": "apps/file_upload_service/tsconfig.json",
+          "hash": "17917765043100859761"
+        }
+      ],
+      "@transcell-backend/pregen_service": [
+        {
+          "file": "apps/pregen_service/package.json",
+          "hash": "11407659210000309474",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/pregen_service/src/config/env.ts",
+          "hash": "16425763409878151186"
+        },
+        {
+          "file": "apps/pregen_service/src/controllers/pregen/handler.ts",
+          "hash": "5751655899923069108",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/controllers/pregen/router.ts",
+          "hash": "12528495887918051965",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/controllers/pregen/service.ts",
+          "hash": "7071160362306402305",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/controllers/pregen/validation.ts",
+          "hash": "4223185532820145944",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/main.ts",
+          "hash": "13279717783490921784",
+          "deps": [
+            "npm:express",
+            "npm:cookie-parser",
+            "npm:cors",
+            "npm:morgan",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/router.ts",
+          "hash": "5218553491859018130",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/tsconfig.app.json",
+          "hash": "8891373110895972845"
+        },
+        {
+          "file": "apps/pregen_service/tsconfig.json",
+          "hash": "17917765043100859761"
+        }
+      ],
+      "@transcell-backend/telephony_service": [
+        {
+          "file": "apps/telephony_service/package.json",
+          "hash": "11393038126956344197",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/telephony_service/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/telephony_service/src/config/env.ts",
+          "hash": "3202377762051199338"
+        },
+        {
+          "file": "apps/telephony_service/src/controllers/livekit/handler.ts",
+          "hash": "6463892109064536394",
+          "deps": [
+            "npm:livekit-server-sdk",
+            "@transcell-backend/shared-utils",
+            "npm:axios"
+          ]
+        },
+        {
+          "file": "apps/telephony_service/src/controllers/livekit/route.ts",
+          "hash": "52801344707585601",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/telephony_service/src/controllers/livekit/service.ts",
+          "hash": "9618948756134834941",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/telephony_service/src/controllers/telephony/exotel.ts",
+          "hash": "11646646552043821471",
+          "deps": [
+            "npm:axios",
+            "npm:form-data"
+          ]
+        },
+        {
+          "file": "apps/telephony_service/src/controllers/telephony/handler.ts",
+          "hash": "11623989433744338753",
+          "deps": [
+            "npm:livekit-server-sdk"
+          ]
+        },
+        {
+          "file": "apps/telephony_service/src/controllers/telephony/route.ts",
+          "hash": "3747992764303537939",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/telephony_service/src/controllers/telephony/server.ts",
+          "hash": "9150805691378495754",
+          "deps": [
+            "npm:ws",
+            "npm:livekit-server-sdk",
+            "npm:@livekit/rtc-node",
+            "npm:winston"
+          ]
+        },
+        {
+          "file": "apps/telephony_service/src/controllers/telephony/server_handlers.ts",
+          "hash": "17665675315987855729",
+          "deps": [
+            "@transcell-backend/shared-utils",
+            "npm:uuid",
+            "npm:winston",
+            [
+              "npm:ws",
+              "dynamic"
+            ]
+          ]
+        },
+        {
+          "file": "apps/telephony_service/src/controllers/telephony/service.ts",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/telephony_service/src/controllers/telephony/websocket_setup.ts",
+          "hash": "10142431531480456182",
+          "deps": [
+            "npm:ws"
+          ]
+        },
+        {
+          "file": "apps/telephony_service/src/main.ts",
+          "hash": "8748007381596362870",
+          "deps": [
+            "npm:express",
+            "npm:cookie-parser",
+            "npm:cors",
+            "npm:morgan",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/telephony_service/src/router.ts",
+          "hash": "13227836369201002844",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/telephony_service/tsconfig.app.json",
+          "hash": "3763791626906018953"
+        },
+        {
+          "file": "apps/telephony_service/tsconfig.json",
+          "hash": "17917765043100859761"
+        }
+      ],
+      "@transcell-backend/transvidan_service": [
+        {
+          "file": "apps/transvidan_service/package.json",
+          "hash": "5749781139496614103",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/transvidan_service/src/config/env.ts",
+          "hash": "8087233721535228068"
+        },
+        {
+          "file": "apps/transvidan_service/src/controllers/transvidan/handler.ts",
+          "hash": "5495637668475382969",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/src/controllers/transvidan/router.ts",
+          "hash": "6013175653356851523",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/src/controllers/transvidan/service.ts",
+          "hash": "2608004737823705468",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/src/controllers/transvidan/validation.ts",
+          "hash": "6440300883332490284",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/src/main.ts",
+          "hash": "10658735435228515598",
+          "deps": [
+            "npm:express",
+            "npm:cookie-parser",
+            "npm:cors",
+            "npm:morgan",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/src/router.ts",
+          "hash": "10238520650711132642",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/tsconfig.app.json",
+          "hash": "4683550537122246929"
+        },
+        {
+          "file": "apps/transvidan_service/tsconfig.json",
+          "hash": "17917765043100859761"
         }
       ],
       "@transcell-backend/scellcare_service": [
@@ -636,14 +931,14 @@
         },
         {
           "file": "apps/backend_service/src/controllers/dashboard/handler.ts",
-          "hash": "12882806608056447261",
+          "hash": "13881468087979701159",
           "deps": [
             "@transcell-backend/shared-utils"
           ]
         },
         {
           "file": "apps/backend_service/src/controllers/dashboard/router.ts",
-          "hash": "2461903155706526593",
+          "hash": "16845906716076577255",
           "deps": [
             "npm:express",
             "@transcell-backend/shared-utils"
@@ -651,7 +946,7 @@
         },
         {
           "file": "apps/backend_service/src/controllers/dashboard/service.ts",
-          "hash": "13855168779273453457",
+          "hash": "5415705433791747054",
           "deps": [
             "@transcell-backend/shared-utils"
           ]
@@ -681,6 +976,35 @@
         {
           "file": "apps/backend_service/src/controllers/hospital/validation.ts",
           "hash": "12669568853556379617",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/inventory/handler.ts",
+          "hash": "15475526021606377999",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/inventory/router.ts",
+          "hash": "14776562978009540853",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/inventory/service.ts",
+          "hash": "3903220913271928501",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/inventory/validation.ts",
+          "hash": "17440967467217395774",
           "deps": [
             "npm:zod"
           ]
@@ -804,7 +1128,7 @@
         },
         {
           "file": "apps/backend_service/src/controllers/user/handler.ts",
-          "hash": "15934383166885225371",
+          "hash": "901931135665205959",
           "deps": [
             "@transcell-backend/shared-utils"
           ]
@@ -819,7 +1143,7 @@
         },
         {
           "file": "apps/backend_service/src/controllers/user/service.ts",
-          "hash": "7128894184229619499",
+          "hash": "16059845931079554148",
           "deps": [
             "@transcell-backend/shared-utils"
           ]
@@ -837,7 +1161,7 @@
         },
         {
           "file": "apps/backend_service/src/router.ts",
-          "hash": "17280154444806051399",
+          "hash": "651023590908927351",
           "deps": [
             "npm:express"
           ]
@@ -849,293 +1173,6 @@
         {
           "file": "apps/backend_service/tsconfig.json",
           "hash": "10125623067872887523"
-        }
-      ],
-      "@transcell-backend/file_upload_service": [
-        {
-          "file": "apps/file_upload_service/package.json",
-          "hash": "16242928810887818323",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/file_upload_service/src/assets/.gitkeep",
-          "hash": "3244421341483603138"
-        },
-        {
-          "file": "apps/file_upload_service/src/assets/cdsco.png",
-          "hash": "11944627711995480351"
-        },
-        {
-          "file": "apps/file_upload_service/src/assets/iso9001.png",
-          "hash": "16509774921678675574"
-        },
-        {
-          "file": "apps/file_upload_service/src/config/env.ts",
-          "hash": "8711244188853558505"
-        },
-        {
-          "file": "apps/file_upload_service/src/controllers/file_upload/handler.ts",
-          "hash": "3199408994758918913",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/file_upload_service/src/controllers/file_upload/reportService.ts",
-          "hash": "13875484017149397959",
-          "deps": [
-            "npm:pdfkit"
-          ]
-        },
-        {
-          "file": "apps/file_upload_service/src/controllers/file_upload/router.ts",
-          "hash": "1940979628444424954",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/file_upload_service/src/controllers/file_upload/service.ts",
-          "hash": "9035841764946073149",
-          "deps": [
-            "npm:uuid",
-            "npm:@google-cloud/storage",
-            "@transcell-backend/shared-utils",
-            "npm:excel4node"
-          ]
-        },
-        {
-          "file": "apps/file_upload_service/src/controllers/file_upload/validation.ts",
-          "hash": "1326320668153387911",
-          "deps": [
-            "npm:zod",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/file_upload_service/src/main.ts",
-          "hash": "10001210239581667242",
-          "deps": [
-            "npm:express",
-            "npm:cookie-parser",
-            "npm:cors",
-            "npm:morgan",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/file_upload_service/src/router.ts",
-          "hash": "7946674806206047877",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/file_upload_service/tsconfig.app.json",
-          "hash": "15773410608453289176"
-        },
-        {
-          "file": "apps/file_upload_service/tsconfig.json",
-          "hash": "17917765043100859761"
-        }
-      ],
-      "@transcell-backend/telephony_service": [
-        {
-          "file": "apps/telephony_service/package.json",
-          "hash": "11393038126956344197",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/telephony_service/src/assets/.gitkeep",
-          "hash": "3244421341483603138"
-        },
-        {
-          "file": "apps/telephony_service/src/config/env.ts",
-          "hash": "3202377762051199338"
-        },
-        {
-          "file": "apps/telephony_service/src/controllers/livekit/handler.ts",
-          "hash": "6463892109064536394",
-          "deps": [
-            "npm:livekit-server-sdk",
-            "@transcell-backend/shared-utils",
-            "npm:axios"
-          ]
-        },
-        {
-          "file": "apps/telephony_service/src/controllers/livekit/route.ts",
-          "hash": "52801344707585601",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/telephony_service/src/controllers/livekit/service.ts",
-          "hash": "9618948756134834941",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/telephony_service/src/controllers/telephony/exotel.ts",
-          "hash": "11646646552043821471",
-          "deps": [
-            "npm:axios",
-            "npm:form-data"
-          ]
-        },
-        {
-          "file": "apps/telephony_service/src/controllers/telephony/handler.ts",
-          "hash": "11623989433744338753",
-          "deps": [
-            "npm:livekit-server-sdk"
-          ]
-        },
-        {
-          "file": "apps/telephony_service/src/controllers/telephony/route.ts",
-          "hash": "3747992764303537939",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/telephony_service/src/controllers/telephony/server.ts",
-          "hash": "9150805691378495754",
-          "deps": [
-            "npm:ws",
-            "npm:livekit-server-sdk",
-            "npm:@livekit/rtc-node",
-            "npm:winston"
-          ]
-        },
-        {
-          "file": "apps/telephony_service/src/controllers/telephony/server_handlers.ts",
-          "hash": "17665675315987855729",
-          "deps": [
-            "@transcell-backend/shared-utils",
-            "npm:uuid",
-            "npm:winston",
-            [
-              "npm:ws",
-              "dynamic"
-            ]
-          ]
-        },
-        {
-          "file": "apps/telephony_service/src/controllers/telephony/service.ts",
-          "hash": "3244421341483603138"
-        },
-        {
-          "file": "apps/telephony_service/src/controllers/telephony/websocket_setup.ts",
-          "hash": "10142431531480456182",
-          "deps": [
-            "npm:ws"
-          ]
-        },
-        {
-          "file": "apps/telephony_service/src/main.ts",
-          "hash": "8748007381596362870",
-          "deps": [
-            "npm:express",
-            "npm:cookie-parser",
-            "npm:cors",
-            "npm:morgan",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/telephony_service/src/router.ts",
-          "hash": "13227836369201002844",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/telephony_service/tsconfig.app.json",
-          "hash": "3763791626906018953"
-        },
-        {
-          "file": "apps/telephony_service/tsconfig.json",
-          "hash": "17917765043100859761"
-        }
-      ],
-      "@transcell-backend/transvidan_service": [
-        {
-          "file": "apps/transvidan_service/package.json",
-          "hash": "5749781139496614103",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/transvidan_service/src/assets/.gitkeep",
-          "hash": "3244421341483603138"
-        },
-        {
-          "file": "apps/transvidan_service/src/config/env.ts",
-          "hash": "8087233721535228068"
-        },
-        {
-          "file": "apps/transvidan_service/src/controllers/transvidan/handler.ts",
-          "hash": "5495637668475382969",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/transvidan_service/src/controllers/transvidan/router.ts",
-          "hash": "6013175653356851523",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/transvidan_service/src/controllers/transvidan/service.ts",
-          "hash": "2608004737823705468",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/transvidan_service/src/controllers/transvidan/validation.ts",
-          "hash": "6440300883332490284",
-          "deps": [
-            "npm:zod",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/transvidan_service/src/main.ts",
-          "hash": "10658735435228515598",
-          "deps": [
-            "npm:express",
-            "npm:cookie-parser",
-            "npm:cors",
-            "npm:morgan",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/transvidan_service/src/router.ts",
-          "hash": "10238520650711132642",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/transvidan_service/tsconfig.app.json",
-          "hash": "4683550537122246929"
-        },
-        {
-          "file": "apps/transvidan_service/tsconfig.json",
-          "hash": "17917765043100859761"
         }
       ]
     }

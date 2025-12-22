@@ -5,6 +5,7 @@ import userRouter from './controllers/user/router';
 import dashboardRouter from './controllers/dashboard/router';
 import hospitalRouter from './controllers/hospital/router';
 import salesExecutiveRouter from './controllers/sales_executive/router';
+import inventoryRouter from './controllers/inventory/router';
 import payoutRouter from './controllers/payout/router';
 import accessModuleRouter from './controllers/access_module/router';
 import NotificationHistoryRouter from './controllers/notification_history/router';
@@ -17,6 +18,7 @@ router.use('/user', userRouter);
 router.use('/dashboard',dashboardRouter)
 router.use('/hospital', hospitalRouter);
 router.use('/sales_executive', salesExecutiveRouter);
+router.use('/inventory', inventoryRouter);
 router.use('/payout', payoutRouter);
 router.use('/access_module', accessModuleRouter);
 router.use('/notification_history', NotificationHistoryRouter);

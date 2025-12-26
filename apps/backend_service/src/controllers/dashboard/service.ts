@@ -1,4 +1,4 @@
-import { ScellcareLead, Payout, Pregen, Transvidan } from '@transcell-backend/shared-utils';
+import { ScellcareLead, Payout, Pregen, Transvidan, SalesExecutive } from '@transcell-backend/shared-utils';
 
 import {
     getOne
@@ -142,6 +142,263 @@ class LookupCodeService {
             };
 
             return summary;
+        } catch (err) {
+            console.log("Error ====>>>", err);
+            throw err;
+        }
+    }
+
+    private getPackageBaseAmount(lead: any): number {
+        if (!lead) return 0;
+        const requested = typeof lead.package_amount_requested === "number" ? lead.package_amount_requested : 0;
+        const base = typeof lead.package_amount === "number" ? lead.package_amount : 0;
+        return requested > 0 ? requested : base;
+    }
+
+    private computeFinancialsForLeads(leads: any[]): { totalEnrollments: number; enrolledAmount: number; receivedAmount: number; pendingAmount: number } {
+        let totalEnrollments = 0;
+        let enrolledAmount = 0;
+        let receivedAmount = 0;
+        let pendingAmount = 0;
+
+        for (const lead of leads) {
+            totalEnrollments += 1;
+
+            const packageAmount = this.getPackageBaseAmount(lead);
+            const remaining = typeof lead.remaining_amount === "number" ? lead.remaining_amount : 0;
+            const paymentStatus = lead.payment_status || "";
+
+            enrolledAmount += packageAmount;
+
+            if (paymentStatus === "PAID") {
+                receivedAmount += packageAmount;
+            } else if (paymentStatus === "PARTIALLY_PAID") {
+                const collectedPart = packageAmount - remaining;
+                if (collectedPart > 0) {
+                    receivedAmount += collectedPart;
+                }
+                if (remaining > 0) {
+                    pendingAmount += remaining;
+                }
+            } else if (paymentStatus === "NOT-PAID") {
+                pendingAmount += packageAmount;
+            }
+        }
+
+        return { totalEnrollments, enrolledAmount, receivedAmount, pendingAmount };
+    }
+
+    private async buildScellcareTechnicalMetrics() {
+        const leads = await ScellcareLead.find(
+            {},
+            {
+                package_amount: 1,
+                package_amount_requested: 1,
+                payment_status: 1,
+                remaining_amount: 1,
+                status: 1,
+            }
+        ).lean();
+
+        const { totalEnrollments, enrolledAmount, receivedAmount, pendingAmount } = this.computeFinancialsForLeads(leads || []);
+
+        let samplesCollected = 0;
+        let technicalProcessing = 0;
+        let reportsCompleted = 0;
+        let reportsPending = 0;
+
+        for (const lead of leads || []) {
+            const rawStatus = lead?.status;
+            const status = typeof rawStatus === "string" ? rawStatus.trim() : "";
+            const statusLower = status.toLowerCase();
+
+            if (status === "Sample Collection") {
+                samplesCollected += 1;
+            } else if (status === "Technical Processing") {
+                technicalProcessing += 1;
+            } else if (status === "Generated PDF") {
+                reportsCompleted += 1;
+            }
+
+            const isTechnical = statusLower === "technical processing";
+            const isGenerated = statusLower === "generated pdf";
+
+            // Any lead not yet at Technical Processing / Generated PDF is considered "Reports Pending"
+            if (!isTechnical && !isGenerated) {
+                reportsPending += 1;
+            }
+        }
+
+        return {
+            totalEnrollments,
+            enrolledAmount,
+            receivedAmount,
+            pendingAmount,
+            samplesCollected,
+            technicalProcessing,
+            reportsCompleted,
+            reportsPending,
+            upcomingReports: technicalProcessing,
+            reportsGenerated: reportsCompleted,
+        };
+    }
+
+    private async buildTelecallerMetrics() {
+        const totalLeads = await ScellcareLead.countDocuments({});
+        const newLeads = await ScellcareLead.countDocuments({ status: "new" });
+        const followUpLeads = await ScellcareLead.countDocuments({ call_outcome: "follow-up" });
+        const cancelledLeads = await ScellcareLead.countDocuments({ call_outcome: "rejected" });
+        const appointmentLeads = await ScellcareLead.countDocuments({ call_outcome: "interested" });
+
+        return {
+            totalLeads,
+            newLeads,
+            followUpLeads,
+            cancelledLeads,
+            appointmentLeads,
+        };
+    }
+
+    private async buildCounsellorMetrics() {
+        const totalLeads = await ScellcareLead.countDocuments({});
+        const rejectedLeads = await ScellcareLead.countDocuments({ call_outcome: "rejected" });
+        const followUpLeads = await ScellcareLead.countDocuments({ call_outcome: "follow-up" });
+        const notInterestedLeads = await ScellcareLead.countDocuments({ call_outcome: "not-interested" });
+        const interestedLeads = await ScellcareLead.countDocuments({ call_outcome: "interested" });
+
+        return {
+            totalLeads,
+            rejectedLeads,
+            followUpLeads,
+            notInterestedLeads,
+            interestedLeads,
+        };
+    }
+
+    private async buildSalesExecutiveMetrics(userContext: { email?: string | null }) {
+        const email = userContext?.email || "";
+
+        if (!email) {
+            return {
+                totalEnrollments: 0,
+                enrolledAmount: 0,
+                interestedLeads: 0,
+                notInterestedLeads: 0,
+                rejectedLeads: 0,
+                followUpLeads: 0,
+                amountCollected: 0,
+                amountPending: 0,
+            };
+        }
+
+        const salesExecutive: any = await SalesExecutive.findOne({ email_address: email }).lean();
+
+        if (!salesExecutive) {
+            return {
+                totalEnrollments: 0,
+                enrolledAmount: 0,
+                interestedLeads: 0,
+                notInterestedLeads: 0,
+                rejectedLeads: 0,
+                followUpLeads: 0,
+                amountCollected: 0,
+                amountPending: 0,
+            };
+        }
+
+        const salesExecId = salesExecutive.id;
+        const baseFilter = { assigned_sales_executive: salesExecId } as any;
+
+        const totalEnrollments = await ScellcareLead.countDocuments(baseFilter);
+        const interestedLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "interested" });
+        const notInterestedLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "not-interested" });
+        const rejectedLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "rejected" });
+        const followUpLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "follow-up" });
+
+        const leads = await ScellcareLead.find(
+            baseFilter,
+            {
+                package_amount: 1,
+                package_amount_requested: 1,
+                payment_status: 1,
+                remaining_amount: 1,
+            }
+        ).lean();
+
+        let enrolledAmount = 0;
+        let amountCollected = 0;
+        let amountPending = 0;
+
+        for (const lead of leads || []) {
+            const packageAmount = this.getPackageBaseAmount(lead);
+            const remaining = typeof lead.remaining_amount === "number" ? lead.remaining_amount : 0;
+            const paymentStatus = lead.payment_status || "";
+
+            enrolledAmount += packageAmount;
+
+            if (paymentStatus === "PAID") {
+                amountCollected += packageAmount;
+            } else if (paymentStatus === "PARTIALLY_PAID") {
+                const collectedPart = packageAmount - remaining;
+                if (collectedPart > 0) {
+                    amountCollected += collectedPart;
+                }
+                if (remaining > 0) {
+                    amountPending += remaining;
+                }
+            } else if (paymentStatus === "NOT-PAID") {
+                amountPending += packageAmount;
+            }
+        }
+
+        return {
+            totalEnrollments,
+            enrolledAmount,
+            interestedLeads,
+            notInterestedLeads,
+            rejectedLeads,
+            followUpLeads,
+            amountCollected,
+            amountPending,
+        };
+    }
+
+    async roleDashboard(role: string | undefined | null, userContext: { email?: string | null } = {}) {
+        try {
+            // role is expected to be the canonical role code string (e.g. "ADMIN", "SCELLCARE_TECHNICAL")
+            const roleCode = role ? String(role) : "";
+
+            // ADMIN / MASTER (and roles that should see full global dashboard) use existing admin metrics
+            if (roleCode === "ADMIN" || roleCode === "MASTER") {
+                return await this.adminDashboard({});
+            }
+
+            // SCELLCARE_TECHNICAL: only Scellcare financial + sample summary
+            if (roleCode === "SCELLCARE_TECHNICAL") {
+                const scellcareTechnicalMetrics = await this.buildScellcareTechnicalMetrics();
+                return { scellcareTechnicalMetrics };
+            }
+
+            // TELE_CALLER: only telecaller metrics
+            if (roleCode === "TELE_CALLER") {
+                const telecallerMetrics = await this.buildTelecallerMetrics();
+                return { telecallerMetrics };
+            }
+
+            // COUNSELLOR: only counsellor metrics
+            if (roleCode === "COUNSELLOR") {
+                const counsellorMetrics = await this.buildCounsellorMetrics();
+                return { counsellorMetrics };
+            }
+
+            // SALES_EXECUTIVE: only metrics for the assigned leads
+            if (roleCode === "SALES_EXECUTIVE") {
+                const salesExecutiveMetrics = await this.buildSalesExecutiveMetrics(userContext);
+                return { salesExecutiveMetrics };
+            }
+
+            // Default: no specific metrics defined for this role yet
+            return {};
         } catch (err) {
             console.log("Error ====>>>", err);
             throw err;

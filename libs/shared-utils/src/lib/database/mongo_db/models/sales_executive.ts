@@ -14,11 +14,16 @@ const salesExecutiveSchema = new mongoose.Schema(
     email_address: { type: String, required: true, unique: true },
     
     // Address fields
-    address: { type: String, required: true },
-    pincode: { type: String, required: true },
-    city: { type: String, required: true },
-    state: { type: String, required: true },
-    country: { type: String, required: true },
+    address: {
+      street_no: { type: String },
+      block: { type: String },
+      area: { type: String },
+      city: { type: String, required: true },
+      state: { type: String, required: true },
+      postal_code: { type: String, required: true },
+      country: { type: String, required: true, default: "India" },
+      full_address: { type: String }
+    },
 
     // Mandatory identity fields
     aadhaar: { type: String, required: true },

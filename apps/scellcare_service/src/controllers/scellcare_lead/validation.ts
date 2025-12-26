@@ -146,6 +146,12 @@ const ParamedicSchema = z.object({
     paramedic_name: z.string().optional(),
     contact_number_1: z.string().optional(),
     contact_number_2: z.string().optional(),
+    doctor_name: z.string().optional(),
+    hospital_location: z.string().optional(),
+    kitbox_number: z.string().optional(),
+    obstetrician_name: z.string().optional(),
+    sample_dispatch_method: z.string().optional(),
+    sample_dispatch_details: z.string().optional(),
     sms_sent: z.boolean().optional()
 });
 
@@ -153,7 +159,6 @@ const SampleCollectionSchema = z.object({
     date_of_delivery: z.string().optional(),
     time_of_delivery: z.string().optional(),
     time_interval: z.string().optional(),
-    nature_of_pregnancy: z.string().optional(),
     nature_of_delivery: z.string().optional(),
     nature_of_collection: z.string().optional(),
     sex_of_baby: z.string().optional(),

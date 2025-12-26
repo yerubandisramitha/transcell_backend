@@ -135,27 +135,25 @@ const paramedicSchema = new mongoose.Schema({
     paramedic_name: { type: String },
     contact_number_1: { type: String },
     contact_number_2: { type: String },
-    sms_sent: { type: Boolean },
     doctor_name: { type: String },
     hospital_location: { type: String },
     kitbox_number: { type: String },
-    time_of_delivery: { type: String },
     obstetrician_name: { type: String },
     sample_dispatch_method: { type: String, enum: ['by-road', 'by-air'] },
-    sample_dispatch_details: { type: String }
+    sample_dispatch_details: { type: String },
+    time_of_delivery: { type: String },
+    sms_sent: { type: Boolean }
 }, { _id: false });
 const sampleCollectionSchema = new mongoose.Schema({
     date_of_delivery: { type: String },
     time_of_delivery: { type: String },
     time_interval: { type: String },
-    nature_of_pregnancy: { type: String },
     nature_of_delivery: { type: String },
     nature_of_collection: { type: String },
     sex_of_baby: { type: String },
     baby_weight: { type: String },
     hospital_name: { type: String },
-    hospital_city: { type: String },
-    obstretician_name: { type: String }
+    hospital_city: { type: String }
 }, { _id: false });
 const technicalProcessingSchema = new mongoose.Schema({
     cd34_cell_count: { type: String },

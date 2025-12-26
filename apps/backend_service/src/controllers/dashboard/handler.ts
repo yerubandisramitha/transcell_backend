@@ -1,8 +1,9 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse } from "@transcell-backend/shared-utils";
+import { apiResponse, JsonWebToken } from "@transcell-backend/shared-utils";
 
 // const jsonWebToken = new JsonWebToken();
+const jsonWebToken = new JsonWebToken();
 
 class Handler {
 
@@ -24,6 +25,62 @@ class Handler {
                 }, "Record Not Found"))
             }
            
+        } catch (err) {
+            next(err);
+        }
+    }
+
+    async roleDashboard(req: any, res: any, next: any) {
+        try {
+            const { headers } = req;
+
+            const authHeader = headers.authorization;
+            if (!authHeader) {
+                return res.status(401).json(
+                    apiResponse.FAILURE_RESP(
+                        {},
+                        {
+                            name: "Unauthorized",
+                            message: "Authorization header missing",
+                        },
+                        "Unauthorized",
+                    ),
+                );
+            }
+
+            const token = authHeader.split(" ")[1];
+            const decoded: any = await jsonWebToken.verify(token);
+
+            const rawRole = decoded?.role;
+            let roleValue: string | null = null;
+            if (typeof rawRole === "string") {
+                roleValue = rawRole;
+            } else if (rawRole && typeof rawRole === "object") {
+                roleValue = rawRole.code || rawRole.name || null;
+            }
+
+            const userContext = {
+                email: decoded?.email || null,
+            };
+
+            const resp = await newService.roleDashboard(roleValue, userContext);
+
+            if (resp) {
+                return res
+                    .status(200)
+                    .json(apiResponse.SUCCESS_RESP(resp, "Dashboard Retrieved Successfully"));
+            } else {
+                return res.status(404).json(
+                    apiResponse.FAILURE_RESP(
+                        {},
+                        {
+                            name: "Record Not Found Error",
+                            message: `Record Not Found`,
+                        },
+                        "Record Not Found",
+                    ),
+                );
+            }
         } catch (err) {
             next(err);
         }

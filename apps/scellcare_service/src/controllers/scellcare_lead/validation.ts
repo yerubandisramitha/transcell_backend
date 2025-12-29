@@ -2,12 +2,12 @@ import { z } from 'zod';
 import { apiResponse } from "@transcell-backend/shared-utils";
 
 const AddressSchema = z.object({
-    full_address: z.string().optional(),
-    street_address: z.string().optional(),
+    street_no: z.string().optional(),
+    block: z.string().optional(),
+    area: z.string().optional(),
     city: z.string().optional(),
     state: z.string().optional(),
-    postal_code: z.string().optional(),
-    country: z.string().optional(),
+    pincode: z.string().optional()
 });
 
 const DocumentsDetailsSchema = z.object({
@@ -41,11 +41,8 @@ const MotherDetailsSchema = z.object({
     scheduled_cesarean: z.string().optional(),
     multiple_births: z.string().optional(),
     multiple_births_specify: z.string().optional(),
-    permanent_address: z.string().optional(),
-    house_address: z.string().optional(),
-    city: z.string().optional(),
-    state: z.string().optional(),
-    postal_code: z.string().optional(),
+    permanent_address: AddressSchema.optional(),
+    house_address: AddressSchema.optional(),
     id_proof: z.boolean().optional(),
     address_proof: z.boolean().optional(),
     id_proof_copy: z.string().optional(),

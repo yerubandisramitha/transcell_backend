@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse ,JsonWebToken, ScellcareLead,Role, User, getOne,createDocument} from "@transcell-backend/shared-utils";
+import { apiResponse ,JsonWebToken, ScellcareLead,Role, User, getOne,createDocument,updateDocument} from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 class Handler {
@@ -55,19 +55,24 @@ class Handler {
             let user_payload={
                 role: role,
                 first_name:body?.mother_name || '',
+                last_name:body?.father_name || '',
+                user_name: body?.email || body?.mobile_number || `lead_${Date.now()}`,
                 email:body?.email,
                 mobile_number:body?.mobile_number,
             }
 
-            await createDocument(User, user_payload);
+            let user_resp = await createDocument(User, user_payload);
 
-           }
-
-
-            
             let resp = await newService.create(body)
-
+            
+            // After creating lead, update user record to link back to the lead
+            if (user_resp?.id && resp?.id) {
+                await updateDocument(User, { id: user_resp.id }, { scellcare_id: resp.id });
+            }
+           
             return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'ScellcareLead Created Successfully'));
+
+            }
         } catch (err) {
             next(err);
         }
@@ -93,6 +98,8 @@ class Handler {
     async update(req: any, res: any, next: any) {
         try {
             let { body, params } = req
+            console.log("Handler received update request - body:", body);
+            console.log("Handler received update request - params:", params);
             // let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
             // body.updated_by_id = decoded.ID;
             body.updatedAt = new Date();
@@ -100,9 +107,11 @@ class Handler {
                 "id": params?.id,
             }
             let resp = await newService.update(query, body)
+            console.log("Handler update response:", resp);
 
             return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'ScellcareLead Updated Successfully'));
         } catch (err) {
+            console.log("Handler update error:", err);
             next(err);
         }
     }

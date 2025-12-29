@@ -25,15 +25,22 @@ const motherDetailsSchema = new mongoose.Schema({
     scheduled_cesarean: { type: String },
     multiple_births: { type: String },
     multiple_births_specify: { type: String },
-    permanent_address: { type: String },
-    house_address: { type: String },
-    city: { type: String },
-    state: { type: String },
-    postal_code: { type: String },
-    id_proof: { type: Boolean },
-    address_proof: { type: Boolean },
-    id_proof_copy: { type: String },
-    address_proof_copy: { type: String }
+    permanent_address: {
+        street_no: { type: String },
+        block: { type: String },
+        area: { type: String },
+        city: { type: String },
+        state: { type: String },
+        pincode: { type: String }
+    },
+    house_address: {
+        street_no: { type: String },
+        block: { type: String },
+        area: { type: String },
+        city: { type: String },
+        state: { type: String },
+        pincode: { type: String }
+    },
 }, { _id: false });
 
 const fatherDetailsSchema = new mongoose.Schema({
@@ -126,8 +133,7 @@ const signaturesSchema = new mongoose.Schema({
 const documentsDetailsSchema = new mongoose.Schema({
     aadhaar_father: { type: String },
     aadhaar_mother: { type: String },
-    photo_father: { type: String },
-    photo_mother: { type: String }
+    photo: { type: String }
 }, { _id: false });
 const paramedicSchema = new mongoose.Schema({
     delivery_date: { type: String },
@@ -181,12 +187,12 @@ const technicalProcessingSchema = new mongoose.Schema({
     report_generated: { type: Boolean }
 }, { _id: false });
 const addressSchema = new mongoose.Schema({
-    full_address: { type: String },
-    street_address: { type: String },
+    street_no: { type: String },
+    block: { type: String },
+    area: { type: String },
     city: { type: String },
     state: { type: String },
     postal_code: { type: String },
-    country: { type: String },
 }, { _id: false });
 
 const leadSchema = new mongoose.Schema({
@@ -261,6 +267,7 @@ const leadSchema = new mongoose.Schema({
     sample_received_date: { type: String },
     technical_processing: technicalProcessingSchema,
     technical_report_link: { type: String},
+    client_agreement_pdf_link: { type: String},
     status: { type: String, default: 'new' },
     created_by_id: { type: Number },
     created_at: { type: Date },
@@ -277,6 +284,47 @@ leadSchema.pre("save", async function (next) {
             return next(error);
         }
     }
+    
+    // Address migration logic - remove full_address and ensure proper structure
+    if (this.address && this.address.full_address) {
+        // Remove full_address field
+        this.address.full_address = undefined;
+        delete this.address.full_address;
+    }
+    
+    // Ensure all required address fields exist
+    if (this.address) {
+        this.address.street_no = this.address.street_no || "";
+        this.address.block = this.address.block || "";
+        this.address.area = this.address.area || "";
+        this.address.city = this.address.city || "";
+        this.address.state = this.address.state || "";
+        this.address.pincode = this.address.pincode || "";
+    }
+    
+    next();
+});
+
+leadSchema.pre(["updateOne", "updateMany", "findOneAndUpdate"], async function (next) {
+    const update = this.getUpdate();
+    
+    // Handle address migration for updates
+    if (update.$set && update.$set.address) {
+        if (update.$set.address.full_address) {
+            // Remove full_address field
+            update.$set.address.full_address = undefined;
+            delete update.$set.address.full_address;
+        }
+        
+        // Ensure all required address fields exist
+        update.$set.address.street_no = update.$set.address.street_no || "";
+        update.$set.address.block = update.$set.address.block || "";
+        update.$set.address.area = update.$set.address.area || "";
+        update.$set.address.city = update.$set.address.city || "";
+        update.$set.address.state = update.$set.address.state || "";
+        update.$set.address.pincode = update.$set.address.pincode || "";
+    }
+    
     next();
 });
 

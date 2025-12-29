@@ -473,12 +473,30 @@ class Handler {
 
     async getProfile(req: any, res: any, next: any) {
         try {
-            // Get user ID from token
+            // Get user data from token
             const token = req.headers.authorization?.split(" ")[1];
             const decoded = await jsonWebToken.verify(token);
             const userId = decoded.ID;
+            const userRole = decoded.role?.code || decoded.role;
+            console.log("userRole",userId,userRole, "decoded.role:", decoded.role)
 
-            const resp = await newService.get({ id: userId });
+            let resp = null;
+            
+            // Check user role to determine lookup strategy
+            // Handle both string and object role formats
+            const roleCode = typeof userRole === 'string' ? userRole : userRole?.code;
+            
+            if (roleCode === "SCELLCARE_LEAD") {
+                // For scellcare leads: token contains lead ID, find user linked to this lead
+                console.log("Scellcare lead login - looking for user linked to lead ID:", userId);
+                resp = await newService.get({ scellcare_id: userId });
+                console.log("Found user for scellcare lead:", resp);
+            } else {
+                // For regular users: token contains user ID, get user directly
+                console.log("Regular user login - looking for user with ID:", userId, "roleCode:", roleCode);
+                resp = await newService.get({ id: userId });
+                console.log("Found regular user:", resp);
+            }
             
             if (resp && !Array.isArray(resp)) {
                 // Return only necessary profile fields

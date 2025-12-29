@@ -1,8 +1,8 @@
 {
   "run": {
-    "command": "nx serve backend_service",
-    "startTime": "2025-12-15T04:42:38.883Z",
-    "endTime": "2025-12-15T04:42:44.350Z",
+    "command": "nx serve file_upload_service",
+    "startTime": "2025-12-29T08:18:32.419Z",
+    "endTime": "2025-12-29T08:18:37.117Z",
     "inner": false
   },
   "tasks": [
@@ -10,20 +10,20 @@
       "taskId": "@transcell-backend/shared-utils:build",
       "target": "build",
       "projectName": "@transcell-backend/shared-utils",
-      "hash": "15410323460599000866",
-      "startTime": "2025-12-15T04:42:38.894Z",
-      "endTime": "2025-12-15T04:42:38.988Z",
+      "hash": "11656882759026919940",
+      "startTime": "2025-12-29T08:18:32.432Z",
+      "endTime": "2025-12-29T08:18:32.526Z",
       "params": "",
       "cacheStatus": "local-cache-hit",
       "status": 0
     },
     {
-      "taskId": "@transcell-backend/backend_service:build:production",
+      "taskId": "@transcell-backend/file_upload_service:build:production",
       "target": "build",
-      "projectName": "@transcell-backend/backend_service",
-      "hash": "11402609022034675831",
-      "startTime": "2025-12-15T04:42:39.000Z",
-      "endTime": "2025-12-15T04:42:44.344Z",
+      "projectName": "@transcell-backend/file_upload_service",
+      "hash": "16513028971018031634",
+      "startTime": "2025-12-29T08:18:32.537Z",
+      "endTime": "2025-12-29T08:18:37.111Z",
       "params": "",
       "cacheStatus": "cache-miss",
       "status": 1

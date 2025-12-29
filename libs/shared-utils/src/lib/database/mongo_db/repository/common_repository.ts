@@ -10,7 +10,7 @@ export const updateDocument = async (model: Model<any>, query: AnyObject, data: 
     return await model.findOneAndUpdate(query, { $set: data }, { new: true });
 };
 
-export const deleteDocument = async (model: Model<any>, query: AnyObject) => {
+export const deleteDocument = async (model: Model<any>, query: AnyObject): Promise<any> => {
     return await model.deleteOne(query);
 };
 

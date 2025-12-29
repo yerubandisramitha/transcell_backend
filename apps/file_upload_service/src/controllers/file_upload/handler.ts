@@ -75,6 +75,38 @@ class Handler {
         }
     }
 
+    async generateClientAgreement(req: any, res: any, next: any) {
+        try {
+            const { lead_id } = req.params;
+
+            if (!lead_id) {
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Missing Lead ID",
+                    message: "lead_id is required in params"
+                }, "Missing Lead ID"));
+            }
+
+            const result = await newService.generateAndUploadClientAgreement(lead_id);
+
+            res.status(200).json({
+                "meta": {
+                    "status": true,
+                    "message": "Client Agreement PDF generated successfully"
+                },
+                "data": {
+                    "link": result.details.link,
+                    "filename": result.details.filename
+                }
+            });
+
+        } catch (err: any) {
+            return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                name: "Error occurred during client agreement PDF generation",
+                message: err.message || err
+            }, "Error occurred during client agreement PDF generation"));
+        }
+    }
+
     async downloadScellcareLeadExcel  (req:any, res:any) {
       try {
         // let { body } = req

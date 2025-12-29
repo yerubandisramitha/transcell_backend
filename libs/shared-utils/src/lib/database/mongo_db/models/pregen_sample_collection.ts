@@ -19,11 +19,12 @@ const pregenSampleCollectionSchema = new mongoose.Schema(
 
     collection_address: {
       type: {
-        full_address: { type: String, required: true },
-        street_address: { type: String },
-        city: { type: String },
-        state: { type: String },
-        postal_code: { type: String }
+        street_no: { type: String, required: true },
+        block: { type: String, required: true },
+        area: { type: String, required: true },
+        city: { type: String, required: true },
+        state: { type: String, required: true },
+        pincode: { type: String, required: true }
       },
       required: true
     },

@@ -2,6 +2,7 @@ import { GlobalEnv } from '../../config/env';
 import { v4 as uuidv4 } from 'uuid';
 import { Storage } from "@google-cloud/storage";
 import ReportService from './reportService';
+import { PuppeteerPDFGenerator } from './puppeteer-pdf-generator';
 import { ScellcareLead, Role, User, Csv, 
     SalesExecutive,
     Hospital,
@@ -12,6 +13,12 @@ const excel4node = require('excel4node');
 // import { generateRandomAlphanumeric } from '@transcell-backend/shared-utils';
 
 class FileUploadService {
+    private pdfGenerator: PuppeteerPDFGenerator;
+
+    constructor() {
+        this.pdfGenerator = new PuppeteerPDFGenerator();
+    }
+
     async file_upload(body: any) {
         try {
             let filetype = body?.filetype
@@ -120,6 +127,121 @@ class FileUploadService {
         }
     }
 
+    async generateAndUploadClientAgreement(lead_id: string) {
+        try {
+            if (!lead_id) {
+                throw new Error('lead_id is required');
+            }
+
+            // Fetch lead data
+            const lead: any = await getOne(ScellcareLead, { id: lead_id });
+
+            if (!lead || Array.isArray(lead)) {
+                throw new Error(`Lead not found with id: ${lead_id}`);
+            }
+
+            // Check if agreement is fully filled
+            const isAgreementComplete = this.isAgreementFullyFilled(lead);
+            if (!isAgreementComplete) {
+                throw new Error('Client agreement is not fully completed. Please ensure all fields are filled and signed.');
+            }
+
+            // Generate PDF from agreement data
+            const pdfBuffer = await this.generateClientAgreementPDF(lead);
+
+            // Upload to GCP
+            const BUCKET_NAME = `${GlobalEnv.BUCKET_NAME}`;
+            const BUCKET_ACCESS_URL = `${GlobalEnv.BUCKET_ACCESS_URL}`;
+            const storage = new Storage({
+                credentials: GlobalEnv?.BUCKET_CREDENTIALS,
+            });
+            const bucket = storage.bucket(BUCKET_NAME);
+
+            // Create unique filename based on user and timestamp
+            const motherName = (lead.agreement_client_party?.client_full_name || lead.mother_name || 'client').replace(/[^a-zA-Z0-9]/g, '_');
+            const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+            const uniqueId = uuidv4();
+            const filename = `Client_Agreement_${motherName}_${timestamp}_${uniqueId}.pdf`;
+
+            const file = bucket.file('agreements/scellcare/' + filename);
+            await file.save(pdfBuffer);
+
+            const link = BUCKET_ACCESS_URL + 'agreements/scellcare/' + filename;
+
+            // Schedule file for deletion after upload (cleanup after 1 hour)
+            setTimeout(async () => {
+                try {
+                    await file.delete().catch(err => 
+                        console.log('File already deleted or does not exist:', err.message)
+                    );
+                    console.log(`Cleaned up agreement file: ${filename}`);
+                } catch (cleanupErr) {
+                    console.error('Error during file cleanup:', cleanupErr);
+                }
+            }, 60 * 60 * 1000); // 1 hour
+
+            return {
+                status_code: 200,
+                details: {
+                    link: link,
+                    filename: filename
+                }
+            };
+
+        } catch (err) {
+            console.error("Client Agreement PDF Generation Error ======================", err);
+            throw err;
+        }
+    }
+
+    isAgreementFullyFilled(lead: any): boolean {
+        if (!lead) return false;
+        
+        // Agreement Date
+        if (!lead.agreement_date) return false;
+        
+        // Client Party Info
+        const cp = lead.agreement_client_party || {};
+        if (!cp.client_title || !cp.client_full_name || !cp.relation_title || !cp.relation_name || !cp.residence || !cp.city || !cp.state) return false;
+        
+        // Mother Info
+        const m = lead.agreement_mother_details || {};
+        if (!m.client_name || !m.surname || !m.expected_delivery_date || !m.occupation || !m.cell_phone_1 || !m.email_1 || !m.scheduled_cesarean || !m.multiple_births || !m.permanent_address || !m.house_address) return false;
+        
+        // Father Info
+        const f = lead.agreement_father_details || {};
+        if (!f.first_name || !f.surname || !f.occupation || !f.cell_phone || !f.email_1) return false;
+        
+        // Delivery Info
+        const d = lead.agreement_delivery_details || {};
+        if (!d.hospital_name || !d.hospital_location || !d.contact_no || !d.doctor_name || !d.doctor_phone) return false;
+        
+        // Health Questionnaire - check required fields
+        const h = lead.agreement_health_questionnaire || {};
+        const healthRequired = [
+            'feeling_healthy_today','complications_this_pregnancy','complications_other_pregnancy','prior_health_issues','maternal_medications','donor_conception','previous_cord_blood_attempt','received_growth_hormones','aware_of_cord_stem_cell','blood_disorder','seizures','malaria_rabies','blood_donor_refused','infections_or_surgery','hepatitis_jaundice','hla_typed','hiv_test','aids_complications'
+        ];
+        for (const key of healthRequired) { 
+            if (!h[key]) return false; 
+        }
+        
+        // Signatures
+        const s = lead.agreement_signatures || {};
+        if (!s.mother_name || !s.mother_signature || !s.mother_signature_date || !s.father_name || !s.father_signature || !s.father_signature_date) return false;
+        
+        return true;
+    }
+
+    async generateClientAgreementPDF(lead: any): Promise<Buffer> {
+        try {
+            return await this.pdfGenerator.generateClientAgreementPDF(lead);
+        } catch (err) {
+            console.error('Error generating PDF:', err);
+            throw new Error('Failed to generate PDF');
+        }
+    }
+
+    
     colName(n: number): string {
         let ordA = 'A'.charCodeAt(0);
         let ordZ = 'Z'.charCodeAt(0);

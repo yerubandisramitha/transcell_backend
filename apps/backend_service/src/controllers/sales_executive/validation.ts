@@ -9,11 +9,16 @@ export const createSalesExecutiveSchema = z.object({
   alternative_phone: z.string().optional(),
   email_address: z.string().email("Valid email address is required"),
   
-  address: z.string().min(1, "Address is required"),
-  pincode: z.string().min(1, "Pincode is required"),
-  city: z.string().min(1, "City is required"),
-  state: z.string().min(1, "State is required"),
-  country: z.string().min(1, "Country is required"),
+  address: z.object({
+    street_no: z.string().optional(),
+    block: z.string().optional(),
+    area: z.string().optional(),
+    city: z.string().min(1, "City is required"),
+    state: z.string().min(1, "State is required"),
+    postal_code: z.string().min(1, "Pincode is required"),
+    country: z.string().default("India"),
+    full_address: z.string().optional(),
+  }),
   
   aadhaar: z.string().min(12, "Aadhaar number is required (12 digits)"),
   pan: z.string().min(10, "PAN number is required (10 characters)"),
@@ -34,11 +39,16 @@ export const updateSalesExecutiveSchema = z.object({
   alternative_phone: z.string().optional(),
   email_address: z.string().email().optional(),
   
-  address: z.string().optional(),
-  pincode: z.string().optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  country: z.string().optional(),
+  address: z.object({
+    street_no: z.string().optional(),
+    block: z.string().optional(),
+    area: z.string().optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    postal_code: z.string().optional(),
+    country: z.string().default("India"),
+    full_address: z.string().optional(),
+  }),
   
   aadhaar: z.string().optional(),
   pan: z.string().optional(),

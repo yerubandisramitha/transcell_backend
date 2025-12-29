@@ -17,15 +17,15 @@ const pregenSchema = new mongoose.Schema(
     alternate_number: { type: String },
     email: { type: String, required: true },
 
-    // Address - keep both full string and parsed parts
+    // Address - 6 mandatory fields only
     address: {
       type: {
-        full_address: { type: String },
-        street_address: { type: String },
-        city: { type: String },
-        state: { type: String },
-        postal_code: { type: String },
-        country: { type: String }
+        street_no: { type: String, required: true },
+        block: { type: String, required: true },
+        area: { type: String, required: true },
+        city: { type: String, required: true },
+        state: { type: String, required: true },
+        pincode: { type: String, required: true }
       },
       default: {}
     },
@@ -92,11 +92,12 @@ const pregenSchema = new mongoose.Schema(
         collection_date_time: { type: Date },
         collection_address: { 
           type: {
-            full_address: { type: String },
-            street_address: { type: String },
-            city: { type: String },
-            state: { type: String },
-            postal_code: { type: String }
+            street_no: { type: String, required: true },
+            block: { type: String, required: true },
+            area: { type: String, required: true },
+            city: { type: String, required: true },
+            state: { type: String, required: true },
+            pincode: { type: String, required: true }
           }
         },
         storage_condition: { 
@@ -104,7 +105,7 @@ const pregenSchema = new mongoose.Schema(
           enum: ['Room temperature', 'Refrigerated', 'Frozen', 'Refrigerated at 4°C']
         }
       },
-      default: undefined
+      default: {}
     },
 
     omics_data_url: { type: String },

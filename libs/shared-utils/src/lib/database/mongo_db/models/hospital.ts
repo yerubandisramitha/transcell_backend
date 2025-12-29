@@ -7,7 +7,15 @@ const hospitalSchema = new mongoose.Schema(
   {
     id: { type: Number, unique: true },
     hospital_name: { type: String, required: true },
-    hospital_address: { type: String, required: true },
+    hospital_address: {
+      street_no: { type: String, required: false },
+      block: { type: String, required: false },
+      area: { type: String, required: false },
+      city: { type: String, required: false },
+      state: { type: String, required: false },
+      postal_code: { type: String, required: false },
+      full_address: { type: String, required: false }
+    },
     departments: { type: String },
     doctor_name: { type: String },
     doctor_email: { type: String },

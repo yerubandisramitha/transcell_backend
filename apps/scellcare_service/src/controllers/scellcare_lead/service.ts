@@ -31,7 +31,9 @@ class ScellcareLeadService {
     }
     async update(query: any, data: any) {
         try {
+            console.log("Updating ScellcareLead with data:", data);
             let update_record = await updateDocument(ScellcareLead, query, data);
+            console.log("Update completed, result:", update_record);
             if(data?.amount_approval_status == 'PENDING'){
               let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
               SendEmailOrSMS('SALES_HEAD_APPROVAL_REQUEST','SALES_HEAD',sales_head?.id,query?.id,'')

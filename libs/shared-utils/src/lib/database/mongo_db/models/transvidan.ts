@@ -1,6 +1,15 @@
 //@ts-nocheck
 import mongoose from "mongoose";
 
+const AddressSchema = {
+    street_no: { type: String, required: true },
+    block: { type: String, required: true },
+    area: { type: String, required: true },
+    city: { type: String, required: true },
+    state: { type: String, required: true },
+    pincode: { type: String, required: true }
+};
+
 const transvidanSchema = new mongoose.Schema(
     {
         id: { type: Number, unique: true },
@@ -13,7 +22,7 @@ const transvidanSchema = new mongoose.Schema(
         mobile_number: { type: String, required: true },
         email: { type: String, required: true },
         gender: { type: String},
-        address: { type: String, required: true },
+        address: { type: AddressSchema, required: true },
 
         // Nominee Details
         nominee_details: {
@@ -25,7 +34,7 @@ const transvidanSchema = new mongoose.Schema(
                 contact_number: { type: String, required: true },
                 email: { type: String, required: true },
                 gender: { type: String },
-                address: { type: String, required: true },
+                address: { type: AddressSchema, required: true },
                 relationship_with_patient: { type: String, required: true }
             },
             required: true
@@ -36,7 +45,7 @@ const transvidanSchema = new mongoose.Schema(
             type: {
                 name: { type: String, required: true },
                 contact_number: { type: String, required: true },
-                address: { type: String, required: true }
+                address: { type: AddressSchema, required: true }
             },
             required: true
         },
@@ -47,7 +56,7 @@ const transvidanSchema = new mongoose.Schema(
                 name: { type: String, required: true },
                 mobile_number: { type: String },
                 landline_number: { type: String },
-                address: { type: String }
+                address: { type: AddressSchema }
             },
             required: true
         },
@@ -81,7 +90,7 @@ const transvidanSchema = new mongoose.Schema(
                 contact_number: { type: String, required: true },
                 email: { type: String, required: true },
                 gender: { type: String },
-                address: { type: String, required: true },
+                address: { type: AddressSchema, required: true },
                 relationship_with_patient: { type: String, required: true }
             },
             required: true
@@ -93,7 +102,7 @@ const transvidanSchema = new mongoose.Schema(
                 name: { type: String, required: true },
                 mobile_number: { type: String, required: true },
                 landline_number: { type: String },
-                address: { type: String, required: true }
+                address: { type: AddressSchema, required: true }
             },
             required: true
         },
@@ -101,12 +110,12 @@ const transvidanSchema = new mongoose.Schema(
             type: {
                 name: { type: String, required: true },
                 contact_number: { type: String, required: true },
-                address: { type: String, required: true }
+                address: { type: AddressSchema, required: true }
             },
             required: true
         },
         is_pickup_drop_same: { type: Boolean, required: true },
-        pickup_address: { type: String },
+        pickup_address: { type: AddressSchema },
 
         // Terms and Status
         terms_accepted: { type: Boolean, required: true },

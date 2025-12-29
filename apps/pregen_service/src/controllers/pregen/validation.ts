@@ -2,12 +2,12 @@ import { z } from 'zod';
 import { apiResponse } from "@transcell-backend/shared-utils";
 
 const AddressSchema = z.object({
-    full_address: z.string().optional(),
-    street_address: z.string().optional(),
-    city: z.string().optional(),
-    state: z.string().optional(),
-    postal_code: z.string().optional(),
-    country: z.string().optional()
+    street_no: z.string().min(1, "Street number is required"),
+    block: z.string().min(1, "Block is required"),
+    area: z.string().min(1, "Area is required"),
+    city: z.string().min(1, "City is required"),
+    state: z.string().min(1, "State is required"),
+    pincode: z.string().regex(/^\d{6}$/, "Pincode must be exactly 6 digits")
 });
 
 const MedicalDetailsSchema = z.object({

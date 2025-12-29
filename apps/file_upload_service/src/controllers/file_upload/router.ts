@@ -9,6 +9,7 @@ const router = express.Router();
 
 router.post('/',authentication, validateFileUpload, newHandler.file_upload)
 router.get('/sellcare_lead/:lead_id/generate_report', authentication, newHandler.generateReport)
+router.get('/scellcare_lead/:lead_id/generate_agreement', authentication, newHandler.generateClientAgreement)
 
 
 router.post('/scellcare_lead_create/download_excel',authentication,newHandler.downloadScellcareLeadExcel);

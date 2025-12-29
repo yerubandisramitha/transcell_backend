@@ -2,7 +2,15 @@ import { z } from "zod";
 
 export const createHospitalSchema = z.object({
   hospital_name: z.string().min(1, "Hospital name is required"),
-  hospital_address: z.string().min(1, "Hospital address is required"),
+  hospital_address: z.object({
+    street_no: z.string().optional(),
+    block: z.string().optional(),
+    area: z.string().optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    postal_code: z.string().optional(),
+    full_address: z.string().optional(),
+  }),
   departments: z.string().optional(),
   doctor_name: z.string().optional(),
   doctor_email: z.string().optional().refine((val) => !val || val === "" || z.string().email().safeParse(val).success, {
@@ -25,7 +33,15 @@ export const createHospitalSchema = z.object({
 
 export const updateHospitalSchema = z.object({
   hospital_name: z.string().optional(),
-  hospital_address: z.string().optional(),
+  hospital_address: z.object({
+    street_no: z.string().optional(),
+    block: z.string().optional(),
+    area: z.string().optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    postal_code: z.string().optional(),
+    full_address: z.string().optional(),
+  }),
   departments: z.string().optional(),
   doctor_name: z.string().optional(),
   doctor_email: z.string().optional().refine((val) => !val || val === "" || z.string().email().safeParse(val).success, {

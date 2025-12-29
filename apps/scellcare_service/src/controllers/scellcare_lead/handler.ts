@@ -156,7 +156,8 @@ class Handler {
             let { query, headers} = req
             let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
 
-            let decoded_role:any = decoded.role === 'SCELLCARE_LEAD' ? 'SCELLCARE_LEAD' : decoded.role?.code;
+            // `decoded.role` can be a string (e.g. 'SCELLCARE_LEAD') or an object with `code` (e.g. { code: 'SALES_EXECUTIVE' })
+            let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
             let filterQuery: any = {}
             let and_conditions: any = []
 
@@ -207,6 +208,11 @@ class Handler {
             if (query?.status) {
                 and_conditions.push({ "status": query.status })
                 delete query?.status
+            }
+
+            if (query?.call_outcome) {
+                and_conditions.push({ "call_outcome": query.call_outcome })
+                delete query?.call_outcome
             }
 
             let sort = { "createdAt": -1 }

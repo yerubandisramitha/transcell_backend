@@ -8,7 +8,8 @@ import {
     getOne,
     listDocuments,
     getPagination,
-    upsertDocument
+    upsertDocument,
+    SalesExecutive
 } from '@transcell-backend/shared-utils';
 
 class LookupCodeService {
@@ -80,6 +81,14 @@ class LookupCodeService {
             console.log("Error ====>>>", err);
             throw err
         }
+    }
+
+    async getSalesExecutive(query: any) {
+      try {
+        return await getOne(SalesExecutive,query);
+      } catch (error) {
+        throw error;
+      }
     }
 
     async createOTP(data: any) {

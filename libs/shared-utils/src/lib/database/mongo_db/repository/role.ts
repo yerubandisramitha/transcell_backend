@@ -139,8 +139,8 @@ const ListRole = async (query: any, per_page: number, page_no: number, sort: any
     };
 
 
-    console.log("Pagination:", pagination);
-    console.log(" repo Data:", data);
+    // console.log("Pagination:", pagination);
+    // console.log(" repo Data:", data);
     return { data, pagination };
 };
 

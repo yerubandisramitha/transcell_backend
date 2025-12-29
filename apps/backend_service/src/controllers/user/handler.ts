@@ -250,6 +250,17 @@ class Handler {
                 user = await newService.getScellcareLead({ email: email });
             }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
                 user = await newService.getPregen({ email: email });
+            }else if (role === "Sales executive" || role.toUpperCase() === "SALES EXECUTIVE") {
+                user = await newService.getSalesExecutive({ email_address: email });
+                if (!user) {
+                    user = await newService.get({ email: email });
+                    if (!user) {
+                        return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                            name: "User Not Found",
+                            message: "No record found with this email"
+                        }, "No record found"));
+                    }
+                }
             } else {
                 user = await newService.get({ email: email });
             }
@@ -354,13 +365,30 @@ class Handler {
                 { _id: otpRecord._id },
                 { isUsed: true }
             );
-
+            
             // Get user details
             let user: any;
+            let final_name = '';
             if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
                 user = await newService.getScellcareLead({ email: email });
             }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
                 user = await newService.getPregen({ email: email });
+            }else if (role === "Sales executive" || role.toUpperCase() === "SALES EXECUTIVE") {
+                user = await newService.getSalesExecutive({ email_address: email });
+                if (!user) {
+                    user = await newService.get({ email: email });
+                    if (!user) {
+                        return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                            name: "User Not Found",
+                            message: "No record found with this email"
+                        }, "No record found"));
+                    }
+                }else{
+                    user.role = "SALES_EXECUTIVE";
+                    final_name = user.full_name ;
+                    user.email = user.email_address ;
+                    user.mobile_number = user.primary_phone ;
+                }
             } else {
                 user = await newService.get({ email: email });
             }
@@ -374,10 +402,12 @@ class Handler {
 
             // Generate token
             const data: any = {}
-            let final_name = '';
             if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
                 final_name = user.mother_name || "";
-            } else {
+            }else if (role === "Sales executive" || role.toUpperCase() === "SALES EXECUTIVE") {
+                user.role = "SALES_EXECUTIVE";
+                final_name = final_name; 
+            }else {
                 final_name = (user.first_name || "") + " " + (user.last_name || "");
             }
 

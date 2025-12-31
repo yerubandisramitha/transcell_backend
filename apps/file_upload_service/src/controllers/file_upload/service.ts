@@ -206,7 +206,7 @@ class FileUploadService {
         
         // Mother Info
         const m = lead.agreement_mother_details || {};
-        if (!m.client_name || !m.surname || !m.expected_delivery_date || !m.occupation || !m.cell_phone_1 || !m.email_1 || !m.scheduled_cesarean || !m.multiple_births || !m.permanent_address || !m.house_address) return false;
+        if (!m.client_name || !m.surname || !m.expected_delivery_date || !m.occupation || !m.cell_phone_1 || !m.email_1 || !m.scheduled_cesarean || !m.multiple_births || !m.permanent_address) return false;
         
         // Father Info
         const f = lead.agreement_father_details || {};

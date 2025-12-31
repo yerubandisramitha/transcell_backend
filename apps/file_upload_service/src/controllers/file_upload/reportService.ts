@@ -29,6 +29,18 @@ interface ReportData {
         storage_frame_no: string;
         storage_slot_no: string;
         report_generated: boolean;
+        // Sample reception fields
+        sample_received_date_time?: string;
+        received_by?: string;
+        source_received_by?: string;
+        kitbox_temperature?: string;
+        // Contents fields
+        blood_bag?: boolean;
+        gel_packs?: boolean;
+        cord_tissue?: boolean;
+        maternal_blood?: boolean;
+        checklist_duly_filled?: boolean;
+        sample_status?: 'accepted' | 'rejected';
     };
     sample_collection: {
         baby_weight: string;
@@ -135,6 +147,7 @@ class ReportService {
     }
 
     async generateCertificate(data: ReportData, leadData: LeadData): Promise<Buffer> {
+        console.log("generateCertificate - technical_processing:", JSON.stringify(data.technical_processing, null, 2));
         return new Promise((resolve, reject) => {
             try {
                 const doc = new PDFDocument({
@@ -175,10 +188,10 @@ class ReportService {
                     .moveDown();
 
                 // Information table
-                let yPos = 230;
-                const lineHeight = 25;
+                let yPos = 200;
+                const lineHeight = 18;
                 const leftCol = 50;
-                const rightCol = 300;
+                const rightCol = 280;
 
                 doc.fontSize(10).fillColor('#000000');
 
@@ -192,6 +205,16 @@ class ReportService {
                     ['Viability of CD34+ Cells:', `${data.technical_processing.cd34_viability}%` || 'N/A'],
                     ['Cryopreservation Date:', this.formatDate(data.technical_processing.cryopreservation_date)],
                     ['Cryopreservation Expiry Date:', data.technical_processing.cryopreservation_expiry || 'Life Time Of The Baby'],
+                    ['Sample Received Date Time:', data.technical_processing.sample_received_date_time || 'N/A'],
+                    ['Received By:', data.technical_processing.received_by || 'N/A'],
+                    ['Source Received By:', data.technical_processing.source_received_by || 'N/A'],
+                    ['Kitbox Temperature:', data.technical_processing.kitbox_temperature || 'N/A'],
+                    ['Blood Bag:', data.technical_processing.blood_bag ? 'Yes' : 'No'],
+                    ['Gel Packs:', data.technical_processing.gel_packs ? 'Yes' : 'No'],
+                    ['Cord Tissue:', data.technical_processing.cord_tissue ? 'Yes' : 'No'],
+                    ['Maternal Blood:', data.technical_processing.maternal_blood ? 'Yes' : 'No'],
+                    ['Checklist Duly Filled:', data.technical_processing.checklist_duly_filled ? 'Yes' : 'No'],
+                    ['Sample Status:', data.technical_processing.sample_status || 'N/A'],
                 ];
 
                 infoData.forEach(([label, value]) => {
@@ -219,7 +242,7 @@ class ReportService {
 
                 doc.fontSize(14)
                     .fillColor('#1a4d7a')
-                    .text('BIOLIFE', 250, footerY + 35, { align: 'center' });
+                    .text('Biosciences', 250, footerY + 35, { align: 'center' });
 
                 // Note
                 doc.fontSize(8)
@@ -370,10 +393,10 @@ class ReportService {
                     .fillColor('#333333')
                     .text('Sample Accountability', 250, 50, { align: 'center' });
 
-                let yPos = 100;
-                const lineHeight = 25;
+                let yPos = 80;
+                const lineHeight = 18;
                 const leftCol = 50;
-                const rightCol = 300;
+                const rightCol = 280;
 
                 doc.fontSize(10).fillColor('#000000');
 
@@ -397,6 +420,16 @@ class ReportService {
                     ['Product Cryopreservation Frame No.:', data.technical_processing.storage_frame_no || 'N/A'],
                     ['Product Cryopreservation Slot No.:', data.technical_processing.storage_slot_no || 'N/A'],
                     ['Product Cryopreservation Ending Date:', data.technical_processing.cryopreservation_expiry || 'Life Time Of The Baby'],
+                    ['Sample Received Date Time:', data.technical_processing.sample_received_date_time || 'N/A'],
+                    ['Received By:', data.technical_processing.received_by || 'N/A'],
+                    ['Source Received By:', data.technical_processing.source_received_by || 'N/A'],
+                    ['Kitbox Temperature:', data.technical_processing.kitbox_temperature || 'N/A'],
+                    ['Blood Bag:', data.technical_processing.blood_bag ? 'Yes' : 'No'],
+                    ['Gel Packs:', data.technical_processing.gel_packs ? 'Yes' : 'No'],
+                    ['Cord Tissue:', data.technical_processing.cord_tissue ? 'Yes' : 'No'],
+                    ['Maternal Blood:', data.technical_processing.maternal_blood ? 'Yes' : 'No'],
+                    ['Checklist Duly Filled:', data.technical_processing.checklist_duly_filled ? 'Yes' : 'No'],
+                    ['Sample Status:', data.technical_processing.sample_status || 'N/A'],
                 ];
 
                 infoData.forEach(([label, value]) => {
@@ -519,7 +552,7 @@ class ReportService {
                 currentY += 60;
 
                 // Information table with borders - centered
-                const lineHeight = 32;
+                const lineHeight = 22;
                 const tableWidth = 450;
                 const tableLeft = pageCenter - (tableWidth / 2);
                 const labelWidth = 200;
@@ -538,6 +571,16 @@ class ReportService {
                     ['Viability of CD34+ Cells:', `${data.technical_processing.cd34_viability}%` || 'N/A'],
                     ['Cryopreservation Date:', this.formatDate(data.technical_processing.cryopreservation_date)],
                     ['Cryopreservation Expiry Date:', data.technical_processing.cryopreservation_expiry || 'Life Time Of The Baby'],
+                    ['Sample Received Date Time:', data.technical_processing.sample_received_date_time || 'N/A'],
+                    ['Received By:', data.technical_processing.received_by || 'N/A'],
+                    ['Source Received By:', data.technical_processing.source_received_by || 'N/A'],
+                    ['Kitbox Temperature:', data.technical_processing.kitbox_temperature || 'N/A'],
+                    ['Blood Bag:', data.technical_processing.blood_bag ? 'Yes' : 'No'],
+                    ['Gel Packs:', data.technical_processing.gel_packs ? 'Yes' : 'No'],
+                    ['Cord Tissue:', data.technical_processing.cord_tissue ? 'Yes' : 'No'],
+                    ['Maternal Blood:', data.technical_processing.maternal_blood ? 'Yes' : 'No'],
+                    ['Checklist Duly Filled:', data.technical_processing.checklist_duly_filled ? 'Yes' : 'No'],
+                    ['Sample Status:', data.technical_processing.sample_status || 'N/A'],
                 ];
 
                 // Draw table with borders
@@ -600,7 +643,7 @@ class ReportService {
 
                 // doc.fontSize(14)
                 //     .fillColor('#1a4d7a')
-                //     .text('BIOLIFE', pageCenter, footerY + 35, { align: 'center', width: 495 });
+                //     .text('Biosciences', pageCenter, footerY + 35, { align: 'center', width: 495 });
 
                 // Note - add space after table
                 currentY += 30; // Add space between table and note

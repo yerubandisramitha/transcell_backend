@@ -42,7 +42,6 @@ const MotherDetailsSchema = z.object({
     multiple_births: z.string().optional(),
     multiple_births_specify: z.string().optional(),
     permanent_address: AddressSchema.optional(),
-    house_address: AddressSchema.optional(),
     id_proof: z.boolean().optional(),
     address_proof: z.boolean().optional(),
     id_proof_copy: z.string().optional(),
@@ -188,7 +187,19 @@ const TechnicalProcessingSchema = z.object({
     storage_quadrant_no: z.string().optional(),
     storage_frame_no: z.string().optional(),
     storage_slot_no: z.string().optional(),
-    report_generated: z.boolean().optional()
+    report_generated: z.boolean().optional(),
+    // Sample reception fields
+    sample_received_date_time: z.string().optional(),
+    received_by: z.string().optional(),
+    source_received_by: z.string().optional(),
+    kitbox_temperature: z.string().optional(),
+    // Contents fields
+    blood_bag: z.boolean().optional(),
+    gel_packs: z.boolean().optional(),
+    cord_tissue: z.boolean().optional(),
+    maternal_blood: z.boolean().optional(),
+    checklist_duly_filled: z.boolean().optional(),
+    sample_status: z.enum(['accepted', 'rejected']).optional(),
 });
 
 const ScellcareLeadSchema = z.object({

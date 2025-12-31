@@ -463,11 +463,12 @@ class Handler {
             // Get user ID from token
             const token = req.headers.authorization?.split(" ")[1];
             const decoded = await jsonWebToken.verify(token);
-            const userId = decoded.ID;
+            const userEmail = decoded.email;
+            console.log("user",user_name, userEmail)
 
             // Check if user_name is unique (if provided)
             if (user_name && user_name.trim()) {
-                const usernameExists = await newService.checkUsernameExists(user_name.trim(), userId);
+                const usernameExists = await newService.checkUsernameExists(user_name.trim(), userEmail);
                 if (usernameExists) {
                     return res.status(400).json(apiResponse.FAILURE_RESP({}, {
                         name: "Username Exists",
@@ -488,9 +489,21 @@ class Handler {
             updateData.updatedAt = new Date();
 
             // Update profile
-            const resp = await newService.updateProfile(userId, updateData);
+            const resp = await newService.updateProfile(userEmail, updateData);
 
-            return res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Profile updated successfully"));
+            // Return only necessary fields (exclude password and sensitive data)
+            const profileResponse = {
+                id: resp.id,
+                username: resp.user_name || "",
+                profile_image: resp.profile_image || "",
+                email: resp.email || "",
+                mobile_number: resp.mobile_number || "",
+                role: resp.role || {},
+                first_name: resp.first_name || "",
+                last_name: resp.last_name || ""
+            };
+
+            return res.status(200).json(apiResponse.SUCCESS_RESP(profileResponse, "Profile updated successfully"));
 
         } catch (err) {
             console.error("Error in updateProfile:", err);
@@ -506,27 +519,21 @@ class Handler {
             // Get user data from token
             const token = req.headers.authorization?.split(" ")[1];
             const decoded = await jsonWebToken.verify(token);
-            const userId = decoded.ID;
-            const userRole = decoded.role?.code || decoded.role;
-            console.log("userRole",userId,userRole, "decoded.role:", decoded.role)
+            const userEmail = decoded.email;
+            console.log("getProfile - userEmail:", userEmail)
 
-            let resp = null;
-            
-            // Check user role to determine lookup strategy
-            // Handle both string and object role formats
-            const roleCode = typeof userRole === 'string' ? userRole : userRole?.code;
-            
-            if (roleCode === "SCELLCARE_LEAD") {
-                // For scellcare leads: token contains lead ID, find user linked to this lead
-                console.log("Scellcare lead login - looking for user linked to lead ID:", userId);
-                resp = await newService.get({ scellcare_id: userId });
-                console.log("Found user for scellcare lead:", resp);
-            } else {
-                // For regular users: token contains user ID, get user directly
-                console.log("Regular user login - looking for user with ID:", userId, "roleCode:", roleCode);
-                resp = await newService.get({ id: userId });
-                console.log("Found regular user:", resp);
+            if (!userEmail) {
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Missing Email",
+                    message: "Email not found in token"
+                }, "Email not found in token"));
             }
+            
+            console.log("Looking up user by email:", userEmail);
+            
+            // Fetch user from User collection based on email
+            const resp = await newService.get({ email: userEmail });
+            console.log("Found user:", resp);
             
             if (resp && !Array.isArray(resp)) {
                 // Return only necessary profile fields

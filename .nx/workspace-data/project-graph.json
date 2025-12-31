@@ -1172,12 +1172,14 @@
             },
             "cache": true,
             "inputs": [
-              "production",
+              "{projectRoot}/package.json",
+              "{workspaceRoot}/tsconfig.base.json",
+              "{projectRoot}/tsconfig.lib.json",
+              "{projectRoot}/src/**/*.ts",
               "^production"
             ],
             "outputs": [
-              "{workspaceRoot}/dist/libs/shared-utils/src",
-              "{workspaceRoot}/dist/libs/shared-utils/tsconfig.lib.tsbuildinfo"
+              "{workspaceRoot}/dist/libs/shared-utils"
             ],
             "syncGenerators": [
               "@nx/js:typescript-sync"
@@ -1234,9 +1236,9 @@
             "packageVersion": "0.0.1",
             "packageExports": {
               "./package.json": "./package.json",
-              ".": "./dist/index.js"
+              ".": "./index.js"
             },
-            "packageMain": "./dist/index.js",
+            "packageMain": "./index.js",
             "isInPackageManagerWorkspaces": true
           }
         },
@@ -3153,6 +3155,15 @@
         "hash": "sha512-okMH7OXXJ7YrN9Ok3/SXrnu4iX9yOk+25nqX4imS2npuvTYDmo/QEZoqwZkYaIDk3jVvBOTOIEgEhaLOynBS9g=="
       }
     },
+    "npm:js-yaml@4.1.1": {
+      "type": "npm",
+      "name": "npm:js-yaml@4.1.1",
+      "data": {
+        "version": "4.1.1",
+        "packageName": "js-yaml",
+        "hash": "sha512-qQKT4zQxXl8lLwBtHMWwaTcGfFOZviOJet3Oy/xmGk2gZH677CJM9EvtfdSkgWcATZhj/55JZ0rmy3myCT5lsA=="
+      }
+    },
     "npm:@eslint/js": {
       "type": "npm",
       "name": "npm:@eslint/js",
@@ -3918,6 +3929,15 @@
         "hash": "sha512-QNqXyfVS2wm9hweSYD2O7F0G06uurj9kZ96TRQE5Y9hU7+tgdZwIkbAKc5Ocy1HxEY2kuDQa6cQ1WRs/O5LFKA=="
       }
     },
+    "npm:@puppeteer/browsers": {
+      "type": "npm",
+      "name": "npm:@puppeteer/browsers",
+      "data": {
+        "version": "2.11.0",
+        "packageName": "@puppeteer/browsers",
+        "hash": "sha512-n6oQX6mYkG8TRPuPXmbPidkUbsSRalhmaaVAQxvH1IkQy63cwsH+kOjB3e4cpCDHg0aSvsiX9bQ4s2VB6mGWUQ=="
+      }
+    },
     "npm:@sinclair/typebox": {
       "type": "npm",
       "name": "npm:@sinclair/typebox",
@@ -4485,6 +4505,15 @@
         "hash": "sha512-XCuKFP5PS55gnMVu3dty8KPatLqUoy/ZYzDzAGCQ8JNFCkLXzmI7vNHCR+XpbZaMWQK/vQubr7PkYq8g470J/A=="
       }
     },
+    "npm:@tootallnate/quickjs-emscripten": {
+      "type": "npm",
+      "name": "npm:@tootallnate/quickjs-emscripten",
+      "data": {
+        "version": "0.23.0",
+        "packageName": "@tootallnate/quickjs-emscripten",
+        "hash": "sha512-C5Mc6rdnsaJDjO3UpGW/CQTHtCKaYlScZTly4JIu97Jxo/odCiH0ITnDXSJPTOrEKk/ycSZ0AOgTmkDtkOsvIA=="
+      }
+    },
     "npm:@tybys/wasm-util": {
       "type": "npm",
       "name": "npm:@tybys/wasm-util",
@@ -4861,6 +4890,15 @@
         "version": "21.0.3",
         "packageName": "@types/yargs-parser",
         "hash": "sha512-I4q9QU9MQv4oEOz4tAHJtNz1cwuLxn2F3xcc2iV5WdqLPpUnj30aUuxt1mAxYTG+oe8CZMV/+6rU4S4gRDzqtQ=="
+      }
+    },
+    "npm:@types/yauzl": {
+      "type": "npm",
+      "name": "npm:@types/yauzl",
+      "data": {
+        "version": "2.10.3",
+        "packageName": "@types/yauzl",
+        "hash": "sha512-oJoftv0LSuaDZE3Le4DbKX+KS9G36NzOeSap90UIK0yMA/NhKJhqlSGtNDORNRaIbQfzjXDrQa0ytJ6mNRGz/Q=="
       }
     },
     "npm:@ungap/structured-clone": {
@@ -5376,6 +5414,15 @@
         "hash": "sha512-3duEwti880xqi4eAMN8AyR4a0ByT90zoYdLlevfrvU43vb0YZwZVfxOgxWrLXXXpyugL0hNZc9G6BiB5B3nUug=="
       }
     },
+    "npm:ast-types": {
+      "type": "npm",
+      "name": "npm:ast-types",
+      "data": {
+        "version": "0.13.4",
+        "packageName": "ast-types",
+        "hash": "sha512-x1FCFnFifvYDDzTaLII71vG5uvDwgtmDTEVWAxrgeiR8VjMONcCXJx7E+USjDtHlwFmt9MysbqgF9b9Vjr6w+w=="
+      }
+    },
     "npm:async": {
       "type": "npm",
       "name": "npm:async",
@@ -5428,6 +5475,15 @@
         "version": "1.13.0",
         "packageName": "axios",
         "hash": "sha512-zt40Pz4zcRXra9CVV31KeyofwiNvAbJ5B6YPz9pMJ+yOSLikvPT4Yi5LjfgjRa9CawVYBaD1JQzIVcIvBejKeA=="
+      }
+    },
+    "npm:b4a": {
+      "type": "npm",
+      "name": "npm:b4a",
+      "data": {
+        "version": "1.7.3",
+        "packageName": "b4a",
+        "hash": "sha512-5Q2mfq2WfGuFp3uS//0s6baOJLMoVduPYVeNmDYxu5OUA1/cBfvr2RIS7vi62LdNj/urk1hfmj867I3qt6uZ7Q=="
       }
     },
     "npm:babel-jest": {
@@ -5538,6 +5594,60 @@
         "hash": "sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw=="
       }
     },
+    "npm:bare-events": {
+      "type": "npm",
+      "name": "npm:bare-events",
+      "data": {
+        "version": "2.8.2",
+        "packageName": "bare-events",
+        "hash": "sha512-riJjyv1/mHLIPX4RwiK+oW9/4c3TEUeORHKefKAKnZ5kyslbN+HXowtbaVEqt4IMUB7OXlfixcs6gsFeo/jhiQ=="
+      }
+    },
+    "npm:bare-fs": {
+      "type": "npm",
+      "name": "npm:bare-fs",
+      "data": {
+        "version": "4.5.2",
+        "packageName": "bare-fs",
+        "hash": "sha512-veTnRzkb6aPHOvSKIOy60KzURfBdUflr5VReI+NSaPL6xf+XLdONQgZgpYvUuZLVQ8dCqxpBAudaOM1+KpAUxw=="
+      }
+    },
+    "npm:bare-os": {
+      "type": "npm",
+      "name": "npm:bare-os",
+      "data": {
+        "version": "3.6.2",
+        "packageName": "bare-os",
+        "hash": "sha512-T+V1+1srU2qYNBmJCXZkUY5vQ0B4FSlL3QDROnKQYOqeiQR8UbjNHlPa+TIbM4cuidiN9GaTaOZgSEgsvPbh5A=="
+      }
+    },
+    "npm:bare-path": {
+      "type": "npm",
+      "name": "npm:bare-path",
+      "data": {
+        "version": "3.0.0",
+        "packageName": "bare-path",
+        "hash": "sha512-tyfW2cQcB5NN8Saijrhqn0Zh7AnFNsnczRcuWODH0eYAXBsJ5gVxAUuNr7tsHSC6IZ77cA0SitzT+s47kot8Mw=="
+      }
+    },
+    "npm:bare-stream": {
+      "type": "npm",
+      "name": "npm:bare-stream",
+      "data": {
+        "version": "2.7.0",
+        "packageName": "bare-stream",
+        "hash": "sha512-oyXQNicV1y8nc2aKffH+BUHFRXmx6VrPzlnaEvMhram0nPBrKcEdcyBg5r08D0i8VxngHFAiVyn1QKXpSG0B8A=="
+      }
+    },
+    "npm:bare-url": {
+      "type": "npm",
+      "name": "npm:bare-url",
+      "data": {
+        "version": "2.3.2",
+        "packageName": "bare-url",
+        "hash": "sha512-ZMq4gd9ngV5aTMa5p9+UfY0b3skwhHELaDkhEHetMdX0LRkW9kzaym4oo/Eh+Ghm0CCDuMTsRIGM/ytUc1ZYmw=="
+      }
+    },
     "npm:base64-js": {
       "type": "npm",
       "name": "npm:base64-js",
@@ -5572,6 +5682,15 @@
         "version": "2.0.1",
         "packageName": "basic-auth",
         "hash": "sha512-NF+epuEdnUYVlGuhaxbbq+dvJttwLnGY+YixlXlME5KpQ5W3CnXA5cVTneY3SPbPDRkcjMbifrwmFYcClgOZeg=="
+      }
+    },
+    "npm:basic-ftp": {
+      "type": "npm",
+      "name": "npm:basic-ftp",
+      "data": {
+        "version": "5.1.0",
+        "packageName": "basic-ftp",
+        "hash": "sha512-RkaJzeJKDbaDWTIPiJwubyljaEPwpVWkm9Rt5h9Nd6h7tEXTJ3VB4qxdZBioV7JO5yLUaOKwz7vDOzlncUsegw=="
       }
     },
     "npm:big-integer": {
@@ -5925,6 +6044,33 @@
         "hash": "sha512-kWWXztvZ5SBQV+eRgKFeh8q5sLuZY2+8WUIzlxWVTg+oGwY14qylx1KbKzHd8P6ZYkAg0xyIDU9JMHhyJMZ1jw=="
       }
     },
+    "npm:chromium-bidi": {
+      "type": "npm",
+      "name": "npm:chromium-bidi",
+      "data": {
+        "version": "12.0.1",
+        "packageName": "chromium-bidi",
+        "hash": "sha512-fGg+6jr0xjQhzpy5N4ErZxQ4wF7KLEvhGZXD6EgvZKDhu7iOhZXnZhcDxPJDcwTcrD48NPzOCo84RP2lv3Z+Cg=="
+      }
+    },
+    "npm:zod@3.25.76": {
+      "type": "npm",
+      "name": "npm:zod@3.25.76",
+      "data": {
+        "version": "3.25.76",
+        "packageName": "zod",
+        "hash": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="
+      }
+    },
+    "npm:zod": {
+      "type": "npm",
+      "name": "npm:zod",
+      "data": {
+        "version": "4.1.12",
+        "packageName": "zod",
+        "hash": "sha512-JInaHOamG8pt5+Ey8kGmdcAcg3OL9reK8ltczgHTAwNhMys/6ThXHityHxVV2p3fkw/c+MAvBHFVYHFZDmjMCQ=="
+      }
+    },
     "npm:ci-info": {
       "type": "npm",
       "name": "npm:ci-info",
@@ -6267,6 +6413,15 @@
         "hash": "sha512-AdmX6xUzdNASswsFtmwSt7Vj8po9IuqXm0UXz7QKPuEUmPB4XyjGfaAr2PSuELMwkRMVH1EpIkX5bTZGRB3eCA=="
       }
     },
+    "npm:cosmiconfig@9.0.0": {
+      "type": "npm",
+      "name": "npm:cosmiconfig@9.0.0",
+      "data": {
+        "version": "9.0.0",
+        "packageName": "cosmiconfig",
+        "hash": "sha512-itvL5h8RETACmOTFc4UfIyB2RfEHi71Ax6E/PivVxq9NseKbOWpeyHEOIbmAw1rs8Ak0VursQNww7lf7YtUwzg=="
+      }
+    },
     "npm:crc-32": {
       "type": "npm",
       "name": "npm:crc-32",
@@ -6301,6 +6456,15 @@
         "version": "4.2.0",
         "packageName": "crypto-js",
         "hash": "sha512-KALDyEYgpY+Rlob/iriUtjV6d5Eq+Y191A5g4UqLAi8CyGP9N1+FdVbkc1SxKc2r4YAYqG8JzO2KGL+AizD70Q=="
+      }
+    },
+    "npm:data-uri-to-buffer": {
+      "type": "npm",
+      "name": "npm:data-uri-to-buffer",
+      "data": {
+        "version": "6.0.2",
+        "packageName": "data-uri-to-buffer",
+        "hash": "sha512-7hvf7/GW8e86rW0ptuwS3OcBGDjIi6SZva7hCyWC0yYry2cOPmLIjXAUHI6DK2HsnwJd9ifmt57i8eV2n4YNpw=="
       }
     },
     "npm:dateformat": {
@@ -6411,6 +6575,15 @@
         "hash": "sha512-8QmQKqEASLd5nx0U1B1okLElbUuuttJ/AnYmRXbbbGDWh6uS208EjD4Xqq/I9wK7u0v6O08XhTWnt5XtEbR6Dg=="
       }
     },
+    "npm:degenerator": {
+      "type": "npm",
+      "name": "npm:degenerator",
+      "data": {
+        "version": "5.0.1",
+        "packageName": "degenerator",
+        "hash": "sha512-TllpMR/t0M5sqCXfj85i4XaAzxmS5tVA16dqvdkMwGmzI+dXLXnw3J+3Vdv7VKw+ThlTMboK6i9rnZ6Nntj5CQ=="
+      }
+    },
     "npm:delayed-stream": {
       "type": "npm",
       "name": "npm:delayed-stream",
@@ -6454,6 +6627,15 @@
         "version": "1.6.1",
         "packageName": "detect-port",
         "hash": "sha512-CmnVc+Hek2egPx1PeTFVta2W78xy2K/9Rkf6cC4T59S50tVnzKj+tnx5mmx5lwvCkujZ4uRrpRSuV+IVs3f90Q=="
+      }
+    },
+    "npm:devtools-protocol": {
+      "type": "npm",
+      "name": "npm:devtools-protocol",
+      "data": {
+        "version": "0.0.1534754",
+        "packageName": "devtools-protocol",
+        "hash": "sha512-26T91cV5dbOYnXdJi5qQHoTtUoNEqwkHcAyu/IKtjIAxiEqPMrDiRkDOPWVsGfNZGmlQVHQbZRSjD8sxagWVsQ=="
       }
     },
     "npm:dfa": {
@@ -6609,6 +6791,15 @@
         "hash": "sha512-yjNnPr315/FjS4zIsUxYguYUPP2e1NK4d7E7ZOLiyYCcbFBiTMyID+2wvm2w6+pZ/odMA7cRkjhsPbltwBOrLg=="
       }
     },
+    "npm:env-paths": {
+      "type": "npm",
+      "name": "npm:env-paths",
+      "data": {
+        "version": "2.2.1",
+        "packageName": "env-paths",
+        "hash": "sha512-+h1lkLKhZMTYjog1VEpJNG7NZJWcuc2DDk/qsqSTRRCOXiLjeQ1d1/udrUGhqMxUgAlwKNZ0cf2uqan5GLuS2A=="
+      }
+    },
     "npm:error-ex": {
       "type": "npm",
       "name": "npm:error-ex",
@@ -6715,6 +6906,15 @@
         "version": "2.0.0",
         "packageName": "escape-string-regexp",
         "hash": "sha512-UpzcLCXolUWcNu5HtVMHYdXJjArjsF9C0aNnquZYY4uW/Vu0miy5YoWvbV345HauVvcAUnpRuhMMcqTcGOY2+w=="
+      }
+    },
+    "npm:escodegen": {
+      "type": "npm",
+      "name": "npm:escodegen",
+      "data": {
+        "version": "2.1.0",
+        "packageName": "escodegen",
+        "hash": "sha512-2NlIDTwUWJN0mRPQOdtQBzbUHvdGY2P1VXSyU83Q3xKxM7WHX2Ql8dKq782Q9TgQUNOLEzEYu9bzLNj1q88I5w=="
       }
     },
     "npm:eslint": {
@@ -6861,6 +7061,15 @@
         "hash": "sha512-i/2XbnSz/uxRCU6+NdVJgKWDTM427+MqYbkQzD321DuCQJUqOuJKIA0IM2+W2xtYHdKOmZ4dR6fExsd4SXL+WQ=="
       }
     },
+    "npm:events-universal": {
+      "type": "npm",
+      "name": "npm:events-universal",
+      "data": {
+        "version": "1.0.1",
+        "packageName": "events-universal",
+        "hash": "sha512-LUd5euvbMLpwOF8m6ivPCbhQeSiYVNb8Vs0fQ8QjXo0JTkEHpz8pxdQf0gStltaPpw0Cca8b39KxvK9cfKRiAw=="
+      }
+    },
     "npm:excel4node": {
       "type": "npm",
       "name": "npm:excel4node",
@@ -6915,6 +7124,15 @@
         "hash": "sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g=="
       }
     },
+    "npm:extract-zip": {
+      "type": "npm",
+      "name": "npm:extract-zip",
+      "data": {
+        "version": "2.0.1",
+        "packageName": "extract-zip",
+        "hash": "sha512-GDhU9ntwuKyGXdZBUgTIe+vXnWj0fppUEtMDL0+idd5Sta8TGpHssn/eusA9mrPr9qNDym6SxAYZjNvCn/9RBg=="
+      }
+    },
     "npm:fast-copy": {
       "type": "npm",
       "name": "npm:fast-copy",
@@ -6940,6 +7158,15 @@
         "version": "3.1.3",
         "packageName": "fast-deep-equal",
         "hash": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q=="
+      }
+    },
+    "npm:fast-fifo": {
+      "type": "npm",
+      "name": "npm:fast-fifo",
+      "data": {
+        "version": "1.3.2",
+        "packageName": "fast-fifo",
+        "hash": "sha512-/d9sfos4yxzpwkDkuN7k2SqFKtYNmCTzgfEpz82x34IM9/zc8KGxQoXg1liNC/izpRM/MBdt44Nmx41ZWqk+FQ=="
       }
     },
     "npm:fast-json-stable-stringify": {
@@ -6985,6 +7212,15 @@
         "version": "2.0.2",
         "packageName": "fb-watchman",
         "hash": "sha512-p5161BqbuCaSnB8jIbzQHOlpgsPmK5rJVDfDKO91Axs5NC1uu3HRQm6wt9cd9/+GtQQIO53JdGXXoyDpTAsgYA=="
+      }
+    },
+    "npm:fd-slicer": {
+      "type": "npm",
+      "name": "npm:fd-slicer",
+      "data": {
+        "version": "1.1.0",
+        "packageName": "fd-slicer",
+        "hash": "sha512-cE1qsB/VwyQozZ+q1dGxR8LBYNZeofhEdUNGSMbQD3Gw2lAzX9Zb3uIU6Ebc/Fmyjo9AWWfnn0AUCHqtevs/8g=="
       }
     },
     "npm:fdir": {
@@ -7302,6 +7538,15 @@
         "hash": "sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g=="
       }
     },
+    "npm:get-stream": {
+      "type": "npm",
+      "name": "npm:get-stream",
+      "data": {
+        "version": "5.2.0",
+        "packageName": "get-stream",
+        "hash": "sha512-nBF+F1rAZVCu/p7rjzgA+Yb4lfYXrpl7a6VmJrU8wF9I1CKvP/QwPNZHnOlwbTkY6dvtFIzFMSyQXbLoTQPRpA=="
+      }
+    },
     "npm:get-them-args": {
       "type": "npm",
       "name": "npm:get-them-args",
@@ -7309,6 +7554,15 @@
         "version": "1.3.2",
         "packageName": "get-them-args",
         "hash": "sha512-LRn8Jlk+DwZE4GTlDbT3Hikd1wSHgLMme/+7ddlqKd7ldwR6LjJgTVWzBnR01wnYGe4KgrXjg287RaI22UHmAw=="
+      }
+    },
+    "npm:get-uri": {
+      "type": "npm",
+      "name": "npm:get-uri",
+      "data": {
+        "version": "6.0.5",
+        "packageName": "get-uri",
+        "hash": "sha512-b1O07XYq8eRuVzBNgJLstU6FYc1tS6wnMtF1I1D9lE8LxZSOGZ7LhxN54yPP6mGw5f2CkXY2BQUL9Fx41qvcIg=="
       }
     },
     "npm:glob-parent": {
@@ -7518,6 +7772,15 @@
         "hash": "sha512-n2hY8YdoRE1i7r6M0w9DIw5GgZN0G25P8zLCRQ8rjXtTU3vsNFBI/vWK/UIeE6g5MUUz6avwAPXmL6Fy9D/90w=="
       }
     },
+    "npm:http-proxy-agent@7.0.2": {
+      "type": "npm",
+      "name": "npm:http-proxy-agent@7.0.2",
+      "data": {
+        "version": "7.0.2",
+        "packageName": "http-proxy-agent",
+        "hash": "sha512-T1gkAiYYDWYx3V5Bmyu7HcfcvL7mUrTWiM6yOfa3PIphViJ/gFPbvidQ+veqSOHci/PxBcDabeUNCzpOODJZig=="
+      }
+    },
     "npm:iconv-lite": {
       "type": "npm",
       "name": "npm:iconv-lite",
@@ -7642,6 +7905,15 @@
         "version": "1.1.0",
         "packageName": "internal-slot",
         "hash": "sha512-4gd7VpWNQNB4UKKCFFVcp1AVv+FMOgs9NKzjHKusc8jTMhd5eL1NqQqOpE0KzMds804/yHlglp3uxgluOqAPLw=="
+      }
+    },
+    "npm:ip-address": {
+      "type": "npm",
+      "name": "npm:ip-address",
+      "data": {
+        "version": "10.1.0",
+        "packageName": "ip-address",
+        "hash": "sha512-XXADHxXmvT9+CRxhXg56LJovE+bmWnEWB78LB83VZTprKTmaC5QfruXocxzTZ2Kl0DNwKuBdlIhjL8LeY8Sf8Q=="
       }
     },
     "npm:ip-regex": {
@@ -8670,6 +8942,15 @@
         "hash": "sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ=="
       }
     },
+    "npm:lru-cache@7.18.3": {
+      "type": "npm",
+      "name": "npm:lru-cache@7.18.3",
+      "data": {
+        "version": "7.18.3",
+        "packageName": "lru-cache",
+        "hash": "sha512-jumlc0BIUrS3qJGgIkWZsyfAM7NCWiBcCDhnd+3NNM5KbBmLTgHVfWBcg6W+rLUsIpzpERPsvwUP7CckAQSOoA=="
+      }
+    },
     "npm:magic-string": {
       "type": "npm",
       "name": "npm:magic-string",
@@ -8814,6 +9095,15 @@
         "hash": "sha512-qOOzS1cBTWYF4BH8fVePDBOO9iptMnGUEZwNc/cMWnTV2nVLZ7VoNWEPHkYczZA0pdoA7dl6e7FL659nX9S2aw=="
       }
     },
+    "npm:mitt": {
+      "type": "npm",
+      "name": "npm:mitt",
+      "data": {
+        "version": "3.0.1",
+        "packageName": "mitt",
+        "hash": "sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw=="
+      }
+    },
     "npm:mkdirp": {
       "type": "npm",
       "name": "npm:mkdirp",
@@ -8947,6 +9237,15 @@
         "version": "0.6.3",
         "packageName": "negotiator",
         "hash": "sha512-+EUsqGPLsM+j/zdChZjsnX51g4XrHFOIXwfnCVPGlQk/k5giakcKsuxCObBRu6DSm9opw/O6slWbJdghQM4bBg=="
+      }
+    },
+    "npm:netmask": {
+      "type": "npm",
+      "name": "npm:netmask",
+      "data": {
+        "version": "2.0.2",
+        "packageName": "netmask",
+        "hash": "sha512-dBpDMdxv9Irdq66304OLfEmQ9tbNRFnFTuZiLo+bD+r332bBmMJ8GBLXklIXXgxd3+v9+KUnZaUR5PJMa75Gsg=="
       }
     },
     "npm:node-fetch": {
@@ -9228,6 +9527,24 @@
         "hash": "sha512-R4nPAVTAU0B9D35/Gk3uJf/7XYbQcyohSKdvAxIRSNghFl4e71hVoGnBNQz9cWaXxO2I10KTC+3jMdvvoKw6dQ=="
       }
     },
+    "npm:pac-proxy-agent": {
+      "type": "npm",
+      "name": "npm:pac-proxy-agent",
+      "data": {
+        "version": "7.2.0",
+        "packageName": "pac-proxy-agent",
+        "hash": "sha512-TEB8ESquiLMc0lV8vcd5Ql/JAKAoyzHFXaStwjkzpOpC5Yv+pIzLfHvjTSdf3vpa2bMiUQrg9i6276yn8666aA=="
+      }
+    },
+    "npm:pac-resolver": {
+      "type": "npm",
+      "name": "npm:pac-resolver",
+      "data": {
+        "version": "7.0.1",
+        "packageName": "pac-resolver",
+        "hash": "sha512-5NPgf87AT2STgwa2ntRMr45jTKrYBGkVU36yT0ig/n/GMAa3oPqhZfIQ2kMEimReg0+t9kZViDVZ83qfVUlckg=="
+      }
+    },
     "npm:package-json-from-dist": {
       "type": "npm",
       "name": "npm:package-json-from-dist",
@@ -9352,6 +9669,15 @@
         "version": "0.15.2",
         "packageName": "pdfkit",
         "hash": "sha512-s3GjpdBFSCaeDSX/v73MI5UsPqH1kjKut2AXCgxQ5OH10lPVOu5q5vLAG0OCpz/EYqKsTSw1WHpENqMvp43RKg=="
+      }
+    },
+    "npm:pend": {
+      "type": "npm",
+      "name": "npm:pend",
+      "data": {
+        "version": "1.2.0",
+        "packageName": "pend",
+        "hash": "sha512-F3asv42UuXchdzt+xXqfW1OGlVBe+mxa2mqI0pg5yAHZPvFmY3Y6drSf/GQ1A86WgWEN9Kzh/WrgKa6iGcHXLg=="
       }
     },
     "npm:picocolors": {
@@ -9489,6 +9815,15 @@
         "hash": "sha512-a39t9ApHNx2L4+HBnQKqxxHNs1r7KF+Intd8Q/g1bUh6q0WIp9voPXJ/x0j+ZL45KF1pJd9+q2jLIRMfvEshkA=="
       }
     },
+    "npm:progress": {
+      "type": "npm",
+      "name": "npm:progress",
+      "data": {
+        "version": "2.0.3",
+        "packageName": "progress",
+        "hash": "sha512-7PiHtLll5LdnKIMw100I+8xJXR5gW2QwWYkT6iJva0bXitZKa/XMrSbdmg3r2Xnaidz9Qumd0VPaMrZlF9V9sA=="
+      }
+    },
     "npm:proxy-addr": {
       "type": "npm",
       "name": "npm:proxy-addr",
@@ -9496,6 +9831,15 @@
         "version": "2.0.7",
         "packageName": "proxy-addr",
         "hash": "sha512-llQsMLSUDUPT44jdrU/O37qlnifitDP+ZwrmmZcoSKyLKvtZxpyV0n2/bD/N4tBAAZ/gJEdZU7KMraoK1+XYAg=="
+      }
+    },
+    "npm:proxy-agent": {
+      "type": "npm",
+      "name": "npm:proxy-agent",
+      "data": {
+        "version": "6.5.0",
+        "packageName": "proxy-agent",
+        "hash": "sha512-TmatMXdr2KlRiA2CyDu8GqR8EjahTG3aY3nXjdzFyoZbmB8hrBsTyMezhULIXKnC0jpfjlmiZ3+EaCzoInSu/A=="
       }
     },
     "npm:proxy-from-env": {
@@ -9523,6 +9867,24 @@
         "version": "2.3.1",
         "packageName": "punycode",
         "hash": "sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg=="
+      }
+    },
+    "npm:puppeteer": {
+      "type": "npm",
+      "name": "npm:puppeteer",
+      "data": {
+        "version": "24.34.0",
+        "packageName": "puppeteer",
+        "hash": "sha512-Sdpl/zsYOsagZ4ICoZJPGZw8d9gZmK5DcxVal11dXi/1/t2eIXHjCf5NfmhDg5XnG9Nye+yo/LqMzIxie2rHTw=="
+      }
+    },
+    "npm:puppeteer-core": {
+      "type": "npm",
+      "name": "npm:puppeteer-core",
+      "data": {
+        "version": "24.34.0",
+        "packageName": "puppeteer-core",
+        "hash": "sha512-24evawO+mUGW4mvS2a2ivwLdX3gk8zRLZr9HP+7+VT2vBQnm0oh9jJEZmUE3ePJhRkYlZ93i7OMpdcoi2qNCLg=="
       }
     },
     "npm:pure-rand": {
@@ -9966,6 +10328,33 @@
         "hash": "sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q=="
       }
     },
+    "npm:smart-buffer": {
+      "type": "npm",
+      "name": "npm:smart-buffer",
+      "data": {
+        "version": "4.2.0",
+        "packageName": "smart-buffer",
+        "hash": "sha512-94hK0Hh8rPqQl2xXc3HsaBoOXKV20MToPkcXvwbISWLEs+64sBq5kFgn2kJDHb1Pry9yrP0dxrCI9RRci7RXKg=="
+      }
+    },
+    "npm:socks": {
+      "type": "npm",
+      "name": "npm:socks",
+      "data": {
+        "version": "2.8.7",
+        "packageName": "socks",
+        "hash": "sha512-HLpt+uLy/pxB+bum/9DzAgiKS8CX1EvbWxI4zlmgGCExImLdiad2iCwXT5Z4c9c3Eq8rP2318mPW2c+QbtjK8A=="
+      }
+    },
+    "npm:socks-proxy-agent": {
+      "type": "npm",
+      "name": "npm:socks-proxy-agent",
+      "data": {
+        "version": "8.0.5",
+        "packageName": "socks-proxy-agent",
+        "hash": "sha512-HehCEsotFqbPW9sJ8WVYB6UbmIMv7kUUORIF2Nncq4VQvBfNBLibW9YZR5dlYCSUhwcD628pRllm7n+E+YTzJw=="
+      }
+    },
     "npm:sonic-boom": {
       "type": "npm",
       "name": "npm:sonic-boom",
@@ -10056,6 +10445,15 @@
         "hash": "sha512-76ORR0DO1o1hlKwTbi/DM3EXWGf3ZJYO8cXX5RJwnul2DEg2oyoZyjLNoQM8WsvZiFKCRfC1O0J7iCvie3RZmQ=="
       }
     },
+    "npm:streamx": {
+      "type": "npm",
+      "name": "npm:streamx",
+      "data": {
+        "version": "2.23.0",
+        "packageName": "streamx",
+        "hash": "sha512-kn+e44esVfn2Fa/O0CPFcex27fjIL6MkVae0Mm6q+E6f0hWv578YCERbv+4m02cjxvDsPKLnmxral/rR6lBMAg=="
+      }
+    },
     "npm:string-length": {
       "type": "npm",
       "name": "npm:string-length",
@@ -10128,6 +10526,24 @@
         "hash": "sha512-MeQTA1r0litLUf0Rp/iisCaL8761lKAZHaimlbGK4j0HysC4PLfqygQj9srcs0m2RdtDYnF8UuYyKpbjHYp7Jw=="
       }
     },
+    "npm:tar-fs": {
+      "type": "npm",
+      "name": "npm:tar-fs",
+      "data": {
+        "version": "3.1.1",
+        "packageName": "tar-fs",
+        "hash": "sha512-LZA0oaPOc2fVo82Txf3gw+AkEd38szODlptMYejQUhndHMLQ9M059uXR+AfS7DNo0NpINvSqDsvyaCrBVkptWg=="
+      }
+    },
+    "npm:tar-stream@3.1.7": {
+      "type": "npm",
+      "name": "npm:tar-stream@3.1.7",
+      "data": {
+        "version": "3.1.7",
+        "packageName": "tar-stream",
+        "hash": "sha512-qJj60CXt7IU1Ffyc3NJMjh6EkuCFej46zUqJ4J7pqYlThyd9bO0XBTmcOIhSzZJVWfsLks0+nle/j538YAW9RQ=="
+      }
+    },
     "npm:tar-stream": {
       "type": "npm",
       "name": "npm:tar-stream",
@@ -10162,6 +10578,15 @@
         "version": "6.0.0",
         "packageName": "test-exclude",
         "hash": "sha512-cAGWPIyOHU6zlmg88jwm7VRyXnMN7iV68OGAbYDk/Mh/xC/pzVPlQtY6ngoIH/5/tciuhGfvESU8GrHrcxD56w=="
+      }
+    },
+    "npm:text-decoder": {
+      "type": "npm",
+      "name": "npm:text-decoder",
+      "data": {
+        "version": "1.2.3",
+        "packageName": "text-decoder",
+        "hash": "sha512-3/o9z3X0X0fTupwsYvR03pJ/DjWuqqrfwBgTQzdWDiQSm9KitAyz/9WqsT2JQW7KV2m+bC2ol/zqpW37NHxLaA=="
       }
     },
     "npm:text-hex": {
@@ -10306,6 +10731,15 @@
         "version": "1.6.18",
         "packageName": "type-is",
         "hash": "sha512-TkRKr9sUTxEH8MdfuCSP7VizJyzRNMjj2J2do2Jr3Kym598JVdEksuzPQCnlFPW4ky9Q+iA+ma9BGm06XQBy8g=="
+      }
+    },
+    "npm:typed-query-selector": {
+      "type": "npm",
+      "name": "npm:typed-query-selector",
+      "data": {
+        "version": "2.12.0",
+        "packageName": "typed-query-selector",
+        "hash": "sha512-SbklCd1F0EiZOyPiW192rrHZzZ5sBijB6xM+cpmrwDqObvdtunOHHIk9fCGsoK5JVIYXoyEp4iEdE3upFH3PAg=="
       }
     },
     "npm:typescript": {
@@ -10479,6 +10913,15 @@
         "hash": "sha512-XHPEwS0q6TaxcvG85+8EYkbiCux2XtWG2mkc47Ng2A77BQu9+DqIOJldST4HgPkuea7dvKSj5VgX3P1d4rW8Tg=="
       }
     },
+    "npm:webdriver-bidi-protocol": {
+      "type": "npm",
+      "name": "npm:webdriver-bidi-protocol",
+      "data": {
+        "version": "0.3.10",
+        "packageName": "webdriver-bidi-protocol",
+        "hash": "sha512-5LAE43jAVLOhB/QqX4bwSiv0Hg1HBfMmOuwBSXHdvg4GMGu9Y0lIq7p4R/yySu6w74WmaR4GM4H9t2IwLW7hgw=="
+      }
+    },
     "npm:which": {
       "type": "npm",
       "name": "npm:which",
@@ -10632,6 +11075,15 @@
         "hash": "sha512-tVpsJW7DdjecAiFpbIB1e3qxIQsE6NoPc5/eTdrbbIC4h0LVsWhnoa3g+m2HclBIujHzsxZ4VJVA+GUuc2/LBw=="
       }
     },
+    "npm:yauzl": {
+      "type": "npm",
+      "name": "npm:yauzl",
+      "data": {
+        "version": "2.10.0",
+        "packageName": "yauzl",
+        "hash": "sha512-p4a9I6X6nu6IhoGmBqAcbJy1mlC4j27vEPZX9F4L4/vZT3Lyq1VkFHw/V/PUcB9Buo+DG3iHkT0x3Qya58zc3g=="
+      }
+    },
     "npm:yocto-queue": {
       "type": "npm",
       "name": "npm:yocto-queue",
@@ -10649,15 +11101,6 @@
         "packageName": "zip-stream",
         "hash": "sha512-9qv4rlDiopXg4E69k+vMHjNN63YFMe9sZMrdlvKnCjlCRWeCBswPPMPUfx+ipsAWq1LXHe70RcbaHdJJpS6hyQ=="
       }
-    },
-    "npm:zod": {
-      "type": "npm",
-      "name": "npm:zod",
-      "data": {
-        "version": "4.1.12",
-        "packageName": "zod",
-        "hash": "sha512-JInaHOamG8pt5+Ey8kGmdcAcg3OL9reK8ltczgHTAwNhMys/6ThXHityHxVV2p3fkw/c+MAvBHFVYHFZDmjMCQ=="
-      }
     }
   },
   "dependencies": {
@@ -10669,8 +11112,23 @@
       },
       {
         "source": "@transcell-backend/file_upload_service",
+        "target": "npm:puppeteer",
+        "type": "static"
+      },
+      {
+        "source": "@transcell-backend/file_upload_service",
+        "target": "npm:puppeteer",
+        "type": "dynamic"
+      },
+      {
+        "source": "@transcell-backend/file_upload_service",
         "target": "@transcell-backend/shared-utils",
         "type": "static"
+      },
+      {
+        "source": "@transcell-backend/file_upload_service",
+        "target": "npm:pdfkit",
+        "type": "dynamic"
       },
       {
         "source": "@transcell-backend/file_upload_service",
@@ -16162,6 +16620,43 @@
         "type": "static"
       }
     ],
+    "npm:@puppeteer/browsers": [
+      {
+        "source": "npm:@puppeteer/browsers",
+        "target": "npm:debug",
+        "type": "static"
+      },
+      {
+        "source": "npm:@puppeteer/browsers",
+        "target": "npm:extract-zip",
+        "type": "static"
+      },
+      {
+        "source": "npm:@puppeteer/browsers",
+        "target": "npm:progress",
+        "type": "static"
+      },
+      {
+        "source": "npm:@puppeteer/browsers",
+        "target": "npm:proxy-agent",
+        "type": "static"
+      },
+      {
+        "source": "npm:@puppeteer/browsers",
+        "target": "npm:semver",
+        "type": "static"
+      },
+      {
+        "source": "npm:@puppeteer/browsers",
+        "target": "npm:tar-fs",
+        "type": "static"
+      },
+      {
+        "source": "npm:@puppeteer/browsers",
+        "target": "npm:yargs",
+        "type": "static"
+      }
+    ],
     "npm:@sinonjs/commons": [
       {
         "source": "npm:@sinonjs/commons",
@@ -17429,6 +17924,13 @@
         "type": "static"
       }
     ],
+    "npm:@types/yauzl": [
+      {
+        "source": "npm:@types/yauzl",
+        "target": "npm:@types/node",
+        "type": "static"
+      }
+    ],
     "npm:@unrs/resolver-binding-wasm32-wasi": [
       {
         "source": "npm:@unrs/resolver-binding-wasm32-wasi",
@@ -17737,6 +18239,13 @@
         "type": "static"
       }
     ],
+    "npm:ast-types": [
+      {
+        "source": "npm:ast-types",
+        "target": "npm:tslib",
+        "type": "static"
+      }
+    ],
     "npm:async-retry": [
       {
         "source": "npm:async-retry",
@@ -18040,6 +18549,59 @@
         "type": "static"
       }
     ],
+    "npm:bare-fs": [
+      {
+        "source": "npm:bare-fs",
+        "target": "npm:bare-events",
+        "type": "static"
+      },
+      {
+        "source": "npm:bare-fs",
+        "target": "npm:bare-path",
+        "type": "static"
+      },
+      {
+        "source": "npm:bare-fs",
+        "target": "npm:bare-stream",
+        "type": "static"
+      },
+      {
+        "source": "npm:bare-fs",
+        "target": "npm:bare-url",
+        "type": "static"
+      },
+      {
+        "source": "npm:bare-fs",
+        "target": "npm:fast-fifo",
+        "type": "static"
+      }
+    ],
+    "npm:bare-path": [
+      {
+        "source": "npm:bare-path",
+        "target": "npm:bare-os",
+        "type": "static"
+      }
+    ],
+    "npm:bare-stream": [
+      {
+        "source": "npm:bare-stream",
+        "target": "npm:bare-events",
+        "type": "static"
+      },
+      {
+        "source": "npm:bare-stream",
+        "target": "npm:streamx",
+        "type": "static"
+      }
+    ],
+    "npm:bare-url": [
+      {
+        "source": "npm:bare-url",
+        "target": "npm:bare-path",
+        "type": "static"
+      }
+    ],
     "npm:basic-auth": [
       {
         "source": "npm:basic-auth",
@@ -18296,6 +18858,23 @@
       {
         "source": "npm:chalk",
         "target": "npm:supports-color",
+        "type": "static"
+      }
+    ],
+    "npm:chromium-bidi": [
+      {
+        "source": "npm:chromium-bidi",
+        "target": "npm:devtools-protocol",
+        "type": "static"
+      },
+      {
+        "source": "npm:chromium-bidi",
+        "target": "npm:mitt",
+        "type": "static"
+      },
+      {
+        "source": "npm:chromium-bidi",
+        "target": "npm:zod@3.25.76",
         "type": "static"
       }
     ],
@@ -18689,6 +19268,23 @@
         "type": "static"
       }
     ],
+    "npm:degenerator": [
+      {
+        "source": "npm:degenerator",
+        "target": "npm:ast-types",
+        "type": "static"
+      },
+      {
+        "source": "npm:degenerator",
+        "target": "npm:escodegen",
+        "type": "static"
+      },
+      {
+        "source": "npm:degenerator",
+        "target": "npm:esprima",
+        "type": "static"
+      }
+    ],
     "npm:detect-port": [
       {
         "source": "npm:detect-port",
@@ -18982,6 +19578,28 @@
         "type": "static"
       }
     ],
+    "npm:escodegen": [
+      {
+        "source": "npm:escodegen",
+        "target": "npm:esprima",
+        "type": "static"
+      },
+      {
+        "source": "npm:escodegen",
+        "target": "npm:estraverse",
+        "type": "static"
+      },
+      {
+        "source": "npm:escodegen",
+        "target": "npm:esutils",
+        "type": "static"
+      },
+      {
+        "source": "npm:escodegen",
+        "target": "npm:source-map",
+        "type": "static"
+      }
+    ],
     "npm:eslint": [
       {
         "source": "npm:eslint",
@@ -19220,6 +19838,13 @@
       {
         "source": "npm:esrecurse",
         "target": "npm:estraverse",
+        "type": "static"
+      }
+    ],
+    "npm:events-universal": [
+      {
+        "source": "npm:events-universal",
+        "target": "npm:bare-events",
         "type": "static"
       }
     ],
@@ -19516,6 +20141,28 @@
         "type": "static"
       }
     ],
+    "npm:extract-zip": [
+      {
+        "source": "npm:extract-zip",
+        "target": "npm:debug",
+        "type": "static"
+      },
+      {
+        "source": "npm:extract-zip",
+        "target": "npm:get-stream",
+        "type": "static"
+      },
+      {
+        "source": "npm:extract-zip",
+        "target": "npm:yauzl",
+        "type": "static"
+      },
+      {
+        "source": "npm:extract-zip",
+        "target": "npm:@types/yauzl",
+        "type": "static"
+      }
+    ],
     "npm:fast-csv": [
       {
         "source": "npm:fast-csv",
@@ -19539,6 +20186,13 @@
       {
         "source": "npm:fb-watchman",
         "target": "npm:bser",
+        "type": "static"
+      }
+    ],
+    "npm:fd-slicer": [
+      {
+        "source": "npm:fd-slicer",
+        "target": "npm:pend",
         "type": "static"
       }
     ],
@@ -19915,6 +20569,30 @@
       {
         "source": "npm:get-proto",
         "target": "npm:es-object-atoms",
+        "type": "static"
+      }
+    ],
+    "npm:get-stream": [
+      {
+        "source": "npm:get-stream",
+        "target": "npm:pump",
+        "type": "static"
+      }
+    ],
+    "npm:get-uri": [
+      {
+        "source": "npm:get-uri",
+        "target": "npm:basic-ftp",
+        "type": "static"
+      },
+      {
+        "source": "npm:get-uri",
+        "target": "npm:data-uri-to-buffer",
+        "type": "static"
+      },
+      {
+        "source": "npm:get-uri",
+        "target": "npm:debug",
         "type": "static"
       }
     ],
@@ -21812,6 +22490,11 @@
       },
       {
         "source": "npm:mongodb",
+        "target": "npm:socks",
+        "type": "static"
+      },
+      {
+        "source": "npm:mongodb",
         "target": "npm:@mongodb-js/saslprep",
         "type": "static"
       },
@@ -22382,6 +23065,72 @@
         "type": "static"
       }
     ],
+    "npm:pac-proxy-agent": [
+      {
+        "source": "npm:pac-proxy-agent",
+        "target": "npm:@tootallnate/quickjs-emscripten",
+        "type": "static"
+      },
+      {
+        "source": "npm:pac-proxy-agent",
+        "target": "npm:agent-base",
+        "type": "static"
+      },
+      {
+        "source": "npm:pac-proxy-agent",
+        "target": "npm:debug",
+        "type": "static"
+      },
+      {
+        "source": "npm:pac-proxy-agent",
+        "target": "npm:get-uri",
+        "type": "static"
+      },
+      {
+        "source": "npm:pac-proxy-agent",
+        "target": "npm:http-proxy-agent@7.0.2",
+        "type": "static"
+      },
+      {
+        "source": "npm:pac-proxy-agent",
+        "target": "npm:https-proxy-agent",
+        "type": "static"
+      },
+      {
+        "source": "npm:pac-proxy-agent",
+        "target": "npm:pac-resolver",
+        "type": "static"
+      },
+      {
+        "source": "npm:pac-proxy-agent",
+        "target": "npm:socks-proxy-agent",
+        "type": "static"
+      }
+    ],
+    "npm:http-proxy-agent@7.0.2": [
+      {
+        "source": "npm:http-proxy-agent@7.0.2",
+        "target": "npm:agent-base",
+        "type": "static"
+      },
+      {
+        "source": "npm:http-proxy-agent@7.0.2",
+        "target": "npm:debug",
+        "type": "static"
+      }
+    ],
+    "npm:pac-resolver": [
+      {
+        "source": "npm:pac-resolver",
+        "target": "npm:degenerator",
+        "type": "static"
+      },
+      {
+        "source": "npm:pac-resolver",
+        "target": "npm:netmask",
+        "type": "static"
+      }
+    ],
     "npm:parent-module": [
       {
         "source": "npm:parent-module",
@@ -22610,6 +23359,48 @@
         "type": "static"
       }
     ],
+    "npm:proxy-agent": [
+      {
+        "source": "npm:proxy-agent",
+        "target": "npm:agent-base",
+        "type": "static"
+      },
+      {
+        "source": "npm:proxy-agent",
+        "target": "npm:debug",
+        "type": "static"
+      },
+      {
+        "source": "npm:proxy-agent",
+        "target": "npm:http-proxy-agent@7.0.2",
+        "type": "static"
+      },
+      {
+        "source": "npm:proxy-agent",
+        "target": "npm:https-proxy-agent",
+        "type": "static"
+      },
+      {
+        "source": "npm:proxy-agent",
+        "target": "npm:lru-cache@7.18.3",
+        "type": "static"
+      },
+      {
+        "source": "npm:proxy-agent",
+        "target": "npm:pac-proxy-agent",
+        "type": "static"
+      },
+      {
+        "source": "npm:proxy-agent",
+        "target": "npm:proxy-from-env",
+        "type": "static"
+      },
+      {
+        "source": "npm:proxy-agent",
+        "target": "npm:socks-proxy-agent",
+        "type": "static"
+      }
+    ],
     "npm:pump": [
       {
         "source": "npm:pump",
@@ -22619,6 +23410,109 @@
       {
         "source": "npm:pump",
         "target": "npm:once",
+        "type": "static"
+      }
+    ],
+    "npm:puppeteer": [
+      {
+        "source": "npm:puppeteer",
+        "target": "npm:@puppeteer/browsers",
+        "type": "static"
+      },
+      {
+        "source": "npm:puppeteer",
+        "target": "npm:chromium-bidi",
+        "type": "static"
+      },
+      {
+        "source": "npm:puppeteer",
+        "target": "npm:cosmiconfig@9.0.0",
+        "type": "static"
+      },
+      {
+        "source": "npm:puppeteer",
+        "target": "npm:devtools-protocol",
+        "type": "static"
+      },
+      {
+        "source": "npm:puppeteer",
+        "target": "npm:puppeteer-core",
+        "type": "static"
+      },
+      {
+        "source": "npm:puppeteer",
+        "target": "npm:typed-query-selector",
+        "type": "static"
+      }
+    ],
+    "npm:puppeteer-core": [
+      {
+        "source": "npm:puppeteer-core",
+        "target": "npm:@puppeteer/browsers",
+        "type": "static"
+      },
+      {
+        "source": "npm:puppeteer-core",
+        "target": "npm:chromium-bidi",
+        "type": "static"
+      },
+      {
+        "source": "npm:puppeteer-core",
+        "target": "npm:debug",
+        "type": "static"
+      },
+      {
+        "source": "npm:puppeteer-core",
+        "target": "npm:devtools-protocol",
+        "type": "static"
+      },
+      {
+        "source": "npm:puppeteer-core",
+        "target": "npm:typed-query-selector",
+        "type": "static"
+      },
+      {
+        "source": "npm:puppeteer-core",
+        "target": "npm:webdriver-bidi-protocol",
+        "type": "static"
+      },
+      {
+        "source": "npm:puppeteer-core",
+        "target": "npm:ws",
+        "type": "static"
+      }
+    ],
+    "npm:cosmiconfig@9.0.0": [
+      {
+        "source": "npm:cosmiconfig@9.0.0",
+        "target": "npm:typescript",
+        "type": "static"
+      },
+      {
+        "source": "npm:cosmiconfig@9.0.0",
+        "target": "npm:env-paths",
+        "type": "static"
+      },
+      {
+        "source": "npm:cosmiconfig@9.0.0",
+        "target": "npm:import-fresh",
+        "type": "static"
+      },
+      {
+        "source": "npm:cosmiconfig@9.0.0",
+        "target": "npm:js-yaml@4.1.1",
+        "type": "static"
+      },
+      {
+        "source": "npm:cosmiconfig@9.0.0",
+        "target": "npm:parse-json",
+        "type": "static"
+      }
+    ],
+    "npm:js-yaml@4.1.1": [
+      {
+        "source": "npm:js-yaml@4.1.1",
+        "target": "npm:argparse",
         "type": "static"
       }
     ],
@@ -23089,6 +23983,35 @@
         "type": "static"
       }
     ],
+    "npm:socks": [
+      {
+        "source": "npm:socks",
+        "target": "npm:ip-address",
+        "type": "static"
+      },
+      {
+        "source": "npm:socks",
+        "target": "npm:smart-buffer",
+        "type": "static"
+      }
+    ],
+    "npm:socks-proxy-agent": [
+      {
+        "source": "npm:socks-proxy-agent",
+        "target": "npm:agent-base",
+        "type": "static"
+      },
+      {
+        "source": "npm:socks-proxy-agent",
+        "target": "npm:debug",
+        "type": "static"
+      },
+      {
+        "source": "npm:socks-proxy-agent",
+        "target": "npm:socks",
+        "type": "static"
+      }
+    ],
     "npm:sonic-boom": [
       {
         "source": "npm:sonic-boom",
@@ -23138,6 +24061,23 @@
       {
         "source": "npm:stream-events",
         "target": "npm:stubs",
+        "type": "static"
+      }
+    ],
+    "npm:streamx": [
+      {
+        "source": "npm:streamx",
+        "target": "npm:events-universal",
+        "type": "static"
+      },
+      {
+        "source": "npm:streamx",
+        "target": "npm:fast-fifo",
+        "type": "static"
+      },
+      {
+        "source": "npm:streamx",
+        "target": "npm:text-decoder",
         "type": "static"
       }
     ],
@@ -23219,6 +24159,45 @@
       {
         "source": "npm:synckit",
         "target": "npm:@pkgr/core",
+        "type": "static"
+      }
+    ],
+    "npm:tar-fs": [
+      {
+        "source": "npm:tar-fs",
+        "target": "npm:pump",
+        "type": "static"
+      },
+      {
+        "source": "npm:tar-fs",
+        "target": "npm:tar-stream@3.1.7",
+        "type": "static"
+      },
+      {
+        "source": "npm:tar-fs",
+        "target": "npm:bare-fs",
+        "type": "static"
+      },
+      {
+        "source": "npm:tar-fs",
+        "target": "npm:bare-path",
+        "type": "static"
+      }
+    ],
+    "npm:tar-stream@3.1.7": [
+      {
+        "source": "npm:tar-stream@3.1.7",
+        "target": "npm:b4a",
+        "type": "static"
+      },
+      {
+        "source": "npm:tar-stream@3.1.7",
+        "target": "npm:fast-fifo",
+        "type": "static"
+      },
+      {
+        "source": "npm:tar-stream@3.1.7",
+        "target": "npm:streamx",
         "type": "static"
       }
     ],
@@ -23309,6 +24288,13 @@
       {
         "source": "npm:test-exclude",
         "target": "npm:minimatch@3.1.2",
+        "type": "static"
+      }
+    ],
+    "npm:text-decoder": [
+      {
+        "source": "npm:text-decoder",
+        "target": "npm:b4a",
         "type": "static"
       }
     ],
@@ -23888,6 +24874,18 @@
         "type": "static"
       }
     ],
+    "npm:yauzl": [
+      {
+        "source": "npm:yauzl",
+        "target": "npm:buffer-crc32",
+        "type": "static"
+      },
+      {
+        "source": "npm:yauzl",
+        "target": "npm:fd-slicer",
+        "type": "static"
+      }
+    ],
     "npm:zip-stream": [
       {
         "source": "npm:zip-stream",
@@ -23960,5 +24958,5 @@
   },
   "version": "6.0",
   "errors": [],
-  "computedAt": 1766064017998
+  "computedAt": 1767181506212
 }

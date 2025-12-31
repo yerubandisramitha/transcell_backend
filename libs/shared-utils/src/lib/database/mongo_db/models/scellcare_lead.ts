@@ -33,14 +33,6 @@ const motherDetailsSchema = new mongoose.Schema({
         state: { type: String },
         pincode: { type: String }
     },
-    house_address: {
-        street_no: { type: String },
-        block: { type: String },
-        area: { type: String },
-        city: { type: String },
-        state: { type: String },
-        pincode: { type: String }
-    },
 }, { _id: false });
 
 const fatherDetailsSchema = new mongoose.Schema({
@@ -184,7 +176,19 @@ const technicalProcessingSchema = new mongoose.Schema({
     storage_quadrant_no: { type: String },
     storage_frame_no: { type: String },
     storage_slot_no: { type: String },
-    report_generated: { type: Boolean }
+    report_generated: { type: Boolean },
+    // Sample reception fields
+    sample_received_date_time: { type: String },
+    received_by: { type: String },
+    source_received_by: { type: String },
+    kitbox_temperature: { type: String },
+    // Contents fields
+    blood_bag: { type: Boolean },
+    gel_packs: { type: Boolean },
+    cord_tissue: { type: Boolean },
+    maternal_blood: { type: Boolean },
+    checklist_duly_filled: { type: Boolean },
+    sample_status: { type: String, enum: ['accepted', 'rejected'] }
 }, { _id: false });
 const addressSchema = new mongoose.Schema({
     street_no: { type: String },

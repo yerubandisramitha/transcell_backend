@@ -118,20 +118,20 @@ class LookupCodeService {
         }
     }
 
-    async updateProfile(userId: any, data: any) {
+    async updateProfile(userEmail: any, data: any) {
         try {
-            return await updateDocument(User, { id: userId }, data);
+            return await updateDocument(User, { email: userEmail }, data);
         } catch (err) {
             console.log("Error updating profile ====>>>", err);
             throw err
         }
     }
 
-    async checkUsernameExists(user_name: string, excludeUserId?: number) {
+    async checkUsernameExists(user_name: string, excludeEmail?: string) {
         try {
             const query: any = { user_name: user_name };
-            if (excludeUserId) {
-                query.id = { $ne: excludeUserId };
+            if (excludeEmail) {
+                query.email = { $ne: excludeEmail };
             }
             const existingUser = await getOne(User, query);
             return !!existingUser;
@@ -143,5 +143,3 @@ class LookupCodeService {
 }
 
 export default LookupCodeService
-
-

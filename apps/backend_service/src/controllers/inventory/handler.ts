@@ -48,13 +48,23 @@ class Handler {
       // Validate request body
       const validatedData = updateInventorySchema.parse(body);
       
+      let query: any = { id: params.id };
+      
+      // Role-based filtering
+      const userRole = typeof decoded.role === 'string' ? decoded.role : decoded.role?.code || '';
+      if (userRole !== 'ADMIN' && userRole !== 'MASTER') {
+        // For other roles, filter by created_by_id and role
+        query.created_by_id = decoded.ID;
+        query.role = userRole;
+      }
+      
       const dataToUpdate = {
         ...validatedData,
         updated_by_id: decoded.ID,
         updatedAt: new Date()
       };
       
-      const resp = await newService.update({ id: params.id }, dataToUpdate);
+      const resp = await newService.update(query, dataToUpdate);
       
       if (!resp) {
         return res.status(404).json(apiResponse.FAILURE_RESP({}, 'Inventory not found', 'Not Found'));
@@ -75,9 +85,22 @@ class Handler {
 
   async delete(req: any, res: any, next: any) {
     try {
-      const { params } = req;
+      const { params, headers } = req;
       
-      const resp = await newService.delete({ id: params.id });
+      // Verify JWT token and extract user info
+      const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+      
+      let query: any = { id: params.id };
+      
+      // Role-based filtering
+      const userRole = typeof decoded.role === 'string' ? decoded.role : decoded.role?.code || '';
+      if (userRole !== 'ADMIN' && userRole !== 'MASTER') {
+        // For other roles, filter by created_by_id and role
+        query.created_by_id = decoded.ID;
+        query.role = userRole;
+      }
+      
+      const resp = await newService.delete(query);
       
       if (!resp) {
         return res.status(404).json(apiResponse.FAILURE_RESP({}, 'Inventory not found', 'Not Found'));
@@ -92,9 +115,22 @@ class Handler {
 
   async get(req: any, res: any, next: any) {
     try {
-      const { params } = req;
+      const { params, headers } = req;
       
-      const resp = await newService.get({ id: params.id });
+      // Verify JWT token and extract user info
+      const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+      
+      let query: any = { id: params.id };
+      
+      // Role-based filtering
+      const userRole = typeof decoded.role === 'string' ? decoded.role : decoded.role?.code || '';
+      if (userRole !== 'ADMIN' && userRole !== 'MASTER') {
+        // For other roles, filter by created_by_id and role
+        query.created_by_id = decoded.ID;
+        query.role = userRole;
+      }
+      
+      const resp = await newService.get(query);
       
       if (!resp) {
         return res.status(404).json(apiResponse.FAILURE_RESP({}, 'Inventory not found', 'Not Found'));
@@ -109,7 +145,10 @@ class Handler {
 
   async list(req: any, res: any, next: any) {
     try {
-      const { query } = req;
+      const { query, headers } = req;
+      
+      // Verify JWT token and extract user info
+      const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
       
       const {
         per_page = 10,
@@ -120,6 +159,14 @@ class Handler {
       } = query;
 
       let filterQuery: any = {};
+      
+      // Role-based filtering
+      const userRole = typeof decoded.role === 'string' ? decoded.role : decoded.role?.code || '';
+      if (userRole !== 'ADMIN' && userRole !== 'MASTER') {
+        // For other roles, filter by created_by_id and role
+        filterQuery.created_by_id = decoded.ID;
+        filterQuery.role = userRole;
+      }
       
       if (search) {
         filterQuery.$or = [

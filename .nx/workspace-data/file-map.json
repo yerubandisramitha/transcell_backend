@@ -25,8 +25,52 @@
   "fileMap": {
     "nonProjectFiles": [
       {
+        "file": "tsconfig.base.json",
+        "hash": "3396439686833636021"
+      },
+      {
+        "file": "tmp/@transcell-backend/scellcare_service/main-with-require-overrides.js",
+        "hash": "4997890365376503917"
+      },
+      {
+        "file": "tmp/@transcell-backend/backend_service/main-with-require-overrides.js",
+        "hash": "10190389140415324666"
+      },
+      {
         "file": ".editorconfig",
         "hash": "11532813898455409296"
+      },
+      {
+        "file": "tsconfig.json",
+        "hash": "5186122961036017353"
+      },
+      {
+        "file": "tmp/@transcell-backend/telephony_service/main-with-require-overrides.js",
+        "hash": "9661943075966642784"
+      },
+      {
+        "file": "package.json",
+        "hash": "14411950841206328102"
+      },
+      {
+        "file": ".vscode/extensions.json",
+        "hash": "10765520025180859680"
+      },
+      {
+        "file": "README.md",
+        "hash": "1099279222300353320"
+      },
+      {
+        "file": ".vscode/launch.json",
+        "hash": "7397717048805084791"
+      },
+      {
+        "file": ".gitignore",
+        "hash": "7796719312266272237"
+      },
+      {
+        "file": "package-lock.json",
+        "hash": "16120304721050013819"
       },
       {
         "file": "tmp/@transcell-backend/pregen_service/main-with-require-overrides.js",
@@ -41,55 +85,155 @@
         "hash": "5790383469877978701"
       },
       {
-        "file": "tsconfig.json",
-        "hash": "5186122961036017353"
-      },
-      {
-        "file": ".vscode/extensions.json",
-        "hash": "10765520025180859680"
-      },
-      {
-        "file": "package-lock.json",
-        "hash": "16120304721050013819"
-      },
-      {
-        "file": "tsconfig.base.json",
-        "hash": "3396439686833636021"
-      },
-      {
-        "file": ".gitignore",
-        "hash": "7796719312266272237"
-      },
-      {
-        "file": "tmp/@transcell-backend/backend_service/main-with-require-overrides.js",
-        "hash": "10190389140415324666"
-      },
-      {
-        "file": "package.json",
-        "hash": "14411950841206328102"
-      },
-      {
-        "file": "tmp/@transcell-backend/telephony_service/main-with-require-overrides.js",
-        "hash": "9661943075966642784"
-      },
-      {
-        "file": ".vscode/launch.json",
-        "hash": "7397717048805084791"
-      },
-      {
-        "file": "README.md",
-        "hash": "1099279222300353320"
-      },
-      {
         "file": "tmp/@transcell-backend/file_upload_service/main-with-require-overrides.js",
         "hash": "8772368799850716974"
-      },
-      {
-        "file": "tmp/@transcell-backend/scellcare_service/main-with-require-overrides.js",
-        "hash": "4997890365376503917"
       }
     ],
     "projectFileMap": {
+      "@transcell-backend/transvidan_service": [
+        {
+          "file": "apps/transvidan_service/package.json",
+          "hash": "5749781139496614103",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/transvidan_service/src/config/env.ts",
+          "hash": "8087233721535228068"
+        },
+        {
+          "file": "apps/transvidan_service/src/controllers/transvidan/handler.ts",
+          "hash": "5495637668475382969",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/src/controllers/transvidan/router.ts",
+          "hash": "6013175653356851523",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/src/controllers/transvidan/service.ts",
+          "hash": "2608004737823705468",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/src/controllers/transvidan/validation.ts",
+          "hash": "2520421006440632887",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/src/main.ts",
+          "hash": "10658735435228515598",
+          "deps": [
+            "npm:express",
+            "npm:cookie-parser",
+            "npm:cors",
+            "npm:morgan",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/src/router.ts",
+          "hash": "10238520650711132642",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/transvidan_service/tsconfig.app.json",
+          "hash": "4683550537122246929"
+        },
+        {
+          "file": "apps/transvidan_service/tsconfig.json",
+          "hash": "17917765043100859761"
+        }
+      ],
+      "@transcell-backend/pregen_service": [
+        {
+          "file": "apps/pregen_service/package.json",
+          "hash": "11407659210000309474",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/pregen_service/src/config/env.ts",
+          "hash": "16425763409878151186"
+        },
+        {
+          "file": "apps/pregen_service/src/controllers/pregen/handler.ts",
+          "hash": "5751655899923069108",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/controllers/pregen/router.ts",
+          "hash": "12528495887918051965",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/controllers/pregen/service.ts",
+          "hash": "7071160362306402305",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/controllers/pregen/validation.ts",
+          "hash": "3208101178109345603",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/main.ts",
+          "hash": "13279717783490921784",
+          "deps": [
+            "npm:express",
+            "npm:cookie-parser",
+            "npm:cors",
+            "npm:morgan",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/src/router.ts",
+          "hash": "5218553491859018130",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/pregen_service/tsconfig.app.json",
+          "hash": "8891373110895972845"
+        },
+        {
+          "file": "apps/pregen_service/tsconfig.json",
+          "hash": "17917765043100859761"
+        }
+      ],
       "@transcell-backend/shared-utils": [
         {
           "file": "libs/shared-utils/README.md",
@@ -474,54 +618,363 @@
           "hash": "17917765043100859761"
         }
       ],
-      "@transcell-backend/transvidan_service": [
+      "@transcell-backend/backend_service": [
         {
-          "file": "apps/transvidan_service/package.json",
-          "hash": "5749781139496614103",
+          "file": "apps/backend_service/package.json",
+          "hash": "2406092664392904603",
           "deps": [
             "npm:express"
           ]
         },
         {
-          "file": "apps/transvidan_service/src/assets/.gitkeep",
+          "file": "apps/backend_service/src/assets/.gitkeep",
           "hash": "3244421341483603138"
         },
         {
-          "file": "apps/transvidan_service/src/config/env.ts",
-          "hash": "8087233721535228068"
+          "file": "apps/backend_service/src/config/env.ts",
+          "hash": "181808666585574697"
         },
         {
-          "file": "apps/transvidan_service/src/controllers/transvidan/handler.ts",
-          "hash": "5495637668475382969",
+          "file": "apps/backend_service/src/controllers/access_module/module/handler.ts",
+          "hash": "9901416855333716444",
           "deps": [
             "@transcell-backend/shared-utils"
           ]
         },
         {
-          "file": "apps/transvidan_service/src/controllers/transvidan/router.ts",
-          "hash": "6013175653356851523",
+          "file": "apps/backend_service/src/controllers/access_module/module/router.ts",
+          "hash": "15902223311699149464",
           "deps": [
-            "npm:express"
+            "npm:express",
+            "@transcell-backend/shared-utils"
           ]
         },
         {
-          "file": "apps/transvidan_service/src/controllers/transvidan/service.ts",
-          "hash": "2608004737823705468",
+          "file": "apps/backend_service/src/controllers/access_module/module/service.ts",
+          "hash": "11114202842999204583",
           "deps": [
             "@transcell-backend/shared-utils"
           ]
         },
         {
-          "file": "apps/transvidan_service/src/controllers/transvidan/validation.ts",
-          "hash": "2520421006440632887",
+          "file": "apps/backend_service/src/controllers/access_module/module/validation.ts",
+          "hash": "2012199176302789475",
           "deps": [
             "npm:zod",
             "@transcell-backend/shared-utils"
           ]
         },
         {
-          "file": "apps/transvidan_service/src/main.ts",
-          "hash": "10658735435228515598",
+          "file": "apps/backend_service/src/controllers/access_module/role/handler.ts",
+          "hash": "17748352251716277743",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/access_module/role/router.ts",
+          "hash": "15902223311699149464",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/access_module/role/service.ts",
+          "hash": "940019260716945022",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/access_module/role/validation.ts",
+          "hash": "2012199176302789475",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/access_module/role_assign_module/handler.ts",
+          "hash": "10857228192284705475",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/access_module/role_assign_module/router.ts",
+          "hash": "171249299493878772",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/access_module/role_assign_module/service.ts",
+          "hash": "7700814330640531765",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/access_module/role_assign_module/validation.ts",
+          "hash": "2012199176302789475",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/access_module/router.ts",
+          "hash": "12334610034404924963",
+          "deps": [
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/csv/handler.ts",
+          "hash": "9581408377783949395",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/csv/router.ts",
+          "hash": "9292235440271831415",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/csv/service.ts",
+          "hash": "14656317120557028636",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/dashboard/handler.ts",
+          "hash": "1508206481215635663",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/dashboard/router.ts",
+          "hash": "15314223089441739018",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/dashboard/service.ts",
+          "hash": "2338383567974045786",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/hospital/handler.ts",
+          "hash": "18285418802918703582",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/hospital/router.ts",
+          "hash": "3426966128491471470",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/hospital/service.ts",
+          "hash": "4483836205130106970",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/hospital/validation.ts",
+          "hash": "15353001527994201305",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/inventory/handler.ts",
+          "hash": "10249468631123961767",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/inventory/router.ts",
+          "hash": "14776562978009540853",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/inventory/service.ts",
+          "hash": "3903220913271928501",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/inventory/validation.ts",
+          "hash": "17440967467217395774",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/lookup_code/handler.ts",
+          "hash": "2756673949486499355",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/lookup_code/router.ts",
+          "hash": "15902223311699149464",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/lookup_code/service.ts",
+          "hash": "15781968513135022548",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/lookup_code/validation.ts",
+          "hash": "2012199176302789475",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/notification_history/handler.ts",
+          "hash": "8447257118747990147",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/notification_history/router.ts",
+          "hash": "1186101928850736976",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/notification_history/service.ts",
+          "hash": "2848249485039904377",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/notification_history/validation.ts",
+          "hash": "2012199176302789475",
+          "deps": [
+            "npm:zod",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/payout/handler.ts",
+          "hash": "7497297089843906286",
+          "deps": [
+            "@transcell-backend/shared-utils",
+            "npm:uuid",
+            "npm:razorpay"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/payout/router.ts",
+          "hash": "10764391121434803234",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/payout/service.ts",
+          "hash": "9607723385007413763",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/payout/validation.ts",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/backend_service/src/controllers/sales_executive/handler.ts",
+          "hash": "8195870907211348118",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/sales_executive/router.ts",
+          "hash": "10413726801350050363",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/sales_executive/service.ts",
+          "hash": "6720276745571169038",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/sales_executive/validation.ts",
+          "hash": "17660628416729633681",
+          "deps": [
+            "npm:zod"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/user/handler.ts",
+          "hash": "4341685671290229389",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/user/router.ts",
+          "hash": "9219374357937494208",
+          "deps": [
+            "npm:express",
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/controllers/user/service.ts",
+          "hash": "11718802093615954855",
+          "deps": [
+            "@transcell-backend/shared-utils"
+          ]
+        },
+        {
+          "file": "apps/backend_service/src/main.ts",
+          "hash": "6207748277564443769",
           "deps": [
             "npm:express",
             "npm:cookie-parser",
@@ -531,19 +984,19 @@
           ]
         },
         {
-          "file": "apps/transvidan_service/src/router.ts",
-          "hash": "10238520650711132642",
+          "file": "apps/backend_service/src/router.ts",
+          "hash": "651023590908927351",
           "deps": [
             "npm:express"
           ]
         },
         {
-          "file": "apps/transvidan_service/tsconfig.app.json",
-          "hash": "4683550537122246929"
+          "file": "apps/backend_service/tsconfig.app.json",
+          "hash": "3760999084778989868"
         },
         {
-          "file": "apps/transvidan_service/tsconfig.json",
-          "hash": "17917765043100859761"
+          "file": "apps/backend_service/tsconfig.json",
+          "hash": "10125623067872887523"
         }
       ],
       "@transcell-backend/scellcare_service": [
@@ -754,459 +1207,6 @@
         },
         {
           "file": "apps/telephony_service/tsconfig.json",
-          "hash": "17917765043100859761"
-        }
-      ],
-      "@transcell-backend/backend_service": [
-        {
-          "file": "apps/backend_service/package.json",
-          "hash": "2406092664392904603",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/assets/.gitkeep",
-          "hash": "3244421341483603138"
-        },
-        {
-          "file": "apps/backend_service/src/config/env.ts",
-          "hash": "181808666585574697"
-        },
-        {
-          "file": "apps/backend_service/src/controllers/access_module/module/handler.ts",
-          "hash": "9901416855333716444",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/access_module/module/router.ts",
-          "hash": "15902223311699149464",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/access_module/module/service.ts",
-          "hash": "11114202842999204583",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/access_module/module/validation.ts",
-          "hash": "2012199176302789475",
-          "deps": [
-            "npm:zod",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/access_module/role/handler.ts",
-          "hash": "17748352251716277743",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/access_module/role/router.ts",
-          "hash": "15902223311699149464",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/access_module/role/service.ts",
-          "hash": "940019260716945022",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/access_module/role/validation.ts",
-          "hash": "2012199176302789475",
-          "deps": [
-            "npm:zod",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/access_module/role_assign_module/handler.ts",
-          "hash": "10857228192284705475",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/access_module/role_assign_module/router.ts",
-          "hash": "171249299493878772",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/access_module/role_assign_module/service.ts",
-          "hash": "7700814330640531765",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/access_module/role_assign_module/validation.ts",
-          "hash": "2012199176302789475",
-          "deps": [
-            "npm:zod",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/access_module/router.ts",
-          "hash": "12334610034404924963",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/csv/handler.ts",
-          "hash": "9581408377783949395",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/csv/router.ts",
-          "hash": "9292235440271831415",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/csv/service.ts",
-          "hash": "14656317120557028636",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/dashboard/handler.ts",
-          "hash": "1508206481215635663",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/dashboard/router.ts",
-          "hash": "15314223089441739018",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/dashboard/service.ts",
-          "hash": "2338383567974045786",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/hospital/handler.ts",
-          "hash": "18285418802918703582",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/hospital/router.ts",
-          "hash": "3426966128491471470",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/hospital/service.ts",
-          "hash": "4483836205130106970",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/hospital/validation.ts",
-          "hash": "15353001527994201305",
-          "deps": [
-            "npm:zod"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/inventory/handler.ts",
-          "hash": "15475526021606377999",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/inventory/router.ts",
-          "hash": "14776562978009540853",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/inventory/service.ts",
-          "hash": "3903220913271928501",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/inventory/validation.ts",
-          "hash": "17440967467217395774",
-          "deps": [
-            "npm:zod"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/lookup_code/handler.ts",
-          "hash": "2756673949486499355",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/lookup_code/router.ts",
-          "hash": "15902223311699149464",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/lookup_code/service.ts",
-          "hash": "15781968513135022548",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/lookup_code/validation.ts",
-          "hash": "2012199176302789475",
-          "deps": [
-            "npm:zod",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/notification_history/handler.ts",
-          "hash": "8447257118747990147",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/notification_history/router.ts",
-          "hash": "1186101928850736976",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/notification_history/service.ts",
-          "hash": "2848249485039904377",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/notification_history/validation.ts",
-          "hash": "2012199176302789475",
-          "deps": [
-            "npm:zod",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/payout/handler.ts",
-          "hash": "7497297089843906286",
-          "deps": [
-            "@transcell-backend/shared-utils",
-            "npm:uuid",
-            "npm:razorpay"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/payout/router.ts",
-          "hash": "10764391121434803234",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/payout/service.ts",
-          "hash": "9607723385007413763",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/payout/validation.ts",
-          "hash": "3244421341483603138"
-        },
-        {
-          "file": "apps/backend_service/src/controllers/sales_executive/handler.ts",
-          "hash": "8195870907211348118",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/sales_executive/router.ts",
-          "hash": "10413726801350050363",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/sales_executive/service.ts",
-          "hash": "6720276745571169038",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/sales_executive/validation.ts",
-          "hash": "17660628416729633681",
-          "deps": [
-            "npm:zod"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/user/handler.ts",
-          "hash": "4341685671290229389",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/user/router.ts",
-          "hash": "9219374357937494208",
-          "deps": [
-            "npm:express",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/controllers/user/service.ts",
-          "hash": "11718802093615954855",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/main.ts",
-          "hash": "6207748277564443769",
-          "deps": [
-            "npm:express",
-            "npm:cookie-parser",
-            "npm:cors",
-            "npm:morgan",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/backend_service/src/router.ts",
-          "hash": "651023590908927351",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/backend_service/tsconfig.app.json",
-          "hash": "3760999084778989868"
-        },
-        {
-          "file": "apps/backend_service/tsconfig.json",
-          "hash": "10125623067872887523"
-        }
-      ],
-      "@transcell-backend/pregen_service": [
-        {
-          "file": "apps/pregen_service/package.json",
-          "hash": "11407659210000309474",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/assets/.gitkeep",
-          "hash": "3244421341483603138"
-        },
-        {
-          "file": "apps/pregen_service/src/config/env.ts",
-          "hash": "16425763409878151186"
-        },
-        {
-          "file": "apps/pregen_service/src/controllers/pregen/handler.ts",
-          "hash": "5751655899923069108",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/controllers/pregen/router.ts",
-          "hash": "12528495887918051965",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/controllers/pregen/service.ts",
-          "hash": "7071160362306402305",
-          "deps": [
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/controllers/pregen/validation.ts",
-          "hash": "3208101178109345603",
-          "deps": [
-            "npm:zod",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/main.ts",
-          "hash": "13279717783490921784",
-          "deps": [
-            "npm:express",
-            "npm:cookie-parser",
-            "npm:cors",
-            "npm:morgan",
-            "@transcell-backend/shared-utils"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/src/router.ts",
-          "hash": "5218553491859018130",
-          "deps": [
-            "npm:express"
-          ]
-        },
-        {
-          "file": "apps/pregen_service/tsconfig.app.json",
-          "hash": "8891373110895972845"
-        },
-        {
-          "file": "apps/pregen_service/tsconfig.json",
           "hash": "17917765043100859761"
         }
       ]

@@ -262,7 +262,7 @@ class Handler {
                     }
                 }
             } else {
-                user = await newService.get({ email: email });
+                user = await newService.get({ email: email, "role.code": role });
             }
 
             if (!user) {
@@ -390,7 +390,7 @@ class Handler {
                     user.mobile_number = user.primary_phone ;
                 }
             } else {
-                user = await newService.get({ email: email });
+                user = await newService.get({ email: email, "role.code": role  });
             }
 
             if (!user) {

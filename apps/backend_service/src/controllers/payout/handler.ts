@@ -1,11 +1,11 @@
 import Service from "./service";
-const newService = new Service()
 import { apiResponse, JsonWebToken, ScellcareLead, getOne } from "@transcell-backend/shared-utils";
-import { GlobalEnv } from "../../config/env";
 import { v4 as uuidv4 } from 'uuid';
-import razorpay from 'razorpay'
-
+import razorpay from 'razorpay';
+import UserServerSettingsService from "../user_server_settings/service";
 const jsonWebToken = new JsonWebToken();
+const newService = new Service();
+const userServerSettingsService = new UserServerSettingsService();
 
 class Handler {
 
@@ -153,11 +153,41 @@ class Handler {
         const { body: request, headers } = req;
         let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
 
-        const razor_pay_key_id = GlobalEnv.RAZOR_PAY_KEY_ID
-        const razor_pay_sceret_key = GlobalEnv.RAZOR_PAY_KEY_SECRET
+        // Fetch active Razorpay payment provider settings dynamically
+        const razorpaySettings = await userServerSettingsService.get({
+            code: "RAZOR_PAY",
+            setting_type: "PAYMENT_GATEWAY",
+            is_active: true
+        });
+
+        if (!razorpaySettings || !razorpaySettings.sections) {
+            return res.status(400).json(apiResponse.FAILURE_RESP({}, {}, "Razorpay payment provider not found or not configured"));
+        }
+
+        // Extract key_id and secret from provider settings
+        let razor_pay_key_id = '';
+        let razor_pay_secret_key = '';
+
+        // Find fields with key_id and secret
+        for (const section of razorpaySettings.sections) {
+            for (const field of section.fields) {
+                if (field.field_key === 'razor_pay_key_id') {
+                    razor_pay_key_id = field.value || '';
+                }
+                if (field.field_key === 'razor_pay_secret_key') {
+                    razor_pay_secret_key = field.value || '';
+                }
+            }
+        }
+
         console.log("razor_pay_key_id------------------", razor_pay_key_id)
-        console.log("razor_pay_sceret_key------------", razor_pay_sceret_key)
-        const razorClient = new razorpay({ key_id: razor_pay_key_id, key_secret: razor_pay_sceret_key })
+        console.log("razor_pay_secret_key------------", razor_pay_secret_key)
+
+        if (!razor_pay_key_id || !razor_pay_secret_key) {
+            return res.status(400).json(apiResponse.FAILURE_RESP({}, {}, "Razorpay key_id or secret_key not configured"));
+        }
+
+        const razorClient = new razorpay({ key_id: razor_pay_key_id, key_secret: razor_pay_secret_key })
         var amount = Math.round(parseFloat(request["amount"]));
         var razorpay_transaction_id = uuidv4();
 
@@ -169,13 +199,15 @@ class Handler {
 
         console.log("razorpay payload", options);
 
-
         await razorClient.orders.create(
             options,
             async function (err: any, razorpayOrderDetails: any) {
                 if (err) {
                     console.log("=======>>>ERROR: CreateRazorPayOrder", err)
-                    return err
+                    return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                        name: "Razorpay Authentication Error",
+                        message: err.error?.description || "Authentication failed with Razorpay"
+                    }, "Failed to create Razorpay order"))
                 }
 
                 let create_payout = {
@@ -184,12 +216,10 @@ class Handler {
                     payment_transaction_id: razorpayOrderDetails?.id,
                     created_by_id: decoded.ID,
                     category: request["category"],
-
                 }
                 console.log("----------  payment data--------------", create_payout)
                 let resp = await newService.create(create_payout)
                 console.log("resp == > ", JSON.stringify(resp))
-
 
                 return res.status(200).json(apiResponse.SUCCESS_RESP(razorpayOrderDetails, "Payout Created Successfully"))
             }

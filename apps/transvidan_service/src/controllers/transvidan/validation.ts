@@ -35,6 +35,7 @@ const NomineeDetailsSchema = z.object({
 
 const HospitalDetailsSchema = z.object({
     name: z.string().optional(),
+    doctor_name: z.string().optional(),
     contact_number: z.string().optional(),
     address: AddressSchema.optional()
 });

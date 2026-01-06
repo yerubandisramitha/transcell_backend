@@ -56,7 +56,7 @@ const transvidanSchema = new mongoose.Schema(
                 name: { type: String, required: true },
                 mobile_number: { type: String },
                 landline_number: { type: String },
-                address: { type: AddressSchema }
+                address: { type: AddressSchema, required: false }
             },
             required: true
         },

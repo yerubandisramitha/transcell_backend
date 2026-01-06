@@ -44,6 +44,7 @@ const transvidanSchema = new mongoose.Schema(
         hospital_details: {
             type: {
                 name: { type: String, required: true },
+                doctor_name: { type: String, required: true },
                 contact_number: { type: String, required: true },
                 address: { type: AddressSchema, required: true }
             },

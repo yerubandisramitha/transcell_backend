@@ -58,7 +58,7 @@ const transvidanSchema = new mongoose.Schema(
                 landline_number: { type: String },
                 address: { type: AddressSchema, required: false }
             },
-            required: true
+            required: false
         },
 
         // Attendant Details

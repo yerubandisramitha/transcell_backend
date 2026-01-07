@@ -245,9 +245,9 @@ class Handler {
                 let lead_record = resp?.resp[i]
 
                 if(lead_record?.created_by_id) {
-                   const lead: any = await getOne(User, { id:  lead_record?.created_by_id });
-                    if (lead && resp && resp.resp && resp.resp[i]) {
-                        resp.resp[i].created_by_name = lead.mother_name;
+                   const user_record: any = await getOne(User, { id:  lead_record?.created_by_id });
+                    if (user_record && resp && resp.resp && resp.resp[i]) {
+                        resp.resp[i].created_by_name = user_record.first_name + ' ' + user_record.last_name;
                     }
                 }
             }

@@ -214,7 +214,7 @@ class FileUploadService {
         
         // Delivery Info
         const d = lead.agreement_delivery_details || {};
-        if (!d.hospital_name || !d.hospital_location || !d.contact_no || !d.doctor_name || !d.doctor_phone) return false;
+        if (!d.hospital_name || !d.hospital_location || !d.contact_no) return false;
         
         // Health Questionnaire - check required fields
         const h = lead.agreement_health_questionnaire || {};

@@ -266,6 +266,8 @@ const ScellcareLeadSchema = z.object({
     sample_received_date: z.string().optional(),
     technical_processing: TechnicalProcessingSchema.optional(),
     technical_report_link: z.string().optional(),
+    is_client_downloaded_technical_report: z.boolean().optional(),
+    is_client_downloaded_agreement_pdf: z.boolean().optional(),
     status: z.string().optional(),
     created_at: z.any().optional(),
     updated_at: z.any().optional(),

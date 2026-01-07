@@ -1077,7 +1077,8 @@ class FileUploadService {
                         status: 'new',
                         created_by_id: query?.created_by_id || 1,
                         is_active: true,
-                        role: 'SCELLCARE_LEAD'
+                        role: 'SCELLCARE_LEAD',
+                        is_bulk_uploaded:true
                     };
 
                     // Build address object

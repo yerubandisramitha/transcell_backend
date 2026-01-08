@@ -214,7 +214,7 @@ class FileUploadService {
         
         // Delivery Info
         const d = lead.agreement_delivery_details || {};
-        if (!d.hospital_name || !d.hospital_location || !d.contact_no || !d.doctor_name || !d.doctor_phone) return false;
+        if (!d.hospital_name || !d.hospital_location || !d.contact_no) return false;
         
         // Health Questionnaire - check required fields
         const h = lead.agreement_health_questionnaire || {};
@@ -1077,7 +1077,8 @@ class FileUploadService {
                         status: 'new',
                         created_by_id: query?.created_by_id || 1,
                         is_active: true,
-                        role: 'SCELLCARE_LEAD'
+                        role: 'SCELLCARE_LEAD',
+                        is_bulk_uploaded:true
                     };
 
                     // Build address object

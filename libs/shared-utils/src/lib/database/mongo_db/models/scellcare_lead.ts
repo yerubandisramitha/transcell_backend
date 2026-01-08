@@ -207,6 +207,8 @@ const leadSchema = new mongoose.Schema({
     password : { type: String },
     role: { type: String, default: 'SCELLCARE_LEAD' },
 
+    is_bulk_uploaded: { type: Boolean, default: false },
+
     mother_name: { type: String },
     mother_dob: { type: String },
     mother_age: { type: String },
@@ -271,7 +273,9 @@ const leadSchema = new mongoose.Schema({
     sample_received_date: { type: String },
     technical_processing: technicalProcessingSchema,
     technical_report_link: { type: String},
+    is_client_downloaded_technical_report: { type: Boolean, default: false },
     client_agreement_pdf_link: { type: String},
+    is_client_downloaded_agreement_pdf: { type: Boolean, default: false },
     status: { type: String, default: 'new' },
     created_by_id: { type: Number },
     created_at: { type: Date },

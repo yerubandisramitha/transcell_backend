@@ -11,6 +11,7 @@ import accessModuleRouter from './controllers/access_module/router';
 import NotificationHistoryRouter from './controllers/notification_history/router';
 import csvRouter from './controllers/csv/router';
 import userServerSettingsRouter from './controllers/user_server_settings/router';
+import paymentTypeRouter from  './controllers/payment_type/router';
 
 const router = express.Router();
 
@@ -25,6 +26,7 @@ router.use('/access_module', accessModuleRouter);
 router.use('/notification_history', NotificationHistoryRouter);
 router.use('/csv', csvRouter);
 router.use('/user_server_settings', userServerSettingsRouter);
+router.use('/payment_type', paymentTypeRouter);
 
 
 export default router;

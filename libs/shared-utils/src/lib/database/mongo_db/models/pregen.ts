@@ -117,6 +117,8 @@ const pregenSchema = new mongoose.Schema(
     source: { type: String },
     enrollment_step: { type: String },
     status: { type: String, default: 'new' },
+    payment_amount: { type: Number, default: 0 },
+    payment_package_type: { type: String },
     payment_status: { type: String, enum: ['pending', 'completed', 'failed'], default: 'pending' }
   },
   { timestamps: true }

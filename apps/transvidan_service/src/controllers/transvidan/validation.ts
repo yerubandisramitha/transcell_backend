@@ -37,7 +37,7 @@ const HospitalDetailsSchema = z.object({
     name: z.string().optional(),
     doctor_name: z.string().optional(),
     contact_number: z.string().optional(),
-    address: AddressSchema.optional()
+    address: OptionalAddressSchema.optional()
 });
 
 const DoctorDetailsSchema = z.object({

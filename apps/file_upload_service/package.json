@@ -20,7 +20,11 @@
           "main": "apps/file_upload_service/src/main.ts",
           "tsConfig": "apps/file_upload_service/tsconfig.app.json",
           "assets": [
-            "apps/file_upload_service/src/assets"
+            {
+              "input": "apps/file_upload_service/src/assets",
+              "glob": "**/*",
+              "output": "apps/file_upload_service/src/assets"
+            }
           ],
           "esbuildOptions": {
             "sourcemap": true,

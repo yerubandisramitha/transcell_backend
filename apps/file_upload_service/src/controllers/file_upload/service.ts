@@ -6,6 +6,7 @@ import { PuppeteerPDFGenerator } from './puppeteer-pdf-generator';
 import { ScellcareLead, Role, User, Csv, 
     SalesExecutive,
     Hospital,
+    Transvidan,
     getOne, createDocument, 
     ExcelHelper } from '@transcell-backend/shared-utils';
 const reportService = new ReportService();
@@ -238,6 +239,62 @@ class FileUploadService {
         } catch (err) {
             console.error('Error generating PDF:', err);
             throw new Error('Failed to generate PDF');
+        }
+    }
+
+    async generateProductAccountabilityRecordPDF(case_id: string): Promise<Buffer> {
+        try {
+            const trimmed = String(case_id).trim();
+            const isNumeric = /^[0-9]+$/.test(trimmed);
+
+            const query = isNumeric ? { id: Number(trimmed) } : { _id: trimmed };
+            const record: any = await getOne(Transvidan, query);
+
+            if (!record || Array.isArray(record)) {
+                throw new Error(`Transvidan case not found with id: ${case_id}`);
+            }
+
+            return await this.pdfGenerator.generateProductAccountabilityRecordPDF(record);
+        } catch (err) {
+            console.error('Product Accountability Record PDF Generation Error:', err);
+            throw err;
+        }
+    }
+
+    async generateAndUploadProductAccountabilityRecord(case_id: string) {
+        try {
+            if (!case_id) {
+                throw new Error('case_id is required');
+            }
+
+            const pdfBuffer = await this.generateProductAccountabilityRecordPDF(case_id);
+
+            const BUCKET_NAME = `${GlobalEnv.BUCKET_NAME}`;
+            const BUCKET_ACCESS_URL = `${GlobalEnv.BUCKET_ACCESS_URL}`;
+            const storage = new Storage({
+                credentials: GlobalEnv?.BUCKET_CREDENTIALS,
+            });
+            const bucket = storage.bucket(BUCKET_NAME);
+
+            const uniqueId = uuidv4();
+            const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+            const filename = `Product_Accountability_Record_${case_id}_${timestamp}_${uniqueId}.pdf`;
+
+            const file = bucket.file(`reports/transvidan/${filename}`);
+            await file.save(pdfBuffer);
+
+            const link = `${BUCKET_ACCESS_URL}reports/transvidan/${filename}`;
+
+            return {
+                status_code: 200,
+                details: {
+                    link,
+                    filename
+                }
+            };
+        } catch (err) {
+            console.error('Product Accountability Record Upload Error ======================', err);
+            throw err;
         }
     }
 

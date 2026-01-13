@@ -10,17 +10,27 @@ const AddressSchema = {
     pincode: { type: String, required: true }
 };
 
+
+const OptionalAddressSchema = {
+    street_no: { type: String },
+    block: { type: String },
+    area: { type: String },
+    city: { type: String },
+    state: { type: String },
+    pincode: { type: String }
+};
+
 const transvidanSchema = new mongoose.Schema(
     {
         id: { type: Number, unique: true },
         // Patient Details
         first_name: { type: String },
         middle_name: { type: String },
-        last_name: { type: String, required: true },
-        date_of_birth: { type: Date, required: true },
-        age: { type: Number, required: true },
+        last_name: { type: String },
+        date_of_birth: { type: Date, required: false },
+        age: { type: Number, required: false },
         mobile_number: { type: String, required: true },
-        email: { type: String, required: true },
+        email: { type: String, required: false },
         gender: { type: String},
         address: { type: AddressSchema, required: true },
 
@@ -37,18 +47,18 @@ const transvidanSchema = new mongoose.Schema(
                 address: { type: AddressSchema, required: true },
                 relationship_with_patient: { type: String, required: true }
             },
-            required: true
+            required: false
         },
 
         // Hospital Details
         hospital_details: {
             type: {
-                name: { type: String, required: true },
-                doctor_name: { type: String, required: true },
-                contact_number: { type: String, required: true },
-                address: { type: AddressSchema, required: true }
+                name: { type: String, required: false },
+                doctor_name: { type: String, required: false },
+                contact_number: { type: String, required: false },
+                address: { type: OptionalAddressSchema, required: false }
             },
-            required: true
+            required: false
         },
 
         // Doctor Details
@@ -57,7 +67,7 @@ const transvidanSchema = new mongoose.Schema(
                 name: { type: String, required: true },
                 mobile_number: { type: String },
                 landline_number: { type: String },
-                address: { type: AddressSchema, required: false }
+                address: { type: OptionalAddressSchema, required: false }
             },
             required: false
         },
@@ -116,7 +126,64 @@ const transvidanSchema = new mongoose.Schema(
             required: true
         },
         is_pickup_drop_same: { type: Boolean, required: true },
-        pickup_address: { type: AddressSchema },
+        pickup_address: { type: OptionalAddressSchema },
+
+        // Payment Details (optional)
+        payment_package_id: { type: Number },
+        payment_package_type: { type: String },
+        payment_package_name: { type: String },
+        payment_package_duration: { type: String },
+        payment_package_amount: { type: Number },
+        payment_final_amount: { type: Number },
+        payment_mode: { type: String, enum: ["CASH", "ONLINE"] },
+        payment_online_mode: { type: String, enum: ["UPI", "NET_BANKING", "CREDIT_CARD", "DEBIT_CARD"] },
+        payment_transaction_id: { type: String },
+        payment_transaction_datetime: { type: String }, // ISO string
+        payment_transaction_status: { type: String, enum: ["SUCCESS", "PENDING", "FAILED"] },
+        payment_receipt_link: { type: String },
+        payment_transaction_notes: { type: String },
+        payment_status: { type: String },
+
+        // Sample Collection / Processing (optional)
+        sample_collection_datetime: { type: Date }, // stored as Date
+        sample_received_datetime: { type: Date }, // stored as Date
+        sample_received_by: { type: String },
+        sample_processed_datetime: { type: Date }, // stored as Date
+        total_cassettes_cryo_preserved: { type: Number },
+        remaining_cassettes_cryo_preserved: { type: Number },
+        total_cassettes_dispatched: { type: Number },
+
+        // Step 2: Product Accountability Record (optional)
+        product_accountability_record: {
+            type: {
+                // Product + lab values
+                product_code: { type: String },
+                sample_source: { type: String },
+                apheresis_done_date: { type: String }, // YYYY-MM-DD
+                initial_sample_volume_ml: { type: Number },
+                viable_cd45_count_cells_per_ul: { type: Number },
+                cd34_percent_of_cd45: { type: Number },
+                total_cd34_count_cells_per_ul: { type: Number },
+                viability_cd34_percent: { type: Number },
+                final_product_volume_ml: { type: Number },
+
+                // Storage
+                volume_per_bag_ml: { type: Number },
+                cryopreservation_expiry_date: { type: String } // YYYY-MM-DD
+            },
+            required: false
+        },
+
+        // Step 3: Product Retrieval (optional)
+        product_retrieval_details: {
+            type: {
+                product_retrieval_datetime: { type: Date }, // stored as Date
+                delivery_hospital_details_demographics: { type: String },
+                doctor_details_demographics: { type: String },
+                logistics_details: { type: String }
+            },
+            required: false
+        },
 
         // Terms and Status
         terms_accepted: { type: Boolean, required: true },

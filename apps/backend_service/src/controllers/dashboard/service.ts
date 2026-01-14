@@ -125,6 +125,14 @@ class LookupCodeService {
 
             // Get total count
             let total = await Pregen.countDocuments();
+            let totalPayoutAmountResult = await Payout.aggregate([
+                { $match: { payment_status: 'PAID', category: 'PREGEN' } },
+                { $group: { _id: null, totalAmount: { $sum: '$amount' } } }
+            ]);
+
+            let totalPayoutAmount = totalPayoutAmountResult.length > 0
+                ? (totalPayoutAmountResult[0].totalAmount / 100)
+                : 0;
 
             let reportGenerated = await Pregen.countDocuments({status: "Report Generated" });
             let completed = reportGenerated; // Same as reportGenerated
@@ -133,15 +141,57 @@ class LookupCodeService {
 
             let paymentCompleted = await Pregen.countDocuments({ payment_status: "completed" });
 
+            // Count leads that are at/after sample collection scheduled stage (as requested)
+            let samplesCollected = await Pregen.countDocuments({
+                status: { $in: ["Sample Collection Scheduled", "Report Generated"] }
+            });
+
             const summary = {
                 total: total,
+                totalPayoutAmount: totalPayoutAmount,
                 paymentPending: paymentPending,
                 paymentCompleted: paymentCompleted,
+                samplesCollected: samplesCollected,
                 reportGenerated: reportGenerated,
                 completed: completed
             };
 
             return summary;
+        } catch (err) {
+            console.log("Error ====>>>", err);
+            throw err;
+        }
+    }
+
+    async tranvidanCountSummary(query: any) {
+        try {
+            const totalTransvidanRecords = await Transvidan.countDocuments(query || {});
+
+            
+            // status is sample-processing OR product-shipment
+            let productReceivedCount = await Transvidan.countDocuments({
+                status: { $in: ["sample-processing", "product-shipment"] }
+            })
+
+            // status is product-shipment AND remaining_cassettes_cryo_preserved > 0
+            let productDispatchedCount = await Transvidan.countDocuments({
+                status: "product-shipment",
+                remaining_cassettes_cryo_preserved: { $gt: 0 }
+            })
+
+            // status is product-shipment AND remaining_cassettes_cryo_preserved == 0
+            let productCompletedCount = await Transvidan.countDocuments({
+                status: "product-shipment",
+                remaining_cassettes_cryo_preserved: 0
+            })
+
+            let response = {
+                totalTransvidanRecords: totalTransvidanRecords,
+                productReceivedCount: productReceivedCount,
+                productDispatchedCount: productDispatchedCount,
+                productCompletedCount: productCompletedCount,
+            }
+            return response;
         } catch (err) {
             console.log("Error ====>>>", err);
             throw err;

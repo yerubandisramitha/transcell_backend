@@ -1979,7 +1979,7 @@ export class PuppeteerPDFGenerator {
         };
 
         const fullName = [record.first_name, record.middle_name, record.last_name].filter(Boolean).join(' ');
-        const ageSex = `${safe(record.age)} / ${safe(record.gender)}`.trim();
+        const ageSex = `${safe(record.age || 'N/A')} / ${safe(record.gender || 'N/A')}`.trim();
         const hospitalNameLoc = (() => {
             const h = record.hospital_details || {};
             const a = (h.address || {});
@@ -2009,7 +2009,7 @@ export class PuppeteerPDFGenerator {
       * { box-sizing: border-box; }
       body { font-family: "Times New Roman", Times, serif; color: #000; margin: 0; }
       /* keep space so fixed footer doesn't overlap the table */
-      .page { padding: 12mm; padding-bottom: 42mm; }
+      .page { padding: 12mm; padding-bottom: 58mm; }
       .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
       .title { text-align: center; font-weight: 700; font-size: 18px; margin: 6px 0 14px; }
       .logo-right { width: 210px; }
@@ -2018,13 +2018,15 @@ export class PuppeteerPDFGenerator {
       td { border: 1px solid #000; padding: 8px 10px; font-size: 14px; }
       td.label { width: 45%; font-weight: 700; }
       td.value { width: 55%; font-weight: 600; }
-      .footer { position: fixed; left: 12mm; right: 12mm; bottom: 10mm; display: flex; justify-content: space-between; align-items: flex-end; }
+      .footer { position: fixed; left: 12mm; right: 12mm; bottom: 10mm; }
+      .footer-top { display: flex; justify-content: space-between; align-items: flex-end; }
       .footer-left { display: flex; gap: 14px; align-items: flex-end; }
       .seal { width: 68px; height: auto; }
       .authorized { font-weight: 700; font-size: 13px; color: #000; margin-bottom: 6px; }
       .transcell-logo { width: 230px; height: auto; display: block; margin-left: auto; }
-      .red-address { margin-top: 6px; font-size: 10px; line-height: 1.35; color: #b04747; }
-      .bottom-line { position: fixed; left: 12mm; right: 12mm; bottom: 6mm; border-top: 2px solid #2f67b2; }
+      .footer-line { margin-top: 10px; border-top: 2px solid #2f67b2; }
+      .footer-bottom { display: flex; justify-content: flex-end; margin-top: 8px; }
+      .red-address { font-size: 10px; line-height: 1.35; color: #b04747; text-align: right; }
     </style>
   </head>
   <body>
@@ -2038,38 +2040,44 @@ export class PuppeteerPDFGenerator {
 
       <div class="table-wrap">
         <table>
-        <tr><td class="label">Client Unique ID</td><td class="value">${clientUniqueId}</td></tr>
-        <tr><td class="label">Patient Name</td><td class="value">${safe(fullName)}</td></tr>
-        <tr><td class="label">Age/Sex</td><td class="value">${safe(ageSex)}</td></tr>
-        <tr><td class="label">Hospital Name &amp; Location</td><td class="value">${safe(hospitalNameLoc)}</td></tr>
-        <tr><td class="label">Doctor Name</td><td class="value">${safe(record.hospital_details?.doctor_name || '')}</td></tr>
-        <tr><td class="label">Product Code</td><td class="value">${safe(par.product_code)}</td></tr>
-        <tr><td class="label">Sample Source</td><td class="value">${safe(par.sample_source)}</td></tr>
-        <tr><td class="label">Apheresis done Date</td><td class="value">${safe(par.apheresis_done_date)}</td></tr>
-        <tr><td class="label">Sample received Date &amp; Time</td><td class="value">${fmtDateTime(record.sample_received_datetime)}</td></tr>
-        <tr><td class="label">Initial Sample Volume</td><td class="value">${safe(par.initial_sample_volume_ml)} mL</td></tr>
-        <tr><td class="label">Sample Processed Date &amp; Time</td><td class="value">${fmtDateTime(record.sample_processed_datetime)}</td></tr>
-        <tr><td class="label">Viable CD45 Count</td><td class="value">${safe(par.viable_cd45_count_cells_per_ul)} Cells / µL</td></tr>
-        <tr><td class="label">CD34% of CD45</td><td class="value">${safe(par.cd34_percent_of_cd45)} %</td></tr>
-        <tr><td class="label">Total CD34 Count</td><td class="value">${safe(par.total_cd34_count_cells_per_ul)} Cells / µL</td></tr>
-        <tr><td class="label">Viability of CD34%</td><td class="value">${safe(par.viability_cd34_percent)} %</td></tr>
-        <tr><td class="label">Final Product Volume (Inclusive of Cryoprotectant)</td><td class="value">${safe(par.final_product_volume_ml)} mL</td></tr>
-        <tr><td class="label">Number of Bags Stored</td><td class="value">${safe(record.total_cassettes_cryo_preserved)}</td></tr>
-        <tr><td class="label">Volume / Bag</td><td class="value">${safe(par.volume_per_bag_ml)} mL</td></tr>
-        <tr><td class="label">Cryopreservation Expiry Date</td><td class="value">${safe(par.cryopreservation_expiry_date)}</td></tr>
+        <tr><td class="label">Client Unique ID</td><td class="value">${clientUniqueId || 'N/A'}</td></tr>
+        <tr><td class="label">Patient Name</td><td class="value">${safe(fullName || 'N/A')}</td></tr>
+        <tr><td class="label">Age/Sex</td><td class="value">${safe(ageSex || 'N/A')}</td></tr>
+        <tr><td class="label">Hospital Name &amp; Location</td><td class="value">${safe(hospitalNameLoc || 'N/A' )}</td></tr>
+        <tr><td class="label">Doctor Name</td><td class="value">${safe(record.hospital_details?.doctor_name || 'N/A')}</td></tr>
+        <tr><td class="label">Product Code</td><td class="value">${safe(par.product_code || 'N/A')}</td></tr>
+        <tr><td class="label">Sample Source</td><td class="value">${safe(par.sample_source || 'N/A')}</td></tr>
+        <tr><td class="label">Apheresis done Date</td><td class="value">${safe(par.apheresis_done_date || 'N/A')}</td></tr>
+        <tr><td class="label">Sample received Date &amp; Time</td><td class="value">${fmtDateTime(record.sample_received_datetime || 'N/A')}</td></tr>
+        <tr><td class="label">Initial Sample Volume</td><td class="value">${safe(par.initial_sample_volume_ml || 'N/A')} mL</td></tr>
+        <tr><td class="label">Sample Processed Date &amp; Time</td><td class="value">${fmtDateTime(record.sample_processed_datetime || 'N/A')}</td></tr>
+        <tr><td class="label">Viable CD45 Count</td><td class="value">${safe(par.viable_cd45_count_cells_per_ul || 'N/A')} Cells / µL</td></tr>
+        <tr><td class="label">CD34% of CD45</td><td class="value">${safe(par.cd34_percent_of_cd45 || 'N/A')} %</td></tr>
+        <tr><td class="label">Total CD34 Count</td><td class="value">${safe(par.total_cd34_count_cells_per_ul || 'N/A')} Cells / µL</td></tr>
+        <tr><td class="label">Viability of CD34%</td><td class="value">${safe(par.viability_cd34_percent || 'N/A')} %</td></tr>
+        <tr><td class="label">Final Product Volume (Inclusive of Cryoprotectant)</td><td class="value">${safe(par.final_product_volume_ml || 'N/A')} mL</td></tr>
+        <tr><td class="label">Number of Bags Stored</td><td class="value">${safe(record.total_cassettes_dispatched || 'N/A')}</td></tr>
+        <tr><td class="label">Volume / Bag</td><td class="value">${safe(par.volume_per_bag_ml || 'N/A')} mL</td></tr>
+        <tr><td class="label">Cryopreservation Expiry Date</td><td class="value">${safe(par.cryopreservation_expiry_date || 'N/A')}</td></tr>
         </table>
       </div>
     </div>
 
     <div class="footer">
-      <div class="footer-left">
-        <img class="seal" src="${gmpSeal}" />
-        <img class="seal" src="${isoLogo}" />
+      <div class="footer-top">
+        <div class="footer-left">
+          <img class="seal" src="${gmpSeal}" />
+          <img class="seal" src="${isoLogo}" />
+        </div>
+        <div style="text-align:right">
+          <div class="authorized">Authorized by</div>
+          <img class="transcell-logo" src="${transcellLogo}" />
+        </div>
       </div>
-      <div style="flex:1"></div>
-      <div style="text-align:right">
-        <div class="authorized">Authorized by</div>
-        <img class="transcell-logo" src="${transcellLogo}" />
+
+      <div class="footer-line"></div>
+
+      <div class="footer-bottom">
         <div class="red-address">
           Laboratory Address: Plot No:64, Rd Number 5, ALEAP Industrial Estate, Pragathi Nagar,<br/>
           Hyderabad, Telangana<br/>
@@ -2077,7 +2085,6 @@ export class PuppeteerPDFGenerator {
         </div>
       </div>
     </div>
-    <div class="bottom-line"></div>
   </body>
 </html>
         `;

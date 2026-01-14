@@ -188,6 +188,7 @@ const transvidanSchema = new mongoose.Schema(
         // Terms and Status
         terms_accepted: { type: Boolean, required: true },
         consent_signature: { type: String },
+        accountability_sheet_link: { type: String },
         status: {type: String},
         submitted_at: { type: Date },
 

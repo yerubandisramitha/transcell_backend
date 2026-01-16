@@ -259,7 +259,7 @@ class Handler {
                 user = await newService.getScellcareLead({ email: email });
             }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
                 user = await newService.getPregen({ email: email });
-            }else if (role === "Sales executive" || role.toUpperCase() === "SALES EXECUTIVE") {
+            }else if (role === "Sales executive" || role.toUpperCase() === "SALES_EXECUTIVE") {
                 user = await newService.getSalesExecutive({ email_address: email });
                 if (!user) {
                     user = await newService.get({ email: email });
@@ -382,7 +382,7 @@ class Handler {
                 user = await newService.getScellcareLead({ email: email });
             }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
                 user = await newService.getPregen({ email: email });
-            }else if (role === "Sales executive" || role.toUpperCase() === "SALES EXECUTIVE") {
+            }else if (role === "Sales executive" || role.toUpperCase() === "SALES_EXECUTIVE") {
                 user = await newService.getSalesExecutive({ email_address: email });
                 if (!user) {
                     user = await newService.get({ email: email });

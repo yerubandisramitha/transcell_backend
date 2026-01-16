@@ -117,6 +117,15 @@ class Handler {
             if (!(typeof query?.is_active === 'undefined')) {
                 filterQuery.is_active = query?.is_active
             }
+            if (query?.search) {
+                filterQuery.$or = [
+                    { "first_name": { $regex: query.search, $options: "i" } },
+                    { "mobile_number": { $regex: query.search, $options: "i" } },
+                    { "email": { $regex: query.search, $options: "i" } },
+                    { "role.code": { $regex: query.search, $options: "i" } }
+                ]
+                delete query?.search
+            }
 
             // Exclude records where role.code is SCELLCARE_LEAD
             and_conditions.push({ "role.code": { "$ne": "SCELLCARE_LEAD" } })

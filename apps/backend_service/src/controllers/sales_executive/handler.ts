@@ -138,13 +138,14 @@ class Handler {
 
   async list(req: any, res: any, next: any) {
     try {
-      const { query, headers } = req;
+      // const { query, headers } = req;
+      const { query } = req;
       
       // Verify JWT token and extract user ID
-      const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+      // const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
       
       const filterQuery: any = {
-        created_by_id: decoded.ID // Only show user's own records
+        // created_by_id: decoded.ID // Only show user's own records
       };
       
       if (!(typeof query?.is_active === 'undefined')) {

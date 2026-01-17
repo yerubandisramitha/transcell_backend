@@ -11,6 +11,7 @@ const pregenSchema = new mongoose.Schema(
     last_name: { type: String, required: true },
     dob: { type: Date },
     gender: { type: String },
+    profile_image: { type: String, default: "" },
 
     // Contact
     mobile_number: { type: String, required: true },

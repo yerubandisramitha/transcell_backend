@@ -12,6 +12,7 @@ const salesExecutiveSchema = new mongoose.Schema(
     primary_phone: { type: String, required: true },
     alternative_phone: { type: String },
     email_address: { type: String, required: true, unique: true },
+    profile_image: { type: String, default: "" },
     
     // Address fields
     address: {

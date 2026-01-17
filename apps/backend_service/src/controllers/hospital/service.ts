@@ -1,5 +1,8 @@
 import { Hospital } from "@transcell-backend/shared-utils";
-
+import {
+    listDocuments,
+    getPagination
+} from '@transcell-backend/shared-utils';
 class Service {
   async create(data: any) {
     try {
@@ -36,26 +39,31 @@ class Service {
 
   async list(query: any, per_page: number, page_no: number, sort: any) {
     try {
-      const options = {
-        page: page_no,
-        limit: per_page,
-        sort: sort,
-      };
+      // const options = {
+      //   page: page_no,
+      //   limit: per_page,
+      //   sort: sort,
+      // };
 
-      //@ts-ignore
-      const result = await Hospital.paginate(query, options);
+      // //@ts-ignore
+      // const result = await Hospital.paginate(query, options);
       
-      return {
-        resp: result.docs,
-        pagination: {
-          total: result.totalDocs,
-          page: result.page,
-          limit: result.limit,
-          totalPages: result.totalPages,
-          hasNextPage: result.hasNextPage,
-          hasPrevPage: result.hasPrevPage,
-        },
-      };
+      // return {
+      //   resp: result.docs,
+      //   pagination: {
+      //     total: result.totalDocs,
+      //     page: result.page,
+      //     limit: result.limit,
+      //     totalPages: result.totalPages,
+      //     hasNextPage: result.hasNextPage,
+      //     hasPrevPage: result.hasPrevPage,
+      //   },
+      // };
+
+                  let pagination = await getPagination(Hospital, query, per_page, page_no)
+                  let projection: any = "-__v -_id"
+                  let resp = await listDocuments(Hospital, query, per_page, page_no, sort, projection);
+                  return { resp, pagination }
     } catch (error) {
       throw error;
     }

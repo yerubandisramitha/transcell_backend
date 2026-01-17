@@ -40,10 +40,10 @@ class Handler {
 
   async update(req: any, res: any, next: any) {
     try {
-      const { body, params, headers } = req;
+      const { body, params } = req;
       
       // Verify JWT token and extract user ID
-      const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+      // const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
       
       // Validate request body
       const validatedData = updateSalesExecutiveSchema.parse(body);
@@ -55,8 +55,7 @@ class Handler {
       
       // Filter by ID and created_by_id to ensure users can only update their own records
       const query = { 
-        id: parseInt(params?.id),
-        created_by_id: decoded.ID
+        id: parseInt(params?.id)
       };
       const resp = await newService.update(query, dataToUpdate);
       
@@ -122,6 +121,38 @@ class Handler {
       };
       
       const resp = await newService.get(query);
+      
+      if (resp) {
+        return res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Sales Executive Retrieved Successfully"));
+      } else {
+        return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+          name: "Record Not Found Error",
+          message: "Sales Executive Not Found"
+        }, "Sales Executive Not Found"));
+      }
+    } catch (err) {
+      next(err);
+    }
+  }
+
+    async getUser(req: any, res: any, next: any) {
+    try {
+      const { params } = req;
+    
+      const query = { 
+        id: parseInt(params?.id),
+      };
+
+      let resp: any = [];
+      
+      const userRecord:any = await newService.getUser(query);
+
+      const userRoleCode = userRecord?.role?.code;
+      if (userRoleCode === 'SALES_EXECUTIVE') {
+          resp = userRecord
+      }else{
+          resp = await newService.get(query);
+      }
       
       if (resp) {
         return res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Sales Executive Retrieved Successfully"));

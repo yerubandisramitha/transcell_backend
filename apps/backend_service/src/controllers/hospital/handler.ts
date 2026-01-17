@@ -139,13 +139,15 @@ class Handler {
 
   async list(req: any, res: any, next: any) {
     try {
-      const { query, headers } = req;
+      // const { query, headers } = req;
+
+      const { query } = req;
       
       // Verify JWT token and extract user ID
-      const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+      // const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
       
       const filterQuery: any = {
-        created_by_id: decoded.ID // Only show user's own records
+        // created_by_id: decoded.ID // Only show user's own records
       };
       
       if (!(typeof query?.is_active === 'undefined')) {
@@ -167,6 +169,8 @@ class Handler {
       if ((!(typeof query?.page_no === 'undefined')) && parseInt(query?.page_no) !== 0) {
         page_no = parseInt(query?.page_no);
       }
+
+      console.log("filterQuery",filterQuery,"per_page",per_page,"page_no",page_no);
       
       const resp = await newService.list(filterQuery, per_page, page_no, sort);
       

@@ -38,6 +38,7 @@ export const updateSalesExecutiveSchema = z.object({
   primary_phone: z.string().optional(),
   alternative_phone: z.string().optional(),
   email_address: z.string().email().optional(),
+  profile_image: z.string().optional(),
   
   address: z.object({
     street_no: z.string().optional(),
@@ -48,7 +49,7 @@ export const updateSalesExecutiveSchema = z.object({
     postal_code: z.string().optional(),
     country: z.string().default("India"),
     full_address: z.string().optional(),
-  }),
+  }).optional(),
   
   aadhaar: z.string().optional(),
   pan: z.string().optional(),

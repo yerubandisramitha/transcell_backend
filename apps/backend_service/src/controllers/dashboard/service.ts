@@ -1,4 +1,4 @@
-import { ScellcareLead, Payout, Pregen, Transvidan, SalesExecutive } from '@transcell-backend/shared-utils';
+import { ScellcareLead, Payout, Pregen, Transvidan, SalesExecutive, User } from '@transcell-backend/shared-utils';
 
 import {
     getOne
@@ -343,21 +343,32 @@ class LookupCodeService {
 
         const salesExecutive: any = await SalesExecutive.findOne({ email_address: email }).lean();
 
-        if (!salesExecutive) {
-            return {
-                totalEnrollments: 0,
-                enrolledAmount: 0,
-                interestedLeads: 0,
-                notInterestedLeads: 0,
-                rejectedLeads: 0,
-                followUpLeads: 0,
-                amountCollected: 0,
-                amountPending: 0,
-            };
-        }
+        let baseFilter: any = {};
 
-        const salesExecId = salesExecutive.id;
-        const baseFilter = { assigned_sales_executive: salesExecId } as any;
+        if (!salesExecutive) {
+            // If no salesExecutive found, check if user record exists
+            const user: any = await getOne(User, { email: email });
+            const userRecord = Array.isArray(user) ? user[0] : user;
+
+            if (!userRecord) {
+                // If neither salesExecutive nor user exists, return zeros
+                return {
+                    totalEnrollments: 0,
+                    enrolledAmount: 0,
+                    interestedLeads: 0,
+                    notInterestedLeads: 0,
+                    rejectedLeads: 0,
+                    followUpLeads: 0,
+                    amountCollected: 0,
+                    amountPending: 0,
+                };
+            }
+            // If user exists, proceed without assigned_sales_executive filter (baseFilter remains {})
+        } else {
+            // If salesExecutive exists, use assigned_sales_executive filter
+            const salesExecId = salesExecutive.id;
+            baseFilter = { assigned_sales_executive: salesExecId };
+        }
 
         const totalEnrollments = await ScellcareLead.countDocuments(baseFilter);
         const interestedLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "interested" });
@@ -413,7 +424,120 @@ class LookupCodeService {
         };
     }
 
-    async roleDashboard(role: string | undefined | null, userContext: { email?: string | null } = {}) {
+    private async buildAccountsMetrics(queryParams: any = {}) {
+        // Build date filter for Payout amounts (if provided)
+        let payoutDateFilter: any = {};
+        if (queryParams.from_date || queryParams.to_date) {
+            payoutDateFilter.createdAt = {};
+            if (queryParams.from_date) {
+                const from_date = new Date(queryParams.from_date);
+                from_date.setHours(0, 0, 0, 0);
+                payoutDateFilter.createdAt.$gte = from_date;
+            }
+            if (queryParams.to_date) {
+                const to_date = new Date(queryParams.to_date);
+                to_date.setHours(23, 59, 59, 999);
+                payoutDateFilter.createdAt.$lte = to_date;
+            }
+        }
+
+        // Get amounts from Payout collection with date filter
+        // Amounts are stored as *100, so we sum and divide by 100
+        const scellcarePayoutResult = await Payout.aggregate([
+            { 
+                $match: { 
+                    ...payoutDateFilter,
+                    payment_status: 'PAID',
+                    category: 'SCELLCARE'
+                } 
+            },
+            { $group: { _id: null, totalAmount: { $sum: '$amount' } } }
+        ]);
+
+        const pregenPayoutResult = await Payout.aggregate([
+            { 
+                $match: { 
+                    ...payoutDateFilter,
+                    payment_status: 'PAID',
+                    category: 'PREGEN'
+                } 
+            },
+            { $group: { _id: null, totalAmount: { $sum: '$amount' } } }
+        ]);
+
+        const totalScellcareAmount = scellcarePayoutResult.length > 0
+            ? (scellcarePayoutResult[0].totalAmount / 100)
+            : 0;
+
+        const totalPregenAmount = pregenPayoutResult.length > 0
+            ? (pregenPayoutResult[0].totalAmount / 100)
+            : 0;
+
+        const totalAmount = totalScellcareAmount + totalPregenAmount;
+
+        // Get counts and remaining amount WITHOUT date filter (all-time)
+        // Fetch all Scellcare leads for counts and remaining amount
+        const scellcareLeads = await ScellcareLead.find(
+            {},
+            {
+                payment_status: 1,
+                remaining_amount: 1,
+            }
+        ).lean();
+
+        // Fetch all Pregen records for counts
+        const pregenRecords = await Pregen.find(
+            {},
+            {
+                payment_status: 1,
+            }
+        ).lean();
+
+        // Calculate Scellcare counts and remaining amount (all-time, no date filter)
+        let scellcareRemainingAmount = 0;
+        let scellcareCompletedCount = 0;
+        let scellcarePendingCount = 0;
+
+        for (const lead of scellcareLeads || []) {
+            const remaining = typeof lead.remaining_amount === "number" ? lead.remaining_amount : 0;
+            const paymentStatus = lead.payment_status || "";
+
+            scellcareRemainingAmount += remaining;
+
+            if (paymentStatus === "PAID") {
+                scellcareCompletedCount += 1;
+            } else if (paymentStatus === "PARTIALLY_PAID" || paymentStatus === "NOT-PAID") {
+                scellcarePendingCount += 1;
+            }
+        }
+
+        // Calculate Pregen counts (all-time, no date filter)
+        let pregenCompletedCount = 0;
+        let pregenPendingCount = 0;
+
+        for (const pregen of pregenRecords || []) {
+            const paymentStatus = pregen.payment_status || "";
+
+            if (paymentStatus === "completed") {
+                pregenCompletedCount += 1;
+            } else if (paymentStatus === "pending" || paymentStatus === "failed") {
+                pregenPendingCount += 1;
+            }
+        }
+
+        return {
+            totalAmount,
+            totalScellcareAmount,
+            scellcareRemainingAmount,
+            totalPregenAmount,
+            scellcareCompletedCount,
+            scellcarePendingCount,
+            pregenCompletedCount,
+            pregenPendingCount,
+        };
+    }
+
+    async roleDashboard(role: string | undefined | null, userContext: { email?: string | null } = {}, queryParams: any = {}) {
         try {
             // role is expected to be the canonical role code string (e.g. "ADMIN", "SCELLCARE_TECHNICAL")
             const roleCode = role ? String(role) : "";
@@ -421,6 +545,12 @@ class LookupCodeService {
             // ADMIN / MASTER (and roles that should see full global dashboard) use existing admin metrics
             if (roleCode === "ADMIN" || roleCode === "MASTER") {
                 return await this.adminDashboard({});
+            }
+
+            // ACCOUNTS: financial metrics with date filtering
+            if (roleCode === "ACCOUNTS") {
+                const accountsMetrics = await this.buildAccountsMetrics(queryParams);
+                return { accountsMetrics };
             }
 
             // SCELLCARE_TECHNICAL: only Scellcare financial + sample summary

@@ -64,6 +64,16 @@ class ScellcareLeadService {
             throw err
         }
     }
+
+    async getUser(query: any) {
+        try {
+            return await getOne(User, query);
+        } catch (err) {
+            console.log("Error ====>>>", err);
+            throw err
+        }
+    }
+
     async list(query: any, per_page: any, page_no: any, sort: any) {
         try {
             let pagination:any = await getPagination(ScellcareLead, query, per_page, page_no)

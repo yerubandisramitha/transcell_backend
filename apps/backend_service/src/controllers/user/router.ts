@@ -14,11 +14,13 @@ router.post('/verify-otp', newHandler.verifyOTP)
 router.get('/profile', authentication, newHandler.getProfile)
 router.put('/profile', authentication, newHandler.updateProfile)
 
+// Specific routes must come before parameterized routes
+router.get('/get_sales_executive', authentication, newHandler.getSalesExecutive)
+
 router.post('/:id/update', newHandler.update)
 router.delete('/:id/delete', newHandler.delete)
 router.get('/:id', authentication, newHandler.get)
 router.get('',authentication, newHandler.list)
-
 
 
 export default router

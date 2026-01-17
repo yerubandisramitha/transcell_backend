@@ -413,7 +413,7 @@ class Handler {
             const data: any = {}
             if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
                 final_name = user.mother_name || "";
-            }else if (role === "Sales executive" || role.toUpperCase() === "SALES EXECUTIVE") {
+            }else if (role === "Sales executive" || role.toUpperCase() === "SALES_EXECUTIVE") {
                 user.role = "SALES_EXECUTIVE";
                 final_name = final_name; 
             }else {
@@ -474,6 +474,7 @@ class Handler {
             const decoded = await jsonWebToken.verify(token);
             const userEmail = decoded.email;
             console.log("user",user_name, userEmail)
+            
 
             // Check if user_name is unique (if provided)
             if (user_name && user_name.trim()) {
@@ -529,6 +530,7 @@ class Handler {
             const token = req.headers.authorization?.split(" ")[1];
             const decoded = await jsonWebToken.verify(token);
             const userEmail = decoded.email;
+            // const userId = decoded.ID;
             console.log("getProfile - userEmail:", userEmail)
 
             if (!userEmail) {
@@ -541,7 +543,7 @@ class Handler {
             console.log("Looking up user by email:", userEmail);
             
             // Fetch user from User collection based on email
-            const resp = await newService.get({ email: userEmail });
+            let resp:any = await newService.get({ email: userEmail });
             console.log("Found user:", resp);
             
             if (resp && !Array.isArray(resp)) {
@@ -559,6 +561,10 @@ class Handler {
                 
                 return res.status(200).json(apiResponse.SUCCESS_RESP(profileData, "Profile retrieved successfully"));
             } else {
+                const userRoleCode = resp?.role?.code;
+                if (userRoleCode === 'SALES_EXECUTIVE') {
+                    resp = await newService.getSalesExecutive({ email_address: userEmail });
+                }
                 return res.status(404).json(apiResponse.FAILURE_RESP({}, {
                     name: "User Not Found",
                     message: "User not found"
@@ -570,6 +576,46 @@ class Handler {
                 name: "Server Error",
                 message: `${err}`
             }, "Failed to get profile"));
+        }
+    }
+
+    async getSalesExecutive(req: any, res: any, next: any) {
+        try {
+            console.log("Inside getSalesExecutive handler");
+            let {   headers } = req
+            let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+            let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
+            console.log("Decoded role:", decoded_role);
+            if (decoded_role === "Sales executive" || decoded_role.toUpperCase() === "SALES_EXECUTIVE") {
+                console.log("Fetching sales executive by email_address");
+                let user = await newService.getSalesExecutive({ email_address: decoded.email });
+
+                let responseData: any = {
+                    is_sales_executive: true
+                };
+                console.log("Found sales executive:", user);
+                if (!user) {
+                    user = await newService.get({ email: decoded.email });
+                    console.log("Fallback - Found user:", user);
+                    responseData.is_sales_executive = false;
+                    if (!user) {
+                        return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                            name: "User Not Found",
+                            message: "No record found with this email"
+                        }, "No record found"));
+                    }else{
+                          return res.status(200).json(apiResponse.SUCCESS_RESP(responseData, "User Retrieved Successfully"))
+                    }
+                }else{
+                      return res.status(200).json(apiResponse.SUCCESS_RESP(responseData, "User Retrieved Successfully"))
+                }
+            }
+        }catch (err) {
+            console.error("Error in getSalesExecutive:", err);
+            return res.status(500).json(apiResponse.FAILURE_RESP({}, {
+                name: "Server Error",
+                message: `${err}`
+            }, "Failed to get sales executives"));
         }
     }
 }

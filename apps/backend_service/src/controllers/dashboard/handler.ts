@@ -63,7 +63,9 @@ class Handler {
                 email: decoded?.email || null,
             };
 
-            const resp = await newService.roleDashboard(roleValue, userContext);
+            const queryParams = req.query || {};
+
+            const resp = await newService.roleDashboard(roleValue, userContext, queryParams);
 
             if (resp) {
                 return res

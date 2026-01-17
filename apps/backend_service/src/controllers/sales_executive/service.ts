@@ -1,5 +1,9 @@
-import { SalesExecutive } from "@transcell-backend/shared-utils";
-
+import { SalesExecutive,User } from "@transcell-backend/shared-utils";
+import {
+    getOne,
+    listDocuments,
+    getPagination
+} from '@transcell-backend/shared-utils';
 class Service {
   async create(data: any) {
     try {
@@ -34,28 +38,21 @@ class Service {
     }
   }
 
-  async list(query: any, per_page: number, page_no: number, sort: any) {
-    try {
-      const options = {
-        page: page_no,
-        limit: per_page,
-        sort: sort,
-      };
+  async getUser(query: any) {
+      try {
+          return await getOne(User, query);
+      } catch (err) {
+          console.log("Error ====>>>", err);
+          throw err
+      }
+  }
 
-      //@ts-ignore
-      const result = await SalesExecutive.paginate(query, options);
-      
-      return {
-        resp: result.docs,
-        pagination: {
-          total: result.totalDocs,
-          page: result.page,
-          limit: result.limit,
-          totalPages: result.totalPages,
-          hasNextPage: result.hasNextPage,
-          hasPrevPage: result.hasPrevPage,
-        },
-      };
+  async list(query: any, per_page: number, page_no: number, sort: any) {
+    try {     
+      let pagination = await getPagination(SalesExecutive, query, per_page, page_no)
+      let projection: any = "-__v -_id"
+      let resp = await listDocuments(SalesExecutive, query, per_page, page_no, sort, projection);
+      return { resp, pagination }
     } catch (error) {
       throw error;
     }

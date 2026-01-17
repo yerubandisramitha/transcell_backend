@@ -9,14 +9,21 @@ class Handler {
         try {
             let { body, headers } = req
 
-            let lead_query = {
-                $or: [
-                    { email: body?.email },
-                    { mobile_number: body?.mobile_number }
-                ]
+            // Build $or conditions only for fields that are actually provided and non-empty
+            const orConditions: any[] = [];
+            if (body?.email && String(body.email).trim() !== '') {
+                orConditions.push({ email: body.email });
+            }
+            if (body?.mobile_number && String(body.mobile_number).trim() !== '') {
+                orConditions.push({ mobile_number: body.mobile_number });
             }
 
-            let lead_resp = await newService.get(lead_query)
+            // Only check for duplicates if at least one identifier is provided
+            let lead_resp = null;
+            if (orConditions.length > 0) {
+                let lead_query = { $or: orConditions };
+                lead_resp = await newService.get(lead_query);
+            }
             if (lead_resp) {
                 return res.status(404).json(apiResponse.FAILURE_RESP({}, {
                     name: "Lead Already Exists",
@@ -171,12 +178,19 @@ class Handler {
 
             // Role-based status filters
             if (decoded_role === 'SALES_EXECUTIVE') {
+                // Fetch user to check their role.code
+                const user: any = await getOne(User, { id: decoded.ID });
+                const userRecord = Array.isArray(user) ? user[0] : user;
+                const userRoleCode = userRecord?.role?.code;
                 // Sales Executive can view: Paramedic Assignment, Sample Collection, Technical Processing, Generated PDF
-                and_conditions.push({
-                    "status": { 
-                        $in: ["Paramedic Assignment", "Sample Collection", "Technical Processing", "Generated PDF"]
-                    }
-                })
+                // and_conditions.push({
+                //     "status": { 
+                //         $in: ["Paramedic Assignment", "Sample Collection", "Technical Processing", "Generated PDF"]
+                //     }
+                // })
+                if (userRoleCode !== 'SALES_EXECUTIVE') {
+                    and_conditions.push({ "assigned_sales_executive": decoded.ID });
+                }
             }
 
             if (decoded_role === 'SCELLCARE_TECHNICAL') {

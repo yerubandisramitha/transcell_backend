@@ -206,6 +206,7 @@ const leadSchema = new mongoose.Schema({
     user_name : { type: String },
     password : { type: String },
     role: { type: String, default: 'SCELLCARE_LEAD' },
+    profile_image: { type: String, default: "" },
 
     is_bulk_uploaded: { type: Boolean, default: false },
 

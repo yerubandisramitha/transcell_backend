@@ -1,9 +1,11 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse, JsonWebToken, ScellcareLead, getOne } from "@transcell-backend/shared-utils";
+import { apiResponse, JsonWebToken, ScellcareLead, getOne, User } from "@transcell-backend/shared-utils";
 import { GlobalEnv } from "../../config/env";
 import { v4 as uuidv4 } from 'uuid';
 import razorpay from 'razorpay'
+
+import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
 
 const jsonWebToken = new JsonWebToken();
 
@@ -217,6 +219,22 @@ class Handler {
                 }
                 
                 await newService.update(query, update_body)
+
+                if(getPayout?.category == 'SCELLCARE'){
+                    let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
+                    let accountant:any = await getOne(User,{"role.code":"ACCOUNTS"})
+                    SendEmailOrSMS('PAYMENT_PAID','SALES_HEAD',sales_head?.id,getPayout?.created_by_id,'')
+                    SendEmailOrSMS('PAYMENT_PAID','ACCOUNTS',accountant?.id,getPayout?.created_by_id,'')
+                    SendEmailOrSMS('CLIENT_PAYMENT_PAID','SCELLCARE_LEAD',0,getPayout?.created_by_id,'')
+
+                }else if(getPayout?.category == 'PREGEN'){
+                     let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
+                    let accountant:any = await getOne(User,{"role.code":"ACCOUNTS"})
+                    SendEmailOrSMS('PAYMENT_PAID','SALES_HEAD',sales_head?.id,getPayout?.created_by_id,'')
+                    SendEmailOrSMS('PAYMENT_PAID','ACCOUNTS',accountant?.id,getPayout?.created_by_id,'')
+                    SendEmailOrSMS('CLIENT_PAYMENT_PAID','PREGEN',0,getPayout?.created_by_id,'')
+                    // Additional logic for OTHER category if needed
+                }
                 return res.status(200).json(apiResponse.SUCCESS_RESP({}, "Payout Updated Successfully"))
             } else {
                 return res.status(500).json(apiResponse.FAILURE_RESP({}, {

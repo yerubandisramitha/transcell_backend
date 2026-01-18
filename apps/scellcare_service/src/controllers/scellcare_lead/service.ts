@@ -31,16 +31,47 @@ class ScellcareLeadService {
     }
     async update(query: any, data: any) {
         try {
-            console.log("Updating ScellcareLead with data:", data);
+            let old_record:any = await getOne(ScellcareLead, query);
+
             let update_record = await updateDocument(ScellcareLead, query, data);
-            console.log("Update completed, result:", update_record);
+
+
+            // Package approval Notifications =============>
+
             if(data?.amount_approval_status == 'PENDING'){
               let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
               SendEmailOrSMS('SALES_HEAD_APPROVAL_REQUEST','SALES_HEAD',sales_head?.id,query?.id,'')
             }else if(data?.amount_approval_status == 'APPROVED'){
                 SendEmailOrSMS('SALES_HEAD_APPROVAL','SCELLCARE_LEAD',0,query?.id,'')
             }else if(data?.amount_approval_status == 'REJECTED'){
+                SendEmailOrSMS('SALES_HEAD_APPROVAL_REJECTED','SCELLCARE_LEAD',0,query?.id,'')
+            }
 
+            // Paramedic Notifications =============>
+            if(old_record?.status == "Documents" && data?.status == "Paramedic Assignment"){ 
+                // Only sms or email no internal notification
+                SendEmailOrSMS('PARAMEDIC_ASSIGNMENT','PARAMEDIC',0,query?.id,'')
+
+                SendEmailOrSMS('CLIENT_PARAMEDIC_ASSIGNMENT','SCELLCARE_LEAD',0,query?.id,'')
+            }
+
+
+            if(old_record?.status == "Paramedic Assignment" && data?.status == "Sample Collection"){
+
+                let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
+                let scellcare_technical:any = await getOne(User,{"role.code":"SCELLCARE_TECHNICAL"})
+
+                SendEmailOrSMS('SAMPLE_COLLECTION_SCHEDULED','SALES_HEAD',sales_head?.id,query?.id,'')             
+                SendEmailOrSMS('SAMPLE_COLLECTION_SCHEDULED','SCELLCARE_TECHNICAL',scellcare_technical?.id,query?.id,'')
+
+                SendEmailOrSMS('CLIENT_SAMPLE_COLLECTION_SCHEDULED','SCELLCARE_LEAD',0,query?.id,'')
+            }
+
+            if(old_record?.status == "Technical Processing" && data?.status == "Generated PDF"){
+                let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
+                SendEmailOrSMS('REPORT_GENERATED','SALES_HEAD',sales_head?.id,query?.id,'') 
+
+                SendEmailOrSMS('CLIENT_REPORT_GENERATED','SCELLCARE_LEAD',0,query?.id,'')
             }
             return update_record;
         } catch (err) {

@@ -105,18 +105,22 @@ class Handler {
     async update(req: any, res: any, next: any) {
         try {
             let { body, params } = req
-            console.log("Handler received update request - body:", body);
-            console.log("Handler received update request - params:", params);
-            // let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
-            // body.updated_by_id = decoded.ID;
-            body.updatedAt = new Date();
             let query = {
                 "id": params?.id,
             }
-            let resp = await newService.update(query, body)
-            console.log("Handler update response:", resp);
 
-            return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'ScellcareLead Updated Successfully'));
+            let getRecord = await newService.get(query)
+             if (getRecord) {
+                body.updatedAt = new Date();
+                let resp = await newService.update(query, body)
+                return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'ScellcareLead Updated Successfully'));
+            } else {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Record Not Found Error",
+                    message: `Record Not Found`
+                }, "Record Not Found"))
+            }
+
         } catch (err) {
             console.log("Handler update error:", err);
             next(err);

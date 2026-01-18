@@ -156,20 +156,20 @@ class Handler {
 
   async activation(req: any, res: any, next: any) {
     try {
-      const { body, params, headers } = req;
-      const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+      const { body, params } = req;
+      // const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
       
       // First, deactivate all providers of the same setting_type
       let deactivateQuery: any = {
         setting_type: body.setting_type || "PAYMENT_GATEWAY"
       };
       
-      // Apply role-based filtering for non-admin/master users
-      const userRole = typeof decoded.role === 'string' ? decoded.role : decoded.role?.code || '';
-      if (userRole !== 'ADMIN' && userRole !== 'MASTER') {
-        deactivateQuery.created_by_id = decoded.ID;
-        deactivateQuery.role = userRole;
-      }
+      // // Apply role-based filtering for non-admin/master users
+      // const userRole = typeof decoded.role === 'string' ? decoded.role : decoded.role?.code || '';
+      // if (userRole !== 'ADMIN' && userRole !== 'MASTER') {
+      //   deactivateQuery.created_by_id = decoded.ID;
+      //   deactivateQuery.role = userRole;
+      // }
       
       const deactivateUpdateBody = {
         is_active: false,
@@ -184,10 +184,10 @@ class Handler {
       };
       
       // Apply role-based filtering for the activation as well
-      if (userRole !== 'ADMIN' && userRole !== 'MASTER') {
-        activateQuery.created_by_id = decoded.ID;
-        activateQuery.role = userRole;
-      }
+      // if (userRole !== 'ADMIN' && userRole !== 'MASTER') {
+      //   activateQuery.created_by_id = decoded.ID;
+      //   activateQuery.role = userRole;
+      // }
       
       const activateUpdateBody = {
         is_active: true,
@@ -244,12 +244,11 @@ class Handler {
         sort = { createdAt: -1 },
         search,
         is_active,
-        company_id,
-        code,
-        setting_type_id
+        code
       } = query;
 
       let filterQuery: any = {};
+      let and_conditions = []
       
       // Role-based filtering
       const userRole = typeof decoded.role === 'string' ? decoded.role : decoded.role?.code || '';
@@ -271,17 +270,22 @@ class Handler {
         filterQuery.is_active = is_active === 'true';
       }
 
-      if (company_id) {
-        filterQuery.company_id = parseInt(company_id);
-      }
-
       if (code) {
         filterQuery.code = { $regex: code, $options: 'i' };
       }
 
-      if (setting_type_id) {
-        filterQuery.setting_type_id = parseInt(setting_type_id);
-      }
+     
+
+        if (!(typeof query?.setting_type === 'undefined' || query?.setting_type == "")) {
+                and_conditions.push({"setting_type.lookup_code":query?.setting_type})
+        }
+
+        if (and_conditions.length > 0) {
+              filterQuery = {
+                  "$and": and_conditions,
+              }
+        }
+
 
       const resp = await newService.list(filterQuery, parseInt(per_page), parseInt(page_no), sort);
       

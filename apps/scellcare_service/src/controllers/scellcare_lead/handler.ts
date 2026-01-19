@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse ,JsonWebToken, ScellcareLead,Role, User, getOne,createDocument,updateDocument} from "@transcell-backend/shared-utils";
+import { apiResponse ,JsonWebToken, Role, User, getOne,createDocument,updateDocument} from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 class Handler {
@@ -35,20 +35,20 @@ class Handler {
             body.is_active = true;
             body.created_by_id = decoded.ID;
             body.createdAt = new Date();
-            if (!body.client_unique_id) {
-                const now = new Date();
-                const year = now.getFullYear();
-                const month = String(now.getMonth() + 1).padStart(2, '0');
-                const prefix = `CB-${year}-${month}-`;
-                // Count existing records this month to generate next sequence
-                const monthStart = new Date(year, now.getMonth(), 1, 0, 0, 0, 0);
-                const nextMonthStart = new Date(year, now.getMonth() + 1, 1, 0, 0, 0, 0);
-                const countThisMonth = await ScellcareLead.countDocuments({
-                    createdAt: { $gte: monthStart, $lt: nextMonthStart }
-                });
-                const seq = String(countThisMonth + 1).padStart(3, '0');
-                body.client_unique_id = `${prefix}${seq}`;
-            }
+            // if (!body.client_unique_id) {
+            //     const now = new Date();
+            //     const year = now.getFullYear();
+            //     const month = String(now.getMonth() + 1).padStart(2, '0');
+            //     const prefix = `CB-${year}-${month}-`;
+            //     // Count existing records this month to generate next sequence
+            //     const monthStart = new Date(year, now.getMonth(), 1, 0, 0, 0, 0);
+            //     const nextMonthStart = new Date(year, now.getMonth() + 1, 1, 0, 0, 0, 0);
+            //     const countThisMonth = await ScellcareLead.countDocuments({
+            //         createdAt: { $gte: monthStart, $lt: nextMonthStart }
+            //     });
+            //     const seq = String(countThisMonth + 1).padStart(3, '0');
+            //     body.client_unique_id = `${prefix}${seq}`;
+            // }
 
            let role_data:any= await getOne(Role, {code: "SCELLCARE_LEAD"});
 

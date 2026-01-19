@@ -43,13 +43,22 @@ class Handler {
     async update(req: any, res: any, next: any) {
         try {
             let { body, params } = req
-            body.updatedAt = new Date();
             let query = {
                 "id": params?.id,
             }
-            let resp = await newService.update(query, body)
+            let getRecord = await newService.get(query)
+            if (getRecord) {
+                body.updatedAt = new Date();
+                let resp = await newService.update(query, body)
 
-            return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'Transvidan Case Updated Successfully'));
+                return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'Transvidan Case Updated Successfully'));
+            } else {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Record Not Found Error",
+                    message: `Record Not Found`
+                }, "Record Not Found"))
+            }
+            
         } catch (err) {
             next(err);
         }

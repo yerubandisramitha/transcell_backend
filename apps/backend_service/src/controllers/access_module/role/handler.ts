@@ -108,6 +108,15 @@ class Handler {
                 filterQuery.code = query?.role
             }
 
+             if (query?.search) {
+                filterQuery.$or = [
+                    { "code": { $regex: query.search, $options: "i" } },
+                    { "name": { $regex: query.search, $options: "i" } },
+                    { "description": { $regex: query.search, $options: "i" } }
+                ]
+                delete query?.search
+            }
+
             let sort = { "createdAt": -1 }
             let per_page = parseInt(query?.per_page) || -1
             let page_no = 1

@@ -33,6 +33,51 @@ class ScellcareLeadService {
         try {
             let old_record:any = await getOne(ScellcareLead, query);
 
+            // Generate client_unique_id if payment_status is PAID or PARTIALLY_PAID and client_unique_id is missing
+            if ((data?.payment_status === 'PAID' || data?.payment_status === 'PARTIALLY_PAID')) {
+                const currentClientUniqueId = old_record?.client_unique_id;
+                // Check if client_unique_id is null, undefined, or empty string
+                if (!currentClientUniqueId || currentClientUniqueId === '' || currentClientUniqueId === null || currentClientUniqueId === undefined) {
+                    const now = new Date();
+                    const year = now.getFullYear();
+                    const month = String(now.getMonth() + 1).padStart(2, '0');
+                    const prefix = `CB-${year}-${month}-`;         
+                    // Escape special regex characters in prefix for MongoDB regex
+                    const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');                  
+                    // Find all records with client_unique_id matching the current year-month pattern
+                    // Allow any number of digits (not just 3) to handle overflow cases
+                    const allRecords = await ScellcareLead.find(
+                        { 
+                            client_unique_id: { 
+                                $regex: `^${escapedPrefix}\\d+$`,
+                                $options: ''
+                            }
+                        },
+                        { client_unique_id: 1 }
+                    ).lean();   
+                    // Extract the highest sequence number (can be any number of digits)
+                    let maxSeq = 0;
+                    for (const record of allRecords || []) {
+                        if (record.client_unique_id && typeof record.client_unique_id === 'string') {
+                            // Extract the sequence number from client_unique_id (can be any number of digits)
+                            const seqStr = record.client_unique_id.split('-').pop();
+                            if (seqStr && /^\d+$/.test(seqStr)) {
+                                const seqNum = parseInt(seqStr, 10);
+                                if (!isNaN(seqNum) && seqNum > maxSeq) {
+                                    maxSeq = seqNum;
+                                }
+                            }
+                        }
+                    }                 
+                    // Generate next sequence number
+                    // If maxSeq < 1000, pad to 3 digits; otherwise use as-is (4+ digits)
+                    const nextSeqNum = maxSeq + 1;
+                    const nextSeq = nextSeqNum < 1000 
+                        ? String(nextSeqNum).padStart(3, '0') 
+                        : String(nextSeqNum);
+                    data.client_unique_id = `${prefix}${nextSeq}`;
+                }
+            }
             let update_record = await updateDocument(ScellcareLead, query, data);
 
 

@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse, JsonWebToken, ScellcareLead, getOne, User } from "@transcell-backend/shared-utils";
+import { apiResponse, JsonWebToken, ScellcareLead, getOne, User, Pregen } from "@transcell-backend/shared-utils";
 import { GlobalEnv } from "../../config/env";
 import { v4 as uuidv4 } from 'uuid';
 import razorpay from 'razorpay'
@@ -120,6 +120,25 @@ class Handler {
                 filterQuery.category = query?.category
             }
 
+                        let date_filter: any = {}
+            if (!(typeof query?.from_date === 'undefined' || query?.from_date == "")) {
+                const fromDate = new Date(query?.from_date);
+                fromDate.setHours(0, 0, 0, 0); // Set to the beginning of the day
+                date_filter["$gte"] = fromDate;
+            }
+
+            if (!(typeof query?.to_date === 'undefined' || query?.to_date == "")) {
+                const toDate = new Date(query?.to_date);
+                toDate.setHours(23, 59, 59, 999); // Set to the end of the day
+                date_filter["$lte"] = toDate;
+            }
+
+            if (!(typeof date_filter["$gte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
+            } else if (!(typeof date_filter["$lte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
+            }
+
             let sort = { "createdAt": -1 }
             let per_page = parseInt(query?.per_page) || -1
             let page_no = 1
@@ -128,7 +147,7 @@ class Handler {
             }
 
             if (and_conditions.length > 0)
-                filterQuery = { "$and": and_conditions }
+                filterQuery = { ...filterQuery, "$and": and_conditions }
 
             let resp = await newService.list(filterQuery, per_page, page_no, sort)
 
@@ -139,7 +158,14 @@ class Handler {
                    const lead: any = await getOne(ScellcareLead, { id:  payout?.created_by_id });
                     if (lead && resp && resp.resp && resp.resp[i]) {
                         resp.resp[i].created_by_name = lead.mother_name;
+                        resp.resp[i].client_unique_id = lead.client_unique_id;
                     }
+                }else if(payout?.created_by_id && payout?.category === 'PREGEN') {
+                   const pregen: any = await getOne(Pregen, { id:  payout?.created_by_id }); 
+                    if (pregen && resp && resp.resp && resp.resp[i]) {
+                        resp.resp[i].created_by_name = pregen.first_name + ' ' + (pregen.last_name || '');
+                        resp.resp[i].client_unique_id = pregen.client_unique_id;
+                    } 
                 }
             }
 

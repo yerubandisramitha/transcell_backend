@@ -14,6 +14,7 @@ class LookupCodeService {
             const statusOrder = [
                 "new",
                 "Telecalling & Sales",
+                "Sales Engagement",
                 "Package Approval",
                 "Payment",
                 "Documents",

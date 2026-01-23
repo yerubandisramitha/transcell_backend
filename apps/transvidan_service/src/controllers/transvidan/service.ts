@@ -31,10 +31,10 @@ class TransvidanService {
     async update(query: any, data: any) {
         try {
             let old_data: any = await getOne(Transvidan, query);
-            let update_record = await updateDocument(Transvidan, query, data);
 
             if ((data?.payment_status === 'PAID')) {
                 const currentClientUniqueId = old_data?.client_unique_id;
+
                 // Check if client_unique_id is null, undefined, or empty string
                 if (!currentClientUniqueId || currentClientUniqueId === '' || currentClientUniqueId === null || currentClientUniqueId === undefined) {
                     const now = new Date();
@@ -77,6 +77,9 @@ class TransvidanService {
                     data.client_unique_id = `${prefix}${nextSeq}`;
                 }
             }
+            let update_record = await updateDocument(Transvidan, query, data);
+
+
 
             //Sample Collection Notifications
             if(data?.status === "payment-completed"){

@@ -97,6 +97,41 @@ export class PuppeteerPDFGenerator {
         }
     }
 
+    async generateCombinedReportPDF(reportData: any, leadData: any): Promise<Buffer> {
+        if (!puppeteer) {
+            throw new Error('Puppeteer is not available');
+        }
+
+        try {
+            const browser = await puppeteer.launch({
+                headless: true,
+                args: ['--no-sandbox', '--disable-setuid-sandbox']
+            });
+
+            const page = await browser.newPage();
+            const html = this.generateCombinedReportHTML(reportData, leadData);
+
+            await page.setContent(html, { waitUntil: 'networkidle0' });
+
+            const pdfBuffer = await page.pdf({
+                format: 'A4',
+                printBackground: true,
+                margin: {
+                    top: '0mm',
+                    right: '0mm',
+                    bottom: '0mm',
+                    left: '0mm'
+                }
+            });
+
+            await browser.close();
+            return Buffer.from(pdfBuffer);
+        } catch (err) {
+            console.error('Error generating Combined Report PDF with Puppeteer:', err);
+            throw new Error('Failed to generate PDF');
+        }
+    }
+
     private generateAgreementHTML(lead: any): string {
         const clientParty = lead.agreement_client_party || {};
         const mother = lead.agreement_mother_details || {};
@@ -2203,5 +2238,650 @@ export class PuppeteerPDFGenerator {
             
             doc.end();
         });
+    }
+
+    private generateCombinedReportHTML(reportData: any, leadData: any): string {
+        const assetsBasePath = path.join(__dirname, '../../assets');
+
+        const toDataUri = (filename: string) => {
+            try {
+                const full = path.join(assetsBasePath, filename);
+                if (!fs.existsSync(full)) {
+                    console.warn(`Image not found: ${full}`);
+                    return '';
+                }
+                const ext = (path.extname(full) || '').toLowerCase();
+                const mime = ext === '.png' ? 'image/png' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : 'application/octet-stream';
+                const b64 = fs.readFileSync(full).toString('base64');
+                return `data:${mime};base64,${b64}`;
+            } catch (err) {
+                console.error(`Error loading image ${filename}:`, err);
+                return '';
+            }
+        };
+
+        const logoUri = toDataUri('TRANSCELL BIOSCIENCES.png');
+        const isoUri = toDataUri('iso9001.png');
+        const gmpUri = toDataUri('gmp.png');
+        const signatureUri = toDataUri('Authorized Signature.png');
+        const scellcareReportUri = toDataUri('scellcare_report.png');
+
+        const safe = (v: any) => (v === null || typeof v === 'undefined' ? 'N/A' : String(v));
+        const formatDate = (dateStr: string, format: 'slash' | 'dash' = 'slash') => {
+            if (!dateStr) return 'N/A';
+            try {
+                const date = new Date(dateStr);
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+                if (format === 'dash') {
+                    return `${day}-${month}-${year}`;
+                }
+                return `${day}/${month}/${year}`;
+            } catch {
+                return dateStr;
+            }
+        };
+
+        const formatTestResult = (value: string) => {
+            if (!value) return 'N/A';
+            const lower = value.toLowerCase();
+            if (lower.includes('reactive') || lower.includes('positive')) {
+                return lower.includes('reactive') ? 'Reactive' : 'Positive';
+            }
+            if (lower.includes('non-reactive') || lower.includes('negative')) {
+                return lower.includes('non-reactive') ? 'Non-Reactive' : 'Negative';
+            }
+            return value;
+        };
+
+        const tech = reportData.technical_processing || {};
+        const sample = reportData.sample_collection || {};
+
+        // Common footer HTML (used on ALL pages)
+        const commonFooter = `
+            <div class="common-footer">
+                <div class="end-of-report-text">************<strong>End of Report</strong>*************</div>
+                <div class="footer-content-wrapper">
+                    <div class="signature-section">
+                        ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="signature-img" />` : ''}
+                        <div class="signature-name">(Dr.Syeda Saba Hashmiya)</div>
+                        <div class="signature-label">Authorized Signature</div>
+                        <div class="signature-title">Pathologist</div>
+                    </div>
+                    <div class="disclaimer-text">
+                        Disclaimer: The information in this report is confidential and intended only for the individual or healthcare provider to whom it is addressed. Unauthorized use, disclosure, or distribution of this report is prohibited.
+                    </div>
+                    <div class="footer-logos-right">
+                        ${gmpUri ? `<img src="${gmpUri}" alt="GMP" class="footer-cert-logo" />` : ''}
+                        ${isoUri ? `<img src="${isoUri}" alt="ISO 9001" class="footer-cert-logo" />` : ''}
+                    </div>
+                </div>
+            </div>
+        `;
+
+        return `
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: "Helvetica", Arial, sans-serif; color: #000; background: white; }
+        
+        .page { 
+            page-break-after: always; 
+            position: relative; 
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+            overflow: hidden; /* Prevent content from overlapping */
+        }
+        
+        .page:last-child { page-break-after: auto; }
+        
+        .page-content {
+            padding: 0 20mm;
+            padding-bottom: 100mm; /* Space reserved for footer - reduced to allow more content */
+            min-height: calc(100vh - 100mm);
+        }
+        
+        /* PAGE 1 STYLES */
+        .scellcare-header-img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .title-main { 
+            font-size: 28px; 
+            font-weight: bold; 
+            color: #1a4d7a; 
+            text-align: center;
+            margin: 12px 0 6px 0;
+        }
+        
+        .title-sub { 
+            font-size: 20px; 
+            font-weight: bold; 
+            color: #1a4d7a; 
+            text-align: center;
+            margin-bottom: 12px; 
+        }
+        
+        .intro-text { 
+            font-size: 11px; 
+            color: #8B4513; 
+            text-align: center; 
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .records-banner {
+            text-align: center;
+            margin: 12px auto;
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .records-line {
+            height: 2px;
+            background-color: #D4AF37;
+            width: 100%;
+            position: relative;
+        }
+        
+        .records-text {
+            font-size: 14px;
+            color: #1a4d7a;
+            font-weight: bold;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 0 15px;
+        }
+        
+        .info-table {
+            width: 100%;
+            max-width: 500px;
+            margin: 15px auto;
+            border: 2px solid #D4AF37;
+            border-collapse: collapse;
+        }
+        
+        .info-table td {
+            padding: 5px 8px;
+            border: 1px solid #000;
+            font-size: 10px;
+            line-height: 1.2;
+        }
+        
+        .info-table td.label {
+            width: 50%;
+            font-weight: bold;
+            background-color: #f9f9f9;
+        }
+        
+        .info-table td.value {
+            width: 50%;
+        }
+        
+        .signature-section {
+            margin-top: 40px;
+            margin-left: 20px;
+        }
+        
+        .signature-img {
+            width: 120px;
+            height: auto;
+            margin-bottom: 5px;
+        }
+        
+        .signature-name {
+            font-size: 10px;
+            color: #000;
+            margin-bottom: 3px;
+        }
+        
+        .signature-label {
+            font-size: 10px;
+            color: #000;
+            margin-bottom: 3px;
+        }
+        
+        .signature-title {
+            font-size: 10px;
+            color: #000;
+        }
+        
+        /* PAGE 2 STYLES */
+        .page2-header {
+            position: absolute;
+            top: 0;
+            right: 20mm;
+            z-index: 10;
+            padding-top: 5px;
+        }
+        
+        .page2-logo {
+            width: 180px;
+            height: auto;
+        }
+        
+        .page3-header {
+            position: absolute;
+            top: 0;
+            right: 20mm;
+            z-index: 10;
+            padding-top: 5px;
+        }
+        
+        .page3-logo {
+            width: 180px;
+            height: auto;
+        }
+        
+        .page2-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a4d7a;
+            text-align: center;
+            margin-bottom: 3px;
+        }
+        
+        .page2-subtitle {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-bottom: 15px;
+            margin-top: 50px; /* Add space for header logo */
+        }
+        
+        .patient-info-box {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 15px;
+            border: 2px solid #D4AF37;
+            padding: 10px 12px;
+        }
+        
+        .patient-info-row {
+            margin-bottom: 6px;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .patient-info-label {
+            font-weight: bold;
+            color: #000;
+        }
+        
+        .test-table {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 15px;
+            border: 2px solid #D4AF37;
+            border-collapse: collapse;
+        }
+        
+        .test-table th {
+            background-color: #1a4d7a;
+            color: white;
+            padding: 8px;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #D4AF37;
+        }
+        
+        .test-table td {
+            padding: 6px 8px;
+            border: 1px solid #D4AF37;
+            font-size: 10px;
+            line-height: 1.2;
+        }
+        
+        .test-table td.test-name {
+            width: 65%;
+        }
+        
+        .test-table td.test-result {
+            width: 35%;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1a4d7a;
+            text-align: center;
+            margin: 12px 0 8px 0;
+        }
+        
+        .end-of-report {
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #000;
+            margin: 30px 0 20px 0;
+        }
+        
+        .disclaimer {
+            font-size: 9px;
+            color: #000;
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.4;
+            padding: 0 20px;
+        }
+        
+        /* PAGE 3 STYLES */
+        .page3-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a4d7a;
+            text-align: center;
+            margin-bottom: 15px;
+            margin-top: 50px; /* Add space for header logo */
+        }
+        
+        .page3-patient-box {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 15px;
+            border: 2px solid #D4AF37;
+            padding: 10px 12px;
+        }
+        
+        .page3-patient-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .page3-patient-row {
+            font-size: 11px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .page3-patient-label {
+            font-weight: bold;
+        }
+        
+        /* COMMON FOOTER STYLES (for all pages) */
+        .common-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 8px 20mm;
+            background: white;
+            border-top: 1px solid #ddd;
+            min-height: 100px;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1; /* Ensure footer is above other content */
+        }
+        
+        .end-of-report-text {
+            text-align: center;
+            font-size: 12px;
+            color: #000;
+            margin-bottom: 8px;
+        }
+        
+        .end-of-report-text strong {
+            font-weight: bold;
+        }
+        
+        .footer-content-wrapper {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            position: relative;
+            min-height: 100px;
+        }
+        
+        .signature-section {
+            margin-top: 5px;
+            margin-left: 0;
+            margin-bottom: 3px;
+            position: relative;
+        }
+        
+        .signature-img {
+            width: 100px;
+            height: auto;
+            margin-bottom: -10px; /* Negative margin to overlap with name */
+            position: relative;
+            z-index: 2;
+            display: block;
+        }
+        
+        .signature-name {
+            font-size: 10px;
+            color: #000;
+            font-weight: bold;
+            margin-bottom: 2px;
+            position: relative;
+            z-index: 1;
+            margin-top: 0;
+            padding-top: 8px; /* Add padding to account for overlap */
+        }
+        
+        .signature-label {
+            font-size: 10px;
+            color: #000;
+            font-style: italic;
+            margin-bottom: 1px;
+        }
+        
+        .signature-title {
+            font-size: 10px;
+            color: #000;
+            font-style: italic;
+            margin-bottom: 0;
+        }
+        
+        .disclaimer-text {
+            font-size: 9px;
+            color: #000;
+            font-style: italic;
+            line-height: 1.4;
+            margin-top: 3px;
+            width: calc(100% - 150px);
+            max-width: calc(100% - 150px);
+            text-align: left;
+            word-wrap: break-word;
+            hyphens: auto;
+            display: block;
+            overflow-wrap: break-word;
+            padding-right: 10px;
+        }
+        
+        .footer-logos-right {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-shrink: 0;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+        }
+        
+        .footer-cert-logo {
+            width: 60px;
+            height: 60px;
+        }
+        
+        
+        @media print {
+            .page { 
+                page-break-after: always;
+                height: 100vh;
+            }
+            .page:last-child { page-break-after: auto; }
+            .common-footer {
+                position: absolute;
+                bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE 1: CERTIFICATE FOR STEMCELL STORAGE -->
+    <div class="page">
+        ${scellcareReportUri ? `<img src="${scellcareReportUri}" alt="Scellcare Report Header" class="scellcare-header-img" />` : ''}
+        <div class="page-content">
+            <div class="title-main">Certificate</div>
+            <div class="title-sub">FOR STEMCELL STORAGE</div>
+            
+            <div class="intro-text">
+                This is to certify that your'e Baby's Umbilical Cord<br/>
+                Derived Stem cells were successfully Processed & Cryopreserved
+            </div>
+            
+            <div class="records-banner">
+                <div class="records-line"></div>
+                <div class="records-text">As per our Records</div>
+            </div>
+            
+            <table class="info-table">
+                <tr><td class="label">Mother Name:</td><td class="value">${safe(leadData.mother_name)}</td></tr>
+                <tr><td class="label">Father Name:</td><td class="value">${safe(leadData.father_name)}</td></tr>
+                <tr><td class="label">Date of Delivery:</td><td class="value">${formatDate(sample.date_of_delivery || '', 'slash')}</td></tr>
+                <tr><td class="label">Client Unique ID:</td><td class="value">${safe(leadData.client_unique_id)}</td></tr>
+                <tr><td class="label">Sample Processed Date:</td><td class="value">${formatDate(reportData.sample_processed_date || '', 'slash')}</td></tr>
+                <tr><td class="label">CD34+ Cell Count / µL:</td><td class="value">${safe(tech.cd34_cell_count)}</td></tr>
+                <tr><td class="label">Viability of CD34+ Cells:</td><td class="value">${safe(tech.cd34_viability)}%</td></tr>
+                <tr><td class="label">Cryopreservation Date:</td><td class="value">${formatDate(tech.cryopreservation_date || '', 'slash')}</td></tr>
+                <tr><td class="label">Cryopreservation Expiry Date:</td><td class="value">${safe(tech.cryopreservation_expiry || 'Life Time Of The Baby')}</td></tr>
+            </table>
+        </div>
+        
+        ${commonFooter}
+    </div>
+    
+    <!-- PAGE 2: MATERNAL & CORD BLOOD SCREENING -->
+    <div class="page">
+        <div class="page-content">
+            <div class="page2-header">
+                ${logoUri ? `<img src="${logoUri}" alt="Transcell Biosciences" class="page2-logo" />` : ''}
+            </div>
+            
+            <!-- <div class="page2-title">TRANSCELL BIOSCIENCES</div> -->
+            <div class="page2-subtitle">Maternal & Cord Blood Screening</div>
+            
+            <div class="patient-info-box">
+                <div class="patient-info-row">
+                    <span class="patient-info-label">MOTHER NAME:</span>
+                    <span>${safe(leadData.mother_name)}</span>
+                </div>
+                <div class="patient-info-row">
+                    <span class="patient-info-label">UNIQUE ID:</span>
+                    <span>${safe(leadData.client_unique_id)}</span>
+                </div>
+                <div class="patient-info-row">
+                    <span class="patient-info-label">TESTDATE:</span>
+                    <span>${formatDate(reportData.sample_processed_date || '', 'dash')}</span>
+                </div>
+            </div>
+            
+            <div class="section-title">Maternal Blood Screening</div>
+            <table class="test-table">
+                <thead>
+                    <tr>
+                        <th class="test-name">TEST DESCRIPTION</th>
+                        <th class="test-result">RESULT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="test-name">HIV I & II</td><td class="test-result">${formatTestResult(tech.hiv_test)}</td></tr>
+                    <tr><td class="test-name">HBsAg</td><td class="test-result">${formatTestResult(tech.hbsag_test)}</td></tr>
+                    <tr><td class="test-name">HCV</td><td class="test-result">${formatTestResult(tech.hcv_test)}</td></tr>
+                    <tr><td class="test-name">VDRL</td><td class="test-result">${formatTestResult(tech.vdrl_test)}</td></tr>
+                    <tr><td class="test-name">CMV</td><td class="test-result">${formatTestResult(tech.cmv_igm_test)}</td></tr>
+                    <tr><td class="test-name">HTLV</td><td class="test-result">${formatTestResult(tech.htlv_test)}</td></tr>
+                    <tr><td class="test-name">Malaria Antigen</td><td class="test-result">${formatTestResult(tech.malaria_test)}</td></tr>
+                </tbody>
+            </table>
+            
+            <div class="section-title">Cord Blood Screening</div>
+            <table class="test-table">
+                <thead>
+                    <tr>
+                        <th class="test-name">TEST DESCRIPTION</th>
+                        <th class="test-result">RESULT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="test-name">Pre Sterility Test</td><td class="test-result">${safe(tech.pre_sterility_test || 'Sterile')}</td></tr>
+                    <tr><td class="test-name">Post Sterility Test</td><td class="test-result">${safe(tech.post_sterility_test || 'Sterile')}</td></tr>
+                    <tr><td class="test-name">Total Cell Count /UI</td><td class="test-result">${safe(tech.total_cell_count)}</td></tr>
+                    <tr><td class="test-name">Absolute CD 34+ Cell Count /uL</td><td class="test-result">${safe(tech.cd34_cell_count)}</td></tr>
+                    <tr><td class="test-name">CD 34+ Cell Viability</td><td class="test-result">${safe(tech.cd34_viability)}%</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        ${commonFooter}
+    </div>
+    
+    <!-- PAGE 3: SAMPLE ACCOUNTABILITY -->
+    <div class="page">
+        <div class="page3-header">
+            ${logoUri ? `<img src="${logoUri}" alt="Transcell Biosciences" class="page3-logo" />` : ''}
+        </div>
+        <div class="page-content">
+            <div class="page3-title">Sample Accountability</div>
+            
+            <div class="page3-patient-box">
+                <div class="page3-patient-info">
+                    <div class="page3-patient-row">
+                        <span class="page3-patient-label">MOTHER NAME</span>
+                        <span>${safe(leadData.mother_name)}</span>
+                    </div>
+                    <div class="page3-patient-row">
+                        <span class="page3-patient-label">UNIQUE ID</span>
+                        <span>${safe(leadData.client_unique_id)}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <table class="info-table">
+                <tr><td class="label">Delivery Hospital Name:</td><td class="value">${safe(sample.hospital_name || leadData.delivery_hospital_name)}</td></tr>
+                <tr><td class="label">Date of Delivery:</td><td class="value">${formatDate(sample.date_of_delivery || '', 'slash')}</td></tr>
+                <tr><td class="label">Time of Delivery:</td><td class="value">${safe(sample.time_of_delivery || leadData.time_of_delivery)}</td></tr>
+                <tr><td class="label">Sample Received Date:</td><td class="value">${formatDate(reportData.sample_received_date || '', 'slash')}</td></tr>
+                <tr><td class="label">Sample Processed Date:</td><td class="value">${formatDate(reportData.sample_processed_date || '', 'slash')}</td></tr>
+                <tr><td class="label">Collected Cord Blood Volume:</td><td class="value">${safe(tech.collected_volume)}ML</td></tr>
+                <tr><td class="label">Final Storage Product Volume including Cryoprotectant:</td><td class="value">${safe(tech.final_storage_volume)} ML</td></tr>
+                <tr><td class="label">Product Storage Plan:</td><td class="value">${safe(tech.storage_plan)}</td></tr>
+                <tr><td class="label">Total Cell Count in Product / µL:</td><td class="value">${safe(tech.total_cell_count)}</td></tr>
+                <tr><td class="label">Absolute CD 34+ Cell Count in Product / µL:</td><td class="value">${safe(tech.cd34_cell_count)}</td></tr>
+                <tr><td class="label">CD 34+ Cell Viability in Product:</td><td class="value">${safe(tech.cd34_viability)}%</td></tr>
+                <tr><td class="label">Product Cryopreservation Date:</td><td class="value">${formatDate(tech.cryopreservation_date || '', 'slash')}</td></tr>
+                <tr><td class="label">Product Cryopreservation Tank No.:</td><td class="value">${safe(tech.storage_tank_no)}</td></tr>
+                <tr><td class="label">Product Cryopreservation Quadrant No.:</td><td class="value">${safe(tech.storage_quadrant_no)}</td></tr>
+                <tr><td class="label">Product Cryopreservation Frame No.:</td><td class="value">${safe(tech.storage_frame_no)}</td></tr>
+                <tr><td class="label">Product Cryopreservation Slot No.:</td><td class="value">${safe(tech.storage_slot_no)}</td></tr>
+                <tr><td class="label">Product Cryopreservation Ending Date:</td><td class="value">${safe(tech.cryopreservation_expiry || 'Life Time Of The Baby')}</td></tr>
+            </table>
+        </div>
+        
+        ${commonFooter}
+    </div>
+</body>
+</html>
+        `;
     }
 }

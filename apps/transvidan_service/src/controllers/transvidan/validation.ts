@@ -29,7 +29,7 @@ const NomineeDetailsSchema = z.object({
     contact_number: z.string().optional(),
     email: z.string().optional(),
     gender: z.string().optional(),
-    address: AddressSchema.optional(),
+    address: OptionalAddressSchema.optional(),
     relationship_with_patient: z.string().optional()
 });
 
@@ -66,7 +66,7 @@ const DonorDetailsSchema = z.object({
     contact_number: z.string().optional(),
     email: z.string().optional(),
     gender: z.string().optional(),
-    address: AddressSchema.optional(),
+    address: OptionalAddressSchema.optional(),
     relationship_with_patient: z.string().optional()
 });
 
@@ -89,7 +89,7 @@ const TransvidanSchema = z.object({
     doctor2_details: DoctorDetailsSchema.optional(),
     hospital2_details: HospitalDetailsSchema.optional(),
     is_pickup_drop_same: z.boolean().optional(),
-    pickup_address: AddressSchema.optional(),
+    pickup_address: OptionalAddressSchema.optional(),
     terms_accepted: z.boolean().optional(),
     status: z.string().optional(),
     submitted_at: z.string().optional(),

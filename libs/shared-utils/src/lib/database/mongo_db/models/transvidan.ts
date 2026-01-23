@@ -65,7 +65,7 @@ const transvidanSchema = new mongoose.Schema(
         // Doctor Details
         doctor_details: {
             type: {
-                name: { type: String, required: true },
+                name: { type: String, required: false },
                 mobile_number: { type: String },
                 landline_number: { type: String },
                 address: { type: OptionalAddressSchema, required: false }
@@ -76,20 +76,20 @@ const transvidanSchema = new mongoose.Schema(
         // Attendant Details
         attendant_details: {
             type: {
-                name: { type: String, required: true },
-                contact_number: { type: String, required: true },
-                relationship_with_patient: { type: String, required: true }
+                name: { type: String, required: false },
+                contact_number: { type: String, required: false },
+                relationship_with_patient: { type: String, required: false }
             },
-            required: true
+            required: false
         },
 
         // Medical Information
         medical_information: {
             type: {
-                patient_condition: { type: String, required: true },
+                patient_condition: { type: String, required: false },
                 medical_records: { type: [String] },
             },
-            required: true
+            required: false
         },
 
         // Donor Details
@@ -97,36 +97,36 @@ const transvidanSchema = new mongoose.Schema(
             type: {
                 first_name: { type: String },
                 middle_name: { type: String },
-                last_name: { type: String, required: true },
-                date_of_birth: { type: Date, required: true },
-                contact_number: { type: String, required: true },
-                email: { type: String, required: true },
+                last_name: { type: String, required: false },
+                date_of_birth: { type: Date, required: false },
+                contact_number: { type: String, required: false },
+                email: { type: String, required: false },
                 gender: { type: String },
-                address: { type: AddressSchema, required: true },
-                relationship_with_patient: { type: String, required: true }
+                address: { type: OptionalAddressSchema, required: false },
+                relationship_with_patient: { type: String, required: false }
             },
-            required: true
+            required: false
         },
 
         // Part B - Additional Details
         doctor2_details: {
             type: {
-                name: { type: String, required: true },
-                mobile_number: { type: String, required: true },
+                name: { type: String, required: false },
+                mobile_number: { type: String, required: false },
                 landline_number: { type: String },
-                address: { type: AddressSchema, required: true }
+                address: { type: OptionalAddressSchema, required: false }
             },
-            required: true
+            required: false
         },
         hospital2_details: {
             type: {
-                name: { type: String, required: true },
-                contact_number: { type: String, required: true },
-                address: { type: AddressSchema, required: true }
+                name: { type: String, required: false },
+                contact_number: { type: String, required: false },
+                address: { type: OptionalAddressSchema, required: false }
             },
-            required: true
+            required: false
         },
-        is_pickup_drop_same: { type: Boolean, required: true },
+        is_pickup_drop_same: { type: Boolean, required: false },
         pickup_address: { type: OptionalAddressSchema },
 
         // Payment Details (optional)
@@ -135,6 +135,8 @@ const transvidanSchema = new mongoose.Schema(
         payment_package_name: { type: String },
         payment_package_duration: { type: String },
         payment_package_amount: { type: Number },
+        payment_additional_package_amount: { type: Number },
+        additional_package_amount: { type: Number },
         payment_final_amount: { type: Number },
         payment_mode: { type: String, enum: ["CASH", "ONLINE"] },
         payment_online_mode: { type: String, enum: ["UPI", "NET_BANKING", "CREDIT_CARD", "DEBIT_CARD"] },
@@ -186,8 +188,10 @@ const transvidanSchema = new mongoose.Schema(
             required: false
         },
 
+        total_bags: { type: Number },
+
         // Terms and Status
-        terms_accepted: { type: Boolean, required: true },
+        terms_accepted: { type: Boolean, required: false },
         consent_signature: { type: String },
         accountability_sheet_link: { type: String },
         status: {type: String},

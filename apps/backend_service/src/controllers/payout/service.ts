@@ -52,6 +52,7 @@ class PayoutService {
     }
     async list(query: any, per_page: any, page_no: any, sort: any) {
         try {
+            console.log("Query in service:", query);
             let pagination = await getPagination(Payout, query, per_page, page_no)
             let projection: any = "-__v -_id"
             let resp = await listDocuments(Payout, query, per_page, page_no, sort, projection);

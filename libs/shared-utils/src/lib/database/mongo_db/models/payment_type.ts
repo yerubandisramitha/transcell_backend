@@ -5,6 +5,7 @@ const paymentTypeSchema = new mongoose.Schema(
   {
     id: { type: Number, unique: true },
     payment_type_name: { type: String },
+    bag_type: { type: String },
     description: { type: String },
     amount: { type: Number },
     duration: { type: String },

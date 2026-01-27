@@ -118,7 +118,7 @@ class TransvidanService {
     async list(query: any, per_page: any, page_no: any, sort: any) {
         try {
             let pagination = await getPagination(Transvidan, query, per_page, page_no)
-            let projection: any = "-__v -_id"
+            let projection: any = "-__v"
             let resp = await listDocuments(Transvidan, query, per_page, page_no, sort, projection);
             return { resp, pagination }
         } catch (err) {

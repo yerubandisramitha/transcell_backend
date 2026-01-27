@@ -280,8 +280,9 @@ const leadSchema = new mongoose.Schema({
     is_client_downloaded_technical_report: { type: Boolean, default: false },
     client_agreement_pdf_link: { type: String},
     is_client_downloaded_agreement_pdf: { type: Boolean, default: false },
-    status: { type: String, default: 'new' },
-    client_status :{type:String},
+    status: { type: String, default: 'new' }, //stages
+    lead_status:{type:String},  // telecalling phase
+    client_status :{type:String}, // sales enagement phase
     client_status_remarks:{type:String},
     created_by_id: { type: Number },
     created_at: { type: Date },

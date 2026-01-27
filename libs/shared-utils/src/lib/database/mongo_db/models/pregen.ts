@@ -17,17 +17,17 @@ const pregenSchema = new mongoose.Schema(
     // Contact
     mobile_number: { type: String, required: true },
     alternate_number: { type: String },
-    email: { type: String, required: true },
+    email: { type: String, required: false },
 
     // Address - 6 mandatory fields only
     address: {
       type: {
-        street_no: { type: String, required: true },
-        block: { type: String, required: true },
-        area: { type: String, required: true },
-        city: { type: String, required: true },
-        state: { type: String, required: true },
-        pincode: { type: String, required: true }
+        street_no: { type: String, required: false },
+        block: { type: String, required: false },
+        area: { type: String, required: false },
+        city: { type: String, required: false },
+        state: { type: String, required: false },
+        pincode: { type: String, required: false }
       },
       default: {}
     },

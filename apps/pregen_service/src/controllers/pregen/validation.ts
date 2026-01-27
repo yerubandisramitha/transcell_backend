@@ -1,14 +1,23 @@
 import { z } from 'zod';
 import { apiResponse } from "@transcell-backend/shared-utils";
 
-const AddressSchema = z.object({
-    street_no: z.string().min(1, "Street number is required"),
-    block: z.string().min(1, "Block is required"),
-    area: z.string().min(1, "Area is required"),
-    city: z.string().min(1, "City is required"),
-    state: z.string().min(1, "State is required"),
-    pincode: z.string().regex(/^\d{6}$/, "Pincode must be exactly 6 digits")
-});
+// const AddressSchema = z.object({
+//     street_no: z.string().min(1, "Street number is required"),
+//     block: z.string().min(1, "Block is required"),
+//     area: z.string().min(1, "Area is required"),
+//     city: z.string().min(1, "City is required"),
+//     state: z.string().min(1, "State is required"),
+//     pincode: z.string().regex(/^\d{6}$/, "Pincode must be exactly 6 digits")
+// });
+
+const OptionalAddressSchema = z.object({
+    street_no: z.string().optional(),
+    block: z.string().optional(),
+    area: z.string().optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    pincode: z.string().optional()
+}).optional();
 
 const MedicalDetailsSchema = z.object({
     has_chronic_disease: z.string().optional(),
@@ -50,7 +59,7 @@ const MedicalHistorySchema = z.object({
 const SampleCollectionSchema = z.object({
     sample_type: z.string().optional(),
     collection_date_time: z.string().optional(),
-    collection_address: AddressSchema.optional(),
+    collection_address: OptionalAddressSchema.optional(),
     storage_condition: z.string().optional()
 });
 
@@ -63,7 +72,7 @@ const PregenSchema = z.object({
     mobile_number: z.string().optional(),
     alternate_number: z.string().optional(),
     email: z.string().optional(),
-    address: AddressSchema.optional(),
+    address: OptionalAddressSchema.optional(),
     medical_details: MedicalDetailsSchema.optional(),
     biological_details: BiologicalDetailsSchema.optional(),
     family_history: z.array(FamilyHistoryItemSchema).optional(),

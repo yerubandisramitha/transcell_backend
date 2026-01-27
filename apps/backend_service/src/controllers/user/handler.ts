@@ -1,22 +1,24 @@
 
 import Service from "./service";
 const newService = new Service()
-import { apiResponse ,JsonWebToken, EmailService} from "@transcell-backend/shared-utils";
+import { apiResponse ,JsonWebToken} from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 import { GlobalEnv } from '../../config/env'
 
+import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
+
 // Initialize email service
-let emailService: EmailService | null = null;
-const getEmailService = () => {
-    if (!emailService) {
-        emailService = new EmailService({
-            email: GlobalEnv.GMAIL_EMAIL,
-            appPassword: GlobalEnv.GMAIL_APP_PASSWORD
-        });
-    }
-    return emailService;
-};
+// let emailService: EmailService | null = null;
+// const getEmailService = () => {
+//     if (!emailService) {
+//         emailService = new EmailService({
+//             email: GlobalEnv.GMAIL_EMAIL,
+//             appPassword: GlobalEnv.GMAIL_APP_PASSWORD
+//         });
+//     }
+//     return emailService;
+// };
 
 class Handler {
 
@@ -305,20 +307,39 @@ class Handler {
             });
 
             // Send OTP via email using nodemailer
-            const userName = user.mother_name || user.first_name || "User";
-            
-            try {
-                const emailSvc = getEmailService();
-                await emailSvc.sendOTPEmail(
-                    email,
-                    otp,
-                    userName,
-                    GlobalEnv.OTP_EXPIRY_MINUTES
-                );
-            } catch (emailError) {
-                console.error("Error sending email:", emailError);
-                // Continue even if email fails for now
+            // const userName = user.mother_name || user.first_name || "User";
+
+            // Derive role code from incoming role and send it to notification service
+            const roleCodeMap: Record<string, string> = {
+                MASTER: 'MASTER',
+                ADMIN: 'ADMIN',
+                SALES_HEAD: 'SALES_HEAD',
+                ACCOUNTS: 'ACCOUNTS',
+                COUNSELLOR: 'COUNSELLOR',
+                TELE_CALLER: 'TELE_CALLER',
+                SALES_EXECUTIVE: 'SALES_EXECUTIVE',
+                CHANNEL_PARTNER: 'CHANNEL_PARTNER',
+                TRANSVIDAN_TECHNICAL: 'TRANSVIDAN_TECHNICAL',
+                SCELLCARE_TECHNICAL: 'SCELLCARE_TECHNICAL',
+                RELATIONSHIP_MANAGER: 'RELATIONSHIP_MANAGER',
+                SCELLCARE_LEAD: 'SCELLCARE_LEAD',
+                PREGEN: 'PREGEN',
+                PREGEN_TECHNICAL: 'PREGEN_TECHNICAL',
+            };
+
+            // Normalise role string and map to one of the above codes
+            let normalisedRole = role.toUpperCase().replace(/\s+/g, '_');
+            const roleCode = roleCodeMap[normalisedRole] || normalisedRole;
+
+            console.log("Sending LOGIN_OTP to roleCode:", roleCode, "for user ID:", user?.id);
+            if(roleCode!=="SCELLCARE_LEAD" && roleCode!=="PREGEN"){
+            SendEmailOrSMS('LOGIN_OTP', roleCode, user?.id, 0, 0, otp)
+            }else if(roleCode==="SCELLCARE_LEAD"){
+            SendEmailOrSMS('LOGIN_OTP', roleCode, 0, user?.id, 0, otp)
             }
+
+
+            
 
             return res.status(200).json(apiResponse.SUCCESS_RESP({
                 email: email,

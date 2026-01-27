@@ -81,41 +81,15 @@ async function sendSMSUsingMSG91(
 
         const url = mobile_url;
 
-        // Default values for var0, var1, and var2
-        let var0: any = '';
-        let var1: any = '';
-        let var2: any = '';
-
-        // Helper function to check non-empty and non-null values
-        const isValid = (value: any) => value !== undefined && value !== null && value !== '';
-
-        // Mapping variable details based on available data
-        const mappings = [
-            { condition: isValid(variable_details?.otp), values: [variable_details.app_name, variable_details.otp, variable_details.valid_min] },
-            { condition: isValid(variable_details?.welcome), values: [variable_details.app_name] },
-            // { condition: isValid(variable_details?.course_created_time), values: [variable_details.student_name,variable_details.course_name, variable_details.app_name] },
-            // { condition: isValid(variable_details?.applicant_name), values: [variable_details.applicant_name, variable_details.job_role, variable_details.order_id] },
-            { condition: isValid(variable_details?.course_name), values: [variable_details.course_name, variable_details.app_name] },
-            { condition: isValid(variable_details?.job_role), values: [variable_details.job_role, variable_details.company_name, variable_details.app_name] }
-        ];
-
-        // Assign the first valid set of values
-        for (const mapping of mappings) {
-            if (mapping.condition) {
-                [var0, var1, var2] = mapping.values;
-                break;  // Break after finding the first matching condition
-            }
-        }
-
         const data = {
             template_id: templateId,
             short_url: shortUrl ? '1' : '0', // Convert to '1' (On) or '0' (Off) as string
             recipients: [
                 {
                     mobiles: "91" + recipientMobile,
-                    'var': var0,
-                    'var1': var1, 
-                    'var2': var2,
+                    // email_or_sms.ts already built variable names (name, alphanumeric, number, etc.)
+                    // matching MSG91 template placeholders. Just forward them.
+                    ...variable_details,
                 }
             ]
         };
@@ -134,10 +108,11 @@ async function sendSMSUsingMSG91(
             headers: headers,
             data: data,
         };
+        console.log("SMS options == >", JSON.stringify(options));
 
-        const response = await axios(options);
-        console.log('SMS sent successfully:', response.data);
-        return response.data;
+        // const response = await axios(options);
+        // console.log('SMS sent successfully:', response.data);
+        // return response.data;
     } catch (error: any) {
         console.error('Error sending SMS:', error.response ? error.response.data : error.message);
         return error.response?.data;

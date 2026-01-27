@@ -135,6 +135,9 @@ class Handler {
             if((decoded_role === 'SCELLCARE_LEAD')){
                 and_conditions.push({lead_id: decoded.ID })
                 and_conditions.push({user_type: 'SCELLCARE_LEAD' })
+            }else if((decoded_role === 'PREGEN')){
+                and_conditions.push({pregen_id: decoded.ID })
+                and_conditions.push({user_type: 'PREGEN' })
             }else{
                 and_conditions.push({user_id: decoded.ID })
                 and_conditions.push({user_type: decoded_role })

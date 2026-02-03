@@ -3,7 +3,7 @@ import {
     sendSMSUsingMSG91, sendEmailUsingMSG91,
 
     getOne, createDocument,
-    ScellcareLead,Payout
+    ScellcareLead, Payout, SalesExecutive
 } from '@transcell-backend/shared-utils'
 // import { GetNotificationTemplate } from "../../../controllers/notification_template/dto";
 // import { GetUser } from "../../../controllers/auth/dto";
@@ -82,6 +82,17 @@ const MESSAGE_VARIABLES: Record<string, Record<string, string>> = {
         CLIENT_NAME: "name",
         CLIENT_UNIQUE_ID: "alphanumeric",
     },
+    REPORT_GENERATED: {
+        USER_NAME: "name",
+        CLIENT_NAME: "name2",
+        CLIENT_UNIQUE_ID: "alphanumeric",
+        TECHNICAL_REPORT_URL: "url",
+    },
+    CLIENT_REPORT_GENERATED: {
+        CLIENT_NAME: "name",
+        CLIENT_UNIQUE_ID: "alphanumeric",
+        TECHNICAL_REPORT_URL: "url",
+    }
 };
 
 // Allow OTP alias to reuse LOGIN_OTP mapping
@@ -239,48 +250,86 @@ const SendEmailOrSMS = async (
         let core_user_resp: any = {}
 
         if (core_user_id != 0) {
-            const user_query = {
-                id: core_user_id
-            }
+            if (notification_user_type === 'ADMIN_SALES_EXECUTIVE') {
+                console.log("Fetching Sales Executive details for user id:", core_user_id)
+                const user_query = {
+                    id: core_user_id
+                }
+                const sales_executive_resp: any = await getOne(SalesExecutive, user_query);
+                if (sales_executive_resp) {
+                    // user_data = core_user_resp
+                    to_email = sales_executive_resp?.email_address
+                    to_mobile_number = sales_executive_resp?.primary_phone
 
-            // let core_user_resp = await get_core_user(filterQuery)
-            // const select_fields = GetUser
-            // core_user_resp = await user_model.readUser(GlobalEnv.MONGO_DB_URL, GlobalEnv.MONGO_DB_NAME, filterQuery, select_fields)
-            core_user_resp = await getOne(User, user_query);
+                    variable_details.user_name =
+                        sales_executive_resp.full_name !== ''
+                            ? sales_executive_resp.full_name
+                            : sales_executive_resp?.email_address !== ''
+                                ? sales_executive_resp.email_address
+                                : sales_executive_resp.primary_phone;
 
-            if (core_user_resp) {
-                // user_data = core_user_resp
-                to_email = core_user_resp?.email
-                to_mobile_number = core_user_resp?.mobile_number
+                    // Apply common mapping for [USER_NAME], [OTP], etc. based on MESSAGE_VARIABLES
+                    template_details.subject = applySMSVariablesToText(
+                        template_name,
+                        template_details.subject,
+                        variable_details
+                    );
+                    template_details.description = applySMSVariablesToText(
+                        template_name,
+                        template_details.description,
+                        variable_details
+                    );
 
-                // Base user_name for all templates
-                variable_details.user_name =
-                    core_user_resp.first_name !== ''
-                        ? core_user_resp.first_name
-                        : core_user_resp?.email !== ''
-                            ? core_user_resp.email
-                            : core_user_resp.mobile_number;
+                    template_details.sms_description = applySMSVariablesToText(
+                        template_name,
+                        template_details.sms_description,
+                        variable_details
+                    );
+                }
+            } else {
+                const user_query = {
+                    id: core_user_id
+                }
 
-                // Apply common mapping for [USER_NAME], [OTP], etc. based on MESSAGE_VARIABLES
-                template_details.subject = applySMSVariablesToText(
-                    template_name,
-                    template_details.subject,
-                    variable_details
-                );
-                template_details.description = applySMSVariablesToText(
-                    template_name,
-                    template_details.description,
-                    variable_details
-                );
+                // let core_user_resp = await get_core_user(filterQuery)
+                // const select_fields = GetUser
+                // core_user_resp = await user_model.readUser(GlobalEnv.MONGO_DB_URL, GlobalEnv.MONGO_DB_NAME, filterQuery, select_fields)
+                core_user_resp = await getOne(User, user_query);
 
-                template_details.sms_description = applySMSVariablesToText(
-                    template_name,
-                    template_details.sms_description,
-                    variable_details
-                );
+                if (core_user_resp) {
+                    // user_data = core_user_resp
+                    to_email = core_user_resp?.email
+                    to_mobile_number = core_user_resp?.mobile_number
 
-                // Handle [APP_NAME] specifically (comes from variable_details.app_name)
+                    // Base user_name for all templates
+                    variable_details.user_name =
+                        core_user_resp.first_name !== ''
+                            ? core_user_resp.first_name
+                            : core_user_resp?.email !== ''
+                                ? core_user_resp.email
+                                : core_user_resp.mobile_number;
 
+                    // Apply common mapping for [USER_NAME], [OTP], etc. based on MESSAGE_VARIABLES
+                    template_details.subject = applySMSVariablesToText(
+                        template_name,
+                        template_details.subject,
+                        variable_details
+                    );
+                    template_details.description = applySMSVariablesToText(
+                        template_name,
+                        template_details.description,
+                        variable_details
+                    );
+
+                    template_details.sms_description = applySMSVariablesToText(
+                        template_name,
+                        template_details.sms_description,
+                        variable_details
+                    );
+
+                    // Handle [APP_NAME] specifically (comes from variable_details.app_name)
+
+                }
             }
         }
 
@@ -293,9 +342,9 @@ const SendEmailOrSMS = async (
 
             const lead_resp: any = await getOne(ScellcareLead, filterQuery);
             if (lead_resp) {
-                if(notification_user_type === 'SCELLCARE_LEAD'){
+                if (notification_user_type === 'SCELLCARE_LEAD') {
                     to_mobile_number = lead_resp?.mobile_number
-                }else if(notification_user_type === 'PARAMEDIC' && mobileRegex.test(lead_resp?.paramedic_details?.contact_number_1)){
+                } else if (notification_user_type === 'PARAMEDIC' && mobileRegex.test(lead_resp?.paramedic_details?.contact_number_1)) {
                     to_mobile_number = lead_resp?.paramedic_details?.contact_number_1
                 }
                 // For SCELLCARE flows, the "user name" is the mother's name
@@ -314,6 +363,9 @@ const SendEmailOrSMS = async (
                 variable_details.paramedic_client_name = lead_resp?.mother_name;
                 variable_details.paramedic_hospital_name = lead_resp?.paramedic_details?.hospital_name;
                 variable_details.category = lead_resp?.payment_package;
+                let technical_report_link = "report link"
+                variable_details.technical_report_url = technical_report_link
+                // variable_details.technical_report_url = lead_resp?.technical_report_link;
 
                 // PARAMEDIC_ASSIGNMENT: user_name = mother_name, client_name = mother_name,
                 // client_unique_id = client_unique_id, paramedic_name and hospital_name from paramedic_details
@@ -337,7 +389,7 @@ const SendEmailOrSMS = async (
                 // }
 
 
-         
+
 
                 // Apply common mapping for SCELLCARE email subject/description
                 // using MESSAGE_VARIABLES (USER_NAME, TRANSACTION_ID, AMOUNT, CATEGORY, etc.).
@@ -379,7 +431,7 @@ const SendEmailOrSMS = async (
             }
         }
 
-        
+
         // -------------- user server settings --------------------
 
 
@@ -454,7 +506,14 @@ const SendEmailOrSMS = async (
             }
             if (otp == "") {
                 // await notificationHistory.createNotificationHistory(GlobalEnv.MONGO_DB_URL, GlobalEnv.MONGO_DB_NAME, notification_history_data)
-                await createDocument(NotificationHistory, notification_history_data);
+                try {
+                    await createDocument(NotificationHistory, notification_history_data);
+                } catch (err: any) {
+                    // Ignore duplicate key errors on auto-incremented id
+                    if (!(err && err.code === 11000)) {
+                        throw err;
+                    }
+                }
             }
 
         }
@@ -514,7 +573,14 @@ const SendEmailOrSMS = async (
             }
             if (otp == "") {
                 // await notificationHistory.createNotificationHistory(GlobalEnv.MONGO_DB_URL, GlobalEnv.MONGO_DB_NAME, notification_history_data)
-                await createDocument(NotificationHistory, notification_history_data);
+                try {
+                    await createDocument(NotificationHistory, notification_history_data);
+                } catch (err: any) {
+                    // Ignore duplicate key errors on auto-incremented id
+                    if (!(err && err.code === 11000)) {
+                        throw err;
+                    }
+                }
             }
             console.log("SMS SENT SUCCESSFULLY ===================>", sms_details)
         } else {
@@ -626,7 +692,14 @@ const SendEmailOrSMS = async (
             }
             if (otp == "") {
                 // await notificationHistory.createNotificationHistory(GlobalEnv.MONGO_DB_URL, GlobalEnv.MONGO_DB_NAME, notification_history_data)
-                await createDocument(NotificationHistory, notification_history_data);
+                try {
+                    await createDocument(NotificationHistory, notification_history_data);
+                } catch (err: any) {
+                    // Ignore duplicate key errors on auto-incremented id
+                    if (!(err && err.code === 11000)) {
+                        throw err;
+                    }
+                }
             }
         }
     }

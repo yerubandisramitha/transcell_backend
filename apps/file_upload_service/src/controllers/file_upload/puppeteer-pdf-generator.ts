@@ -1576,9 +1576,10 @@ export class PuppeteerPDFGenerator {
                                 <p style="font-weight: 600; margin-bottom: 10px;">For Transcell Biosciences Private Limited</p>
                                 <div style="margin-top: 15px;">
                                     <p style="font-weight: 600;">Authorized Signature</p>
-                                    <div style="border-top: 2px solid #1a4d7a; margin-top: 20px; padding-top: 8px;">
-                                        <p style="font-size: 12px;">Name:</p>
-                                        <p style="font-size: 12px;">Date:</p>
+                                    ${signatures.authorized_person_signature ? `<img src="${signatures.authorized_person_signature}" style="max-width: 200px; max-height: 80px; margin-top: 10px;" />` : '<div style="border-top: 2px solid #1a4d7a; margin-top: 20px; padding-top: 8px;"></div>'}
+                                    <div style="margin-top: 8px;">
+                                        <p style="font-size: 12px;">Name: ${signatures.authorized_person_name || ''}</p>
+                                        <p style="font-size: 12px;">Date: ${signatures.authorized_person_signature_date || ''}</p>
                                     </div>
                                 </div>
                             </div>
@@ -1586,9 +1587,10 @@ export class PuppeteerPDFGenerator {
                                 <p style="font-weight: 600; margin-bottom: 10px;">Client Signature</p>
                                 <div style="margin-top: 15px;">
                                     <p style="font-weight: 600;">Client Signature</p>
-                                    <div style="border-top: 2px solid #1a4d7a; margin-top: 20px; padding-top: 8px;">
-                                        <p style="font-size: 12px;">Name:</p>
-                                        <p style="font-size: 12px;">Date:</p>
+                                    ${signatures.client_party_signature ? `<img src="${signatures.client_party_signature}" style="max-width: 200px; max-height: 80px; margin-top: 10px;" />` : '<div style="border-top: 2px solid #1a4d7a; margin-top: 20px; padding-top: 8px;"></div>'}
+                                    <div style="margin-top: 8px;">
+                                        <p style="font-size: 12px;">Name: ${signatures.client_party_name || ''}</p>
+                                        <p style="font-size: 12px;">Date: ${signatures.client_party_signature_date || ''}</p>
                                     </div>
                                 </div>
                             </div>

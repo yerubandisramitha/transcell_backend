@@ -130,7 +130,7 @@ class Handler {
             let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
             let filterQuery: any = {}
             let and_conditions: any = []
-            let decoded_role:any = decoded.role === 'SCELLCARE_LEAD' ? 'SCELLCARE_LEAD' : decoded.role?.code;
+            let decoded_role:any = decoded.role === (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
 
             if((decoded_role === 'SCELLCARE_LEAD')){
                 and_conditions.push({lead_id: decoded.ID })

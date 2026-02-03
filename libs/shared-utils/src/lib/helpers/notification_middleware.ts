@@ -110,9 +110,9 @@ async function sendSMSUsingMSG91(
         };
         console.log("SMS options == >", JSON.stringify(options));
 
-        // const response = await axios(options);
-        // console.log('SMS sent successfully:', response.data);
-        // return response.data;
+        const response = await axios(options);
+        console.log('SMS sent successfully:', response.data);
+        return response.data;
     } catch (error: any) {
         console.error('Error sending SMS:', error.response ? error.response.data : error.message);
         return error.response?.data;

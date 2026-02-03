@@ -85,38 +85,45 @@ class ScellcareLeadService {
 
             if(data?.amount_approval_status == 'PENDING'){
               let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
-              SendEmailOrSMS('SALES_HEAD_APPROVAL_REQUEST','SALES_HEAD',sales_head?.id,query?.id,'')
+              SendEmailOrSMS('SALES_HEAD_APPROVAL_REQUEST','SALES_HEAD',sales_head?.id,query?.id,0,'')
             }else if(data?.amount_approval_status == 'APPROVED'){
-                SendEmailOrSMS('SALES_HEAD_APPROVAL','SCELLCARE_LEAD',0,query?.id,'')
+                SendEmailOrSMS('SALES_HEAD_APPROVAL','SCELLCARE_LEAD',0,query?.id,0,'')
             }else if(data?.amount_approval_status == 'REJECTED'){
-                SendEmailOrSMS('SALES_HEAD_APPROVAL_REJECTED','SCELLCARE_LEAD',0,query?.id,'')
+                SendEmailOrSMS('SALES_HEAD_APPROVAL_REJECTED','SCELLCARE_LEAD',0,query?.id,0,'')
             }
 
             // Paramedic Notifications =============>
             if(old_record?.status == "Documents" && data?.status == "Paramedic Assignment"){ 
                 // Only sms or email no internal notification
-                SendEmailOrSMS('PARAMEDIC_ASSIGNMENT','PARAMEDIC',0,query?.id,'')
+                SendEmailOrSMS('PARAMEDIC_ASSIGNMENT','PARAMEDIC',0,query?.id,0,'')
 
-                SendEmailOrSMS('CLIENT_PARAMEDIC_ASSIGNMENT','SCELLCARE_LEAD',0,query?.id,'')
+                SendEmailOrSMS('CLIENT_PARAMEDIC_ASSIGNMENT','SCELLCARE_LEAD',0,query?.id,0,'')
             }
 
 
-            if(old_record?.status == "Paramedic Assignment" && data?.status == "Sample Collection"){
+            if(old_record?.status == "Sample Collection" && data?.status == "Technical Processing"){
 
                 let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
                 let scellcare_technical:any = await getOne(User,{"role.code":"SCELLCARE_TECHNICAL"})
 
-                SendEmailOrSMS('SAMPLE_COLLECTION_SCHEDULED','SALES_HEAD',sales_head?.id,query?.id,'')             
-                SendEmailOrSMS('SAMPLE_COLLECTION_SCHEDULED','SCELLCARE_TECHNICAL',scellcare_technical?.id,query?.id,'')
+                SendEmailOrSMS('SAMPLE_COLLECTION_SCHEDULED','SALES_HEAD',sales_head?.id,query?.id,0,'')             
+                SendEmailOrSMS('SAMPLE_COLLECTION_SCHEDULED','SCELLCARE_TECHNICAL',scellcare_technical?.id,query?.id,0,'')
 
-                SendEmailOrSMS('CLIENT_SAMPLE_COLLECTION_SCHEDULED','SCELLCARE_LEAD',0,query?.id,'')
+                SendEmailOrSMS('CLIENT_SAMPLE_COLLECTION_SCHEDULED','SCELLCARE_LEAD',0,query?.id,0,'')
             }
 
-            if(old_record?.status == "Technical Processing" && data?.status == "Generated PDF"){
+            console.log("data?.status", data?.status, "data?.report_file_url", data?.technical_report_link, "old_record?.report_file_url", old_record?.technical_report_link, "old_record?.payment_status", old_record?.payment_status)
+            if(data?.status == "Generated PDF" && data?.technical_report_link !=="" && data?.technical_report_link !== old_record?.technical_report_link){
                 let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
-                SendEmailOrSMS('REPORT_GENERATED','SALES_HEAD',sales_head?.id,query?.id,'') 
+                SendEmailOrSMS('REPORT_GENERATED','SALES_HEAD',sales_head?.id,query?.id,0,'')
+                
+                if(old_record?.payment_status == "PAID"){
+                    SendEmailOrSMS('CLIENT_REPORT_GENERATED','SCELLCARE_LEAD',0,query?.id,0,'')
+                }
+            }
 
-                SendEmailOrSMS('CLIENT_REPORT_GENERATED','SCELLCARE_LEAD',0,query?.id,'')
+            if(old_record?.payment_status != "PAID" && data?.payment_status == "PAID" && old_record?.remaining_amount != 0 && data?.remaining_amount == 0){
+                SendEmailOrSMS('CLIENT_REPORT_GENERATED','SCELLCARE_LEAD',0,query?.id,0,'')
             }
             return update_record;
         } catch (err) {

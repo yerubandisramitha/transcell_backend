@@ -83,7 +83,13 @@ const signaturesSchema = new mongoose.Schema({
     mother_signature_date: { type: String },
     father_name: { type: String },
     father_signature: { type: String },
-    father_signature_date: { type: String }
+    father_signature_date: { type: String },
+    authorized_person_name: { type: String },
+    authorized_person_signature: { type: String },
+    authorized_person_signature_date: { type: String },
+    client_party_name: { type: String },
+    client_party_signature: { type: String },
+    client_party_signature_date: { type: String }
 }, { _id: false });
 
 // const memorandumOfUnderstandingSchema = new mongoose.Schema({

@@ -332,13 +332,34 @@ class Handler {
             const roleCode = roleCodeMap[normalisedRole] || normalisedRole;
 
             console.log("Sending LOGIN_OTP to roleCode:", roleCode, "for user ID:", user?.id);
-            if(roleCode!=="SCELLCARE_LEAD" && roleCode!=="PREGEN"){
-            SendEmailOrSMS('LOGIN_OTP', roleCode, user?.id, 0, 0, otp)
-            }else if(roleCode==="SCELLCARE_LEAD"){
+            if(roleCode==="SCELLCARE_LEAD"){
             SendEmailOrSMS('LOGIN_OTP', roleCode, 0, user?.id, 0, otp)
+            }else if(roleCode==="PREGEN"){
+            SendEmailOrSMS('LOGIN_OTP', roleCode, 0, user?.id, 0, otp)
+            }else if (role === "Sales executive" || role.toUpperCase() === "SALES_EXECUTIVE") {
+                user = await newService.getSalesExecutive({ email_address: email });
+                SendEmailOrSMS('LOGIN_OTP', "ADMIN_SALES_EXECUTIVE", user?.id, 0, 0, otp)
+                if (!user) {
+                    user = await newService.get({ email: email });
+                    SendEmailOrSMS('LOGIN_OTP', roleCode, user?.id, 0, 0, otp)
+                }
+            }else{
+            SendEmailOrSMS('LOGIN_OTP', roleCode, user?.id, 0, 0, otp)
             }
 
+            // SendEmailOrSMS('PAYMENT_PAID','SALES_HEAD',4,57,0,'',{amount:120000,transaction_id:"order_S7RLDiYOueGH9e"})
+            // SendEmailOrSMS('PARAMEDIC_ASSIGNMENT','PARAMEDIC',0,57,0,'')
+            // SendEmailOrSMS('CLIENT_PARAMEDIC_ASSIGNMENT','SCELLCARE_LEAD',0,57,0,'')
 
+            // SendEmailOrSMS('SAMPLE_COLLECTION_SCHEDULED','SALES_HEAD',4,57,0,'')             
+            // SendEmailOrSMS('SAMPLE_COLLECTION_SCHEDULED','SCELLCARE_TECHNICAL',11,57,0,'')
+            // SendEmailOrSMS('CLIENT_SAMPLE_COLLECTION_SCHEDULED','SCELLCARE_LEAD',0,57,0,'')
+
+                // SendEmailOrSMS('REPORT_GENERATED','SALES_HEAD',4,57,0,'') 
+
+                // SendEmailOrSMS('REPORT_GENERATED','SCELLCARE_TECHNICAL',11,57,0,'')
+
+                // SendEmailOrSMS('CLIENT_REPORT_GENERATED','SCELLCARE_LEAD',0,57,0,'')
             
 
             return res.status(200).json(apiResponse.SUCCESS_RESP({

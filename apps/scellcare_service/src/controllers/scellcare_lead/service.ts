@@ -93,7 +93,7 @@ class ScellcareLeadService {
             }
 
             // Paramedic Notifications =============>
-            if(old_record?.status == "Documents" && data?.status == "Paramedic Assignment"){ 
+            if(old_record?.status == "Paramedic Assignment" && data?.status == "Sample Collection"){ 
                 // Only sms or email no internal notification
                 SendEmailOrSMS('PARAMEDIC_ASSIGNMENT','PARAMEDIC',0,query?.id,0,'')
 

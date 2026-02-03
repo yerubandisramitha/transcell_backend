@@ -335,7 +335,7 @@ class Handler {
             if(roleCode==="SCELLCARE_LEAD"){
             SendEmailOrSMS('LOGIN_OTP', roleCode, 0, user?.id, 0, otp)
             }else if(roleCode==="PREGEN"){
-            SendEmailOrSMS('LOGIN_OTP', roleCode, 0, user?.id, 0, otp)
+            SendEmailOrSMS('LOGIN_OTP', roleCode, 0, 0, user?.id, otp)
             }else if (role === "Sales executive" || role.toUpperCase() === "SALES_EXECUTIVE") {
                 user = await newService.getSalesExecutive({ email_address: email });
                 SendEmailOrSMS('LOGIN_OTP', "ADMIN_SALES_EXECUTIVE", user?.id, 0, 0, otp)

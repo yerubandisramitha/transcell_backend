@@ -3,7 +3,7 @@ import {
     sendSMSUsingMSG91, sendEmailUsingMSG91,
 
     getOne, createDocument,
-    ScellcareLead, Payout, SalesExecutive
+    ScellcareLead, Payout, SalesExecutive, Pregen
 } from '@transcell-backend/shared-utils'
 // import { GetNotificationTemplate } from "../../../controllers/notification_template/dto";
 // import { GetUser } from "../../../controllers/auth/dto";
@@ -303,8 +303,8 @@ const SendEmailOrSMS = async (
 
                     // Base user_name for all templates
                     variable_details.user_name =
-                        core_user_resp.first_name !== ''
-                            ? core_user_resp.first_name
+                        core_user_resp.first_name + (core_user_resp.last_name ? ' ' + core_user_resp.last_name : '')
+                            ? core_user_resp.first_name + (core_user_resp.last_name ? ' ' + core_user_resp.last_name : '')
                             : core_user_resp?.email !== ''
                                 ? core_user_resp.email
                                 : core_user_resp.mobile_number;
@@ -428,6 +428,45 @@ const SendEmailOrSMS = async (
                 // }
 
                 // variable_details.course_name = lead_resp?.course_descriptor?.name
+            }
+        }
+
+        if (pregen_id != 0) {
+            const filterQuery = {
+                id: pregen_id
+            }
+
+            const prgegen_resp: any = await getOne(Pregen, filterQuery);
+            if (prgegen_resp) {
+                if (notification_user_type === 'PREGEN') {
+                    to_mobile_number = prgegen_resp?.mobile_number
+                }
+                to_email = prgegen_resp?.email
+                to_mobile_number = prgegen_resp?.mobile_number
+
+                variable_details.user_name =
+                    prgegen_resp.first_name + (prgegen_resp.last_name ? ' ' + prgegen_resp.last_name : '')
+                        ? prgegen_resp.first_name + (prgegen_resp.last_name ? ' ' + prgegen_resp.last_name : '')    
+                        : prgegen_resp?.email_address !== ''
+                            ? prgegen_resp.email_address
+                            : prgegen_resp?.mobile_number;
+                // Apply common mapping for [USER_NAME], [OTP], etc. based on MESSAGE_VARIABLES
+                template_details.subject = applySMSVariablesToText(
+                    template_name,
+                    template_details.subject,
+                    variable_details
+                );
+                template_details.description = applySMSVariablesToText(
+                    template_name,
+                    template_details.description,
+                    variable_details
+                );
+
+                template_details.sms_description = applySMSVariablesToText(
+                    template_name,
+                    template_details.sms_description,
+                    variable_details
+                );
             }
         }
 

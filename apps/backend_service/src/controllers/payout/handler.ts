@@ -258,7 +258,7 @@ class Handler {
                     let accountant:any = await getOne(User,{"role.code":"ACCOUNTS"})
                     SendEmailOrSMS('PAYMENT_PAID','SALES_HEAD',sales_head?.id,getPayout?.created_by_id,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
                     SendEmailOrSMS('PAYMENT_PAID','ACCOUNTS',accountant?.id,getPayout?.created_by_id,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
-                    SendEmailOrSMS('CLIENT_PAYMENT_PAID','PREGEN',0,getPayout?.created_by_id,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
+                    SendEmailOrSMS('CLIENT_PAYMENT_PAID','PREGEN',0,0,getPayout?.created_by_id,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
                     // Additional logic for OTHER category if needed
                 }
                 return res.status(200).json(apiResponse.SUCCESS_RESP({}, "Payout Updated Successfully"))

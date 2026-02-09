@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse ,JsonWebToken,Role, User, getOne,createDocument} from "@transcell-backend/shared-utils";
+import { apiResponse ,JsonWebToken,Role, User, getOne,createDocument, Pregen} from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 class Handler {
@@ -28,6 +28,48 @@ class Handler {
             body.source = body.source || 'portal';
             body.status = body.status || 'new';
             body.createdAt = new Date();
+
+            if (!body.pregen_unique_id) {
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const prefix = `L-${year}-${month}-`;         
+                // Escape special regex characters in prefix for MongoDB regex
+                const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');                  
+                // Find all records with pregen_unique_id matching the current year-month pattern
+                // Allow any number of digits (not just 3) to handle overflow cases
+                const allRecords = await Pregen.find(
+                    { 
+                        pregen_unique_id: { 
+                            $regex: `^${escapedPrefix}\\d+$`,
+                            $options: ''
+                        }
+                    },
+                    { pregen_unique_id: 1 }
+                ).lean();   
+                // Extract the highest sequence number (can be any number of digits)
+                let maxSeq = 0;
+                for (const record of allRecords || []) {
+                    if (record.pregen_unique_id && typeof record.pregen_unique_id === 'string') {
+                        // Extract the sequence number from pregen_unique_id (can be any number of digits)
+                        const seqStr = record.pregen_unique_id.split('-').pop();
+                        if (seqStr && /^\d+$/.test(seqStr)) {
+                            const seqNum = parseInt(seqStr, 10);
+                            if (!isNaN(seqNum) && seqNum > maxSeq) {
+                                maxSeq = seqNum;
+                            }
+                        }
+                    }
+                }                 
+                // Generate next sequence number
+                // If maxSeq < 1000, pad to 3 digits; otherwise use as-is (4+ digits)
+                const nextSeqNum = maxSeq + 1;
+                const nextSeq = nextSeqNum < 1000 
+                    ? String(nextSeqNum).padStart(3, '0') 
+                    : String(nextSeqNum);
+                body.pregen_unique_id = `${prefix}${nextSeq}`;
+            }
+            
             let resp = await newService.create(body)
 
 

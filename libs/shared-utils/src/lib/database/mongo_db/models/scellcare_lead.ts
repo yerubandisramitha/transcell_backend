@@ -209,6 +209,7 @@ const addressSchema = new mongoose.Schema({
 const leadSchema = new mongoose.Schema({
     id: { type: Number, unique: true },
     client_unique_id: { type: String },
+    lead_unique_id: { type: String },
 
     user_name : { type: String },
     password : { type: String },

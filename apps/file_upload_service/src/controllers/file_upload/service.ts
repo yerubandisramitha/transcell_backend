@@ -1166,19 +1166,19 @@ class FileUploadService {
                         transformedData.alternate_number = String(leadData.alternate_number);
                     }
 
-                    // Generate client_unique_id if missing (same pattern as handler)
-                    if (!transformedData.client_unique_id) {
+                    // Generate lead_unique_id if missing (same pattern as handler)
+                    if (!transformedData.lead_unique_id) {
                         const now = new Date();
                         const year = now.getFullYear();
                         const month = String(now.getMonth() + 1).padStart(2, '0');
-                        const prefix = `CB-${year}-${month}-`;
+                        const prefix = `L-${year}-${month}-`;
                         const monthStart = new Date(year, now.getMonth(), 1, 0, 0, 0, 0);
                         const nextMonthStart = new Date(year, now.getMonth() + 1, 1, 0, 0, 0, 0);
                         const countThisMonth = await ScellcareLead.countDocuments({
                             createdAt: { $gte: monthStart, $lt: nextMonthStart }
                         });
                         const seq = String(countThisMonth + 1).padStart(3, '0');
-                        transformedData.client_unique_id = `${prefix}${seq}`;
+                        transformedData.lead_unique_id = `${prefix}${seq}`;
                     }
 
                     // Create core user with SCELLCARE_LEAD role (same as handler)
@@ -1203,7 +1203,7 @@ class FileUploadService {
                     // Finally, create the ScellcareLead document
                     await createDocument(ScellcareLead, transformedData);
 
-                    console.log('created lead from upload ----------', transformedData.client_unique_id);
+                    console.log('created lead from upload ----------', transformedData.lead_unique_id);
                     success.push(i);
                 } catch (err) {
                     errors.push({ Row: i, error: err });

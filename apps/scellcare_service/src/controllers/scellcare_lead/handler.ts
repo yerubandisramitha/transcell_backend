@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse ,JsonWebToken, Role, User, getOne,createDocument,updateDocument} from "@transcell-backend/shared-utils";
+import { apiResponse ,JsonWebToken, Role, User, getOne,createDocument,updateDocument,ScellcareLead} from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 class Handler {
@@ -35,20 +35,46 @@ class Handler {
             body.is_active = true;
             body.created_by_id = decoded.ID;
             body.createdAt = new Date();
-            // if (!body.client_unique_id) {
-            //     const now = new Date();
-            //     const year = now.getFullYear();
-            //     const month = String(now.getMonth() + 1).padStart(2, '0');
-            //     const prefix = `CB-${year}-${month}-`;
-            //     // Count existing records this month to generate next sequence
-            //     const monthStart = new Date(year, now.getMonth(), 1, 0, 0, 0, 0);
-            //     const nextMonthStart = new Date(year, now.getMonth() + 1, 1, 0, 0, 0, 0);
-            //     const countThisMonth = await ScellcareLead.countDocuments({
-            //         createdAt: { $gte: monthStart, $lt: nextMonthStart }
-            //     });
-            //     const seq = String(countThisMonth + 1).padStart(3, '0');
-            //     body.client_unique_id = `${prefix}${seq}`;
-            // }
+            if (!body.lead_unique_id) {
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const prefix = `L-${year}-${month}-`;         
+                // Escape special regex characters in prefix for MongoDB regex
+                const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');                  
+                // Find all records with lead_unique_id matching the current year-month pattern
+                // Allow any number of digits (not just 3) to handle overflow cases
+                const allRecords = await ScellcareLead.find(
+                    { 
+                        lead_unique_id: { 
+                            $regex: `^${escapedPrefix}\\d+$`,
+                            $options: ''
+                        }
+                    },
+                    { lead_unique_id: 1 }
+                ).lean();   
+                // Extract the highest sequence number (can be any number of digits)
+                let maxSeq = 0;
+                for (const record of allRecords || []) {
+                    if (record.lead_unique_id && typeof record.lead_unique_id === 'string') {
+                        // Extract the sequence number from lead_unique_id (can be any number of digits)
+                        const seqStr = record.lead_unique_id.split('-').pop();
+                        if (seqStr && /^\d+$/.test(seqStr)) {
+                            const seqNum = parseInt(seqStr, 10);
+                            if (!isNaN(seqNum) && seqNum > maxSeq) {
+                                maxSeq = seqNum;
+                            }
+                        }
+                    }
+                }                 
+                // Generate next sequence number
+                // If maxSeq < 1000, pad to 3 digits; otherwise use as-is (4+ digits)
+                const nextSeqNum = maxSeq + 1;
+                const nextSeq = nextSeqNum < 1000 
+                    ? String(nextSeqNum).padStart(3, '0') 
+                    : String(nextSeqNum);
+                body.lead_unique_id = `${prefix}${nextSeq}`;
+            }
 
            let role_data:any= await getOne(Role, {code: "SCELLCARE_LEAD"});
 
@@ -218,7 +244,8 @@ class Handler {
                     { "mother_name": { $regex: query.search, $options: "i" } },
                     { "mobile_number": { $regex: query.search, $options: "i" } },
                     { "email": { $regex: query.search, $options: "i" } },
-                    { "client_unique_id": { $regex: query.search, $options: "i" } }
+                    { "client_unique_id": { $regex: query.search, $options: "i" } },
+                    { "lead_unique_id": { $regex: query.search, $options: "i" } }
                 ]
                 delete query?.search
             }

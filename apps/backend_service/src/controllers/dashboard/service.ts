@@ -374,7 +374,10 @@ class LookupCodeService {
         const totalEnrollments = await ScellcareLead.countDocuments(baseFilter);
         const interestedLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "interested" });
         const notInterestedLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "not-interested" });
-        const rejectedLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "rejected" });
+        const rejectedLeads = await ScellcareLead.countDocuments({
+            ...baseFilter,
+            $or: [{ call_outcome: "rejected" }, { status: "Rejected" }],
+        });
         const followUpLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "follow-up" });
 
         const leads = await ScellcareLead.find(

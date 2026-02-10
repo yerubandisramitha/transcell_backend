@@ -1,7 +1,7 @@
 
 import Service from "./service";
 const newService = new Service()
-import { apiResponse ,JsonWebToken} from "@transcell-backend/shared-utils";
+import { apiResponse ,JsonWebToken,generateRandomDigits} from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 import { GlobalEnv } from '../../config/env'
@@ -289,9 +289,10 @@ class Handler {
                     message: "User account is inactive"
                 }, "User account is inactive"));
             }
+            const otp = await generateRandomDigits(6)
 
             // Use default OTP
-            const otp = GlobalEnv.DEFAULT_OTP;
+            // const otp = GlobalEnv.DEFAULT_OTP;
             
             // Calculate expiry time
             const expiresAt = new Date();
@@ -388,34 +389,49 @@ class Handler {
                 }, "Email, OTP, and role are required"));
             }
 
-            // Find OTP record
-            const otpRecord: any = await newService.getOTP({
-                email: email,
-                otp: otp,
-                role: role.toUpperCase(),
-                isUsed: false
-            });
+            const isMasterOtp = String(otp).trim() === GlobalEnv.DEFAULT_OTP;
 
-            if (!otpRecord) {
-                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
-                    name: "Invalid OTP",
-                    message: "Invalid or expired OTP"
-                }, "Invalid or expired OTP"));
+            // Find OTP record (skip lookup for master OTP)
+            const otpRecord: any = isMasterOtp
+                ? null
+                : await newService.getOTP({
+                      email: email,
+                      otp: otp,
+                      role: role.toUpperCase(),
+                      isUsed: false,
+                  });
+
+            if (!otpRecord && !isMasterOtp) {
+                return res.status(400).json(
+                    apiResponse.FAILURE_RESP(
+                        {},
+                        {
+                            name: "Invalid OTP",
+                            message: "Invalid or expired OTP",
+                        },
+                        "Invalid or expired OTP"
+                    )
+                );
             }
 
-            // Check if OTP is expired
-            if (new Date() > new Date(otpRecord.expiresAt)) {
-                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
-                    name: "Expired OTP",
-                    message: "OTP has expired"
-                }, "OTP has expired"));
-            }
+            if (otpRecord) {
+                // Check if OTP is expired
+                if (new Date() > new Date(otpRecord.expiresAt)) {
+                    return res.status(400).json(
+                        apiResponse.FAILURE_RESP(
+                            {},
+                            {
+                                name: "Expired OTP",
+                                message: "OTP has expired",
+                            },
+                            "OTP has expired"
+                        )
+                    );
+                }
 
-            // Mark OTP as used
-            await newService.updateOTP(
-                { _id: otpRecord._id },
-                { isUsed: true }
-            );
+                // Mark OTP as used
+                await newService.updateOTP({ _id: otpRecord._id }, { isUsed: true });
+            }
             
             // Get user details
             let user: any;

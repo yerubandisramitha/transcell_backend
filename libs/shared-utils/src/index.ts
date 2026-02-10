@@ -4,6 +4,7 @@ export * from './lib/db_connectors/mongo_connector';
 
 //helpers
 export * from './lib/helpers/generate_random_alphanumeric';
+export * from './lib/helpers/generate_random_digits';
 export * from './lib/helpers/notification_middleware';
 export * from './lib/helpers/email_service';
 export * from './lib/helpers/excelHelper';

@@ -18,7 +18,7 @@ class Handler {
                 const now = new Date();
                 const year = now.getFullYear();
                 const month = String(now.getMonth() + 1).padStart(2, '0');
-                const prefix = `L-${year}-${month}-`;         
+                const prefix = `T-${year}-${month}-`;         
                 // Escape special regex characters in prefix for MongoDB regex
                 const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');                  
                 // Find all records with transvidan_unique_id matching the current year-month pattern

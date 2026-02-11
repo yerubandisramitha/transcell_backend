@@ -101,6 +101,217 @@ class Handler {
 
     async list(req: any, res: any, next: any) {
         try {
+            let { query, headers } = req
+            let filterQuery: any = {
+                payment_status: 'PAID'
+            }
+            let and_conditions: any = []
+            let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+            let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded?.role?.code;
+          
+            if (!(typeof query?.payment_transaction_id === 'undefined')) {
+                filterQuery.payment_transaction_id = query?.payment_transaction_id
+            }
+            console.log("decoded_role------------------", decoded_role)
+
+            if(decoded_role !== 'ADMIN' && decoded_role !== 'MASTER' && decoded_role !== "ACCOUNTS") {
+                console.log("addingg createdby filter")
+                filterQuery.created_by_id = decoded.ID
+            }
+
+            if(!(typeof query?.category === 'undefined')) {
+                filterQuery.category = query?.category
+            }
+
+            let date_filter: any = {}
+            if (!(typeof query?.from_date === 'undefined' || query?.from_date == "")) {
+                const fromDate = new Date(query?.from_date);
+                fromDate.setHours(0, 0, 0, 0); // Set to the beginning of the day
+                date_filter["$gte"] = fromDate;
+            }
+
+            if (!(typeof query?.to_date === 'undefined' || query?.to_date == "")) {
+                const toDate = new Date(query?.to_date);
+                toDate.setHours(23, 59, 59, 999); // Set to the end of the day
+                date_filter["$lte"] = toDate;
+            }
+
+            if (!(typeof date_filter["$gte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
+            } else if (!(typeof date_filter["$lte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
+            }
+
+            let sort = { "createdAt": -1 }
+            let per_page = parseInt(query?.per_page) || -1
+            let page_no = 1
+            if ((!(typeof query?.page_no === 'undefined')) && parseInt(query?.page_no) !== 0) {
+                page_no = parseInt(query?.page_no)
+            }
+
+            // Keep a copy of requested pagination for grouping scenario
+            const requestedPerPage = per_page;
+            const requestedPageNo = page_no;
+
+            if (and_conditions.length > 0)
+                filterQuery = { ...filterQuery, "$and": and_conditions }
+
+            console.log("filterQuery------------------", filterQuery)
+            let resp = await newService.list(filterQuery, per_page, page_no, sort)
+
+            // Track which SCELLCARE client_unique_id values appear in this page
+            const scellcareClientUniqueIdSet = new Set<string>();
+
+            for (let i = 0; i < resp?.resp?.length; i++) {
+                let payout = resp?.resp[i]
+
+                if (payout?.created_by_id && payout?.category === 'SCELLCARE') {
+                    const lead: any = await getOne(ScellcareLead, { id: payout?.created_by_id });
+                    if (lead && resp && resp.resp && resp.resp[i]) {
+                        resp.resp[i].created_by_name = lead.mother_name;
+                        resp.resp[i].client_unique_id = lead.client_unique_id;
+
+                        if (lead.client_unique_id) {
+                            scellcareClientUniqueIdSet.add(lead.client_unique_id);
+                        }
+                    }
+                } else if (payout?.created_by_id && payout?.category === 'PREGEN') {
+                    const pregen: any = await getOne(Pregen, { id: payout?.created_by_id });
+                    if (pregen && resp && resp.resp && resp.resp[i]) {
+                        resp.resp[i].created_by_name = pregen.first_name + ' ' + (pregen.last_name || '');
+                        resp.resp[i].client_unique_id = pregen.client_unique_id;
+                    }
+                }else if (payout?.created_by_id && payout?.category === 'TRANSVIDHAN') {
+                    const user: any = await getOne(User, { id: payout?.created_by_id });
+                    if (user && resp && resp.resp && resp.resp[i]) {
+                        resp.resp[i].created_by_name = user.first_name + ' ' + (user.last_name || '');
+
+                       
+                    }
+                }
+            }
+
+            let listPayload: any = resp?.resp;
+            // let paginationPayload: any = resp?.pagination;
+
+            // If any SCELLCARE clients are present on this page, fetch *all* payouts
+            // for those client_unique_id values and group them by client.
+            const scellcareClientUniqueIds = Array.from(scellcareClientUniqueIdSet);
+            if (scellcareClientUniqueIds.length > 0) {
+                const scellcareLeads: any[] = await ScellcareLead.find(
+                    { client_unique_id: { $in: scellcareClientUniqueIds } },
+                    { id: 1, mother_name: 1, client_unique_id: 1 }
+                ).lean();
+
+                const leadIds: number[] = [];
+                const leadById: Map<number, any> = new Map();
+                for (const lead of scellcareLeads || []) {
+                    if (typeof lead?.id === "number") {
+                        leadIds.push(lead.id);
+                        leadById.set(lead.id, lead);
+                    }
+                }
+
+                if (leadIds.length > 0) {
+                    const scellcareFilter: any = {
+                        payment_status: "PAID",
+                        created_by_id: { $in: leadIds },
+                    };
+
+                    if (!(typeof query?.category === "undefined")) {
+                        scellcareFilter.category = query.category;
+                    } else {
+                        scellcareFilter.category = "SCELLCARE";
+                    }
+
+                    if (and_conditions.length > 0) {
+                        scellcareFilter.$and = and_conditions;
+                    }
+
+                    const allScellcareResp = await newService.list(
+                        scellcareFilter,
+                        -1,
+                        1,
+                        sort
+                    );
+                    const allScellcarePayouts = Array.isArray(allScellcareResp?.resp)
+                        ? allScellcareResp.resp
+                        : [];
+
+                    // Attach created_by_name and client_unique_id for these payouts
+                    for (let i = 0; i < allScellcarePayouts.length; i++) {
+                        const p = allScellcarePayouts[i];
+                        const lead = leadById.get(p?.created_by_id);
+                        if (lead) {
+                            p.created_by_name = lead.mother_name;
+                            p.client_unique_id = lead.client_unique_id;
+                        }
+                    }
+
+                    const byClient: Record<string, { client_unique_id: string; created_by_name: string; category: string; total_amount: number; payout_count: number; payouts: any[]; _latestCreatedAt?: any }> = {};
+                    for (const row of allScellcarePayouts) {
+                        const key = row?.client_unique_id ?? `lead_${row?.created_by_id}`;
+                        if (!byClient[key]) {
+                            byClient[key] = {
+                                client_unique_id: row?.client_unique_id ?? "N/A",
+                                created_by_name: row?.created_by_name ?? "N/A",
+                                category: row?.category ?? "N/A",
+                                total_amount: 0,
+                                payout_count: 0,
+                                payouts: [],
+                                _latestCreatedAt: row?.createdAt,
+                            };
+                        }
+                        byClient[key].total_amount += Number(row?.amount ?? 0);
+                        byClient[key].payout_count += 1;
+                        byClient[key].payouts.push(row);
+                    }
+
+                    const groupedArray = Object.values(byClient);
+
+                    // Keep PREGEN / TRANSVIDHAN (and any non-SCELLCARE) rows from the original page
+                    const nonScellcare = Array.isArray(resp?.resp)
+                        ? resp.resp.filter((row: any) => row?.category !== "SCELLCARE")
+                        : [];
+
+                    const combinedArray = [...groupedArray, ...nonScellcare];
+
+                    // Sort combined result by createdAt (or latest payout createdAt for grouped SCELLCARE)
+                    combinedArray.sort((a: any, b: any) => {
+                        const aDate = a._latestCreatedAt || a.createdAt;
+                        const bDate = b._latestCreatedAt || b.createdAt;
+                        const aTime = aDate ? new Date(aDate).getTime() : 0;
+                        const bTime = bDate ? new Date(bDate).getTime() : 0;
+                        return bTime - aTime; // newest first
+                    });
+
+                    if (requestedPerPage > 0) {
+                        const start = (requestedPageNo - 1) * requestedPerPage;
+                        const end = start + requestedPerPage;
+                        listPayload = combinedArray.slice(start, end);
+                       
+                    } else {
+                        // No pagination requested: return all grouped + non-SCELLCARE records
+                        listPayload = combinedArray;
+                      
+                    }
+                }
+            }
+
+            return res.status(200).json(
+                apiResponse.SUCCESS_RESP_WITH_PAGINATION(
+                    resp?.pagination,
+                    listPayload,
+                    "LookupCode retrieved Successfully"
+                )
+            )
+        } catch (err) {
+            next(err);
+        }
+    }
+
+    async payoutsList(req: any, res: any, next: any) {
+        try {
             let { query } = req
             let filterQuery: any = {
                 payment_status: 'PAID'
@@ -165,6 +376,11 @@ class Handler {
                     if (pregen && resp && resp.resp && resp.resp[i]) {
                         resp.resp[i].created_by_name = pregen.first_name + ' ' + (pregen.last_name || '');
                         resp.resp[i].client_unique_id = pregen.client_unique_id;
+                    } 
+                }else if(payout?.created_by_id && payout?.category === 'TRANSVIDHAN') {
+                   const userData: any = await getOne(User, { id:  payout?.created_by_id }); 
+                    if (userData && resp && resp.resp && resp.resp[i]) {
+                        resp.resp[i].created_by_name = userData.first_name + ' ' + (userData.last_name || '');
                     } 
                 }
             }
@@ -240,9 +456,18 @@ class Handler {
                     id: getPayout?.id
                 }
 
-                let update_body = {
+                let update_body:any = {
                     payment_status: 'PAID',
                 }
+
+                // if(getPayout?.category == 'SCELLCARE'){
+                //     const lead: any = await getOne(ScellcareLead, { id:getPayout?.created_by_id });
+                //     update_body['client_unique_id'] = lead?.client_unique_id
+                // }else if(getPayout?.category == 'PREGEN'){
+                //       const pregen: any = await getOne(Pregen, { id:getPayout?.created_by_id });
+                //     update_body['client_unique_id'] = pregen?.client_unique_id
+                // }
+
                 
                 await newService.update(query, update_body)
 

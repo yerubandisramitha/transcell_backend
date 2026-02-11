@@ -84,14 +84,16 @@ class Handler {
 
     async update(req: any, res: any, next: any) {
         try {
-            let { body, params } = req
+            let { body, params, headers } = req
+            let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+             let user_id = decoded.ID;
             let query = {
                 "id": params?.id,
             }
             let getRecord = await newService.get(query)
             if (getRecord) {
                 body.updatedAt = new Date();
-                let resp = await newService.update(query, body)
+                let resp = await newService.update(query, body,user_id)
 
                 return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'Transvidan Case Updated Successfully'));
             } else {

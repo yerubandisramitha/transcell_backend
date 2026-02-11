@@ -139,6 +139,7 @@ const transvidanSchema = new mongoose.Schema(
         payment_additional_package_amount: { type: Number },
         additional_package_amount: { type: Number },
         payment_final_amount: { type: Number },
+        payment_actual_final_amount: { type: Number },
         payment_mode: { type: String, enum: ["CASH", "ONLINE"] },
         payment_online_mode: { type: String, enum: ["UPI", "NET_BANKING", "CREDIT_CARD", "DEBIT_CARD"] },
         payment_transaction_id: { type: String },

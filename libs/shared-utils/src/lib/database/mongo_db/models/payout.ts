@@ -5,6 +5,7 @@ const payoutSchema = new mongoose.Schema(
   {
     id: { type: Number, unique: true },
     payment_transaction_id: { type: String, required: true},
+    client_unique_id: { type: String },
     // paid_by: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     amount: { 
       type: Number, 
@@ -12,8 +13,10 @@ const payoutSchema = new mongoose.Schema(
       min: 0 
     },
     payment_type: { 
-      type: String, 
-      enum: ['NEFT', 'RTGS', 'UPI', 'CASH', 'CHEQUE', 'OTHER']
+      type: String
+    },
+    payment_date: { 
+      type: Date
     },
     category: { 
       type: String,

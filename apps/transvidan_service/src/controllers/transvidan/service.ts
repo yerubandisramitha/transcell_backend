@@ -1,4 +1,4 @@
-import { Transvidan, User } from '@transcell-backend/shared-utils';
+import { Transvidan, User,Payout } from '@transcell-backend/shared-utils';
 import {
     createDocument,
     updateDocument,
@@ -28,7 +28,7 @@ class TransvidanService {
             throw err
         }
     }
-    async update(query: any, data: any) {
+    async update(query: any, data: any, user_id: any) {
         try {
             let old_data: any = await getOne(Transvidan, query);
 
@@ -78,6 +78,20 @@ class TransvidanService {
                 }
             }
             let update_record = await updateDocument(Transvidan, query, data);
+
+            if(data?.payment_status === 'PAID'){
+                let payout_payload={
+                    payment_transaction_id: data?.payment_transaction_id || '-',
+                    payment_date: data?.payment_transaction_datetime,
+                    amount: data?.payment_final_amount*100,
+                    client_unique_id:data?.client_unique_id,
+                    payment_status: 'PAID',
+                    payment_type: data?.payment_mode,
+                    created_by_id: user_id,
+                    category: 'TRANSVIDHAN',
+                }
+                 await createDocument(Payout, payout_payload);
+            }
 
 
 

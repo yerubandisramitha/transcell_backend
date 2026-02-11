@@ -195,7 +195,8 @@ const technicalProcessingSchema = new mongoose.Schema({
     cord_tissue: { type: Boolean },
     maternal_blood: { type: Boolean },
     checklist_duly_filled: { type: Boolean },
-    sample_status: { type: String, enum: ['accepted', 'rejected'] }
+    sample_status: { type: String, enum: ['accepted', 'rejected'] },
+    interpretation_remarks:{type:String}
 }, { _id: false });
 const addressSchema = new mongoose.Schema({
     street_no: { type: String },

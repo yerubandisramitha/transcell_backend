@@ -469,6 +469,17 @@ class LookupCodeService {
             { $group: { _id: null, totalAmount: { $sum: '$amount' } } }
         ]);
 
+        const transvidanPayoutResult = await Payout.aggregate([
+            { 
+                $match: { 
+                    ...payoutDateFilter,
+                    payment_status: 'PAID',
+                    category: 'TRANSVIDHAN'
+                } 
+            },
+            { $group: { _id: null, totalAmount: { $sum: '$amount' } } }
+        ]);
+
         const totalScellcareAmount = scellcarePayoutResult.length > 0
             ? (scellcarePayoutResult[0].totalAmount / 100)
             : 0;
@@ -477,7 +488,11 @@ class LookupCodeService {
             ? (pregenPayoutResult[0].totalAmount / 100)
             : 0;
 
-        const totalAmount = totalScellcareAmount + totalPregenAmount;
+        const totalTransvidanAmount = transvidanPayoutResult.length > 0
+            ? (transvidanPayoutResult[0].totalAmount / 100)
+            : 0;
+
+        const totalAmount = totalScellcareAmount + totalPregenAmount + totalTransvidanAmount;
 
         // Get counts and remaining amount WITHOUT date filter (all-time)
         // Fetch all Scellcare leads for counts and remaining amount
@@ -491,6 +506,13 @@ class LookupCodeService {
 
         // Fetch all Pregen records for counts
         const pregenRecords = await Pregen.find(
+            {},
+            {
+                payment_status: 1,
+            }
+        ).lean();
+
+        const transvidanRecords = await Transvidan.find(
             {},
             {
                 payment_status: 1,
@@ -528,16 +550,30 @@ class LookupCodeService {
                 pregenPendingCount += 1;
             }
         }
-
+        let transvidanCompletedCount = 0;
+        let transvidanPendingCount = 0;
+        console.log("transvidanRecords------------------", transvidanRecords.length)
+        for (const transvidan of transvidanRecords || []) {
+            const paymentStatus = transvidan.payment_status || "";
+            console.log("transvidan------------------", transvidan.payment_status)
+            if (paymentStatus === "PAID") {
+                transvidanCompletedCount += 1;
+            } else  {
+                transvidanPendingCount += 1;
+            }
+        }
         return {
             totalAmount,
             totalScellcareAmount,
             scellcareRemainingAmount,
             totalPregenAmount,
+            totalTransvidanAmount,
             scellcareCompletedCount,
             scellcarePendingCount,
             pregenCompletedCount,
             pregenPendingCount,
+            transvidanCompletedCount,
+            transvidanPendingCount,
         };
     }
 

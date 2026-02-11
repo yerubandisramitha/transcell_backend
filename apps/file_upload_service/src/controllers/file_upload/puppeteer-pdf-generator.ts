@@ -1595,9 +1595,9 @@ export class PuppeteerPDFGenerator {
                                         ${lowerRightLogoDataUri ? `
                                             <div style="display: flex; flex-direction: column; align-items: center;">
                                                 <img src="${lowerRightLogoDataUri}" alt="Company Round Seal" style="width: 110px; height: 110px; object-fit: contain; border-radius: 9999px; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.15);" />
-                                               <span style="margin-top: 4px; font-size: 11px; font-weight: 600; color: #6b7280; letter-spacing: 0.04em;">
-                                                Company Seal
-                                            </span>
+                                            //    <span style="margin-top: 4px; font-size: 11px; font-weight: 600; color: #6b7280; letter-spacing: 0.04em;">
+                                            //     Company Seal
+                                            // </span>
                                             </div>
                                         ` : ''}
                                     </div>

@@ -170,16 +170,16 @@ class FileUploadService {
             const link = BUCKET_ACCESS_URL + 'agreements/scellcare/' + filename;
 
             // Schedule file for deletion after upload (cleanup after 1 hour)
-            setTimeout(async () => {
-                try {
-                    await file.delete().catch(err => 
-                        console.log('File already deleted or does not exist:', err.message)
-                    );
-                    console.log(`Cleaned up agreement file: ${filename}`);
-                } catch (cleanupErr) {
-                    console.error('Error during file cleanup:', cleanupErr);
-                }
-            }, 60 * 60 * 1000); // 1 hour
+            // setTimeout(async () => {
+            //     try {
+            //         await file.delete().catch(err => 
+            //             console.log('File already deleted or does not exist:', err.message)
+            //         );
+            //         console.log(`Cleaned up agreement file: ${filename}`);
+            //     } catch (cleanupErr) {
+            //         console.error('Error during file cleanup:', cleanupErr);
+            //     }
+            // }, 60 * 60 * 1000); // 1 hour
 
             return {
                 status_code: 200,

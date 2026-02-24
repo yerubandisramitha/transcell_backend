@@ -28,14 +28,14 @@ const sectionSchema = new mongoose.Schema(
     }
 );
 
-// const settingTypeSchema = new mongoose.Schema(
-//     {
-//         lookup_code: { type: String },
-//         display_name: { type: String },
-//         id: { type: Number }
-//     },
-//     { _id: false }
-// );
+const settingTypeSchema = new mongoose.Schema(
+    {
+        lookup_code: { type: String },
+        display_name: { type: String },
+        id: { type: Number }
+    },
+    { _id: false }
+);
 
 const userServerSettingsSchema = new mongoose.Schema(
     {
@@ -44,7 +44,7 @@ const userServerSettingsSchema = new mongoose.Schema(
         logo: { type: String },
         name: { type: String },
         setting_type_id: { type: Number },
-        // setting_type: { type: settingTypeSchema },
+        setting_type: { type: settingTypeSchema },
         description: { type: String },
         redirection_link: { type: String },
         sections: [sectionSchema],

@@ -129,8 +129,8 @@ class Handler {
                 delete query?.search
             }
 
-            // Exclude records where role.code is SCELLCARE_LEAD
-            and_conditions.push({ "role.code": { "$ne": "SCELLCARE_LEAD" } })
+            // Exclude records where role.code is SCELLCARE_LEAD or PREGEN
+            and_conditions.push({ "role.code": { "$nin": ["SCELLCARE_LEAD", "PREGEN"] } })
 
             let sort = { "createdAt": -1 }
             let per_page = parseInt(query?.per_page) || -1

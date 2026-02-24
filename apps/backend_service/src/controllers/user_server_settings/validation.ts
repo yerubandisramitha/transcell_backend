@@ -4,7 +4,7 @@ export const createUserServerSettingsSchema = z.object({
   code: z.string().min(1, "Code is required"),
   logo: z.string().optional(),
   name: z.string().min(1, "Name is required"),
-  setting_type: z.string().optional(),
+  setting_type_id: z.number().optional(),
   description: z.string().optional(),
   redirection_link: z.string().optional(),
   sections: z.array(z.object({
@@ -36,7 +36,7 @@ export const updateUserServerSettingsSchema = z.object({
   code: z.string().optional(),
   logo: z.string().optional(),
   name: z.string().optional(),
-  setting_type: z.string().optional(),
+  setting_type_id: z.number().optional(),
   description: z.string().optional(),
   redirection_link: z.string().optional(),
   sections: z.array(z.object({

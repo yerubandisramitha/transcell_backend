@@ -85,6 +85,7 @@ const signaturesSchema = new mongoose.Schema({
     father_signature: { type: String },
     father_signature_date: { type: String },
     authorized_person_name: { type: String },
+    authorized_person_designation: { type: String },
     authorized_person_signature: { type: String },
     authorized_person_signature_date: { type: String },
     client_party_name: { type: String },

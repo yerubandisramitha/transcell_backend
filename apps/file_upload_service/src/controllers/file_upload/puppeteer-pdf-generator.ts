@@ -6,6 +6,8 @@ try {
     console.warn('Puppeteer not available, will use fallback PDF generation');
     puppeteer = null;
 }
+import {
+    SalesExecutive, getOne } from '@transcell-backend/shared-utils';
 
 const fs = require('fs');
 const path = require('path');
@@ -25,9 +27,10 @@ export class PuppeteerPDFGenerator {
             const page = await browser.newPage();
             
             // Generate HTML content that replicates the ClientAgreementForm.tsx design
-            const html = this.generateAgreementHTML(lead);
+            const html = await this.generateAgreementHTML(lead);
             
-            await page.setContent(html, { waitUntil: 'networkidle0' });
+            // Use a more lenient wait condition and disable navigation timeout
+            await page.setContent(html, { waitUntil: 'domcontentloaded', timeout: 0 });
             
             // Generate PDF
             const pdfBuffer = await page.pdf({
@@ -76,7 +79,7 @@ export class PuppeteerPDFGenerator {
             const page = await browser.newPage();
             const html = this.generateProductAccountabilityRecordHTML(record);
 
-            await page.setContent(html, { waitUntil: 'networkidle0' });
+            await page.setContent(html, { waitUntil: 'domcontentloaded', timeout: 0 });
 
             const pdfBuffer = await page.pdf({
                 format: 'A4',
@@ -111,7 +114,7 @@ export class PuppeteerPDFGenerator {
             const page = await browser.newPage();
             const html = this.generateCombinedReportHTML(reportData, leadData);
 
-            await page.setContent(html, { waitUntil: 'networkidle0' });
+            await page.setContent(html, { waitUntil: 'domcontentloaded', timeout: 0 });
 
             const pdfBuffer = await page.pdf({
                 format: 'A4',
@@ -132,13 +135,15 @@ export class PuppeteerPDFGenerator {
         }
     }
 
-    private generateAgreementHTML(lead: any): string {
+    private async generateAgreementHTML(lead: any): Promise<string> {
         const clientParty = lead.agreement_client_party || {};
         const mother = lead.agreement_mother_details || {};
         const father = lead.agreement_father_details || {};
         const delivery = lead.agreement_delivery_details || {};
         const health = lead.agreement_health_questionnaire || {};
         const signatures = lead.agreement_signatures || {};
+
+        const salesExecutiveData: any = await getOne(SalesExecutive, { id: lead.assigned_sales_executive });
 
         // Convert background images to base64
         
@@ -177,7 +182,6 @@ export class PuppeteerPDFGenerator {
         // const lowerRightLogoPath = path.join(assetsBasePath, 'lowerRightLogo.png');
         const lowerRightLogoDataUri = toDataUri( 'roundSeal.png');
         const  agreementImage1DataUri = toDataUri('agreementImage1.png');
-        const  agreementImage2DataUri = toDataUri('agreementImage2.png');
 
       
         return `
@@ -534,6 +538,51 @@ export class PuppeteerPDFGenerator {
                     page-break-before: always;
                 }
                 
+                /* Agreement Page 2: Date of Delivery, Kit Box No, Executive Name (centered, simple border) */
+                .agreement-page2-section {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    min-height: 100vh;
+                    min-height: 100dvh;
+                    padding: 40px 20px;
+                    box-sizing: border-box;
+                }
+                .agreement-page2-fields-frame {
+                    max-width: 480px;
+                    width: 100%;
+                    padding: 48px 56px;
+                    position: relative;
+                    background: white;
+                    border: 1px solid #ccc;
+                    border-radius: 8px;
+                }
+                .agreement-field-row {
+                    display: flex;
+                    align-items: flex-end;
+                    margin-bottom: 28px;
+                    gap: 12px;
+                }
+                .agreement-field-row:last-child {
+                    margin-bottom: 0;
+                }
+                .agreement-field-label {
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 14px;
+                    color: #000;
+                    white-space: nowrap;
+                    flex-shrink: 0;
+                }
+                .agreement-field-underline {
+                    flex: 1;
+                    min-width: 180px;
+                    border-bottom: 1px solid #333;
+                    padding-bottom: 4px;
+                    font-size: 13px;
+                    color: #000;
+                    font-family: Arial, Helvetica, sans-serif;
+                }
+                
                 .footer {
                     text-align: center;
                     margin-top: 35px;
@@ -729,17 +778,43 @@ export class PuppeteerPDFGenerator {
                 </div>
                 
                 <!-- Header Section with Very Big Image -->
-                <div class="header-section" style="text-align: center; padding: 40px 20px; background: white; position: relative; min-height: 900px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <div class="header-section" style="text-align: center; padding: 30px 20px 0 20px; background: white; position: relative; min-height: 900px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center;">
                     <!-- Very Big Center Image -->
                     <div style="margin: 0 auto;">
                         <img src="${agreementImage1DataUri}" alt="Transcell Logo" style="width: 450px; height: 450px; object-fit: contain; display: block; margin: 0 auto;" />
                     </div>
+
+                    <!-- Name & Unique ID single box under image -->
+                    <div style="margin-top: 4px; max-width: 380px; width: 100%; border: 1px solid #2c3e50; border-radius: 8px; padding: 16px 22px; text-align: left; margin-left: auto; margin-right: auto;">
+                        <div style="margin-bottom: 8px;">
+                            <span style="font-size: 12px; font-weight: 600; color: #2c3e50; margin-right: 8px;">Name</span>
+                            <span style="display: inline-block; vertical-align: bottom; min-width: 220px; font-size: 13px; color: #111111;">
+                                ${mother.client_name + ' ' + (mother.surname || '') || clientParty.client_full_name || ''}
+                            </span>
+                        </div>
+                        <div style="margin-bottom: 8px;">
+                            <span style="font-size: 12px; font-weight: 600; color: #2c3e50; margin-right: 8px;">Unique Id</span>
+                            <span style="display: inline-block; vertical-align: bottom; min-width: 220px; font-size: 13px; color: #111111;">
+                                ${lead.client_unique_id || ''}
+                            </span>
+                        </div>
+                        <div style="margin-bottom: 8px;">
+                            <span style="font-size: 12px; font-weight: 600; color: #2c3e50; margin-right: 8px;">Date of Delivery</span>
+                            <span style="display: inline-block; vertical-align: bottom; min-width: 220px; font-size: 13px; color: #111111;">
+                                ${lead.sample_collection?.date_of_delivery || lead.paramedic_details?.delivery_date || ''}
+                            </span>
+                        </div>
+                        <div>
+                            <span style="font-size: 12px; font-weight: 600; color: #2c3e50; margin-right: 8px;">Executive Name</span>
+                            <span style="display: inline-block; vertical-align: bottom; min-width: 220px; font-size: 13px; color: #111111;">
+                                ${salesExecutiveData?.full_name || (lead.assigned_sales_executive != null ? String(lead.assigned_sales_executive) : '')}
+                            </span>
+                        </div>
+                    </div>
                     
-                    <!-- Top Left: Booking Number and Website -->
+                    <!-- Top Left: Website -->
                     <div style="position: absolute; top: 20px; left: 20px;">
-                        <p style="font-size: 16px; font-weight: 600; color: #2c3e50; margin: 0;">BookingNo. _________</p>
-                        <!-- <img src="${upperRightLogoDataUri}" alt="Transcell Biosciences" style="width: 120px; height: 60px; margin-top: 10px;" />  -->
-                        <p style="font-size: 12px; color: #2c3e50; margin: 5px 0 0 0;">www.transcell.in</p>
+                        <p style="font-size: 12px; color: #2c3e50; margin: 0;">www.transcell.in</p>
                     </div>
                     
                     <!-- Bottom Full-Width Trust Message Bar -->
@@ -753,16 +828,7 @@ export class PuppeteerPDFGenerator {
                 <!-- Page Break -->
                 <div class="page-break"></div>
                 
-                <!-- Second Page with Big Image Only -->
-                <div class="header-section" style="text-align: center; padding: 40px 20px; background: white; min-height: 600px; page-break-after: always;">
-                    <!-- Big Center Image -->
-                    <div style="display: flex; justify-content: center; align-items: center; min-height: 850px; width: auto">
-                        <img src="${agreementImage2DataUri}" alt="Transcell Logo" style="width: 450px; height: 450px; object-fit: contain;" />
-                    </div>
-                </div>
 
-                <!-- Page Break -->
-                <div class="page-break"></div>
                 
                 <!-- Third Page Header -->
                 <div class="header-section" style="text-align: center; padding: 25px 20px; background: white;">
@@ -1076,7 +1142,7 @@ export class PuppeteerPDFGenerator {
                     <div class="memorandum-header">
                         <h2 class="memorandum-title">SCELLCARE - MEMORANDUM OF AGREEMENT</h2>
                         <p style="text-align: center; font-style: italic; color: #6b7280; margin-bottom: 20px;">
-                            Comprehensive Stem Cell Banking Services Agreement
+                            Comprehensive Stem Cell Banking Service Agreement
                         </p>
                     </div>
 
@@ -1087,8 +1153,7 @@ export class PuppeteerPDFGenerator {
                         
                         <p style="margin-bottom: 15px; line-height: 1.6;">
                             <strong>I)</strong> Transcell Biosciences Private Limited, a company incorporated under the Companies Act, 1956, 
-                            having its registered office at Corporate Office: Plot No. 70-A/B, Door No.8-293/82/2, 
-                            Sri Venkateshwara Road, Road No.12, Banjara Hills, MLA Colony, Hyderabad - 500 034, Telangana, India., 
+                            having its registered office at Corporate Office: 8th Floor, Western Pearl, Hitech City Rd, Hyderabad - 500 034, Telangana, India., 
                             (hereinafter referred to as <strong>"Transcell"</strong>, which terms unless repugnant to the context shall 
                             include its successors in interest and permitted assigns) of the First Part;
                         </p>
@@ -1132,7 +1197,7 @@ export class PuppeteerPDFGenerator {
                                 <p style="margin-bottom: 8px;"><strong>• Physician:</strong> Means the doctor/obstetrician/gynecologist, engaged by the Client, responsible for conducting the delivery as well as Umbilical Cord collection of the Baby, as indicated in the Enrollment Form.</p>
                                 <p style="margin-bottom: 8px;"><strong>• Product:</strong> Means the Stem Cells obtained from the Cord.</p>
                                 <p style="margin-bottom: 8px;"><strong>• Specimen/s:</strong> Means the Cord.</p>
-                                <p style="margin-bottom: 8px;"><strong>• Storage Facility:</strong> Means the cryo preservation facility of Transcell, located at ALEAP Industrial Estate, Plot No: 64, Road No. 5, Gajularamaram Hyderabad - 500 090, Telangana, INDIA.</p>
+                                <p style="margin-bottom: 8px;"><strong>• Storage Facility:</strong> Means the cryo preservation facility of Transcell, located at ALEAP Industrial Estate, Plot No: 64, Road No. 5, ALEAP Industrial Estate, Pragathi Nagar, Hyderabad - 500 090, Telangana, INDIA.</p>
                                 <p style="margin-bottom: 8px;"><strong>• Collection Kit:</strong> The Kit consisting of requisite materials used for the collection of specimen/s.</p>
                                 <p style="margin-bottom: 8px;"><strong>• Expanded Tissue Cells:</strong> Cultured Mesenchymal Cells.</p>
                             </div>
@@ -1532,8 +1597,7 @@ export class PuppeteerPDFGenerator {
                                     any change of address thereafter notified to Transcell.
                                 </li>
                                 <li>
-                                    If to Transcell, located at ALEAP Industrial Estate, Plot No: 64, Road No. 5, Gajularamaram
-                                    Hyderabad - 500 090, Telangana, INDIA or such other address thereafter notified to the Client.
+                                    If to Transcell, located at ALEAP Industrial Estate,Plot No: 64, Road No. 5, ALEAP Industrial Estate, Pragathi Nagar, Hyderabad - 500 090, Telangana, INDIA or such other address thereafter notified to the Client.
                                 </li>
                             </ol>
                         </div>
@@ -1595,14 +1659,13 @@ export class PuppeteerPDFGenerator {
                                         ${lowerRightLogoDataUri ? `
                                             <div style="display: flex; flex-direction: column; align-items: center;">
                                                 <img src="${lowerRightLogoDataUri}" alt="Company Round Seal" style="width: 110px; height: 110px; object-fit: contain; border-radius: 9999px; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.15);" />
-                                            //    <span style="margin-top: 4px; font-size: 11px; font-weight: 600; color: #6b7280; letter-spacing: 0.04em;">
-                                            //     Company Seal
-                                            // </span>
+                                            
                                             </div>
                                         ` : ''}
                                     </div>
                                     <div style="margin-top: 6px; padding-top: 4px;">
-                                        <p style="font-size: 12px; color: #4b5563;">Name: ${signatures.authorized_person_name || ''}</p>
+                                        <p style="font-size: 12px; color: #4b5563;">Name: Dr.Syeda Saba Hashmiya, MD</p>
+                                        <p style="font-size: 12px; color: #4b5563;">Designation: Medical Director</p>
                                         <p style="font-size: 12px; color: #4b5563;">Date: ${signatures.authorized_person_signature_date || ''}</p>
                                     </div>
                                 </div>
@@ -1964,7 +2027,7 @@ export class PuppeteerPDFGenerator {
                             <h4 style="color: #2c3e50;"><i style="margin-right: 8px; color: #000000;">📞</i>Contact Information</h4>
                             <p style="color: #2c3e50;"><strong style="color: #000000;">Phone:</strong> +91 40 64445559</p>
                             <p style="color: #2c3e50;"><strong style="color: #000000;">Email:</strong> bank@tran-scell.com</p>
-                            <p style="margin-top: 8px; font-size: 11px; color: #000000;">Business Hours: 9:00 AM - 6:00 PM</p>
+                            <p style="margin-top: 8px; font-size: 11px; color: #000000;">Mon-Fri 9:30 AM to 5:30 PM  Sat 9:30 AM to 1:00 PM</p>
                         </div>
                         <div class="contact-item">
                             <h4 style="color: #2c3e50;"><i style="margin-right: 8px; color: #000000;">🌐</i>Web & Customer Care</h4>
@@ -2109,7 +2172,7 @@ export class PuppeteerPDFGenerator {
       <div class="table-wrap">
         <table>
         <tr><td class="label">Client Unique ID</td><td class="value">${clientUniqueId || 'N/A'}</td></tr>
-        <tr><td class="label">Patient Name</td><td class="value">${safe(fullName || 'N/A')}</td></tr>
+        <tr><td class="label">Patient Name</td><td class="value">${safe(fullName || 'N/A').toUpperCase()}</td></tr>
         <tr><td class="label">Age/Sex</td><td class="value">${safe(ageSex || 'N/A')}</td></tr>
         <tr><td class="label">Hospital Name &amp; Location</td><td class="value">${safe(hospitalNameLoc || 'N/A' )}</td></tr>
         <tr><td class="label">Doctor Name</td><td class="value">${safe(record.hospital_details?.doctor_name || 'N/A')}</td></tr>
@@ -2348,9 +2411,9 @@ export class PuppeteerPDFGenerator {
                 <div class="footer-content-wrapper">
                     <div class="signature-section">
                         ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="signature-img" />` : ''}
-                        <div class="signature-name">(Dr.Syeda Saba Hashmiya)</div>
+                        <div class="signature-name">Dr.Syeda Saba Hashmiya, MD</div>
+                        <div class="signature-designation">Designation: Medical Director</div>
                         <div class="signature-label">Authorized Signature</div>
-                        <div class="signature-title">Pathologist</div>
                     </div>
                     <div class="disclaimer-text">
                         Disclaimer: The information in this report is confidential and intended only for the individual or healthcare provider to whom it is addressed. Unauthorized use, disclosure, or distribution of this report is prohibited.
@@ -2728,7 +2791,7 @@ export class PuppeteerPDFGenerator {
             margin-bottom: 1px;
         }
         
-        .signature-title {
+        .signature-designation {
             font-size: 10px;
             color: #000;
             font-style: italic;
@@ -2789,7 +2852,7 @@ export class PuppeteerPDFGenerator {
             <div class="title-sub">FOR STEMCELL STORAGE</div>
             
             <div class="intro-text">
-                This is to certify that your'e Baby's Umbilical Cord<br/>
+                This is to certify that Your Baby's Umbilical Cord<br/>
                 Derived Stem cells were successfully Processed & Cryopreserved
             </div>
             
@@ -2799,15 +2862,15 @@ export class PuppeteerPDFGenerator {
             </div>
             
             <table class="info-table">
-                <tr><td class="label">Mother Name:</td><td class="value">${safe(leadData.mother_name)}</td></tr>
-                <tr><td class="label">Father Name:</td><td class="value">${safe(leadData.father_name)}</td></tr>
-                <tr><td class="label">Date of Delivery:</td><td class="value">${formatDate(sample.date_of_delivery || '', 'slash')}</td></tr>
-                <tr><td class="label">Client Unique ID:</td><td class="value">${safe(leadData.client_unique_id)}</td></tr>
-                <tr><td class="label">Sample Processed Date:</td><td class="value">${formatDate(reportData.sample_processed_date || '', 'slash')}</td></tr>
-                <tr><td class="label">CD34+ Cell Count / µL:</td><td class="value">${safe(tech.cd34_cell_count)}</td></tr>
-                <tr><td class="label">Viability of CD34+ Cells:</td><td class="value">${safe(tech.cd34_viability)}%</td></tr>
-                <tr><td class="label">Cryopreservation Date:</td><td class="value">${formatDate(tech.cryopreservation_date || '', 'slash')}</td></tr>
-                <tr><td class="label">Cryopreservation Expiry Date:</td><td class="value">${safe(tech.cryopreservation_expiry || 'Life Time Of The Baby')}</td></tr>
+                <tr><td class="label">Mother Name</td><td class="value"><strong>${safe(leadData.mother_name)}</strong></td></tr>
+                <tr><td class="label">Father Name</td><td class="value"><strong>${safe(leadData.father_name)}</strong></td></tr>
+                <tr><td class="label">Date of Delivery</td><td class="value">${formatDate(sample.date_of_delivery || '', 'slash')}</td></tr>
+                <tr><td class="label">Client Unique ID</td><td class="value">${safe(leadData.client_unique_id)}</td></tr>
+                <tr><td class="label">Sample Processed Date</td><td class="value">${formatDate(reportData.sample_processed_date || '', 'slash')}</td></tr>
+                <tr><td class="label">CD34+ Cell Count / µL</td><td class="value">${safe(tech.cd34_cell_count)}</td></tr>
+                <tr><td class="label">Viability of CD34+ Cells</td><td class="value">${safe(tech.cd34_viability)}%</td></tr>
+                <tr><td class="label">Cryopreservation Date</td><td class="value">${formatDate(tech.cryopreservation_date || '', 'slash')}</td></tr>
+                <tr><td class="label">Cryopreservation Expiry Date</td><td class="value">${safe(tech.cryopreservation_expiry || 'Life Time Of The Baby')}</td></tr>
             </table>
         </div>
         
@@ -2825,9 +2888,9 @@ export class PuppeteerPDFGenerator {
             <div class="page2-subtitle">Maternal & Cord Blood Screening</div>
             
             <table class="patient-info-table">
-                <tr><td class="patient-info-label">MOTHER NAME</td><td class="patient-info-value">${safe(leadData.mother_name)}</td></tr>
+                <tr><td class="patient-info-label">MOTHER NAME</td><td class="patient-info-value"><strong>${safe(leadData.mother_name)}</strong></td></tr>
                 <tr><td class="patient-info-label">UNIQUE ID</td><td class="patient-info-value">${safe(leadData.client_unique_id)}</td></tr>
-                <tr><td class="patient-info-label">TESTDATE</td><td class="patient-info-value">${formatDate(reportData.sample_processed_date || '', 'dash')}</td></tr>
+                <tr><td class="patient-info-label">TEST date</td><td class="patient-info-value">${formatDate(reportData.sample_processed_date || '', 'dash')}</td></tr>
             </table>
             
             <div class="section-title">Maternal Blood Screening</div>
@@ -2879,28 +2942,28 @@ export class PuppeteerPDFGenerator {
             <div class="page3-title">Sample Accountability</div>
             
             <table class="page3-patient-table">
-                <tr><td class="page3-patient-label">MOTHER NAME</td><td class="page3-patient-value">${safe(leadData.mother_name)}</td></tr>
+                <tr><td class="page3-patient-label">MOTHER NAME</td><td class="page3-patient-value"><strong>${safe(leadData.mother_name)}</strong></td></tr>
                 <tr><td class="page3-patient-label">UNIQUE ID</td><td class="page3-patient-value">${safe(leadData.client_unique_id)}</td></tr>
             </table>
             
             <table class="info-table">
-                <tr><td class="label">Delivery Hospital Name:</td><td class="value">${safe(sample.hospital_name || leadData.delivery_hospital_name)}</td></tr>
-                <tr><td class="label">Date of Delivery:</td><td class="value">${formatDate(sample.date_of_delivery || '', 'slash')}</td></tr>
-                <tr><td class="label">Time of Delivery:</td><td class="value">${safe(sample.time_of_delivery || leadData.time_of_delivery)}</td></tr>
-                <tr><td class="label">Sample Received Date:</td><td class="value">${formatDate(reportData.sample_received_date || '', 'slash')}</td></tr>
-                <tr><td class="label">Sample Processed Date:</td><td class="value">${formatDate(reportData.sample_processed_date || '', 'slash')}</td></tr>
-                <tr><td class="label">Collected Cord Blood Volume:</td><td class="value">${safe(tech.collected_volume)}ML</td></tr>
-                <tr><td class="label">Final Storage Product Volume including Cryoprotectant:</td><td class="value">${safe(tech.final_storage_volume)} ML</td></tr>
-                <tr><td class="label">Product Storage Plan:</td><td class="value">${safe(tech.storage_plan)}</td></tr>
-                <tr><td class="label">Total Cell Count in Product / µL:</td><td class="value">${safe(tech.total_cell_count)}</td></tr>
-                <tr><td class="label">Absolute CD 34+ Cell Count in Product / µL:</td><td class="value">${safe(tech.cd34_cell_count)}</td></tr>
-                <tr><td class="label">CD 34+ Cell Viability in Product:</td><td class="value">${safe(tech.cd34_viability)}%</td></tr>
-                <tr><td class="label">Product Cryopreservation Date:</td><td class="value">${formatDate(tech.cryopreservation_date || '', 'slash')}</td></tr>
-                <tr><td class="label">Product Cryopreservation Tank No.:</td><td class="value">${safe(tech.storage_tank_no)}</td></tr>
-                <tr><td class="label">Product Cryopreservation Quadrant No.:</td><td class="value">${safe(tech.storage_quadrant_no)}</td></tr>
-                <tr><td class="label">Product Cryopreservation Frame No.:</td><td class="value">${safe(tech.storage_frame_no)}</td></tr>
-                <tr><td class="label">Product Cryopreservation Slot No.:</td><td class="value">${safe(tech.storage_slot_no)}</td></tr>
-                <tr><td class="label">Product Cryopreservation Ending Date:</td><td class="value">${safe(tech.cryopreservation_expiry || 'Life Time Of The Baby')}</td></tr>
+                <tr><td class="label">Delivery Hospital Name</td><td class="value"><strong>${safe(sample.hospital_name || leadData.delivery_hospital_name)}</strong></td></tr>
+                <tr><td class="label">Date of Delivery</td><td class="value">${formatDate(sample.date_of_delivery || '', 'slash')}</td></tr>
+                <tr><td class="label">Time of Delivery</td><td class="value">${safe(sample.time_of_delivery || leadData.time_of_delivery)}</td></tr>
+                <tr><td class="label">Sample Received Date</td><td class="value">${formatDate(reportData.sample_received_date || '', 'slash')}</td></tr>
+                <tr><td class="label">Sample Processed Date</td><td class="value">${formatDate(reportData.sample_processed_date || '', 'slash')}</td></tr>
+                <tr><td class="label">Collected Cord Blood Volume</td><td class="value">${safe(tech.collected_volume)}ML</td></tr>
+                <tr><td class="label">Final Storage Product Volume including Cryoprotectant</td><td class="value">${safe(tech.final_storage_volume)} ML</td></tr>
+                <tr><td class="label">Product Storage Plan</td><td class="value">${safe(tech.storage_plan)}</td></tr>
+                <tr><td class="label">Total Cell Count in Product / µL</td><td class="value">${safe(tech.total_cell_count)}</td></tr>
+                <tr><td class="label">Absolute CD 34+ Cell Count in Product / µL</td><td class="value">${safe(tech.cd34_cell_count)}</td></tr>
+                <tr><td class="label">CD 34+ Cell Viability in Product</td><td class="value">${safe(tech.cd34_viability)}%</td></tr>
+                <tr><td class="label">Product Cryopreservation Date</td><td class="value">${formatDate(tech.cryopreservation_date || '', 'slash')}</td></tr>
+                <tr><td class="label">Product Cryopreservation Tank No.</td><td class="value">${safe(tech.storage_tank_no)}</td></tr>
+                <tr><td class="label">Product Cryopreservation Quadrant No.</td><td class="value">${safe(tech.storage_quadrant_no)}</td></tr>
+                <tr><td class="label">Product Cryopreservation Frame No.</td><td class="value">${safe(tech.storage_frame_no)}</td></tr>
+                <tr><td class="label">Product Cryopreservation Slot No.</td><td class="value">${safe(tech.storage_slot_no)}</td></tr>
+                <tr><td class="label">Product Cryopreservation Ending Date</td><td class="value">${safe(tech.cryopreservation_expiry || 'Life Time Of The Baby')}</td></tr>
             </table>
         </div>
         

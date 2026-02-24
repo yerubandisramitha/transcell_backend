@@ -3,14 +3,23 @@ import { v4 as uuidv4 } from 'uuid';
 import { Storage } from "@google-cloud/storage";
 import ReportService from './reportService';
 import { PuppeteerPDFGenerator } from './puppeteer-pdf-generator';
-import { ScellcareLead, Role, User, Csv, 
+import {
+    ScellcareLead,
+    Role,
+    User,
+    Csv,
     SalesExecutive,
     Hospital,
     Transvidan,
-    getOne, createDocument, 
-    ExcelHelper } from '@transcell-backend/shared-utils';
+    Payout,
+    Pregen,
+    getOne,
+    createDocument,
+    ExcelHelper
+} from '@transcell-backend/shared-utils';
 const reportService = new ReportService();
 const excel4node = require('excel4node');
+
 // import { generateRandomAlphanumeric } from '@transcell-backend/shared-utils';
 
 class FileUploadService {
@@ -1355,6 +1364,134 @@ class FileUploadService {
             return response
         } catch (err) {
             console.error("Service Error ======================", err)
+            throw err;
+        }
+    }
+
+    async downloadPregenExcel(query: any, decoded: any) {
+        try {
+            let filterQuery: any = {};
+            let and_conditions: any[] = [];
+
+            if (query?.search) {
+                and_conditions.push({
+                    $or: [
+                        { "first_name": { $regex: query.search, $options: "i" } },
+                        { "last_name": { $regex: query.search, $options: "i" } },
+                        { "mobile_number": { $regex: query.search, $options: "i" } },
+                        { "email": { $regex: query.search, $options: "i" } }
+                    ]
+                });
+                delete query.search;
+            }
+
+            if (!(typeof query?.status === "undefined")) {
+                and_conditions.push({ enrollment_step: query.status });
+                delete query.status;
+            }
+
+            if (decoded.role === "PREGEN") {
+                and_conditions.push({ id: decoded.ID });
+            }
+
+            if (and_conditions.length > 0) {
+                if (Object.keys(filterQuery).length > 0) {
+                    filterQuery = {
+                        $and: [...and_conditions, filterQuery]
+                    };
+                } else {
+                    filterQuery = { $and: and_conditions };
+                }
+            }
+
+            const sort: any = { createdAt: -1 };
+            const clients: any[] = await Pregen.find(filterQuery).sort(sort).lean();
+
+            if (!clients || clients.length === 0) {
+                return { url: "" };
+            }
+
+            const wb = new excel4node.Workbook();
+            const ws = wb.addWorksheet("Pregen Clients");
+
+            const headers = [
+                "Client ID",
+                "Pregen ID",
+                "Name",
+                "DOB",
+                "Gender",
+                "Mobile",
+                "Email",
+                "Package",
+                "Amount",
+                "Payment Status",
+                "Status",
+                "Sample Type",
+                "Collection DateTime"
+            ];
+
+            headers.forEach((h, idx) => {
+                ws.cell(1, idx + 1).string(h);
+            });
+
+            let rowIndex = 2;
+            clients.forEach((client: any) => {
+                const fullName = [
+                    client?.first_name,
+                    client?.middle_name,
+                    client?.last_name
+                ]
+                    .filter(Boolean)
+                    .join(" ");
+
+                const dob = client?.dob
+                    ? new Date(client.dob).toISOString().split("T")[0]
+                    : "";
+
+                const collectionDateTime = client?.sample_collection?.collection_date_time
+                    ? new Date(
+                          client.sample_collection.collection_date_time
+                      ).toISOString()
+                    : "";
+
+                const rowValues = [
+                    client?.client_unique_id || "",
+                    client?.pregen_unique_id || "",
+                    fullName || "",
+                    dob,
+                    client?.gender || "",
+                    client?.mobile_number || "",
+                    client?.email || "",
+                    client?.payment_package_type || "",
+                    (client?.payment_amount ?? 0).toString(),
+                    client?.payment_status || "",
+                    client?.status || "",
+                    client?.sample_collection?.sample_type || "",
+                    collectionDateTime
+                ];
+
+                rowValues.forEach((val, colIdx) => {
+                    ws.cell(rowIndex, colIdx + 1).string(String(val));
+                });
+
+                rowIndex += 1;
+            });
+
+            const wb_buffer = await wb.writeToBuffer();
+            const wb_buffer_base64 = wb_buffer.toString("base64");
+
+            const fileupload_data = {
+                filetype: "excel",
+                module: "Pregen",
+                base64_data: wb_buffer_base64,
+                extension: ".xlsx"
+            };
+
+            const uploadFileResp = await this.file_upload(fileupload_data);
+            const response = { url: uploadFileResp?.details?.data || "" };
+            return response;
+        } catch (err) {
+            console.error("Service Error ======================", err);
             throw err;
         }
     }
@@ -2792,6 +2929,471 @@ class FileUploadService {
 
         } catch (err) {
             console.error("Service Error ======================", err)
+            throw err;
+        }
+    }
+
+    async downloadPayoutCsv(
+        query: any,
+        decoded: any,
+        decoded_role: any
+    ) {
+        try {
+            let filterQuery: any = {
+                payment_status: 'PAID'
+            };
+            let and_conditions: any[] = [];
+
+            if (!(typeof query?.payment_transaction_id === 'undefined')) {
+                filterQuery.payment_transaction_id = query?.payment_transaction_id;
+            }
+
+            if (decoded_role !== 'ADMIN' && decoded_role !== 'MASTER' && decoded_role !== 'ACCOUNTS') {
+                filterQuery.created_by_id = decoded.ID;
+            }
+
+            if (!(typeof query?.category === 'undefined')) {
+                filterQuery.category = query?.category;
+            }
+
+            let date_filter: any = {};
+            if (!(typeof query?.from_date === 'undefined' || query?.from_date === "")) {
+                const fromDate = new Date(query?.from_date);
+                fromDate.setHours(0, 0, 0, 0);
+                date_filter["$gte"] = fromDate;
+            }
+
+            if (!(typeof query?.to_date === 'undefined' || query?.to_date === "")) {
+                const toDate = new Date(query?.to_date);
+                toDate.setHours(23, 59, 59, 999);
+                date_filter["$lte"] = toDate;
+            }
+
+            if (!(typeof date_filter["$gte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter });
+            } else if (!(typeof date_filter["$lte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter });
+            }
+
+            const sort: any = { createdAt: -1 };
+
+            if (and_conditions.length > 0) {
+                filterQuery = { ...filterQuery, "$and": and_conditions };
+            }
+
+            const payouts: any[] = await Payout.find(filterQuery).sort(sort).lean();
+
+           
+
+            for (let i = 0; i < payouts.length; i++) {
+                const payout = payouts[i];
+
+                if (payout?.created_by_id && payout?.category === 'SCELLCARE') {
+                    const lead: any = await getOne(ScellcareLead, { id: payout?.created_by_id });
+                    if (lead && payouts[i]) {
+                        payouts[i].created_by_name = lead.mother_name;
+                        payouts[i].client_unique_id = lead.client_unique_id;
+                    }
+                } else if (payout?.created_by_id && payout?.category === 'PREGEN') {
+                    const pregen: any = await getOne(Pregen, { id: payout?.created_by_id });
+                    if (pregen && payouts[i]) {
+                        payouts[i].created_by_name = pregen.first_name + ' ' + (pregen.last_name || '');
+                        payouts[i].client_unique_id = pregen.client_unique_id;
+                    }
+                } else if (payout?.created_by_id && payout?.category === 'TRANSVIDHAN') {
+                    const user: any = await getOne(User, { id: payout?.created_by_id });
+                    if (user && payouts[i]) {
+                        payouts[i].created_by_name = user.first_name + ' ' + (user.last_name || '');
+                    }
+                }
+            }
+
+            let listPayload: any[] = payouts;
+
+
+
+            if (!Array.isArray(listPayload) || listPayload.length === 0) {
+                return { url: "" };
+            }
+
+            const csvData = listPayload.map((row: any) => {
+                // const isGrouped = typeof row.total_amount === "number" && typeof row.payout_count === "number";
+                const latestDate = row._latestCreatedAt || row.createdAt;
+
+                return {
+                    "Client Name": row.created_by_name ?? "",
+                    "Client Unique ID": row.client_unique_id ?? "",
+                    "Category": row.category ?? "",
+                    "Total Amount": row.amount/100,
+                    // "Payout Count": isGrouped ? row.payout_count : 1,
+                    "Payout Date": latestDate ? new Date(latestDate).toISOString() : ""
+                };
+            });
+
+            const csvHeader = Object.keys(csvData[0]).join(",") + "\n";
+            const csvRows = csvData.map((obj: any) => Object.values(obj).join(","));
+            const csvString = csvHeader + csvRows.join("\n");
+
+            const buffer = Buffer.from(csvString, "utf-8");
+            const wb_buffer_base64 = buffer.toString("base64");
+
+            const fileupload_data = {
+                filetype: "csv",
+                module: "Payout",
+                base64_data: wb_buffer_base64,
+                extension: ".csv"
+            };
+
+            const uploadFileResp = await this.file_upload(fileupload_data);
+            const response = { url: uploadFileResp?.details?.data || "" };
+            return response;
+        } catch (err) {
+            console.error("Service Error ======================", err);
+            throw err;
+        }
+    }
+
+    async downloadScellcareCsv(
+        query: any,
+        decoded: any,
+        decoded_role: any
+    ) {
+        try {
+            let filterQuery: any = {};
+            let and_conditions: any[] = [];
+
+            if (!(typeof query?.is_active === 'undefined')) {
+                filterQuery.is_active = query?.is_active;
+            }
+
+            if (decoded.role === 'SCELLCARE_LEAD') {
+                and_conditions.push({ id: decoded.ID });
+            }
+
+            if (decoded_role === 'SALES_EXECUTIVE') {
+                const user: any = await getOne(User, { id: decoded.ID });
+                const userRecord = Array.isArray(user) ? user[0] : user;
+                const userRoleCode = userRecord?.role?.code;
+                if (userRoleCode !== 'SALES_EXECUTIVE') {
+                    and_conditions.push({ assigned_sales_executive: decoded.ID });
+                }
+            }
+
+            if (decoded_role === 'SCELLCARE_TECHNICAL') {
+                and_conditions.push({
+                    status: {
+                        $in: ["Sample Collection", "Technical Processing", "Generated PDF"]
+                    }
+                });
+            }
+
+            if (decoded_role === 'SALES_HEAD') {
+                and_conditions.push({
+                    amount_approval_status: { $ne: '', $exists: true }
+                });
+            }
+
+            if (query?.search) {
+                filterQuery.$or = [
+                    { mother_name: { $regex: query.search, $options: "i" } },
+                    { mobile_number: { $regex: query.search, $options: "i" } },
+                    { email: { $regex: query.search, $options: "i" } },
+                    { client_unique_id: { $regex: query.search, $options: "i" } },
+                    { lead_unique_id: { $regex: query.search, $options: "i" } }
+                ];
+                delete query.search;
+            }
+
+            if (query?.status) {
+                and_conditions.push({ status: query.status });
+                delete query.status;
+            }
+
+            if (query?.call_outcome) {
+                and_conditions.push({ call_outcome: query.call_outcome });
+                delete query.call_outcome;
+            }
+
+            const sort: any = { createdAt: -1 };
+
+            if (and_conditions.length > 0) {
+                if (Object.keys(filterQuery).length > 0) {
+                    filterQuery = {
+                        $and: [
+                            ...and_conditions,
+                            filterQuery
+                        ]
+                    };
+                } else {
+                    filterQuery = { $and: and_conditions };
+                }
+            }
+
+            const leads: any[] = await ScellcareLead.find(filterQuery).sort(sort).lean();
+
+            if (!Array.isArray(leads) || leads.length === 0) {
+                return { url: "" };
+            }
+
+            const csvData: any[] = [];
+            for (const row of leads) {
+                const payoutData: any[] = await Payout.find({
+                    created_by_id: row.id,
+                    category: "SCELLCARE",
+                    payment_status: "PAID",
+                }).lean();
+
+                let totalPaidAmount = 0;
+                for (const payout of payoutData || []) {
+                    totalPaidAmount += Number(payout?.amount ?? 0);
+                }
+
+                let assignedSalesExecutiveName = "";
+                if (row.assigned_sales_executive) {
+                    const salesExecutiveData: any = await getOne(SalesExecutive, {
+                        id: row.assigned_sales_executive,
+                    });
+                    if (salesExecutiveData) {
+                        assignedSalesExecutiveName = salesExecutiveData.full_name || "";
+                    }
+                }
+
+                csvData.push({
+                    "Client Unique Id": row?.client_unique_id ?? "",
+                    "Lead Unique Id": row?.lead_unique_id ?? "",
+                    "Name": row?.mother_name ?? "",
+                    "Email": row?.email ?? "",
+                    "Mobile Number": row?.mobile_number ?? "",
+                    "Status": row?.status ?? "",
+                    "Client Status": row?.client_status ?? "",
+                    "Lead Type": row?.lead_type ?? "",
+                    "Tele Calling Required": row?.tele_calling_required ?? "",
+                    "Call Outcome": row?.call_outcome ?? "",
+                    "Follow Up Date": row?.follow_up_date ?? "",
+                    "Assigned Sales Executive": assignedSalesExecutiveName,
+                    "Appointment Date": row?.appointment_date ?? "",
+                    "Appointment Time": row?.appointment_time ?? "",
+                    "Appointment Type": row?.appointment_type ?? "",
+                    "Payment Package": row?.payment_package ?? "",
+                    "Package Amount": row?.package_amount ?? 0,
+                    "Total Paid Amount": (totalPaidAmount / 100).toFixed(2),
+                    "Payment Type": row?.payment_type ?? "",
+                    "Payment Status": row?.payment_status ?? "",
+                    "Remaining Amount": row?.remaining_amount ?? 0,
+                });
+            }
+
+            const csvHeader = Object.keys(csvData[0]).join(",") + "\n";
+            const csvRows = csvData.map((obj: any) => Object.values(obj).join(","));
+            const csvString = csvHeader + csvRows.join("\n");
+
+            console.log("scellcare csvString", csvString);
+
+            const buffer = Buffer.from(csvString, "utf-8");
+            const wb_buffer_base64 = buffer.toString("base64");
+
+            const fileupload_data = {
+                filetype: "csv",
+                module: "Scellcare",
+                base64_data: wb_buffer_base64,
+                extension: ".csv",
+            };
+
+            const uploadFileResp = await this.file_upload(fileupload_data);
+            const response = { url: uploadFileResp?.details?.data || "" };
+            return response;
+        } catch (err) {
+            console.error("Service Error ======================", err);
+            throw err;
+        }
+    }
+
+    async downloadTransvidanCsv(
+        query: any
+    ) {
+        try {
+            let filterQuery: any = {};
+            let and_conditions: any[] = [];
+
+            if (!(typeof query?.status === 'undefined')) {
+                filterQuery.status = query?.status;
+            }
+
+            if (query?.search) {
+                filterQuery.$or = [
+                    { first_name: { $regex: query.search, $options: "i" } },
+                    { last_name: { $regex: query.search, $options: "i" } },
+                    { mobile_number: { $regex: query.search, $options: "i" } },
+                    { email: { $regex: query.search, $options: "i" } },
+                ];
+                delete query.search;
+            }
+
+            const sort: any = { createdAt: -1 };
+
+            if (and_conditions.length > 0) {
+                filterQuery = { "$and": and_conditions };
+            }
+
+            const cases: any[] = await Transvidan.find(filterQuery).sort(sort).lean();
+
+            if (!Array.isArray(cases) || cases.length === 0) {
+                return { url: "" };
+            }
+
+            const csvData = cases.map((row: any) => {
+                const fullName = [
+                    row?.first_name,
+                    row?.middle_name,
+                    row?.last_name
+                ].filter(Boolean).join(" ");
+
+                const dob = row?.date_of_birth
+                    ? new Date(row.date_of_birth).toISOString().split("T")[0]
+                    : "";
+
+                return {
+                    "Client Unique Id": row?.client_unique_id ?? "",
+                    "Transvidan Unique Id": row?.transvidan_unique_id ?? "",
+                    "Name": fullName || "",
+                    "Date Of Birth": dob,
+                    "Age": row?.age ?? "",
+                    "Mobile Number": row?.mobile_number ?? "",
+                    "Email": row?.email ?? "",
+                    "Gender": row?.gender ?? "",
+                    "Status": row?.status ?? "",
+                    "Total Bags": row?.total_bags ?? 0,
+                    "Payment Package Type": row?.payment_package_type ?? "",
+                    "Payment Package Name": row?.payment_package_name ?? "",
+                    "Payment Package Duration": row?.payment_package_duration ?? "",
+                    "Payment Actual Final Amount": row?.payment_actual_final_amount ?? 0,
+                    "Payment Final Amount": row?.payment_final_amount ?? 0,
+                    "Payment Mode": row?.payment_mode ?? "",
+                };
+            });
+
+            const csvHeader = Object.keys(csvData[0]).join(",") + "\n";
+            const csvRows = csvData.map((obj: any) => Object.values(obj).join(","));
+            const csvString = csvHeader + csvRows.join("\n");
+
+            const buffer = Buffer.from(csvString, "utf-8");
+            const wb_buffer_base64 = buffer.toString("base64");
+
+            const fileupload_data = {
+                filetype: "csv",
+                module: "Transvidan",
+                base64_data: wb_buffer_base64,
+                extension: ".csv",
+            };
+
+            const uploadFileResp = await this.file_upload(fileupload_data);
+            const response = { url: uploadFileResp?.details?.data || "" };
+            return response;
+        } catch (err) {
+            console.error("Service Error ======================", err);
+            throw err;
+        }
+    }
+
+    
+
+    async downloadPregenCsv(
+        query: any,
+        decoded: any,
+        decoded_role: any
+    ) {
+        try {
+            let filterQuery: any = {};
+            let and_conditions: any[] = [];
+
+            if (query?.search) {
+                and_conditions.push({
+                    $or: [
+                        { first_name: { $regex: query.search, $options: "i" } },
+                        { last_name: { $regex: query.search, $options: "i" } },
+                        { mobile_number: { $regex: query.search, $options: "i" } },
+                        { email: { $regex: query.search, $options: "i" } },
+                    ],
+                });
+                delete query.search;
+            }
+
+            if (!(typeof query?.status === "undefined")) {
+                and_conditions.push({ enrollment_step: query.status });
+                delete query.status;
+            }
+
+            const sort: any = { createdAt: -1 };
+
+            if (decoded_role === "PREGEN") {
+                and_conditions.push({ id: decoded.ID });
+            }
+
+            if (and_conditions.length > 0) {
+                if (Object.keys(filterQuery).length > 0) {
+                    filterQuery = {
+                        $and: [...and_conditions, filterQuery],
+                    };
+                } else {
+                    filterQuery = { $and: and_conditions };
+                }
+            }
+
+            const clients: any[] = await Pregen.find(filterQuery).sort(sort).lean();
+
+            if (!Array.isArray(clients) || clients.length === 0) {
+                return { url: "" };
+            }
+
+            const csvData = clients.map((client: any) => {
+                const fullName = [client?.first_name, client?.middle_name, client?.last_name]
+                    .filter(Boolean)
+                    .join(" ");
+
+                const dob = client?.dob
+                    ? new Date(client.dob).toISOString().split("T")[0]
+                    : "";
+
+                const collectionDateTime = client?.sample_collection?.collection_date_time
+                    ? new Date(client.sample_collection.collection_date_time).toISOString()
+                    : "";
+
+                return {
+                    "Client ID": client?.client_unique_id || "",
+                    "Pregen ID": client?.pregen_unique_id || "",
+                    "Name": fullName || "",
+                    "DOB": dob,
+                    "Gender": client?.gender || "",
+                    "Mobile": client?.mobile_number || "",
+                    "Email": client?.email || "",
+                    "Package": client?.payment_package_type || "",
+                    "Amount": (client?.payment_amount ?? 0).toString(),
+                    "Payment Status": client?.payment_status || "",
+                    "Status": client?.status || "",
+                    "Sample Type": client?.sample_collection?.sample_type || "",
+                    "Collection DateTime": collectionDateTime
+                };
+            });
+
+            const csvHeader = Object.keys(csvData[0]).join(",") + "\n";
+            const csvRows = csvData.map((obj: any) => Object.values(obj).join(","));
+
+            const csvString = csvHeader + csvRows.join("\n");
+            const buffer = Buffer.from(csvString, "utf-8");
+            const wb_buffer_base64 = buffer.toString("base64");
+
+            const fileupload_data = {
+                filetype: "csv",
+                module: "Pregen",
+                base64_data: wb_buffer_base64,
+                extension: ".csv",
+            };
+
+            const uploadFileResp = await this.file_upload(fileupload_data);
+            const response = { url: uploadFileResp?.details?.data || "" };
+            return response;
+        } catch (err) {
+            console.error("Service Error ======================", err);
             throw err;
         }
     }

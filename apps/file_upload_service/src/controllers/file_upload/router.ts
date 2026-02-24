@@ -22,6 +22,11 @@ router.post('/sales_executive_create/upload_excel',authentication,newHandler.Upl
 router.post('/hospital_create/download_excel',authentication,newHandler.downloadHospitalExcel);
 router.post('/hospital_create/upload_excel',authentication,newHandler.UploadHospitalExcel);
 
+router.get('/pregen/download_csv', authentication, newHandler.downloadPregenExcel);
+router.get('/payout/download_csv', authentication, newHandler.downloadPayoutCsv);
+router.get('/scellcare/download_csv', authentication, newHandler.downloadScellcareCsv);
+router.get('/transvidan/download_csv', authentication, newHandler.downloadTransvidanCsv);
+
 
 export default router
 

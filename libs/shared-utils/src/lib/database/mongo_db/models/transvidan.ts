@@ -174,6 +174,7 @@ const transvidanSchema = new mongoose.Schema(
 
                 // Storage
                 volume_per_bag_ml: { type: Number },
+                volume_per_bag_ml_list :{ type: [Number]},
                 cryopreservation_expiry_date: { type: String } // YYYY-MM-DD
             },
             required: false
@@ -185,7 +186,8 @@ const transvidanSchema = new mongoose.Schema(
                 product_retrieval_datetime: { type: Date }, // stored as Date
                 delivery_hospital_details_demographics: { type: String },
                 doctor_details_demographics: { type: String },
-                logistics_details: { type: String }
+                logistics_details: { type: String },
+                volume_per_bag_ml_list :{ type: [Number]}
             },
             required: false
         },

@@ -14,20 +14,9 @@ async function sendEmailUsingMSG91(templateId: any,from_name: any,from_email: an
             recipients: [
                 {
                     to: [{ email: recipientEmail  }],
-                    variables: { 
-                        OTPCode: variable_details?.otp || '',
-                        TimeLimit:variable_details?.valid_min || '',
-                        AppName: variable_details?.app_name || '',
-                        UserName: variable_details?.user_name || '',
-                        COURSENAME: variable_details?.course_name || '',
-                        USER_NAME: variable_details?.student_name || '',
-                        ORDER_NUMBER: variable_details?.order_number || '',
-                        DATE: variable_details?.course_created_time || '',
-                        YourName: variable_details?.user_name || '',
-                        JobTitle:variable_details?.job_role||'',
-                        CompanyName:variable_details?.company_name || '',
-                        ApplicantName:variable_details?.user_name||''
-                     }
+                    // variable_details is already built in email_or_sms.ts to contain only
+                    // the variables needed for this template (per EMAIL_VARIABLES config)
+                    variables: variable_details
                 }
             ],
             from: {

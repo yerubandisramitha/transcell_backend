@@ -249,7 +249,62 @@ class Handler {
         }
     }
 
+    async downloadPregenExcel(req: any, res: any, next: any) {
+        try {
+            const { query, headers } = req;
+            const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+            const decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded?.role?.code;
 
+            const resp = await newService.downloadPregenCsv(query, decoded, decoded_role);
+
+            res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Downloaded Successfully"));
+        } catch (err) {
+            console.log("Handler Error ===========>>>> ", err);
+            next(err);
+        }
+    }
+
+    async downloadPayoutCsv(req: any, res: any, next: any) {
+        try {
+            const { query, headers } = req;
+            const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+            const decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded?.role?.code;
+
+            const resp = await newService.downloadPayoutCsv(query, decoded, decoded_role);
+
+            res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Downloaded Successfully"));
+        } catch (err) {
+            console.log("Handler Error ===========>>>> ", err);
+            next(err);
+        }
+    }
+
+    async downloadScellcareCsv(req: any, res: any, next: any) {
+        try {
+            const { query, headers } = req;
+            const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+            const decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded?.role?.code;
+
+            const resp = await newService.downloadScellcareCsv(query, decoded, decoded_role);
+
+            res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Downloaded Successfully"));
+        } catch (err) {
+            console.log("Handler Error ===========>>>> ", err);
+            next(err);
+        }
+    }
+
+    async downloadTransvidanCsv(req: any, res: any, next: any) {
+        try {
+            const { query } = req;
+            const resp = await newService.downloadTransvidanCsv(query);
+
+            res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Downloaded Successfully"));
+        } catch (err) {
+            console.log("Handler Error ===========>>>> ", err);
+            next(err);
+        }
+    }
 }
 
 export default Handler

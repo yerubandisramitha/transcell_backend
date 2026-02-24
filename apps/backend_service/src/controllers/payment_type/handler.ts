@@ -37,6 +37,40 @@ class Handler {
         }
     }
 
+    async bulkUpdate(req: any, res: any, next: any) {
+        try {
+            let { body } = req;
+            const resp: any[] = [];
+
+            for (const item of body) {
+                let query = {
+                    "id": item?.id
+                }
+                let getResp = await newService.get(query)
+                if (getResp) {
+                    let payload = {
+                        duration: item?.duration,
+                        updatedAt: new Date()
+                    }
+                    await newService.update(query, payload)
+                    resp.push(getResp)
+                } else {
+                    return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                        name: "Record Not Found Error",
+                        message: `Record Not Found`
+                    }, "Record Not Found"))
+                }
+
+            }
+
+            return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'Payment Types Bulk Updated Successfully'));
+
+
+        } catch (err) {
+            next(err);
+        }
+    }
+
     async delete(req: any, res: any, next: any) {
         try {
             let { params } = req

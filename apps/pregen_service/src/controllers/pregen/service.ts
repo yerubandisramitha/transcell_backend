@@ -1,4 +1,4 @@
-import { Pregen, User } from '@transcell-backend/shared-utils';
+import { Pregen } from '@transcell-backend/shared-utils';
 import {
     createDocument,
     updateDocument,
@@ -9,7 +9,7 @@ import {
     upsertDocument
 } from '@transcell-backend/shared-utils';
 
-import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
+// import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
 
 class PregenService {
     async create(data: any) {
@@ -81,17 +81,17 @@ class PregenService {
             let update_record = await updateDocument(Pregen, query, data);
 
             //Sample Collection Notifications
-            if (old_data?.status === "Medical History" && data?.status === "Sample Collection Scheduled") {
-                let scellcare_technical: any = await getOne(User, { "role.code": "SCELLCARE_TECHNICAL" })
-                SendEmailOrSMS('SAMPLE_COLLECTION_SCHEDULED', 'SCELLCARE_TECHNICAL', scellcare_technical?.id, query?.id, '')
+            // if (old_data?.status === "Medical History" && data?.status === "Sample Collection Scheduled") {
+            //     let scellcare_technical: any = await getOne(User, { "role.code": "SCELLCARE_TECHNICAL" })
+            //     SendEmailOrSMS('SAMPLE_COLLECTION_SCHEDULED', 'SCELLCARE_TECHNICAL', scellcare_technical?.id, query?.id, '')
 
-                SendEmailOrSMS('SAMPLE_COLLECTION_SCHEDULED', 'PREGEN', 0, query?.id, '')
-            }
+            //     SendEmailOrSMS('SAMPLE_COLLECTION_SCHEDULED', 'PREGEN', 0, query?.id, '')
+            // }
 
-            if (old_data?.status === "Sample Collection Scheduled" && data?.status === "Report Generated") {
+            // if (old_data?.status === "Sample Collection Scheduled" && data?.status === "Report Generated") {
 
-                SendEmailOrSMS('REPORT_GENERATED', 'PREGEN', 0, query?.id, '')
-            }
+            //     SendEmailOrSMS('REPORT_GENERATED', 'PREGEN', 0, query?.id, '')
+            // }
 
             return update_record
         } catch (err) {

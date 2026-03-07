@@ -13,53 +13,108 @@ const fs = require('fs');
 const path = require('path');
 
 export class PuppeteerPDFGenerator {
+    private static browserInstance: any = null;
+
+    private async getBrowser(): Promise<any> {
+        if (PuppeteerPDFGenerator.browserInstance) {
+            try {
+                await PuppeteerPDFGenerator.browserInstance.version();
+                return PuppeteerPDFGenerator.browserInstance;
+            } catch {
+                PuppeteerPDFGenerator.browserInstance = null;
+            }
+        }
+        PuppeteerPDFGenerator.browserInstance = await puppeteer.launch({
+            headless: true,
+            args: [
+                '--no-sandbox',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage',
+                '--disable-gpu',
+                '--disable-extensions',
+                '--run-all-compositor-stages-before-draw',
+            ]
+        });
+        return PuppeteerPDFGenerator.browserInstance;
+    }
+
     async generateClientAgreementPDF(lead: any): Promise<Buffer> {
         if (!puppeteer) {
             return this.generateFallbackPDF(lead);
         }
 
         try {
-            const browser = await puppeteer.launch({
-                headless: true,
-                args: ['--no-sandbox', '--disable-setuid-sandbox']
-            });
-            
-            const page = await browser.newPage();
-            
-            // Generate HTML content that replicates the ClientAgreementForm.tsx design
-            const html = await this.generateAgreementHTML(lead);
-            
-            // Use a more lenient wait condition and disable navigation timeout
-            await page.setContent(html, { waitUntil: 'domcontentloaded', timeout: 0 });
-            
-            // Generate PDF
-            const pdfBuffer = await page.pdf({
-                format: 'A4',
+            const { PDFDocument } = require('pdf-lib');
+
+            const browser = await this.getBrowser();
+
+            const { html, upperRightLogoDataUri, lowerRightLogoDataUri } = await this.generateAgreementHTML(lead);
+
+            const commonOptions = {
+                format: 'A4' as const,
                 printBackground: true,
-                margin: {
-                    top: '15mm',
-                    right: '15mm',
-                    bottom: '15mm',
-                    left: '15mm'
-                },
+                margin: { top: '28mm', right: '15mm', bottom: '20mm', left: '15mm' },
                 displayHeaderFooter: true,
+            };
+
+            // PDF 1: text-only header/footer — page 1 will have no logos
+            const tab1 = await browser.newPage();
+            await tab1.setContent(html, { waitUntil: 'domcontentloaded', timeout: 0 });
+            const pdf1Buffer = await tab1.pdf({
+                ...commonOptions,
                 headerTemplate: `
-                    <div style="font-size: 10px; color: #666; text-align: center; width: 100%;">
+                    <div style="width:100%;text-align:center;font-size:10px;color:#666;padding-top:8px;box-sizing:border-box;">
                         ScellCare - Client Agreement
-                    </div>
-                `,
+                    </div>`,
                 footerTemplate: `
-                    <div style="font-size: 8px; color: #666; text-align: center; width: 100%;">
+                    <div style="width:100%;text-align:center;font-size:8px;color:#666;padding-bottom:8px;box-sizing:border-box;">
                         Page <span class="pageNumber"></span> of <span class="totalPages"></span>
-                    </div>
-                `
+                    </div>`
             });
-            
-            await browser.close();
-            
-            // Convert Uint8Array to Buffer
-            return Buffer.from(pdfBuffer);
+
+            // PDF 2: logo header/footer — pages 2+ will have logos
+            const tab2 = await browser.newPage();
+            await tab2.setContent(html, { waitUntil: 'domcontentloaded', timeout: 0 });
+            const pdf2Buffer = await tab2.pdf({
+                ...commonOptions,
+                headerTemplate: `
+                    <div style="width:100%;position:relative;display:flex;align-items:center;box-sizing:border-box;height:100%;padding:6px 0 0 0;">
+                        <div style="position:absolute;left:0;right:0;text-align:center;font-size:10px;color:#666;">ScellCare - Client Agreement</div>
+                        <div style="margin-left:auto;padding-right:15mm;">
+                            <img src="${upperRightLogoDataUri}" style="width:85px;height:85px;object-fit:contain;display:block;" />
+                        </div>
+                    </div>`,
+                footerTemplate: `
+                    <div style="width:100%;position:relative;display:flex;align-items:center;box-sizing:border-box;height:100%;padding:0 0 6px 0;">
+                        <div style="position:absolute;left:0;right:0;text-align:center;font-size:8px;color:#666;">Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>
+                        <div style="margin-left:auto;padding-right:15mm;">
+                            <img src="${lowerRightLogoDataUri}" style="width:65px;height:65px;object-fit:contain;display:block;" />
+                        </div>
+                    </div>`
+            });
+
+            await tab1.close();
+            await tab2.close();
+
+            // Merge: page 1 from pdf1 (no logos) + pages 2+ from pdf2 (with logos)
+            const doc1 = await PDFDocument.load(pdf1Buffer);
+            const doc2 = await PDFDocument.load(pdf2Buffer);
+            const merged = await PDFDocument.create();
+
+            const [coverPage] = await merged.copyPages(doc1, [0]);
+            merged.addPage(coverPage);
+
+            const totalPages = doc2.getPageCount();
+            if (totalPages > 1) {
+                const indices = Array.from({ length: totalPages - 1 }, (_, i) => i + 1);
+                const rest = await merged.copyPages(doc2, indices);
+                for (const p of rest) merged.addPage(p);
+            }
+
+            const mergedBytes = await merged.save();
+            return Buffer.from(mergedBytes);
         } catch (err) {
+            PuppeteerPDFGenerator.browserInstance = null;
             console.error('Error generating PDF with Puppeteer:', err);
             throw new Error('Failed to generate PDF');
         }
@@ -71,10 +126,7 @@ export class PuppeteerPDFGenerator {
         }
 
         try {
-            const browser = await puppeteer.launch({
-                headless: true,
-                args: ['--no-sandbox', '--disable-setuid-sandbox']
-            });
+            const browser = await this.getBrowser();
 
             const page = await browser.newPage();
             const html = this.generateProductAccountabilityRecordHTML(record);
@@ -92,9 +144,10 @@ export class PuppeteerPDFGenerator {
                 }
             });
 
-            await browser.close();
+            await page.close();
             return Buffer.from(pdfBuffer);
         } catch (err) {
+            PuppeteerPDFGenerator.browserInstance = null;
             console.error('Error generating Product Accountability Record PDF with Puppeteer:', err);
             throw new Error('Failed to generate PDF');
         }
@@ -106,10 +159,7 @@ export class PuppeteerPDFGenerator {
         }
 
         try {
-            const browser = await puppeteer.launch({
-                headless: true,
-                args: ['--no-sandbox', '--disable-setuid-sandbox']
-            });
+            const browser = await this.getBrowser();
 
             const page = await browser.newPage();
             const html = this.generateCombinedReportHTML(reportData, leadData);
@@ -127,15 +177,16 @@ export class PuppeteerPDFGenerator {
                 }
             });
 
-            await browser.close();
+            await page.close();
             return Buffer.from(pdfBuffer);
         } catch (err) {
+            PuppeteerPDFGenerator.browserInstance = null;
             console.error('Error generating Combined Report PDF with Puppeteer:', err);
             throw new Error('Failed to generate PDF');
         }
     }
 
-    private async generateAgreementHTML(lead: any): Promise<string> {
+    private async generateAgreementHTML(lead: any): Promise<{ html: string, upperRightLogoDataUri: string, lowerRightLogoDataUri: string }> {
         const clientParty = lead.agreement_client_party || {};
         const mother = lead.agreement_mother_details || {};
         const father = lead.agreement_father_details || {};
@@ -178,13 +229,11 @@ export class PuppeteerPDFGenerator {
 
         // const upperLeftLogoPath = path.join(assetsBasePath, 'cdsco.png');
         const upperRightLogoDataUri = toDataUri( 'upperRightLogo.png');
-        // const lowerLeftLogoPath = path.join(assetsBasePath, 'iso9001.png');
-        // const lowerRightLogoPath = path.join(assetsBasePath, 'lowerRightLogo.png');
         const lowerRightLogoDataUri = toDataUri( 'roundSeal.png');
         const  agreementImage1DataUri = toDataUri('agreementImage1.png');
 
-      
-        return `
+
+        const html = `
         <!DOCTYPE html>
         <html lang="en">
         <head>
@@ -193,7 +242,12 @@ export class PuppeteerPDFGenerator {
             <title>Client Agreement - ScellCare</title>
             <style>
                 @page {
-                    margin: 15mm;
+                    margin: 28mm 15mm 20mm 15mm;
+                }
+
+                @page :first {
+                    margin-top: 15mm;
+                    margin-bottom: 0mm;
                 }
                 
                 * {
@@ -645,52 +699,6 @@ export class PuppeteerPDFGenerator {
                     margin-bottom: 6px;
                 }
                 
-                /* Page corner images - appear on all pages */
-                .page-image-top-left {
-                    position: fixed;
-                    top: 10px;
-                    left: 10px;
-                    width: 60px;
-                    height: 60px;
-                    opacity:0.15;
-                    z-index: 1;
-                }
-                
-                .page-image-top-right {
-                    position: fixed;
-                    top: 10px;
-                    right: 10px;
-                    width: 70px;
-                    height: 70px;
-                    opacity: 0.5;
-                    z-index: 1;
-                }
-                
-                .page-image-bottom-left {
-                    position: fixed;
-                    bottom: 10px;
-                    left: 10px;
-                    width: 60px;
-                    height: 60px;
-                    opacity:0.20;
-                    z-index: 1;
-                }
-                
-                .page-image-bottom-right {
-                    position: fixed;
-                    bottom: 10px;
-                    right: 10px;
-                    opacity: 0.5;
-                    width: 70px;
-                    height: 70px;
-                    z-index: 1;
-                }
-                
-                .page-image {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: contain;
-                }
                 
                 @media print {
                     .section {
@@ -767,16 +775,6 @@ export class PuppeteerPDFGenerator {
         </head>
         <body>
             <div class="container">
-                <!-- Page Corner Images -->
-              
-                <div class="page-image-top-right">
-                    <img src="${upperRightLogoDataUri}" alt="Top Right Logo" class="page-image" />
-                </div>
-                
-                <div class="page-image-bottom-right">
-                    <img src="${lowerRightLogoDataUri}" alt="Bottom Right Logo" class="page-image" />
-                </div>
-                
                 <!-- Header Section with Very Big Image -->
                 <div class="header-section" style="text-align: center; padding: 30px 20px 0 20px; background: white; position: relative; min-height: 900px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center;">
                     <!-- Very Big Center Image -->
@@ -784,37 +782,31 @@ export class PuppeteerPDFGenerator {
                         <img src="${agreementImage1DataUri}" alt="Transcell Logo" style="width: 450px; height: 450px; object-fit: contain; display: block; margin: 0 auto;" />
                     </div>
 
-                    <!-- Name & Unique ID single box under image -->
-                    <div style="margin-top: 4px; max-width: 380px; width: 100%; border: 1px solid #2c3e50; border-radius: 8px; padding: 16px 22px; text-align: left; margin-left: auto; margin-right: auto;">
-                        <div style="margin-bottom: 8px;">
-                            <span style="font-size: 12px; font-weight: 600; color: #2c3e50; margin-right: 8px;">Name</span>
-                            <span style="display: inline-block; vertical-align: bottom; min-width: 220px; font-size: 13px; color: #111111;">
-                                ${mother.client_name + ' ' + (mother.surname || '') || clientParty.client_full_name || ''}
-                            </span>
-                        </div>
-                        <div style="margin-bottom: 8px;">
-                            <span style="font-size: 12px; font-weight: 600; color: #2c3e50; margin-right: 8px;">Unique Id</span>
-                            <span style="display: inline-block; vertical-align: bottom; min-width: 220px; font-size: 13px; color: #111111;">
-                                ${lead.client_unique_id || ''}
-                            </span>
-                        </div>
-                        <div style="margin-bottom: 8px;">
-                            <span style="font-size: 12px; font-weight: 600; color: #2c3e50; margin-right: 8px;">Date of Delivery</span>
-                            <span style="display: inline-block; vertical-align: bottom; min-width: 220px; font-size: 13px; color: #111111;">
-                                ${lead.sample_collection?.date_of_delivery || lead.paramedic_details?.delivery_date || ''}
-                            </span>
-                        </div>
-                        <div>
-                            <span style="font-size: 12px; font-weight: 600; color: #2c3e50; margin-right: 8px;">Executive Name</span>
-                            <span style="display: inline-block; vertical-align: bottom; min-width: 220px; font-size: 13px; color: #111111;">
-                                ${salesExecutiveData?.full_name || (lead.assigned_sales_executive != null ? String(lead.assigned_sales_executive) : '')}
-                            </span>
-                        </div>
+                    <!-- Name / Unique ID / Executive table -->
+                    <div style="margin-top: 12px; width: 420px;">
+                        <table style="width:100%; border-collapse: collapse; border: 2px solid #2c3e50; border-radius: 8px; overflow: hidden; font-family: 'Times New Roman', Times, serif;">
+                            <tr style="background: #1a3a5c;">
+                                <th colspan="2" style="padding: 10px 14px; text-align: center; font-size: 13px; font-weight: 700; color: #ffffff; letter-spacing: 0.5px;">Client Details</th>
+                            </tr>
+                            <tr style="background: #f0f9ff;">
+                                <td style="padding: 9px 14px; font-size: 12px; font-weight: 700; color: #1a3a5c; border: 1px solid #c8dae8; width: 40%;">Name</td>
+                                <td style="padding: 9px 14px; font-size: 12px; color: #111111; border: 1px solid #c8dae8;">${mother.client_name + ' ' + (mother.surname || '') || clientParty.client_full_name || ''}</td>
+                            </tr>
+                            <tr style="background: #ffffff;">
+                                <td style="padding: 9px 14px; font-size: 12px; font-weight: 700; color: #1a3a5c; border: 1px solid #c8dae8;">Unique ID</td>
+                                <td style="padding: 9px 14px; font-size: 12px; color: #111111; border: 1px solid #c8dae8;">${lead.client_unique_id || ''}</td>
+                            </tr>
+                            <tr style="background: #f0f9ff;">
+                                <td style="padding: 9px 14px; font-size: 12px; font-weight: 700; color: #1a3a5c; border: 1px solid #c8dae8;">Sales Executive Name</td>
+                                <td style="padding: 9px 14px; font-size: 12px; color: #111111; border: 1px solid #c8dae8;">${salesExecutiveData?.full_name || (lead.assigned_sales_executive != null ? String(lead.assigned_sales_executive) : '')}</td>
+                            </tr>
+                        </table>
                     </div>
-                    
-                    <!-- Top Left: Website -->
-                    <div style="position: absolute; top: 20px; left: 20px;">
+
+                    <!-- Website + Logo side by side -->
+                    <div style="position: absolute; top: 10px; left: 20px; right: 20px; display: flex; align-items: center; justify-content: space-between;">
                         <p style="font-size: 12px; color: #2c3e50; margin: 0;">www.transcell.in</p>
+                        <img src="${upperRightLogoDataUri}" style="width: 140px; height: 140px; object-fit: contain; display: block;" />
                     </div>
                     
                     <!-- Bottom Full-Width Trust Message Bar -->
@@ -2077,6 +2069,8 @@ export class PuppeteerPDFGenerator {
         </body>
         </html>
         `;
+
+        return { html, upperRightLogoDataUri, lowerRightLogoDataUri };
     }
 
     private generateProductAccountabilityRecordHTML(record: any): string {
@@ -2094,7 +2088,7 @@ export class PuppeteerPDFGenerator {
         const isoLogo = toDataUri('iso9001.png');
        
         const gmpSeal = toDataUri('gmp.png');
-        const transcellLogo = toDataUri('TRANSCELL BIOSCIENCES.png');
+        const signatureUri = toDataUri('Authorized Signature.png');
 
         const safe = (v: any) => (v === null || typeof v === 'undefined' ? '' : String(v));
         const fmtDateTime = (v: any) => {
@@ -2153,8 +2147,9 @@ export class PuppeteerPDFGenerator {
       .footer-top { display: flex; justify-content: space-between; align-items: flex-end; }
       .footer-left { display: flex; gap: 14px; align-items: flex-end; }
       .seal { width: 68px; height: auto; }
-      .authorized { font-weight: 700; font-size: 13px; color: #000; margin-bottom: 6px; }
-      .transcell-logo { width: 230px; height: auto; display: block; margin-left: auto; }
+      .footer-signature-img { width: 100px; height: auto; display: block; margin-bottom: 2px; }
+      .footer-signature-name { font-size: 11px; font-weight: 700; color: #000; }
+      .footer-signature-designation { font-size: 10px; color: #000; font-style: italic; }
       .footer-line { margin-top: 10px; border-top: 2px solid #2f67b2; }
       .footer-bottom { display: flex; justify-content: flex-end; margin-top: 8px; }
       .red-address { font-size: 10px; line-height: 1.35; color: #b04747; text-align: right; }
@@ -2201,8 +2196,9 @@ export class PuppeteerPDFGenerator {
           <img class="seal" src="${isoLogo}" />
         </div>
         <div style="text-align:right">
-          <div class="authorized">Authorized by</div>
-          <img class="transcell-logo" src="${transcellLogo}" />
+          ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" />` : ''}
+          <div class="footer-signature-name">Dr.Syeda Saba Hashmiya, MD</div>
+          <div class="footer-signature-designation">Designation: Medical Director</div>
         </div>
       </div>
 

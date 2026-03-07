@@ -1,16 +1,17 @@
 import { GlobalEnv } from '../../config/env';
 import { v4 as uuidv4 } from 'uuid';
+import { randomBytes } from 'crypto';
 import { Storage } from "@google-cloud/storage";
 import ReportService from './reportService';
 import { PuppeteerPDFGenerator } from './puppeteer-pdf-generator';
 import {
     ScellcareLead,
-    Role,
     User,
     Csv,
     SalesExecutive,
     Hospital,
     Transvidan,
+    MesenCollection,
     Payout,
     Pregen,
     getOne,
@@ -114,9 +115,9 @@ class FileUploadService {
             const bucket = storage.bucket(BUCKET_NAME);
 
             const clientId = leadData.client_unique_id || 'report';
-            const uniqueId = uuidv4();
+            const uniqueId = randomBytes(5).toString('hex'); // 10 chars
             const extension = '.pdf';
-            const filename = `Complete_Report_${clientId}-${uniqueId}${extension}`;
+            const filename = `R_${clientId}_${uniqueId}${extension}`;
 
             const file = bucket.file(filetype + "/" + module + "/" + filename);
             await file.save(combinedReport);
@@ -594,16 +595,17 @@ class FileUploadService {
         // console.log("create_error_json ==> ", JSON.stringify(create_error_json))
         if (create_error_json?.length > 0) {
             var create_errors = wb.addWorksheet('errors');
+            create_errors.cell(1, 1).string('S.no').style(styleHeading);
+            create_errors.cell(1, 2).string('Mother Name').style(styleHeading);
+            create_errors.cell(1, 3).string('Error').style(styleHeading);
+            create_errors.cell(1, 4).string('Path').style(styleHeading);
             for (let i = 0; i < create_error_json.length; i++) {
                 let ErrorObj = create_error_json[i];
                 // console.log("cccccccccccccccccccccccccc", ErrorObj);
-                create_errors.cell(1, 1).string('S.no').style(styleHeading);
-                create_errors.cell(1, 2).string('Mother Name').style(styleHeading);
-                create_errors.cell(1, 3).string('Error').style(styleHeading);
-
                 create_errors.cell(i + 2, 1).number(i + 1);
                 create_errors.cell(i + 2, 2).string(ErrorObj?.mother_name || '');
                 create_errors.cell(i + 2, 3).string(ErrorObj.error);
+                create_errors.cell(i + 2, 4).string(ErrorObj?.path || '');
             }
         }
     }
@@ -1025,7 +1027,12 @@ class FileUploadService {
                         // Mark this specific cell as null in the row so template can highlight it in red
                         excel_to_json[i][j] = null;
                         errors.push({ Row: i - 3, error: `${allScellcareLeadColumnsFromcsvSchema[j]?.field_name} cannot be null` })
-                        create_error_json_data.push({ Row: i - 3, mother_name: excel_to_json[i][0] || '', error: `${allScellcareLeadColumnsFromcsvSchema[j]?.field_name} cannot be null` })
+                        create_error_json_data.push({
+                            Row: i - 3,
+                            mother_name: excel_to_json[i][0] || '',
+                            error: `${allScellcareLeadColumnsFromcsvSchema[j]?.field_name} cannot be null`,
+                            path: `${this.colName(j)}${i + 1}`
+                        })
 
                     } else {
                         if (cellValue == undefined || cellValue == null || cellValue == "") {
@@ -1191,23 +1198,23 @@ class FileUploadService {
                     }
 
                     // Create core user with SCELLCARE_LEAD role (same as handler)
-                    const role_data: any = await getOne(Role, { code: 'SCELLCARE_LEAD' });
-                    if (role_data) {
-                        const role: any = {
-                            id: role_data?.id,
-                            name: role_data?.name,
-                            code: role_data?.code
-                        };
+                    // const role_data: any = await getOne(Role, { code: 'SCELLCARE_LEAD' });
+                    // if (role_data) {
+                    //     const role: any = {
+                    //         id: role_data?.id,
+                    //         name: role_data?.name,
+                    //         code: role_data?.code
+                    //     };
 
-                        const user_payload = {
-                            role: role,
-                            first_name: transformedData.mother_name || '',
-                            email: transformedData.email,
-                            mobile_number: transformedData.mobile_number
-                        };
+                    //     const user_payload = {
+                    //         role: role,
+                    //         first_name: transformedData.mother_name || '',
+                    //         email: transformedData.email,
+                    //         mobile_number: transformedData.mobile_number
+                    //     };
 
-                        await createDocument(User, user_payload);
-                    }
+                    //     await createDocument(User, user_payload);
+                    // }
 
                     // Finally, create the ScellcareLead document
                     await createDocument(ScellcareLead, transformedData);
@@ -1672,16 +1679,17 @@ class FileUploadService {
         // console.log("create_error_json ==> ", JSON.stringify(create_error_json))
         if (create_error_json?.length > 0) {
             var create_errors = wb.addWorksheet('errors');
+            create_errors.cell(1, 1).string('S.no').style(styleHeading);
+            create_errors.cell(1, 2).string('CHP Code').style(styleHeading);
+            create_errors.cell(1, 3).string('Error').style(styleHeading);
+            create_errors.cell(1, 4).string('Path').style(styleHeading);
             for (let i = 0; i < create_error_json.length; i++) {
                 let ErrorObj = create_error_json[i];
                 // console.log("cccccccccccccccccccccccccc", ErrorObj);
-                create_errors.cell(1, 1).string('S.no').style(styleHeading);
-                create_errors.cell(1, 2).string('CHP Code').style(styleHeading);
-                create_errors.cell(1, 3).string('Error').style(styleHeading);
-
                 create_errors.cell(i + 2, 1).number(i + 1);
                 create_errors.cell(i + 2, 2).string(ErrorObj?.chp_code || '');
                 create_errors.cell(i + 2, 3).string(ErrorObj.error);
+                create_errors.cell(i + 2, 4).string(ErrorObj?.path || '');
             }
         }
     }
@@ -2071,7 +2079,12 @@ class FileUploadService {
                         // Mark this specific cell as null in the row so template can highlight it in red
                         excel_to_json[i][j] = null;
                         errors.push({ Row: i - 3, error: `${allSalesExecutiveColumnsFromcsvSchema[j]?.field_name} cannot be null` })
-                        create_error_json_data.push({ Row: i - 3, chp_code: excel_to_json[i][1] || '', error: `${allSalesExecutiveColumnsFromcsvSchema[j]?.field_name} cannot be null` })
+                        create_error_json_data.push({
+                            Row: i - 3,
+                            chp_code: excel_to_json[i][1] || '',
+                            error: `${allSalesExecutiveColumnsFromcsvSchema[j]?.field_name} cannot be null`,
+                            path: `${this.colName(j)}${i + 1}`
+                        })
 
                     } else {
                         if (cellValue == undefined || cellValue == null || cellValue == "") {
@@ -2513,17 +2526,1081 @@ class FileUploadService {
         // console.log("create_error_json ==> ", JSON.stringify(create_error_json))
         if (create_error_json?.length > 0) {
             var create_errors = wb.addWorksheet('errors');
+            create_errors.cell(1, 1).string('S.no').style(styleHeading);
+            create_errors.cell(1, 2).string('Hospital Name').style(styleHeading);
+            create_errors.cell(1, 3).string('Error').style(styleHeading);
+            create_errors.cell(1, 4).string('Path').style(styleHeading);
             for (let i = 0; i < create_error_json.length; i++) {
                 let ErrorObj = create_error_json[i];
                 // console.log("cccccccccccccccccccccccccc", ErrorObj);
-                create_errors.cell(1, 1).string('S.no').style(styleHeading);
-                create_errors.cell(1, 2).string('Hospital Name').style(styleHeading);
-                create_errors.cell(1, 3).string('Error').style(styleHeading);
-
                 create_errors.cell(i + 2, 1).number(i + 1);
                 create_errors.cell(i + 2, 2).string(ErrorObj?.hospital_name || '');
                 create_errors.cell(i + 2, 3).string(ErrorObj.error);
+                create_errors.cell(i + 2, 4).string(ErrorObj?.path || '');
             }
+        }
+    }
+
+    async pregenCreateSchemaForCSV() {
+        let PregenCreateCsvSchema = [
+            {
+                section_name: 'Patient Demographics',
+                section_fields: [
+                    {
+                        field_name: 'First Name',
+                        type: 'text',
+                        min: 1,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter First Name',
+                        error_info: 'First Name is required',
+                        comments: { heading: 'Rules', comment_text: 'First Name is mandatory', key_details: { model: 'pregen', field_key: 'first_name' } },
+                        prompt: 'enter first name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Middle Name',
+                        type: 'text',
+                        min: 0,
+                        max: 100,
+                        mandatory: false,
+                        input_info: 'Enter middle name',
+                        error_info: '',
+                        comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'pregen', field_key: 'middle_name' } },
+                        prompt: 'enter middle name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Last Name',
+                        type: 'text',
+                        min: 1,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter Last Name',
+                        error_info: 'Last Name is required',
+                        comments: { heading: 'Rules', comment_text: 'Last Name is mandatory', key_details: { model: 'pregen', field_key: 'last_name' } },
+                        prompt: 'enter last name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Date of Birth',
+                        type: 'date',
+                        min: 0,
+                        max: 0,
+                        mandatory: true,
+                        input_info: 'Please enter Date of Birth (YYYY-MM-DD)',
+                        error_info: 'Date of Birth is required',
+                        comments: { heading: 'Rules', comment_text: 'Date of Birth is mandatory', key_details: { model: 'pregen', field_key: 'dob' } },
+                        prompt: 'enter date of birth',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Mobile Number',
+                        type: 'phone',
+                        min: 10,
+                        max: 10,
+                        mandatory: true,
+                        input_info: 'Please enter 10-digit Mobile Number',
+                        error_info: 'Mobile Number should be 10 digits',
+                        comments: { heading: 'Rules', comment_text: 'Mobile Number is mandatory, 10 digits', key_details: { model: 'pregen', field_key: 'mobile_number' } },
+                        prompt: 'enter mobile number',
+                        dropdown: [],
+                    },
+                    
+                    {
+                        field_name: 'Gender',
+                        type: 'text',
+                        min: 0,
+                        max: 50,
+                        mandatory: false,
+                        input_info: 'Enter gender',
+                        error_info: '',
+                        comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'pregen', field_key: 'gender' } },
+                        prompt: 'enter gender',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Email',
+                        type: 'text',
+                        min: 0,
+                        max: 120,
+                        mandatory: false,
+                        input_info: 'Enter email address',
+                        error_info: '',
+                        comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'pregen', field_key: 'email' } },
+                        prompt: 'enter email',
+                        dropdown: [],
+                    },
+                ],
+            },
+            {
+                section_name: 'Address',
+                section_fields: [
+                    { field_name: 'Street No.', type: 'text', min: 0, max: 100, mandatory: false, input_info: 'Enter street number', error_info: '', comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'pregen', field_key: 'street_no' } }, prompt: 'Enter street number', dropdown: [] },
+                    { field_name: 'Block', type: 'text', min: 0, max: 100, mandatory: false, input_info: 'Enter block', error_info: '', comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'pregen', field_key: 'block' } }, prompt: 'Enter block', dropdown: [] },
+                    { field_name: 'Area', type: 'text', min: 0, max: 100, mandatory: false, input_info: 'Enter area', error_info: '', comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'pregen', field_key: 'area' } }, prompt: 'Enter area', dropdown: [] },
+                    { field_name: 'City', type: 'text', min: 0, max: 100, mandatory: false, input_info: 'Enter city', error_info: '', comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'pregen', field_key: 'city' } }, prompt: 'Enter city', dropdown: [] },
+                    { field_name: 'State', type: 'text', min: 0, max: 100, mandatory: false, input_info: 'Enter state', error_info: '', comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'pregen', field_key: 'state' } }, prompt: 'Enter state', dropdown: [] },
+                    { field_name: 'Pincode', type: 'text', min: 0, max: 20, mandatory: false, input_info: 'Enter pincode', error_info: '', comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'pregen', field_key: 'pincode' } }, prompt: 'Enter pincode', dropdown: [] },
+                ],
+            },
+        ];
+        return { pregen_create_schema: PregenCreateCsvSchema };
+    }
+
+    downloadPregenCreateExcel = async (query: any, body: any, error_data: any, create_error_json: any) => {
+        try {
+            var wb = new excel4node.Workbook();
+            var styleHeading = wb.createStyle({
+                alignment: { horizontal: 'center' },
+                font: { size: 14, bold: true },
+                border: { left: { style: 'thin', color: 'black' }, right: { style: 'thin', color: 'black' }, top: { style: 'thin', color: 'black' }, bottom: { style: 'thin', color: 'black' }, outline: false },
+                fill: { type: 'pattern', patternType: 'solid', fgColor: '#99ff99' },
+            });
+            var styleSubHeading = wb.createStyle({
+                alignment: { horizontal: 'center' },
+                font: { size: 14, bold: true },
+                border: { left: { style: 'thin', color: 'black' }, right: { style: 'thin', color: 'black' }, top: { style: 'thin', color: 'black' }, bottom: { style: 'thin', color: 'black' }, outline: false },
+                fill: { type: 'pattern', patternType: 'solid', fgColor: '#ffff66' },
+            });
+            var csvScema: any = await this.pregenCreateSchemaForCSV();
+            await Promise.all([
+                this.pregenCreateTemplateSheet(wb, styleHeading, styleSubHeading, csvScema?.pregen_create_schema, error_data),
+                this.pregenCreateErrorSheet(wb, styleHeading, create_error_json),
+            ]);
+            const wb_buffer = await wb.writeToBuffer();
+            const wb_buffer_base64 = wb_buffer.toString('base64');
+            let fileupload_data = { filetype: 'excel', module: 'Pregen', base64_data: wb_buffer_base64, extension: '.xlsx' };
+            var uploadFileResp = await this.file_upload(fileupload_data);
+            return { url: uploadFileResp?.details?.data };
+        } catch (err) {
+            console.error('Service Error downloadPregenCreateExcel ======================', err);
+            throw err;
+        }
+    }
+
+    async pregenCreateTemplateSheet(wb: any, styleHeading: any, styleSubHeading: any, csvScema: any, error_data: any) {
+        var ws = wb.addWorksheet('Pregen');
+        var totalColumns = csvScema.map((o: any) => o.section_fields.length).reduce((sum: any, item: any) => sum + item);
+        ws.cell(1, 1, 1, 1, true, true).string('Disclaimer: Please do not edit the headers i.e, from rows 1 to 3').style(styleHeading);
+        ws.cell(1, 2, 1, totalColumns, true).string('Pregen').style(styleHeading);
+        let et = 0;
+        for (var i = 0; i < csvScema.length; i++) {
+            let item = csvScema[i];
+            let st = et + 1;
+            if (item.section_fields.length > 0) {
+                et += item.section_fields.length;
+                ws.cell(2, st, 2, et, true).string(item.section_name).style(styleSubHeading);
+                for (var j = 0; j < item.section_fields.length; j++) {
+                    let sitem = item.section_fields[j];
+                    let popup = Array.isArray(sitem?.comments) ? sitem?.comments[0] : sitem?.comments;
+                    let string_val = sitem.field_name;
+                    if (sitem?.mandatory) string_val = '*' + string_val;
+                    ws.cell(3, st + j, 3, st + j, true).string(string_val).style(styleSubHeading).comment((popup?.heading || '') + '\n' + (popup?.comment_text || '') + '\n' + JSON.stringify(popup?.key_details || {}));
+                    switch (sitem.type) {
+                        case 'text':
+                            ws.addDataValidation({ type: 'textLength', allowBlank: true, prompt: sitem.input_info, errorTitle: 'Invalid Option', operator: 'greaterThanOrEqual', formulas: [sitem?.min ?? 0, sitem?.max ?? 500], error: sitem.error_info || 'Invalid', sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100` });
+                            break;
+                        case 'phone':
+                            ws.addDataValidation({ type: 'textLength', allowBlank: true, prompt: sitem.input_info, errorTitle: 'Invalid Option', operator: 'equal', formulas: [10], error: sitem.error_info || 'Invalid', sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100` });
+                            break;
+                        case 'date':
+                            ws.addDataValidation({ type: 'date', allowBlank: false, prompt: sitem.input_info, errorTitle: 'Invalid Date', error: sitem.error_info || 'Invalid', formula1: 'AND(ISDATE(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100))', sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100` });
+                            break;
+                    }
+                }
+            }
+        }
+        for (var i = 1; i <= totalColumns; i++) ws.column(i).setWidth(50);
+        const redColor = '#FF0000';
+        if (error_data && error_data.length > 0) {
+            for (let i = 0; i < error_data.length; i++) {
+                let rowData = error_data[i];
+                for (let col = 1; col <= rowData.length; col++) {
+                    let value = rowData[col - 1];
+                    let cell = ws.cell(4 + i, col);
+                    if (value === null) cell.style({ fill: { type: 'pattern', patternType: 'solid', fgColor: redColor } });
+                    else if (typeof value === 'string') cell.string(value);
+                    else if (typeof value === 'number') cell.number(value);
+                    else if (value instanceof Date) cell.date(value);
+                    else if (value?.hyperlink) cell.string(value?.hyperlink);
+                    else cell.string('');
+                }
+            }
+        }
+        ws.column(4).freeze(4);
+    }
+
+    async pregenCreateErrorSheet(wb: any, styleHeading: any, create_error_json: any) {
+        if (create_error_json?.length > 0) {
+            var create_errors = wb.addWorksheet('errors');
+            create_errors.cell(1, 1).string('S.no').style(styleHeading);
+            create_errors.cell(1, 2).string('First Name').style(styleHeading);
+            create_errors.cell(1, 3).string('Error').style(styleHeading);
+            create_errors.cell(1, 4).string('Path').style(styleHeading);
+            for (let i = 0; i < create_error_json.length; i++) {
+                let ErrorObj = create_error_json[i];
+                create_errors.cell(i + 2, 1).number(i + 1);
+                create_errors.cell(i + 2, 2).string(ErrorObj?.first_name || '');
+                create_errors.cell(i + 2, 3).string(ErrorObj.error);
+                create_errors.cell(i + 2, 4).string(ErrorObj?.path || '');
+            }
+        }
+    }
+
+    async uploadPregenCreateExcel(query: any, uploaded_link_url: string) {
+        try {
+            const excelHelper = new ExcelHelper();
+            const excel_to_json: any = await excelHelper.readExcelFile(uploaded_link_url);
+            const csvScema: any = await this.pregenCreateSchemaForCSV();
+            const allColumns: any[] = [];
+            for (const section of csvScema?.pregen_create_schema || []) {
+                for (const f of section.section_fields || []) allColumns.push(f);
+            }
+            const pregenModels: any[] = [];
+            const error_json_data: any[] = [];
+            const create_error_json_data: any[] = [];
+
+            for (let i = 3; i < excel_to_json.length; i++) {
+                let mandatory_flag = false;
+                const row: any = {};
+                for (let j = 0; j < allColumns.length; j++) {
+                    let cellValue = j < excel_to_json[i].length ? excel_to_json[i][j] : null;
+                    const keyInfo = allColumns[j]?.comments?.key_details || allColumns[j]?.comments?.[0]?.key_details;
+                    if (allColumns[j]?.mandatory === true && (cellValue == null || cellValue === '')) {
+                        mandatory_flag = true;
+                        excel_to_json[i][j] = null;
+                        create_error_json_data.push({
+                            Row: i + 1,
+                            first_name: (excel_to_json[i][0] != null && excel_to_json[i][0] !== '') ? String(excel_to_json[i][0]) : '',
+                            error: `${allColumns[j]?.field_name} cannot be null`,
+                            path: `${this.colName(j)}${i + 1}`
+                        });
+                    } else {
+                        if (cellValue == null || cellValue === '') cellValue = '';
+                        if (j < excel_to_json[i].length) excel_to_json[i][j] = cellValue;
+                    }
+                    if (keyInfo?.model === 'pregen' && keyInfo?.field_key && cellValue != null && cellValue !== '' && cellValue !== undefined) {
+                        row[keyInfo.field_key] = cellValue;
+                    }
+                }
+                if (mandatory_flag) {
+                    error_json_data.push(excel_to_json[i]);
+                } else {
+                    pregenModels.push(row);
+                }
+            }
+
+            const formatDate = (date: any): Date | null => {
+                if (!date) return null;
+                if (date instanceof Date) return date;
+                const parsed = new Date(date);
+                return isNaN(parsed.getTime()) ? null : parsed;
+            };
+            const extractEmail = (email: any): string => {
+                if (!email) return '';
+                if (typeof email === 'object' && email.text) return email.text;
+                return String(email);
+            };
+
+            let successCount = 0;
+            for (let i = 0; i < pregenModels.length; i++) {
+                try {
+                    const row = pregenModels[i];
+                    const emailForCheck = extractEmail(row.email);
+                    const mobileForCheck = String(row.mobile_number || '').trim();
+                    const orConditions: any[] = [];
+                    if (emailForCheck) orConditions.push({ email: emailForCheck });
+                    if (mobileForCheck) orConditions.push({ mobile_number: mobileForCheck });
+                    if (orConditions.length > 0) {
+                        const existing = await getOne(Pregen, { $or: orConditions });
+                        if (existing) {
+                            create_error_json_data.push({ Row: 4 + i, first_name: row.first_name || '', error: 'User Already Exists (email or mobile)' });
+                            continue;
+                        }
+                    }
+
+                    const body: any = {
+                        first_name: row.first_name || '',
+                        last_name: row.last_name || '',
+                        dob: formatDate(row.dob),
+                        mobile_number: mobileForCheck,
+                        middle_name: row.middle_name || '',
+                        gender: row.gender || '',
+                        email: emailForCheck || '',
+                        source: 'portal',
+                        status: 'new',
+                        created_by_id: query?.created_by_id || 1,
+                        createdAt: new Date(),
+                    };
+
+                    if (row.street_no || row.block || row.area || row.city || row.state || row.pincode) {
+                        body.address = {
+                            street_no: row.street_no || '',
+                            block: row.block || '',
+                            area: row.area || '',
+                            city: row.city || '',
+                            state: row.state || '',
+                            pincode: row.pincode || '',
+                        };
+                    }
+
+                    if (!body.pregen_unique_id) {
+                        console.log(" generating body.pregen_unique_id");
+                        const now = new Date();
+                        const year = now.getFullYear();
+                        const month = String(now.getMonth() + 1).padStart(2, '0');
+                        const prefix = `P-${year}-${month}-`;
+                        const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                        const allRecords = await Pregen.find({ pregen_unique_id: { $regex: `^${escapedPrefix}\\d+$`, $options: '' } }, { pregen_unique_id: 1 }).lean();
+                        let maxSeq = 0;
+                        for (const rec of allRecords || []) {
+                            if (rec.pregen_unique_id && typeof rec.pregen_unique_id === 'string') {
+                                const seqStr = rec.pregen_unique_id.split('-').pop();
+                                if (seqStr && /^\d+$/.test(seqStr)) {
+                                    const n = parseInt(seqStr, 10);
+                                    if (!isNaN(n) && n > maxSeq) maxSeq = n;
+                                }
+                            }
+                        }
+                        const nextSeq = maxSeq + 1;
+                        body.pregen_unique_id = `${prefix}${nextSeq < 1000 ? String(nextSeq).padStart(3, '0') : String(nextSeq)}`;
+                    }
+
+                    console.log(" body.pregen_unique_id", body.pregen_unique_id);
+
+                    await createDocument(Pregen, body);
+                    successCount++;
+                } catch (err) {
+                    create_error_json_data.push({ Row: 4 + i, first_name: pregenModels[i]?.first_name || '', error: String(err) });
+                }
+            }
+
+            try {
+                const totalRows = Math.max(0, (excel_to_json?.length || 0) - 3);
+                const csv_payload: any = {
+                    uploaded_file: uploaded_link_url,
+                    succes_count: successCount,
+                    failure_count: totalRows - successCount,
+                    total: totalRows,
+                    module_name: 'Pregen Upload',
+                    created_by_id: query?.created_by_id,
+                    company_id: 1,
+                };
+                if (create_error_json_data.length > 0) {
+                    const error_rows = error_json_data.length ? error_json_data : [];
+                    const resp_url = await this.downloadPregenCreateExcel({}, {}, error_rows, create_error_json_data);
+                    csv_payload['error_log_file'] = resp_url?.url;
+                }
+                await createDocument(Csv, csv_payload);
+            } catch (_) {}
+
+            return {};
+        } catch (err) {
+            console.error('Service Error uploadPregenCreateExcel ======================', err);
+            throw err;
+        }
+    }
+
+    async transvidanCreateSchemaForCSV() {
+        let TransvidanCreateCsvSchema = [
+            {
+                section_name: 'Patient Details',
+                section_fields: [
+                    {
+                        field_name: 'First Name',
+                        type: 'text',
+                        min: 1,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter First Name',
+                        error_info: 'First Name is required',
+                        comments: { heading: 'Rules', comment_text: 'First Name is mandatory', key_details: { model: 'transvidan', field_key: 'first_name' } },
+                        prompt: 'enter first name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Middle Name',
+                        type: 'text',
+                        min: 0,
+                        max: 100,
+                        mandatory: false,
+                        input_info: 'Enter middle name',
+                        error_info: '',
+                        comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'transvidan', field_key: 'middle_name' } },
+                        prompt: 'enter middle name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Last Name',
+                        type: 'text',
+                        min: 1,
+                        max: 100,
+                        mandatory: true,
+                        input_info: 'Please enter Last Name',
+                        error_info: 'Last Name is required',
+                        comments: { heading: 'Rules', comment_text: 'Last Name is mandatory', key_details: { model: 'transvidan', field_key: 'last_name' } },
+                        prompt: 'enter last name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Date of Birth',
+                        type: 'date',
+                        min: 0,
+                        max: 0,
+                        mandatory: true,
+                        input_info: 'Please enter Date of Birth (YYYY-MM-DD)',
+                        error_info: 'Date of Birth is required',
+                        comments: { heading: 'Rules', comment_text: 'Date of Birth is mandatory', key_details: { model: 'transvidan', field_key: 'date_of_birth' } },
+                        prompt: 'enter date of birth',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Mobile Number',
+                        type: 'phone',
+                        min: 10,
+                        max: 10,
+                        mandatory: true,
+                        input_info: 'Please enter 10-digit Mobile Number',
+                        error_info: 'Mobile Number should be 10 digits',
+                        comments: { heading: 'Rules', comment_text: 'Mobile Number is mandatory, 10 digits', key_details: { model: 'transvidan', field_key: 'mobile_number' } },
+                        prompt: 'enter mobile number',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Email',
+                        type: 'text',
+                        min: 0,
+                        max: 120,
+                        mandatory: false,
+                        input_info: 'Enter email address',
+                        error_info: '',
+                        comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'transvidan', field_key: 'email' } },
+                        prompt: 'enter email',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Gender',
+                        type: 'text',
+                        min: 1,
+                        max: 50,
+                        mandatory: true,
+                        input_info: 'Enter gender',
+                        error_info: 'Gender is required',
+                        comments: { heading: 'Rules', comment_text: 'Gender is mandatory', key_details: { model: 'transvidan', field_key: 'gender' } },
+                        prompt: 'enter gender',
+                        dropdown: [],
+                    },
+                ],
+            },
+            {
+                section_name: 'Address',
+                section_fields: [
+                    { field_name: 'Street No.', type: 'text', min: 1, max: 100, mandatory: true, input_info: 'Enter street number', error_info: 'Street No. is required', comments: { heading: 'Rules', comment_text: 'Mandatory', key_details: { model: 'transvidan', field_key: 'street_no' } }, prompt: 'Enter street number', dropdown: [] },
+                    { field_name: 'Block', type: 'text', min: 1, max: 100, mandatory: true, input_info: 'Enter block', error_info: 'Block is required', comments: { heading: 'Rules', comment_text: 'Mandatory', key_details: { model: 'transvidan', field_key: 'block' } }, prompt: 'Enter block', dropdown: [] },
+                    { field_name: 'Area', type: 'text', min: 1, max: 100, mandatory: true, input_info: 'Enter area', error_info: 'Area is required', comments: { heading: 'Rules', comment_text: 'Mandatory', key_details: { model: 'transvidan', field_key: 'area' } }, prompt: 'Enter area', dropdown: [] },
+                    { field_name: 'City', type: 'text', min: 1, max: 100, mandatory: true, input_info: 'Enter city', error_info: 'City is required', comments: { heading: 'Rules', comment_text: 'Mandatory', key_details: { model: 'transvidan', field_key: 'city' } }, prompt: 'Enter city', dropdown: [] },
+                    { field_name: 'State', type: 'text', min: 1, max: 100, mandatory: true, input_info: 'Enter state', error_info: 'State is required', comments: { heading: 'Rules', comment_text: 'Mandatory', key_details: { model: 'transvidan', field_key: 'state' } }, prompt: 'Enter state', dropdown: [] },
+                    { field_name: 'Pincode', type: 'text', min: 1, max: 20, mandatory: true, input_info: 'Enter pincode', error_info: 'Pincode is required', comments: { heading: 'Rules', comment_text: 'Mandatory', key_details: { model: 'transvidan', field_key: 'pincode' } }, prompt: 'Enter pincode', dropdown: [] },
+                ],
+            },
+        ];
+        return { transvidan_create_schema: TransvidanCreateCsvSchema };
+    }
+
+    downloadTransvidanCreateExcel = async (query: any, body: any, error_data: any, create_error_json: any) => {
+        try {
+            var wb = new excel4node.Workbook();
+            var styleHeading = wb.createStyle({
+                alignment: { horizontal: 'center' },
+                font: { size: 14, bold: true },
+                border: { left: { style: 'thin', color: 'black' }, right: { style: 'thin', color: 'black' }, top: { style: 'thin', color: 'black' }, bottom: { style: 'thin', color: 'black' }, outline: false },
+                fill: { type: 'pattern', patternType: 'solid', fgColor: '#99ff99' },
+            });
+            var styleSubHeading = wb.createStyle({
+                alignment: { horizontal: 'center' },
+                font: { size: 14, bold: true },
+                border: { left: { style: 'thin', color: 'black' }, right: { style: 'thin', color: 'black' }, top: { style: 'thin', color: 'black' }, bottom: { style: 'thin', color: 'black' }, outline: false },
+                fill: { type: 'pattern', patternType: 'solid', fgColor: '#ffff66' },
+            });
+
+            var csvScema: any = await this.transvidanCreateSchemaForCSV();
+            await Promise.all([
+                this.transvidanCreateTemplateSheet(wb, styleHeading, styleSubHeading, csvScema?.transvidan_create_schema, error_data),
+                this.transvidanCreateErrorSheet(wb, styleHeading, create_error_json),
+            ]);
+
+            const wb_buffer = await wb.writeToBuffer();
+            const wb_buffer_base64 = wb_buffer.toString('base64');
+            let fileupload_data = { filetype: 'excel', module: 'Transvidan', base64_data: wb_buffer_base64, extension: '.xlsx' };
+            var uploadFileResp = await this.file_upload(fileupload_data);
+            return { url: uploadFileResp?.details?.data };
+        } catch (err) {
+            console.error('Service Error downloadTransvidanCreateExcel ======================', err);
+            throw err;
+        }
+    }
+
+    async transvidanCreateTemplateSheet(wb: any, styleHeading: any, styleSubHeading: any, csvScema: any, error_data: any) {
+        var ws = wb.addWorksheet('Transvidan');
+        var totalColumns = csvScema.map((o: any) => o.section_fields.length).reduce((sum: any, item: any) => sum + item);
+
+        ws.cell(1, 1, 1, 1, true, true).string('Disclaimer: Please do not edit the headers i.e, from rows 1 to 3').style(styleHeading);
+        ws.cell(1, 2, 1, totalColumns, true).string('Transvidan').style(styleHeading);
+
+        let et = 0;
+        for (var i = 0; i < csvScema.length; i++) {
+            let item = csvScema[i];
+            let st = et + 1;
+            if (item.section_fields.length > 0) {
+                et += item.section_fields.length;
+                ws.cell(2, st, 2, et, true).string(item.section_name).style(styleSubHeading);
+
+                for (var j = 0; j < item.section_fields.length; j++) {
+                    let sitem = item.section_fields[j];
+                    let popup = Array.isArray(sitem?.comments) ? sitem?.comments[0] : sitem?.comments;
+                    let string_val = sitem.field_name;
+                    if (sitem?.mandatory) string_val = '*' + string_val;
+
+                    ws.cell(3, st + j, 3, st + j, true)
+                        .string(string_val)
+                        .style(styleSubHeading)
+                        .comment((popup?.heading || '') + '\n' + (popup?.comment_text || '') + '\n' + JSON.stringify(popup?.key_details || {}));
+
+                    switch (sitem.type) {
+                        case 'text':
+                            ws.addDataValidation({ type: 'textLength', allowBlank: true, prompt: sitem.input_info, errorTitle: 'Invalid Option', operator: 'greaterThanOrEqual', formulas: [sitem?.min ?? 0, sitem?.max ?? 500], error: sitem.error_info || 'Invalid', sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100` });
+                            break;
+                        case 'phone':
+                            ws.addDataValidation({ type: 'textLength', allowBlank: true, prompt: sitem.input_info, errorTitle: 'Invalid Option', operator: 'equal', formulas: [10], error: sitem.error_info || 'Invalid', sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100` });
+                            break;
+                        case 'date':
+                            ws.addDataValidation({ type: 'date', allowBlank: false, prompt: sitem.input_info, errorTitle: 'Invalid Date', error: sitem.error_info || 'Invalid', formula1: 'AND(ISDATE(' + this.colName((st + j) - 1) + '4:' + this.colName((st + j) - 1) + '100))', sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100` });
+                            break;
+                    }
+                }
+            }
+        }
+
+        for (var i = 1; i <= totalColumns; i++) ws.column(i).setWidth(50);
+
+        const redColor = '#FF0000';
+        if (error_data && error_data.length > 0) {
+            for (let i = 0; i < error_data.length; i++) {
+                let rowData = error_data[i];
+                for (let col = 1; col <= rowData.length; col++) {
+                    let value = rowData[col - 1];
+                    let cell = ws.cell(4 + i, col);
+                    if (value === null) cell.style({ fill: { type: 'pattern', patternType: 'solid', fgColor: redColor } });
+                    else if (typeof value === 'string') cell.string(value);
+                    else if (typeof value === 'number') cell.number(value);
+                    else if (value instanceof Date) cell.date(value);
+                    else if (value?.hyperlink) cell.string(value?.hyperlink);
+                    else cell.string('');
+                }
+            }
+        }
+
+        ws.column(4).freeze(4);
+    }
+
+    async transvidanCreateErrorSheet(wb: any, styleHeading: any, create_error_json: any) {
+        if (create_error_json?.length > 0) {
+            var create_errors = wb.addWorksheet('errors');
+            create_errors.cell(1, 1).string('S.no').style(styleHeading);
+            create_errors.cell(1, 2).string('First Name').style(styleHeading);
+            create_errors.cell(1, 3).string('Error').style(styleHeading);
+            create_errors.cell(1, 4).string('Path').style(styleHeading);
+            for (let i = 0; i < create_error_json.length; i++) {
+                let ErrorObj = create_error_json[i];
+                create_errors.cell(i + 2, 1).number(i + 1);
+                create_errors.cell(i + 2, 2).string(ErrorObj?.first_name || '');
+                create_errors.cell(i + 2, 3).string(ErrorObj.error);
+                create_errors.cell(i + 2, 4).string(ErrorObj?.path || '');
+            }
+        }
+    }
+
+    async uploadTransvidanCreateExcel(query: any, uploaded_link_url: string) {
+        try {
+            const excelHelper = new ExcelHelper();
+            const excel_to_json: any = await excelHelper.readExcelFile(uploaded_link_url);
+            const csvScema: any = await this.transvidanCreateSchemaForCSV();
+
+            const allColumns: any[] = [];
+            for (const section of csvScema?.transvidan_create_schema || []) {
+                for (const f of section.section_fields || []) allColumns.push(f);
+            }
+
+            const rows: any[] = [];
+            const error_json_data: any[] = [];
+            const create_error_json_data: any[] = [];
+
+            for (let i = 3; i < excel_to_json.length; i++) {
+                let mandatory_flag = false;
+                const row: any = {};
+
+                for (let j = 0; j < allColumns.length; j++) {
+                    let cellValue = j < excel_to_json[i].length ? excel_to_json[i][j] : null;
+                    const keyInfo = allColumns[j]?.comments?.key_details || allColumns[j]?.comments?.[0]?.key_details;
+
+                    if (allColumns[j]?.mandatory === true && (cellValue == null || cellValue === '')) {
+                        mandatory_flag = true;
+                        excel_to_json[i][j] = null;
+                        create_error_json_data.push({
+                            Row: i + 1,
+                            first_name: (excel_to_json[i][0] != null && excel_to_json[i][0] !== '') ? String(excel_to_json[i][0]) : '',
+                            error: `${allColumns[j]?.field_name} cannot be null`,
+                            path: `${this.colName(j)}${i + 1}`
+                        });
+                    } else {
+                        if (cellValue == null || cellValue === '') cellValue = '';
+                        if (j < excel_to_json[i].length) excel_to_json[i][j] = cellValue;
+                    }
+
+                    if (keyInfo?.model === 'transvidan' && keyInfo?.field_key && cellValue != null && cellValue !== '' && cellValue !== undefined) {
+                        row[keyInfo.field_key] = cellValue;
+                    }
+                }
+
+                if (mandatory_flag) {
+                    error_json_data.push(excel_to_json[i]);
+                } else {
+                    rows.push(row);
+                }
+            }
+
+            const extractEmail = (email: any): string => {
+                if (!email) return '';
+                if (typeof email === 'object' && email.text) return email.text;
+                return String(email);
+            };
+            const formatDate = (date: any): Date | null => {
+                if (!date) return null;
+                if (date instanceof Date) return date;
+                const parsed = new Date(date);
+                return isNaN(parsed.getTime()) ? null : parsed;
+            };
+            const calculateAge = (date: any): number | null => {
+                if (!date) return null;
+                const birthDate = date instanceof Date ? date : new Date(date);
+                if (isNaN(birthDate.getTime())) return null;
+                const today = new Date();
+                let age = today.getFullYear() - birthDate.getFullYear();
+                const monthDiff = today.getMonth() - birthDate.getMonth();
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) age--;
+                return age;
+            };
+
+            let successCount = 0;
+            for (let i = 0; i < rows.length; i++) {
+                try {
+                    const row = rows[i];
+                    const emailForCheck = extractEmail(row.email);
+                    const mobileForCheck = String(row.mobile_number || '').trim();
+
+                    const orConditions: any[] = [];
+                    if (emailForCheck && String(emailForCheck).trim() !== '') orConditions.push({ email: emailForCheck });
+                    if (mobileForCheck && String(mobileForCheck).trim() !== '') orConditions.push({ mobile_number: mobileForCheck });
+
+                    if (orConditions.length > 0) {
+                        const existing = await getOne(Transvidan, { $or: orConditions });
+                        if (existing) {
+                            create_error_json_data.push({ Row: 4 + i, first_name: row.first_name || '', error: 'User Already Exists (email or mobile)' });
+                            continue;
+                        }
+                    }
+
+                    const dob = formatDate(row.date_of_birth);
+                    const payload: any = {
+                        first_name: row.first_name || '',
+                        middle_name: row.middle_name || '',
+                        last_name: row.last_name || '',
+                        date_of_birth: dob,
+                        age: calculateAge(dob),
+                        mobile_number: mobileForCheck,
+                        email: emailForCheck || '',
+                        gender: row.gender || '',
+                        address: {
+                            street_no: row.street_no || '',
+                            block: row.block || '',
+                            area: row.area || '',
+                            city: row.city || '',
+                            state: row.state || '',
+                            pincode: row.pincode || '',
+                        },
+                        created_by_id: query?.created_by_id || 1,
+                        source: 'portal',
+                        status: 'patient-enrollment',
+                        createdAt: new Date(),
+                    };
+
+                    if (!payload.transvidan_unique_id) {
+                        console.log(" generating payload.transvidan_unique_id");
+                        const now = new Date();
+                        const year = now.getFullYear();
+                        const month = String(now.getMonth() + 1).padStart(2, '0');
+                        const prefix = `T-${year}-${month}-`;
+                        const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                        const allRecords = await Transvidan.find(
+                            {
+                                transvidan_unique_id: {
+                                    $regex: `^${escapedPrefix}\\d+$`,
+                                    $options: ''
+                                }
+                            },
+                            { transvidan_unique_id: 1 }
+                        ).lean();
+
+                        let maxSeq = 0;
+                        for (const record of allRecords || []) {
+                            if (record.transvidan_unique_id && typeof record.transvidan_unique_id === 'string') {
+                                const seqStr = record.transvidan_unique_id.split('-').pop();
+                                if (seqStr && /^\d+$/.test(seqStr)) {
+                                    const seqNum = parseInt(seqStr, 10);
+                                    if (!isNaN(seqNum) && seqNum > maxSeq) maxSeq = seqNum;
+                                }
+                            }
+                        }
+                        
+                        const nextSeqNum = maxSeq + 1;
+                        const nextSeq = nextSeqNum < 1000 ? String(nextSeqNum).padStart(3, '0') : String(nextSeqNum);
+                        payload.transvidan_unique_id = `${prefix}${nextSeq}`;
+                    }
+                    console.log("transvidan unique id ", payload.transvidan_unique_id);
+
+                    await createDocument(Transvidan, payload);
+                    successCount++;
+                } catch (err) {
+                    create_error_json_data.push({ Row: 4 + i, first_name: rows[i]?.first_name || '', error: String(err) });
+                }
+            }
+
+            try {
+                const totalRows = Math.max(0, (excel_to_json?.length || 0) - 3);
+                const csv_payload: any = {
+                    uploaded_file: uploaded_link_url,
+                    succes_count: successCount,
+                    failure_count: totalRows - successCount,
+                    total: totalRows,
+                    module_name: 'Transvidhan Upload',
+                    created_by_id: query?.created_by_id,
+                    company_id: 1,
+                };
+
+                if (create_error_json_data.length > 0) {
+                    const error_rows = error_json_data.length ? error_json_data : [];
+                    const resp_url = await this.downloadTransvidanCreateExcel({}, {}, error_rows, create_error_json_data);
+                    csv_payload['error_log_file'] = resp_url?.url;
+                }
+
+                await createDocument(Csv, csv_payload);
+            } catch (_) { }
+
+            return {};
+        } catch (err) {
+            console.error('Service Error uploadTransvidanCreateExcel ======================', err);
+            throw err;
+        }
+    }
+
+    async mesenCollectionCreateSchemaForCSV() {
+        const MesenCreateSchema = [
+            {
+                section_name: 'Patient Demographics',
+                section_fields: [
+                    {
+                        field_name: 'Patient Name',
+                        type: 'text',
+                        min: 1,
+                        max: 150,
+                        mandatory: true,
+                        input_info: 'Enter patient name',
+                        error_info: 'Patient Name is required',
+                        comments: { heading: 'Rules', comment_text: 'Mandatory', key_details: { model: 'mesen_collection', field_key: 'patient_name' } },
+                        prompt: 'Enter patient name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Attender Name',
+                        type: 'text',
+                        min: 1,
+                        max: 150,
+                        mandatory: true,
+                        input_info: 'Enter attender name',
+                        error_info: 'Attender Name is required',
+                        comments: { heading: 'Rules', comment_text: 'Mandatory', key_details: { model: 'mesen_collection', field_key: 'attender_name' } },
+                        prompt: 'Enter attender name',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Age',
+                        type: 'text',
+                        min: 1,
+                        max: 20,
+                        mandatory: true,
+                        input_info: 'Enter age',
+                        error_info: 'Age is required',
+                        comments: { heading: 'Rules', comment_text: 'Mandatory', key_details: { model: 'mesen_collection', field_key: 'age' } },
+                        prompt: 'Enter age',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Gender',
+                        type: 'text',
+                        min: 1,
+                        max: 50,
+                        mandatory: true,
+                        input_info: 'Enter gender',
+                        error_info: 'Gender is required',
+                        comments: { heading: 'Rules', comment_text: 'Mandatory', key_details: { model: 'mesen_collection', field_key: 'gender' } },
+                        prompt: 'Enter gender',
+                        dropdown: [],
+                    },
+                    {
+                        field_name: 'Contact Number',
+                        type: 'phone',
+                        min: 10,
+                        max: 10,
+                        mandatory: true,
+                        input_info: 'Enter 10-digit contact number',
+                        error_info: 'Contact Number should be 10 digits',
+                        comments: { heading: 'Rules', comment_text: 'Mandatory (10 digits)', key_details: { model: 'mesen_collection', field_key: 'contact_number' } },
+                        prompt: 'Enter contact number',
+                        dropdown: [],
+                    },
+                ],
+            },
+            {
+                section_name: 'Address (Optional)',
+                section_fields: [
+                    { field_name: 'Street No.', type: 'text', min: 0, max: 100, mandatory: false, input_info: 'Enter street number', error_info: '', comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'mesen_collection', field_key: 'street_no' } }, prompt: 'Enter street number', dropdown: [] },
+                    { field_name: 'Block', type: 'text', min: 0, max: 100, mandatory: false, input_info: 'Enter block', error_info: '', comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'mesen_collection', field_key: 'block' } }, prompt: 'Enter block', dropdown: [] },
+                    { field_name: 'Area', type: 'text', min: 0, max: 100, mandatory: false, input_info: 'Enter area', error_info: '', comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'mesen_collection', field_key: 'area' } }, prompt: 'Enter area', dropdown: [] },
+                    { field_name: 'City', type: 'text', min: 0, max: 100, mandatory: false, input_info: 'Enter city', error_info: '', comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'mesen_collection', field_key: 'city' } }, prompt: 'Enter city', dropdown: [] },
+                    { field_name: 'State', type: 'text', min: 0, max: 100, mandatory: false, input_info: 'Enter state', error_info: '', comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'mesen_collection', field_key: 'state' } }, prompt: 'Enter state', dropdown: [] },
+                    { field_name: 'Pincode', type: 'text', min: 0, max: 20, mandatory: false, input_info: 'Enter pincode', error_info: '', comments: { heading: 'Rules', comment_text: 'Optional', key_details: { model: 'mesen_collection', field_key: 'pincode' } }, prompt: 'Enter pincode', dropdown: [] },
+                ],
+            },
+        ];
+
+        return { mesen_collection_create_schema: MesenCreateSchema };
+    }
+
+    downloadMesenCollectionCreateExcel = async (query: any, body: any, error_data: any, create_error_json: any) => {
+        try {
+            var wb = new excel4node.Workbook();
+            var styleHeading = wb.createStyle({
+                alignment: { horizontal: 'center' },
+                font: { size: 14, bold: true },
+                border: { left: { style: 'thin', color: 'black' }, right: { style: 'thin', color: 'black' }, top: { style: 'thin', color: 'black' }, bottom: { style: 'thin', color: 'black' }, outline: false },
+                fill: { type: 'pattern', patternType: 'solid', fgColor: '#99ff99' },
+            });
+            var styleSubHeading = wb.createStyle({
+                alignment: { horizontal: 'center' },
+                font: { size: 14, bold: true },
+                border: { left: { style: 'thin', color: 'black' }, right: { style: 'thin', color: 'black' }, top: { style: 'thin', color: 'black' }, bottom: { style: 'thin', color: 'black' }, outline: false },
+                fill: { type: 'pattern', patternType: 'solid', fgColor: '#ffff66' },
+            });
+
+            var csvScema: any = await this.mesenCollectionCreateSchemaForCSV();
+            await Promise.all([
+                this.mesenCollectionCreateTemplateSheet(wb, styleHeading, styleSubHeading, csvScema?.mesen_collection_create_schema, error_data),
+                this.mesenCollectionCreateErrorSheet(wb, styleHeading, create_error_json),
+            ]);
+
+            const wb_buffer = await wb.writeToBuffer();
+            const wb_buffer_base64 = wb_buffer.toString('base64');
+            let fileupload_data = { filetype: 'excel', module: 'Mesen Collection', base64_data: wb_buffer_base64, extension: '.xlsx' };
+            var uploadFileResp = await this.file_upload(fileupload_data);
+            return { url: uploadFileResp?.details?.data };
+        } catch (err) {
+            console.error('Service Error downloadMesenCollectionCreateExcel ======================', err);
+            throw err;
+        }
+    }
+
+    async mesenCollectionCreateTemplateSheet(wb: any, styleHeading: any, styleSubHeading: any, csvScema: any, error_data: any) {
+        var ws = wb.addWorksheet('Mesen Collection');
+        var totalColumns = csvScema.map((o: any) => o.section_fields.length).reduce((sum: any, item: any) => sum + item);
+
+        ws.cell(1, 1, 1, 1, true, true).string('Disclaimer: Please do not edit the headers i.e, from rows 1 to 3').style(styleHeading);
+        ws.cell(1, 2, 1, totalColumns, true).string('Mesen Collection').style(styleHeading);
+
+        let et = 0;
+        for (var i = 0; i < csvScema.length; i++) {
+            let item = csvScema[i];
+            let st = et + 1;
+            if (item.section_fields.length > 0) {
+                et += item.section_fields.length;
+                ws.cell(2, st, 2, et, true).string(item.section_name).style(styleSubHeading);
+
+                for (var j = 0; j < item.section_fields.length; j++) {
+                    let sitem = item.section_fields[j];
+                    let popup = Array.isArray(sitem?.comments) ? sitem?.comments[0] : sitem?.comments;
+                    let string_val = sitem.field_name;
+                    if (sitem?.mandatory) string_val = '*' + string_val;
+
+                    ws.cell(3, st + j, 3, st + j, true)
+                        .string(string_val)
+                        .style(styleSubHeading)
+                        .comment((popup?.heading || '') + '\n' + (popup?.comment_text || '') + '\n' + JSON.stringify(popup?.key_details || {}));
+
+                    switch (sitem.type) {
+                        case 'text':
+                            ws.addDataValidation({ type: 'textLength', allowBlank: true, prompt: sitem.input_info, errorTitle: 'Invalid Option', operator: 'greaterThanOrEqual', formulas: [sitem?.min ?? 0, sitem?.max ?? 500], error: sitem.error_info || 'Invalid', sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100` });
+                            break;
+                        case 'phone':
+                            ws.addDataValidation({ type: 'textLength', allowBlank: true, prompt: sitem.input_info, errorTitle: 'Invalid Option', operator: 'equal', formulas: [10], error: sitem.error_info || 'Invalid', sqref: `${this.colName((st + j) - 1)}4:${this.colName((st + j) - 1)}100` });
+                            break;
+                    }
+                }
+            }
+        }
+
+        for (var i = 1; i <= totalColumns; i++) ws.column(i).setWidth(50);
+
+        const redColor = '#FF0000';
+        if (error_data && error_data.length > 0) {
+            for (let i = 0; i < error_data.length; i++) {
+                let rowData = error_data[i];
+                for (let col = 1; col <= rowData.length; col++) {
+                    let value = rowData[col - 1];
+                    let cell = ws.cell(4 + i, col);
+                    if (value === null) cell.style({ fill: { type: 'pattern', patternType: 'solid', fgColor: redColor } });
+                    else if (typeof value === 'string') cell.string(value);
+                    else if (typeof value === 'number') cell.number(value);
+                    else if (value?.hyperlink) cell.string(value?.hyperlink);
+                    else cell.string('');
+                }
+            }
+        }
+
+        ws.column(4).freeze(4);
+    }
+
+    async mesenCollectionCreateErrorSheet(wb: any, styleHeading: any, create_error_json: any) {
+        if (create_error_json?.length > 0) {
+            var create_errors = wb.addWorksheet('errors');
+            create_errors.cell(1, 1).string('S.no').style(styleHeading);
+            create_errors.cell(1, 2).string('Patient Name').style(styleHeading);
+            create_errors.cell(1, 3).string('Error').style(styleHeading);
+            create_errors.cell(1, 4).string('Path').style(styleHeading);
+            for (let i = 0; i < create_error_json.length; i++) {
+                let ErrorObj = create_error_json[i];
+                create_errors.cell(i + 2, 1).number(i + 1);
+                create_errors.cell(i + 2, 2).string(ErrorObj?.patient_name || '');
+                create_errors.cell(i + 2, 3).string(ErrorObj.error);
+                create_errors.cell(i + 2, 4).string(ErrorObj?.path || '');
+            }
+        }
+    }
+
+    async uploadMesenCollectionCreateExcel(query: any, uploaded_link_url: string) {
+        try {
+            const excelHelper = new ExcelHelper();
+            const excel_to_json: any = await excelHelper.readExcelFile(uploaded_link_url);
+            const csvScema: any = await this.mesenCollectionCreateSchemaForCSV();
+
+            const allColumns: any[] = [];
+            for (const section of csvScema?.mesen_collection_create_schema || []) {
+                for (const f of section.section_fields || []) allColumns.push(f);
+            }
+
+            const rows: any[] = [];
+            const error_json_data: any[] = [];
+            const create_error_json_data: any[] = [];
+
+            for (let i = 3; i < excel_to_json.length; i++) {
+                let mandatory_flag = false;
+                const row: any = {};
+
+                for (let j = 0; j < allColumns.length; j++) {
+                    let cellValue = j < excel_to_json[i].length ? excel_to_json[i][j] : null;
+                    const keyInfo = allColumns[j]?.comments?.key_details || allColumns[j]?.comments?.[0]?.key_details;
+
+                    if (allColumns[j]?.mandatory === true && (cellValue == null || cellValue === '')) {
+                        mandatory_flag = true;
+                        excel_to_json[i][j] = null;
+                        create_error_json_data.push({
+                            Row: i + 1,
+                            patient_name: (excel_to_json[i][0] != null && excel_to_json[i][0] !== '') ? String(excel_to_json[i][0]) : '',
+                            error: `${allColumns[j]?.field_name} cannot be null`,
+                            path: `${this.colName(j)}${i + 1}`
+                        });
+                    } else {
+                        if (cellValue == null || cellValue === '') cellValue = '';
+                        if (j < excel_to_json[i].length) excel_to_json[i][j] = cellValue;
+                    }
+
+                    if (keyInfo?.model === 'mesen_collection' && keyInfo?.field_key && cellValue != null && cellValue !== '' && cellValue !== undefined) {
+                        row[keyInfo.field_key] = cellValue;
+                    }
+                }
+
+                if (mandatory_flag) {
+                    error_json_data.push(excel_to_json[i]);
+                } else {
+                    rows.push(row);
+                }
+            }
+
+            let successCount = 0;
+            for (let i = 0; i < rows.length; i++) {
+                try {
+                    const row = rows[i];
+                    const payload: any = {
+                        patient_name: row.patient_name || '',
+                        attender_name: row.attender_name || '',
+                        age: row.age || '',
+                        gender: row.gender || '',
+                        contact_number: String(row.contact_number || '').trim(),
+                        created_by_id: query?.created_by_id || 1,
+                    };
+
+                    if (row.street_no || row.block || row.area || row.city || row.state || row.pincode) {
+                        payload.address = {
+                            street_no: row.street_no || '',
+                            block: row.block || '',
+                            area: row.area || '',
+                            city: row.city || '',
+                            state: row.state || '',
+                            pincode: row.pincode || '',
+                        };
+                    }
+
+                    await createDocument(MesenCollection, payload);
+                    successCount++;
+                } catch (err) {
+                    create_error_json_data.push({ Row: 4 + i, patient_name: rows[i]?.patient_name || '', error: String(err), path: '' });
+                }
+            }
+
+            try {
+                const totalRows = Math.max(0, (excel_to_json?.length || 0) - 3);
+                const csv_payload: any = {
+                    uploaded_file: uploaded_link_url,
+                    succes_count: successCount,
+                    failure_count: totalRows - successCount,
+                    total: totalRows,
+                    module_name: 'Mesen Upload',
+                    created_by_id: query?.created_by_id,
+                    company_id: 1,
+                };
+
+                if (create_error_json_data.length > 0) {
+                    const error_rows = error_json_data.length ? error_json_data : [];
+                    const resp_url = await this.downloadMesenCollectionCreateExcel({}, {}, error_rows, create_error_json_data);
+                    csv_payload['error_log_file'] = resp_url?.url;
+                }
+
+                await createDocument(Csv, csv_payload);
+            } catch (_) { }
+
+            return {};
+        } catch (err) {
+            console.error('Service Error uploadMesenCollectionCreateExcel ======================', err);
+            throw err;
         }
     }
 
@@ -2774,7 +3851,12 @@ class FileUploadService {
                         // Mark this specific cell as null in the row so template can highlight it in red
                         excel_to_json[i][j] = null;
                         errors.push({ Row: i - 3, error: `${allHospitalColumnsFromcsvSchema[j]?.field_name} cannot be null` })
-                        create_error_json_data.push({ Row: i - 3, hospital_name: excel_to_json[i][0] || '', error: `${allHospitalColumnsFromcsvSchema[j]?.field_name} cannot be null` })
+                        create_error_json_data.push({
+                            Row: i - 3,
+                            hospital_name: excel_to_json[i][0] || '',
+                            error: `${allHospitalColumnsFromcsvSchema[j]?.field_name} cannot be null`,
+                            path: `${this.colName(j)}${i + 1}`
+                        })
 
                     } else {
                         if (cellValue == undefined || cellValue == null || cellValue == "") {
@@ -3114,6 +4196,25 @@ class FileUploadService {
                 delete query.call_outcome;
             }
 
+            let date_filter: any = {}
+            if (!(typeof query?.from_date === 'undefined' || query?.from_date == "")) {
+                const fromDate = new Date(query?.from_date);
+                fromDate.setHours(0, 0, 0, 0); // Set to the beginning of the day
+                date_filter["$gte"] = fromDate;
+            }
+
+            if (!(typeof query?.to_date === 'undefined' || query?.to_date == "")) {
+                const toDate = new Date(query?.to_date);
+                toDate.setHours(23, 59, 59, 999); // Set to the end of the day
+                date_filter["$lte"] = toDate;
+            }
+
+            if (!(typeof date_filter["$gte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
+            } else if (!(typeof date_filter["$lte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
+            }
+
             const sort: any = { createdAt: -1 };
 
             if (and_conditions.length > 0) {
@@ -3229,6 +4330,25 @@ class FileUploadService {
                 delete query.search;
             }
 
+                       let date_filter: any = {}
+            if (!(typeof query?.from_date === 'undefined' || query?.from_date == "")) {
+                const fromDate = new Date(query?.from_date);
+                fromDate.setHours(0, 0, 0, 0); // Set to the beginning of the day
+                date_filter["$gte"] = fromDate;
+            }
+
+            if (!(typeof query?.to_date === 'undefined' || query?.to_date == "")) {
+                const toDate = new Date(query?.to_date);
+                toDate.setHours(23, 59, 59, 999); // Set to the end of the day
+                date_filter["$lte"] = toDate;
+            }
+
+            if (!(typeof date_filter["$gte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
+            } else if (!(typeof date_filter["$lte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
+            }
+
             const sort: any = { createdAt: -1 };
 
             if (and_conditions.length > 0) {
@@ -3321,6 +4441,25 @@ class FileUploadService {
             if (!(typeof query?.status === "undefined")) {
                 and_conditions.push({ enrollment_step: query.status });
                 delete query.status;
+            }
+
+            let date_filter: any = {}
+            if (!(typeof query?.from_date === 'undefined' || query?.from_date == "")) {
+                const fromDate = new Date(query?.from_date);
+                fromDate.setHours(0, 0, 0, 0); // Set to the beginning of the day
+                date_filter["$gte"] = fromDate;
+            }
+
+            if (!(typeof query?.to_date === 'undefined' || query?.to_date == "")) {
+                const toDate = new Date(query?.to_date);
+                toDate.setHours(23, 59, 59, 999); // Set to the end of the day
+                date_filter["$lte"] = toDate;
+            }
+
+            if (!(typeof date_filter["$gte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
+            } else if (!(typeof date_filter["$lte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
             }
 
             const sort: any = { createdAt: -1 };

@@ -2,13 +2,35 @@ import Service from "./service";
 const newService = new Service()
 import { apiResponse, JsonWebToken, Transvidan } from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
-
+import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
 class Handler {
 
     async create(req: any, res: any, next: any) {
         try {
             let { body, headers } = req;
             let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+
+            const orConditions: any[] = [];
+            if (body?.email && String(body.email).trim() !== '') {
+                orConditions.push({ email: body.email });
+            }
+            if (body?.mobile_number && String(body.mobile_number).trim() !== '') {
+                orConditions.push({ mobile_number: body.mobile_number });
+            }
+
+            // Only check for duplicates if at least one identifier is provided
+            let user_resp = null;
+            if (orConditions.length > 0) {
+                let user_query = { $or: orConditions };
+                user_resp = await newService.get(user_query);
+            }
+            if (user_resp) {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "User Already Exists",
+                    message: `User Already Exists`
+                }, "User Already Exists"))
+            }
+
             body.created_by_id = decoded.ID;
             body.source = body.source || 'portal';
             body.status = body.status || 'patient-enrollment';
@@ -57,6 +79,8 @@ class Handler {
 
             let resp = await newService.create(body)
 
+            SendEmailOrSMS('PREGEN_TRANSVIDHAN_WELCOME', 'TRANSVIDAN', 0,0,0, resp?.id,'')
+
             return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'Transvidan Case Created Successfully'));
         } catch (err) {
             next(err);
@@ -86,6 +110,28 @@ class Handler {
         try {
             let { body, params, headers } = req
             let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+
+            const orConditions: any[] = [];
+            if (body?.email && String(body.email).trim() !== '') {
+                orConditions.push({ email: body.email });
+            }
+            if (body?.mobile_number && String(body.mobile_number).trim() !== '') {
+                orConditions.push({ mobile_number: body.mobile_number });
+            }
+
+            // Only check for duplicates if at least one identifier is provided
+            let user_resp:any = null;
+            if (orConditions.length > 0) {
+                let user_query = { $or: orConditions };
+                user_resp = await newService.get(user_query);
+            }
+            if (user_resp && user_resp?.id !== parseInt(params?.id)) {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "User Already Exists",
+                    message: `User Already Exists`
+                }, "User Already Exists"))
+            }
+
              let user_id = decoded.ID;
             let query = {
                 "id": params?.id,
@@ -161,6 +207,25 @@ class Handler {
                     { "email": { $regex: query.search, $options: "i" } }
                 ]
                 delete query?.search
+            }
+
+            let date_filter: any = {}
+            if (!(typeof query?.from_date === 'undefined' || query?.from_date == "")) {
+                const fromDate = new Date(query?.from_date);
+                fromDate.setHours(0, 0, 0, 0); // Set to the beginning of the day
+                date_filter["$gte"] = fromDate;
+            }
+
+            if (!(typeof query?.to_date === 'undefined' || query?.to_date == "")) {
+                const toDate = new Date(query?.to_date);
+                toDate.setHours(23, 59, 59, 999); // Set to the end of the day
+                date_filter["$lte"] = toDate;
+            }
+
+            if (!(typeof date_filter["$gte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
+            } else if (!(typeof date_filter["$lte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
             }
 
             let sort = { "createdAt": -1 }

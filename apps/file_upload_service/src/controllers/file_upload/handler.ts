@@ -151,6 +151,85 @@ class Handler {
       }
     }
 
+    async downloadPregenCreateExcel(req: any, res: any) {
+      try {
+        const resp = await newService.downloadPregenCreateExcel({}, {}, [], []);
+        res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Downloaded Successfully"));
+      } catch (err) {
+        console.error("Service Error downloadPregenCreateExcel ======================", err);
+        throw err;
+      }
+    }
+
+    async downloadTransvidanCreateExcel(req: any, res: any) {
+      try {
+        const resp = await newService.downloadTransvidanCreateExcel({}, {}, [], []);
+        res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Downloaded Successfully"));
+      } catch (err) {
+        console.error("Service Error downloadTransvidanCreateExcel ======================", err);
+        throw err;
+      }
+    }
+
+    async downloadMesenCollectionCreateExcel(req: any, res: any) {
+      try {
+        const resp = await newService.downloadMesenCollectionCreateExcel({}, {}, [], []);
+        res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Downloaded Successfully"));
+      } catch (err) {
+        console.error("Service Error downloadMesenCollectionCreateExcel ======================", err);
+        throw err;
+      }
+    }
+
+    async UploadPregenCreateExcel(req: any, res: any, next: any) {
+      try {
+        console.log("UploadPregenCreateExcel");
+        const { body, headers } = req;
+        const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+        const { link } = body;
+        newService.uploadPregenCreateExcel({ created_by_id: decoded.ID }, link);
+        res.status(200).json({
+          meta: { status: true, message: "Upload In-Progress, please wait some time..." },
+          data: {},
+        });
+      } catch (err) {
+        console.log("Handler Error UploadPregenCreateExcel ===========>>>> ", err);
+        next(err);
+      }
+    }
+
+    async UploadTransvidanCreateExcel(req: any, res: any, next: any) {
+      try {
+        const { body, headers } = req;
+        const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+        const { link } = body;
+        newService.uploadTransvidanCreateExcel({ created_by_id: decoded.ID }, link);
+        res.status(200).json({
+          meta: { status: true, message: "Upload In-Progress, please wait some time..." },
+          data: {},
+        });
+      } catch (err) {
+        console.log("Handler Error UploadTransvidanCreateExcel ===========>>>> ", err);
+        next(err);
+      }
+    }
+
+    async UploadMesenCollectionCreateExcel(req: any, res: any, next: any) {
+      try {
+        const { body, headers } = req;
+        const decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+        const { link } = body;
+        newService.uploadMesenCollectionCreateExcel({ created_by_id: decoded.ID }, link);
+        res.status(200).json({
+          meta: { status: true, message: "Upload In-Progress, please wait some time..." },
+          data: {},
+        });
+      } catch (err) {
+        console.log("Handler Error UploadMesenCollectionCreateExcel ===========>>>> ", err);
+        next(err);
+      }
+    }
+
     async UploadScellcareLeadExcel(req:any, res:any, next:any){
         try {
             let { body, headers } = req

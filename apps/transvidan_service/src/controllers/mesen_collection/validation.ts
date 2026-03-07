@@ -15,7 +15,8 @@ const OptionalAddressSchema = z
 const MesenCollectionSchema = z.object({
   patient_name: z.string().optional(),
   attender_name: z.string().optional(),
-  age_sex: z.string().optional(),
+  gender: z.string().optional(),
+  age: z.number().optional(),
   contact_number: z.string().optional(),
   address: OptionalAddressSchema,
 

@@ -41,7 +41,11 @@ const mesenCollectionSchema = new mongoose.Schema(
 
     // Payment & Dispatch
     mode_of_payment: { type: String, enum: ["CASH", "ONLINE"] },
-    date_of_dispatch: { type: Date }
+    date_of_dispatch: { type: Date },
+    payment_transaction_datetime:{ type: Date },
+    payment_transaction_id: { type: String },
+    payment_transaction_receipt_url: { type: String },
+    payment_status: { type: String, enum: ["PENDING", "COMPLETED", "FAILED"] },
   },
   { timestamps: true }
 );

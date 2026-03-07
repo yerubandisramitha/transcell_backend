@@ -9,6 +9,7 @@ export * from './lib/helpers/notification_middleware';
 export * from './lib/helpers/email_service';
 export * from './lib/helpers/excelHelper';
 export * from './lib/helpers/generate_csv_file';
+export * from './lib/database/mongo_db/repository/payout';
 
 
 //middleware
@@ -43,4 +44,5 @@ export * from './lib/database/mongo_db/models/payment_type';
 //repository
 export * from './lib/database/mongo_db/repository/role';
 export * from './lib/database/mongo_db/repository/common_repository';
+export * from './lib/database/mongo_db/repository/payout';
 

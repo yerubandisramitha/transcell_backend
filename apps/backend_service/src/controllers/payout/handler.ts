@@ -1,7 +1,7 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse, JsonWebToken, ScellcareLead, getOne, User, Pregen } from "@transcell-backend/shared-utils";
-import { GlobalEnv } from "../../config/env";
+import { apiResponse, JsonWebToken, ScellcareLead, getOne, User, Pregen, SalesExecutive, Transvidan, UserServerSettings } from "@transcell-backend/shared-utils";
+// import { GlobalEnv } from "../../config/env";
 import { v4 as uuidv4 } from 'uuid';
 import razorpay from 'razorpay'
 
@@ -84,8 +84,62 @@ class Handler {
                 "id": params?.id
             }
 
-            let resp = await newService.get(query)
+            let resp:any = await newService.get(query)
             if (resp) {
+               if (resp.category === 'SCELLCARE') {
+                const lead: any = await getOne(ScellcareLead, { id: resp.created_by_id });
+                if (lead) {
+                    resp.created_by_name = lead.mother_name;
+                    resp.client_unique_id = lead.client_unique_id;
+                    resp.created_by_mobile = lead.mobile_number;
+                    resp.created_by_email = lead.email;
+                    resp.payment_package = lead.payment_package;
+                    resp.package_amount = lead.package_amount;
+                    resp.final_payment_amount = lead.final_payment_amount;
+
+                    let sales_executive: any = await getOne(SalesExecutive, { id: lead.assigned_sales_executive });
+                    if (sales_executive) {
+                        resp.sales_executive_full_name = sales_executive.full_name;
+                        resp.sales_executive_primary_phone = sales_executive.primary_phone;
+                        resp.sales_executive_email_address = sales_executive.email_address;
+                    }
+                }
+               }else if (resp.category === 'PREGEN') {
+                const pregen: any = await getOne(Pregen, { id: resp.created_by_id });
+                if (pregen) {
+                    resp.created_by_name = pregen.first_name + ' ' + (pregen.last_name || '');
+                    resp.client_unique_id = pregen.client_unique_id;
+                    resp.created_by_email = pregen.email;
+                    resp.created_by_mobile = pregen.mobile_number;
+                    resp.payment_package = pregen.payment_package;
+                    resp.package_amount = pregen.package_amount;
+                }
+            }else if (resp.category === 'TRANSVIDHAN') {
+                console.log("11111", resp.created_by_id);
+                const user: any = await getOne(User, { id: resp.created_by_id });
+                if (user) {
+                    console.log("22222")
+                    resp.created_by_name = user.first_name + ' ' + (user.last_name || '');
+                    // resp.client_unique_id = user.client_unique_id;
+                    resp.created_by_email = user.email;
+
+                    let transvidan: any = await getOne(Transvidan, { client_unique_id: resp.client_unique_id });
+                    if (transvidan) {
+                        console.log("33333")
+                        console.log("transvidan", JSON.stringify(transvidan));
+                        resp.payment_package = transvidan.payment_package_type;
+                        resp.package_amount = transvidan.payment_package_amount;
+                        resp.additional_package_amount = transvidan.additional_package_amount;
+                        resp.payment_additional_package_amount = transvidan.payment_additional_package_amount;
+                        resp.final_payment_amount = transvidan.payment_final_amount;
+                        resp.payment_actual_final_amount = transvidan.payment_actual_final_amount;
+                        resp.payment_mode = transvidan.payment_mode;
+                        resp.payment_package_duration = transvidan.payment_package_duration;
+                        resp.payment_transaction_datetime = transvidan.payment_transaction_datetime;
+                       console.log("44444", JSON.stringify(resp));
+                    }
+                }
+            }
                 return res.status(200).json(apiResponse.SUCCESS_RESP(resp, "LookupCode Retrieved Successfully"))
             } else {
                 return res.status(404).json(apiResponse.FAILURE_RESP({}, {
@@ -169,6 +223,8 @@ class Handler {
                     const lead: any = await getOne(ScellcareLead, { id: payout?.created_by_id });
                     if (lead && resp && resp.resp && resp.resp[i]) {
                         resp.resp[i].created_by_name = lead.mother_name;
+                        resp.resp[i].created_by_mobile = lead.mobile_number;
+                        resp.resp[i].created_by_email = lead.email;
                         resp.resp[i].client_unique_id = lead.client_unique_id;
 
                         if (lead.client_unique_id) {
@@ -179,14 +235,17 @@ class Handler {
                     const pregen: any = await getOne(Pregen, { id: payout?.created_by_id });
                     if (pregen && resp && resp.resp && resp.resp[i]) {
                         resp.resp[i].created_by_name = pregen.first_name + ' ' + (pregen.last_name || '');
+                        resp.resp[i].created_by_mobile = pregen.mobile_number;
+                        resp.resp[i].created_by_email = pregen.email;
                         resp.resp[i].client_unique_id = pregen.client_unique_id;
                     }
                 }else if (payout?.created_by_id && payout?.category === 'TRANSVIDHAN') {
                     const user: any = await getOne(User, { id: payout?.created_by_id });
                     if (user && resp && resp.resp && resp.resp[i]) {
                         resp.resp[i].created_by_name = user.first_name + ' ' + (user.last_name || '');
-
-                       
+                        resp.resp[i].created_by_mobile = user.mobile_number;
+                        resp.resp[i].created_by_email = user.email;
+                    
                     }
                 }
             }
@@ -200,7 +259,7 @@ class Handler {
             if (scellcareClientUniqueIds.length > 0) {
                 const scellcareLeads: any[] = await ScellcareLead.find(
                     { client_unique_id: { $in: scellcareClientUniqueIds } },
-                    { id: 1, mother_name: 1, client_unique_id: 1 }
+                    { id: 1, mother_name: 1, client_unique_id: 1, mobile_number: 1, email: 1 }
                 ).lean();
 
                 const leadIds: number[] = [];
@@ -245,16 +304,20 @@ class Handler {
                         if (lead) {
                             p.created_by_name = lead.mother_name;
                             p.client_unique_id = lead.client_unique_id;
+                            p.created_by_mobile = lead.mobile_number;
+                            p.created_by_email = lead.email;
                         }
                     }
 
-                    const byClient: Record<string, { client_unique_id: string; created_by_name: string; category: string; total_amount: number; payout_count: number; payouts: any[]; _latestCreatedAt?: any }> = {};
+                    const byClient: Record<string, { client_unique_id: string; created_by_name: string; created_by_mobile: string; created_by_email: string; category: string; total_amount: number; payout_count: number; payouts: any[]; _latestCreatedAt?: any }> = {};
                     for (const row of allScellcarePayouts) {
                         const key = row?.client_unique_id ?? `lead_${row?.created_by_id}`;
                         if (!byClient[key]) {
                             byClient[key] = {
                                 client_unique_id: row?.client_unique_id ?? "N/A",
                                 created_by_name: row?.created_by_name ?? "N/A",
+                                created_by_mobile: row?.created_by_mobile ?? "N/A",
+                                created_by_email: row?.created_by_email ?? "N/A",
                                 category: row?.category ?? "N/A",
                                 total_amount: 0,
                                 payout_count: 0,
@@ -397,11 +460,34 @@ class Handler {
         const { body: request, headers } = req;
         let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
 
-        const razor_pay_key_id = GlobalEnv.RAZOR_PAY_KEY_ID
-        const razor_pay_sceret_key = GlobalEnv.RAZOR_PAY_KEY_SECRET
+        // const razor_pay_key_id = GlobalEnv.RAZOR_PAY_KEY_ID
+        // const razor_pay_secret_key = GlobalEnv.RAZOR_PAY_KEY_SECRET
+        let razor_pay_key_id = ''
+        let razor_pay_secret_key = ''
+
+        const razorPayData: any = await getOne(UserServerSettings, {
+            code: "RAZOR_PAY",
+            setting_type: "PAYMENT_GATEWAY",
+            is_active: true
+        });
+
+        if(!razorPayData) {
+           return res.status(400).json(apiResponse.FAILURE_RESP({}, {}, "Razorpay payment provider not found or not configured")); 
+        }else{
+            for (const section of razorPayData.sections) {
+            for (const field of section.fields) {
+                if (field.field_key === 'razor_pay_key_id') {
+                    razor_pay_key_id = field.value || '';
+                }
+                if (field.field_key === 'razor_pay_secret_key') {
+                    razor_pay_secret_key = field.value || '';
+                }
+            }
+        }
+        }
         console.log("razor_pay_key_id------------------", razor_pay_key_id)
-        console.log("razor_pay_sceret_key------------", razor_pay_sceret_key)
-        const razorClient = new razorpay({ key_id: razor_pay_key_id, key_secret: razor_pay_sceret_key })
+        console.log("razor_pay_secret_key------------", razor_pay_secret_key)
+        const razorClient = new razorpay({ key_id: razor_pay_key_id, key_secret: razor_pay_secret_key })
         var amount = Math.round(parseFloat(request["amount"]));
         var razorpay_transaction_id = uuidv4();
 
@@ -475,16 +561,16 @@ class Handler {
                 if(getPayout?.category == 'SCELLCARE'){
                     let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
                     let accountant:any = await getOne(User,{"role.code":"ACCOUNTS"})
-                    SendEmailOrSMS('PAYMENT_PAID','SALES_HEAD',sales_head?.id,getPayout?.created_by_id,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
-                    SendEmailOrSMS('PAYMENT_PAID','ACCOUNTS',accountant?.id,getPayout?.created_by_id,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
-                    SendEmailOrSMS('CLIENT_PAYMENT_PAID','SCELLCARE_LEAD',0,getPayout?.created_by_id,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
+                    SendEmailOrSMS('PAYMENT_PAID','SALES_HEAD',sales_head?.id,getPayout?.created_by_id,0,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
+                    SendEmailOrSMS('PAYMENT_PAID','ACCOUNTS',accountant?.id,getPayout?.created_by_id,0,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
+                    SendEmailOrSMS('CLIENT_PAYMENT_PAID','SCELLCARE_LEAD',0,getPayout?.created_by_id,0,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
 
                 }else if(getPayout?.category == 'PREGEN'){
                      let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
                     let accountant:any = await getOne(User,{"role.code":"ACCOUNTS"})
-                    SendEmailOrSMS('PAYMENT_PAID','SALES_HEAD',sales_head?.id,getPayout?.created_by_id,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
-                    SendEmailOrSMS('PAYMENT_PAID','ACCOUNTS',accountant?.id,getPayout?.created_by_id,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
-                    SendEmailOrSMS('CLIENT_PAYMENT_PAID','PREGEN',0,0,getPayout?.created_by_id,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
+                    SendEmailOrSMS('PAYMENT_PAID','SALES_HEAD',sales_head?.id,getPayout?.created_by_id,0,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
+                    SendEmailOrSMS('PAYMENT_PAID','ACCOUNTS',accountant?.id,getPayout?.created_by_id,0,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
+                    SendEmailOrSMS('CLIENT_PAYMENT_PAID','PREGEN',0,0,getPayout?.created_by_id,0,'',{amount:getPayout?.amount/100,transaction_id:getPayout?.payment_transaction_id})
                     // Additional logic for OTHER category if needed
                 }
                 return res.status(200).json(apiResponse.SUCCESS_RESP({}, "Payout Updated Successfully"))

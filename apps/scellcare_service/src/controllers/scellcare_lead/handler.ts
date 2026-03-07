@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse ,JsonWebToken, Role, User, getOne,createDocument,updateDocument,ScellcareLead} from "@transcell-backend/shared-utils";
+import { apiResponse ,JsonWebToken,  User, getOne,ScellcareLead} from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 class Handler {
@@ -75,37 +75,29 @@ class Handler {
                     : String(nextSeqNum);
                 body.lead_unique_id = `${prefix}${nextSeq}`;
             }
+            let lead_data:any = await newService.create(body)
 
-           let role_data:any= await getOne(Role, {code: "SCELLCARE_LEAD"});
+        //     let role_data:any= await getOne(Role, {code: "SCELLCARE_LEAD"});
+        //    if(role_data){
+        //     let role:any = {
+        //         id: role_data?.id,
+        //         name: role_data?.name,
+        //         code: role_data?.code,
+        //     };
 
-           if(role_data){
-            let role:any = {
-                id: role_data?.id,
-                name: role_data?.name,
-                code: role_data?.code,
-            };
+        //     let user_payload={
+        //         role: role,
+        //         first_name:body?.mother_name || '',
+        //         last_name:body?.father_name || '',
+        //         user_name: body?.email || body?.mobile_number || `lead_${Date.now()}`,
+        //         email:body?.email,
+        //         mobile_number:body?.mobile_number,
+        //         scellcare_id: lead_data?.id,
+        //     }
 
-            let user_payload={
-                role: role,
-                first_name:body?.mother_name || '',
-                last_name:body?.father_name || '',
-                user_name: body?.email || body?.mobile_number || `lead_${Date.now()}`,
-                email:body?.email,
-                mobile_number:body?.mobile_number,
-            }
-
-            let user_resp = await createDocument(User, user_payload);
-
-            let resp = await newService.create(body)
-            
-            // After creating lead, update user record to link back to the lead
-            if (user_resp?.id && resp?.id) {
-                await updateDocument(User, { id: user_resp.id }, { scellcare_id: resp.id });
-            }
-           
-            return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'ScellcareLead Created Successfully'));
-
-            }
+        //     await createDocument(User, user_payload);
+        // }
+        return res.status(200).json(apiResponse.SUCCESS_RESP(lead_data, 'ScellcareLead Created Successfully'));
         } catch (err) {
             next(err);
         }
@@ -131,6 +123,29 @@ class Handler {
     async update(req: any, res: any, next: any) {
         try {
             let { body, params } = req
+
+            const orConditions: any[] = [];
+            if (body?.email && String(body.email).trim() !== '') {
+                orConditions.push({ email: body.email });
+            }
+            if (body?.mobile_number && String(body.mobile_number).trim() !== '') {
+                orConditions.push({ mobile_number: body.mobile_number });
+            }
+
+            // Only check for duplicates if at least one identifier is provided
+            let lead_resp:any = null;
+            if (orConditions.length > 0) {
+                let lead_query = { $or: orConditions };
+                lead_resp = await newService.get(lead_query);
+            }
+            console.log("lead_resp---------", lead_resp?.id,  params?.id, typeof params?.id, typeof lead_resp?.id)
+            if (lead_resp && lead_resp?.id !== parseInt(params?.id)) {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Lead Already Exists",
+                    message: `Lead Already Exists`
+                }, "Lead Already Exists"))
+            }
+
             let query = {
                 "id": params?.id,
             }
@@ -265,6 +280,25 @@ class Handler {
             let page_no = 1
             if ((!(typeof query?.page_no === 'undefined')) && parseInt(query?.page_no) !== 0) {
                 page_no = parseInt(query?.page_no)
+            }
+
+            let date_filter: any = {}
+            if (!(typeof query?.from_date === 'undefined' || query?.from_date == "")) {
+                const fromDate = new Date(query?.from_date);
+                fromDate.setHours(0, 0, 0, 0); // Set to the beginning of the day
+                date_filter["$gte"] = fromDate;
+            }
+
+            if (!(typeof query?.to_date === 'undefined' || query?.to_date == "")) {
+                const toDate = new Date(query?.to_date);
+                toDate.setHours(23, 59, 59, 999); // Set to the end of the day
+                date_filter["$lte"] = toDate;
+            }
+
+            if (!(typeof date_filter["$gte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
+            } else if (!(typeof date_filter["$lte"] === 'undefined')) {
+                and_conditions.push({ createdAt: date_filter })
             }
 
             // Merge all conditions properly

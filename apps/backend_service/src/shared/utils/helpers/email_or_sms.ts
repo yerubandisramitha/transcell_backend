@@ -3,7 +3,7 @@ import {
     sendSMSUsingMSG91, sendEmailUsingMSG91,
 
     getOne, createDocument,
-    ScellcareLead, Payout, SalesExecutive, Pregen
+    ScellcareLead, Payout, SalesExecutive, Pregen, Transvidan
 } from '@transcell-backend/shared-utils'
 // import { GetNotificationTemplate } from "../../../controllers/notification_template/dto";
 // import { GetUser } from "../../../controllers/auth/dto";
@@ -47,6 +47,18 @@ const MESSAGE_VARIABLES: Record<string, Record<string, string>> = {
         TRANSACTION_ID: "alphanumeric",
         AMOUNT: "number",
         CATEGORY: "name2",
+    },
+    SALES_HEAD_APPROVAL_REQUEST:{
+        USER_NAME: "name",
+        PACKAGE_TYPE: "type",
+        AMOUNT: "number1",
+        REQUESTED_AMOUNT: "number2",
+    },
+    SALES_HEAD_APPROVAL:{
+        CLIENT_NAME: "name",
+        PACKAGE_TYPE: "package",
+        AMOUNT: "number",
+        REQUESTED_AMOUNT: "number2",
     },
     SALES_HEAD_APPROVAL_REJECTED: {
         CLIENT_NAME: "name",
@@ -105,9 +117,26 @@ const EMAIL_VARIABLES : Record<string, Record<string, string>> = {
     SCELLCARE_WELCOME: {},
     PREGEN_TRANSVIDHAN_WELCOME: {
         USER_NAME: "name",
-        // USER_NAME: "VAR1"
+        FULL_NAME: "VAR1"
     },
-
+    SALES_HEAD_APPROVAL_REQUEST:{
+        USER_NAME: "USER_NAME",
+        PACKAGE_TYPE: "PACKAGE_TYPE",
+        PACKAGE_AMOUNT: "PACKAGE_AMOUNT",
+        REQUESTED_AMOUNT: "REQUESTED_AMOUNT",
+    },
+    SALES_HEAD_APPROVAL:{
+        CLIENT_NAME: "USER_NAME",
+        PACKAGE_TYPE: "PACKAGE_TYPE",
+        AMOUNT: "PACKAGE_AMOUNT",
+        REQUESTED_AMOUNT: "APPROVED_AMOUNT",
+    },
+    SALES_HEAD_APPROVAL_REJECTED: {
+        CLIENT_NAME: "USER_NAME",
+        PACKAGE_TYPE: "PACKAGE_TYPE",
+        AMOUNT: "PACKAGE_AMOUNT",
+        REQUESTED_AMOUNT: "APPROVED_AMOUNT",
+    },
     CLIENT_PAYMENT_PAID: {
         CLIENT_NAME:"USER_NAME",
         TRANSACTION_ID:"TRANSACTION_ID",
@@ -123,10 +152,10 @@ const EMAIL_VARIABLES : Record<string, Record<string, string>> = {
         CURRENT_YEAR:"currentYear"
     },
     PARAMEDIC_ASSIGNMENT: {
-        PARAMEDIC_USER_NAME: "USER_NAME",
+        PARAMEDIC_NAME: "USER_NAME",
         PARAMEDIC_CLIENT_NAME: "CLIENT_NAME",
         CLIENT_UNIQUE_ID: "CLIENT_UNIQUE_ID",
-        PARAMEDIC_NAME: "PARAMEDIC_NAME",
+        PARAMEDIC_USER_NAME: "PARAMEDIC_NAME",
         PARAMEDIC_HOSPITAL_NAME: "HOSPITAL_NAME"
     },
     CLIENT_PARAMEDIC_ASSIGNMENT: {
@@ -307,6 +336,7 @@ const SendEmailOrSMS = async (
     core_user_id = 0,
     lead_id = 0,
     pregen_id = 0,
+    transvidhan_id = 0,
     otp = "",
     initialVariableDetails: any = {}
 ) => {
@@ -465,6 +495,7 @@ const SendEmailOrSMS = async (
 
                 // Common SCELLCARE variables
                 variable_details.user_name = variable_details.user_name || scellcareName;
+                variable_details.full_name = scellcareName;
                 variable_details.client_name = scellcareName || variable_details.client_name;
                 variable_details.paramedic_user_name = lead_resp?.paramedic_details?.paramedic_name;
                 variable_details.client_unique_id = lead_resp?.client_unique_id;
@@ -472,9 +503,13 @@ const SendEmailOrSMS = async (
                 variable_details.paramedic_client_name = lead_resp?.mother_name;
                 variable_details.paramedic_hospital_name = lead_resp?.paramedic_details?.hospital_name;
                 variable_details.category = lead_resp?.payment_package;
-                let technical_report_link = "report link"
-                variable_details.technical_report_url = technical_report_link
-                // variable_details.technical_report_url = lead_resp?.technical_report_link;
+                variable_details.package_type = lead_resp?.payment_package;
+                variable_details.amount = lead_resp?.package_amount;
+                variable_details.package_amount = lead_resp?.package_amount;
+                variable_details.requested_amount = lead_resp?.package_amount_requested;
+                // let technical_report_link = "report link"
+                // variable_details.technical_report_url = technical_report_link
+                variable_details.technical_report_url = lead_resp?.technical_report_link;
 
                 // PARAMEDIC_ASSIGNMENT: user_name = mother_name, client_name = mother_name,
                 // client_unique_id = client_unique_id, paramedic_name and hospital_name from paramedic_details
@@ -523,20 +558,7 @@ const SendEmailOrSMS = async (
 
                 console.log("Template Details ==================>", template_details.sms_description)
 
-                // For SCELLCARE client payouts, also keep email subject/description in sync
-                // if (payout_data) {
-                //     const paidAmountText = String(payout_data.amount / 100);
-
-                //     template_details.subject = template_details.subject.replaceAll("[CATEGORY]", 'SCELLCARE');
-                //     template_details.subject = template_details.subject.replaceAll("[PAID_AMOUNT]", paidAmountText);
-                //     template_details.subject = template_details.subject.replaceAll("[TRANSACTION_ID]", payout_data.payment_transaction_id);
-
-                //     template_details.description = template_details.description.replaceAll("[PAID_AMOUNT]", paidAmountText);
-                //     template_details.description = template_details.description.replaceAll("[CATEGORY]", 'SCELLCARE');
-                //     template_details.description = template_details.description.replaceAll("[TRANSACTION_ID]", payout_data?.payment_transaction_id);
-                // }
-
-                // variable_details.course_name = lead_resp?.course_descriptor?.name
+            
             }
         }
 
@@ -549,9 +571,9 @@ const SendEmailOrSMS = async (
             if (prgegen_resp) {
                 if (notification_user_type === 'PREGEN') {
                     to_mobile_number = prgegen_resp?.mobile_number
+                    to_email = prgegen_resp?.email
                 }
-                to_email = prgegen_resp?.email
-                to_mobile_number = prgegen_resp?.mobile_number
+                // to_mobile_number = prgegen_resp?.mobile_number
 
                 variable_details.user_name =
                     prgegen_resp.first_name + (prgegen_resp.last_name ? ' ' + prgegen_resp.last_name : '')
@@ -559,8 +581,64 @@ const SendEmailOrSMS = async (
                         : prgegen_resp?.email_address !== ''
                             ? prgegen_resp.email_address
                             : prgegen_resp?.mobile_number;
+
+
+                variable_details.full_name =  
+                    prgegen_resp.first_name + (prgegen_resp.last_name ? ' ' + prgegen_resp.last_name : '')
+                        ? prgegen_resp.first_name + (prgegen_resp.last_name ? ' ' + prgegen_resp.last_name : '')    
+                        : prgegen_resp?.email_address !== ''
+                            ? prgegen_resp.email_address
+                            : prgegen_resp?.mobile_number;
+
+                variable_details.client_name = prgegen_resp.first_name + (prgegen_resp.last_name ? ' ' + prgegen_resp.last_name : '')
+                        ? prgegen_resp.first_name + (prgegen_resp.last_name ? ' ' + prgegen_resp.last_name : '')    
+                        : prgegen_resp?.email_address !== ''
+                            ? prgegen_resp.email_address
+                            : prgegen_resp?.mobile_number;
                 // Apply common mapping for [USER_NAME], [OTP], etc. based on MESSAGE_VARIABLES
                 template_details.subject = applySMSVariablesToText(
+                    template_name,
+                    template_details.subject,
+                    variable_details
+                );
+                template_details.description = applySMSVariablesToText(
+                    template_name,
+                    template_details.description,
+                    variable_details
+                );
+
+                template_details.sms_description = applySMSVariablesToText(
+                    template_name,
+                    template_details.sms_description,
+                    variable_details
+                );
+            }
+        }
+
+        if (transvidhan_id != 0) {
+            const filterQuery = {
+                id: transvidhan_id
+            }
+            const tranavidhan_resp: any = await getOne(Transvidan, filterQuery);
+            if (tranavidhan_resp) {
+                if (notification_user_type === 'TRANSVIDHAN') {
+                    to_mobile_number = tranavidhan_resp?.mobile_number
+                    to_email = tranavidhan_resp?.email
+                }
+                variable_details.user_name =
+                    tranavidhan_resp.first_name + (tranavidhan_resp.last_name ? ' ' + tranavidhan_resp.last_name : '')
+                        ? tranavidhan_resp.first_name + (tranavidhan_resp.last_name ? ' ' + tranavidhan_resp.last_name : '')
+                        : tranavidhan_resp?.email !== ''
+                            ? tranavidhan_resp.email
+                            : tranavidhan_resp.mobile_number;
+
+                variable_details.full_name = tranavidhan_resp.first_name + (tranavidhan_resp.last_name ? ' ' + tranavidhan_resp.last_name : '')
+                    ? tranavidhan_resp.first_name + (tranavidhan_resp.last_name ? ' ' + tranavidhan_resp.last_name : '')
+                    : tranavidhan_resp?.email !== ''
+                        ? tranavidhan_resp.email
+                        : tranavidhan_resp.mobile_number;
+
+                    template_details.subject = applySMSVariablesToText(
                     template_name,
                     template_details.subject,
                     variable_details
@@ -621,7 +699,7 @@ const SendEmailOrSMS = async (
                             ...emailVars
                         };
 
-                        await sendEmailUsingMSG91(template_details?.email_template_id, msg91_from_name?.value, msg91_email?.value, msg91_domain?.value, msg91_auth_key?.value, msg91_email_url?.value, "sramitha.yerubandi@adya.ai", "", finalEmailVars)
+                        await sendEmailUsingMSG91(template_details?.email_template_id, msg91_from_name?.value, msg91_email?.value, msg91_domain?.value, msg91_auth_key?.value, msg91_email_url?.value, to_email, "", finalEmailVars)
                         // await sendEmailUsingMSG91(
                         //     "template_11_02_2026_14_02",
                         //     "transcell",
@@ -760,6 +838,7 @@ const SendEmailOrSMS = async (
              user_server_settings_details = await getOne(UserServerSettings, server_query);
             console.log("user server settings for email = >", JSON.stringify(to_email))
             // console.log("=====================================0",template_details)
+            // to_email = "sramitha.yerubandi@adya.ai"
             if (to_email != "" && to_email != null && user_server_settings_details) {
 
                 switch (user_server_settings_details?.code) {
@@ -786,7 +865,7 @@ const SendEmailOrSMS = async (
                             ...emailVars
                         };
 
-                        await sendEmailUsingMSG91(template_details?.email_template_id, msg91_from_name?.value, msg91_email?.value, msg91_domain?.value, msg91_auth_key?.value, msg91_email_url?.value, "sramitha.yerubandi@adya.ai", "", finalEmailVars)
+                        await sendEmailUsingMSG91(template_details?.email_template_id, msg91_from_name?.value, msg91_email?.value, msg91_domain?.value, msg91_auth_key?.value, msg91_email_url?.value, to_email, "", finalEmailVars)
                         // await sendEmailUsingMSG91(
                         //     "template_11_02_2026_14_02",
                         //     "transcell",
@@ -812,7 +891,7 @@ const SendEmailOrSMS = async (
             // }
 
 
-                      const notification_history_data = {
+                const notification_history_data = {
                 message: template_details.sms_description,
                 subject: template_details.subject,
                 user_id: core_user_id,

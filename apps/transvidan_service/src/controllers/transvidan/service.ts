@@ -1,4 +1,4 @@
-import { Transvidan, User,Payout } from '@transcell-backend/shared-utils';
+import { Transvidan, Payout } from '@transcell-backend/shared-utils';
 import {
     createDocument,
     updateDocument,
@@ -9,7 +9,7 @@ import {
     upsertDocument
 } from '@transcell-backend/shared-utils';
 
-import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
+// import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
 
 class TransvidanService {
     async create(data: any) {
@@ -96,16 +96,16 @@ class TransvidanService {
 
 
             //Sample Collection Notifications
-            if(data?.status === "payment-completed"){
-                let accountant:any = await getOne(User,{"role.code":"ACCOUNTS"})
-                SendEmailOrSMS('PAYMENT_PAID','ACCOUNTS',accountant?.id,query?.id,'')
+            // if(data?.status === "payment-completed"){
+            //     let accountant:any = await getOne(User,{"role.code":"ACCOUNTS"})
+            //     SendEmailOrSMS('PAYMENT_PAID','ACCOUNTS',accountant?.id,query?.id,'')
 
-                SendEmailOrSMS('CLIENT_PAYMENT_PAID','TRANSVIDHAN',0,query?.id,'')
-            }
+            //     SendEmailOrSMS('CLIENT_PAYMENT_PAID','TRANSVIDHAN',0,query?.id,'')
+            // }
 
-            if(old_data?.status === "Sample Collection Scheduled" && data?.status === "Report Generated"){
-                SendEmailOrSMS('REPORT_GENERATED','PREGEN',0,query?.id,'')
-            }
+            // if(old_data?.status === "Sample Collection Scheduled" && data?.status === "Report Generated"){
+            //     SendEmailOrSMS('REPORT_GENERATED','PREGEN',0,query?.id,'')
+            // }
 
             return update_record
         } catch (err) {

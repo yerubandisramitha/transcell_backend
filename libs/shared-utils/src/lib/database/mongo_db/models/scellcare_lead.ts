@@ -138,6 +138,7 @@ const paramedicSchema = new mongoose.Schema({
     delivery_date: { type: String },
     hospital_name: { type: String },
     paramedic_name: { type: String },
+    email: { type: String },
     contact_number_1: { type: String },
     contact_number_2: { type: String },
     doctor_name: { type: String },
@@ -190,12 +191,16 @@ const technicalProcessingSchema = new mongoose.Schema({
     received_by: { type: String },
     source_received_by: { type: String },
     kitbox_temperature: { type: String },
+    kitbox_number: { type: String },
     // Contents fields
     blood_bag: { type: Boolean },
     gel_packs: { type: Boolean },
     cord_tissue: { type: Boolean },
     maternal_blood: { type: Boolean },
     checklist_duly_filled: { type: Boolean },
+    edta: { type: Boolean },
+    serum_vial: { type: Boolean },
+    received_volume: { type: String },
     sample_status: { type: String, enum: ['accepted', 'rejected'] },
     interpretation_remarks:{type:String}
 }, { _id: false });

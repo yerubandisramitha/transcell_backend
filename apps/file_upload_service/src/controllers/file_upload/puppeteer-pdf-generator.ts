@@ -13,31 +13,6 @@ const fs = require('fs');
 const path = require('path');
 
 export class PuppeteerPDFGenerator {
-    private static browserInstance: any = null;
-
-    private async getBrowser(): Promise<any> {
-        if (PuppeteerPDFGenerator.browserInstance) {
-            try {
-                await PuppeteerPDFGenerator.browserInstance.version();
-                return PuppeteerPDFGenerator.browserInstance;
-            } catch {
-                PuppeteerPDFGenerator.browserInstance = null;
-            }
-        }
-        PuppeteerPDFGenerator.browserInstance = await puppeteer.launch({
-            headless: true,
-            args: [
-                '--no-sandbox',
-                '--disable-setuid-sandbox',
-                '--disable-dev-shm-usage',
-                '--disable-gpu',
-                '--disable-extensions',
-                '--run-all-compositor-stages-before-draw',
-            ]
-        });
-        return PuppeteerPDFGenerator.browserInstance;
-    }
-
     async generateClientAgreementPDF(lead: any): Promise<Buffer> {
         if (!puppeteer) {
             return this.generateFallbackPDF(lead);
@@ -46,7 +21,10 @@ export class PuppeteerPDFGenerator {
         try {
             const { PDFDocument } = require('pdf-lib');
 
-            const browser = await this.getBrowser();
+            const browser = await puppeteer.launch({
+                headless: true,
+                args: ['--no-sandbox', '--disable-setuid-sandbox']
+            });
 
             const { html, upperRightLogoDataUri, lowerRightLogoDataUri } = await this.generateAgreementHTML(lead);
 
@@ -93,8 +71,7 @@ export class PuppeteerPDFGenerator {
                     </div>`
             });
 
-            await tab1.close();
-            await tab2.close();
+            await browser.close();
 
             // Merge: page 1 from pdf1 (no logos) + pages 2+ from pdf2 (with logos)
             const doc1 = await PDFDocument.load(pdf1Buffer);
@@ -114,7 +91,6 @@ export class PuppeteerPDFGenerator {
             const mergedBytes = await merged.save();
             return Buffer.from(mergedBytes);
         } catch (err) {
-            PuppeteerPDFGenerator.browserInstance = null;
             console.error('Error generating PDF with Puppeteer:', err);
             throw new Error('Failed to generate PDF');
         }
@@ -126,7 +102,10 @@ export class PuppeteerPDFGenerator {
         }
 
         try {
-            const browser = await this.getBrowser();
+            const browser = await puppeteer.launch({
+                headless: true,
+                args: ['--no-sandbox', '--disable-setuid-sandbox']
+            });
 
             const page = await browser.newPage();
             const html = this.generateProductAccountabilityRecordHTML(record);
@@ -144,10 +123,9 @@ export class PuppeteerPDFGenerator {
                 }
             });
 
-            await page.close();
+            await browser.close();
             return Buffer.from(pdfBuffer);
         } catch (err) {
-            PuppeteerPDFGenerator.browserInstance = null;
             console.error('Error generating Product Accountability Record PDF with Puppeteer:', err);
             throw new Error('Failed to generate PDF');
         }
@@ -159,7 +137,10 @@ export class PuppeteerPDFGenerator {
         }
 
         try {
-            const browser = await this.getBrowser();
+            const browser = await puppeteer.launch({
+                headless: true,
+                args: ['--no-sandbox', '--disable-setuid-sandbox']
+            });
 
             const page = await browser.newPage();
             const html = this.generateCombinedReportHTML(reportData, leadData);
@@ -177,10 +158,9 @@ export class PuppeteerPDFGenerator {
                 }
             });
 
-            await page.close();
+            await browser.close();
             return Buffer.from(pdfBuffer);
         } catch (err) {
-            PuppeteerPDFGenerator.browserInstance = null;
             console.error('Error generating Combined Report PDF with Puppeteer:', err);
             throw new Error('Failed to generate PDF');
         }

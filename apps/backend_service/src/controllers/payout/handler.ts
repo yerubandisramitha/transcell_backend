@@ -6,6 +6,7 @@ import { v4 as uuidv4 } from 'uuid';
 import razorpay from 'razorpay'
 
 import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
+import { getLookupCodeId } from "../../shared/utils/helpers/getlookupcodeid";
 
 const jsonWebToken = new JsonWebToken();
 
@@ -464,10 +465,10 @@ class Handler {
         // const razor_pay_secret_key = GlobalEnv.RAZOR_PAY_KEY_SECRET
         let razor_pay_key_id = ''
         let razor_pay_secret_key = ''
-
+        const setting_type_id = await getLookupCodeId('SERVER_SETTING_TYPE', 'PAYMENT_GATEWAY')
         const razorPayData: any = await getOne(UserServerSettings, {
             code: "RAZOR_PAY",
-            setting_type: "PAYMENT_GATEWAY",
+            setting_type_id: setting_type_id,
             is_active: true
         });
 

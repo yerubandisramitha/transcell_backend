@@ -42,7 +42,7 @@ export class PuppeteerPDFGenerator {
                 ...commonOptions,
                 headerTemplate: `
                     <div style="width:100%;text-align:center;font-size:10px;color:#666;padding-top:8px;box-sizing:border-box;">
-                        ScellCare - Client Agreement
+                        Scell Care - Client Agreement
                     </div>`,
                 footerTemplate: `
                     <div style="width:100%;text-align:center;font-size:8px;color:#666;padding-bottom:8px;box-sizing:border-box;">
@@ -57,7 +57,7 @@ export class PuppeteerPDFGenerator {
                 ...commonOptions,
                 headerTemplate: `
                     <div style="width:100%;position:relative;display:flex;align-items:center;box-sizing:border-box;height:100%;padding:6px 0 0 0;">
-                        <div style="position:absolute;left:0;right:0;text-align:center;font-size:10px;color:#666;">ScellCare - Client Agreement</div>
+                        <div style="position:absolute;left:0;right:0;text-align:center;font-size:10px;color:#666;">Scell Care - Client Agreement</div>
                         <div style="margin-left:auto;padding-right:15mm;">
                             <img src="${upperRightLogoDataUri}" style="width:85px;height:85px;object-fit:contain;display:block;" />
                         </div>
@@ -219,7 +219,7 @@ export class PuppeteerPDFGenerator {
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Client Agreement - ScellCare</title>
+            <title>Client Agreement - Scell Care</title>
             <style>
                 @page {
                     margin: 28mm 15mm 20mm 15mm;
@@ -1109,10 +1109,10 @@ export class PuppeteerPDFGenerator {
                     </div>
                 </div>
 
-                <!-- ScellCare Memorandum Section -->
+                <!-- Scell Care Memorandum Section -->
                 <div class="memorandum-section">
                     <div class="memorandum-header">
-                        <h2 class="memorandum-title">SCELLCARE - MEMORANDUM OF AGREEMENT</h2>
+                        <h2 class="memorandum-title">SCELL CARE - MEMORANDUM OF AGREEMENT</h2>
                         <p style="text-align: center; font-style: italic; color: #6b7280; margin-bottom: 20px;">
                             Comprehensive Stem Cell Banking Service Agreement
                         </p>
@@ -1359,11 +1359,11 @@ export class PuppeteerPDFGenerator {
                             <ol style="list-style: decimal; padding-left: 20px; space-y: 8px;">
                                 <li style="margin-bottom: 8px;">
                                     Transcell assures that if the sample stored at its facility is not retrieved for any Client
-                                    specific requirement, Scellcare will use its best efforts to find a suitable HLA match or pay up
+                                    specific requirement, Scell Care will use its best efforts to find a suitable HLA match or pay up
                                     to Rs.20,00,000 (Twenty Lakh only) subject to justification of the requirement.
                                 </li>
                                 <li style="margin-bottom: 8px;">
-                                    In the event that the child's stem cell unit is required for any application, Scellcare supports
+                                    In the event that the child's stem cell unit is required for any application, Scell Care supports
                                     with free of cost treatment at accredited and approved transplant centers in India/ worldwide to
                                     child and his/her immediate family.
                                 </li>
@@ -1684,7 +1684,7 @@ export class PuppeteerPDFGenerator {
                         
                         <div style="margin-bottom: 25px;">
                             <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin-bottom: 15px; border-left: 3px solid #3b82f6;">
-                                <p style="font-weight: 600; margin-bottom: 12px; color: #2c3e50;"><strong>A:</strong> That the Scellcare offers storage for stem cells contained in my child's Cord.</p>
+                                <p style="font-weight: 600; margin-bottom: 12px; color: #2c3e50;"><strong>A:</strong> That the Scell Care offers storage for stem cells contained in my child's Cord.</p>
                                 <p style="line-height: 1.7; font-size: 12px;">
                                     The Cord sample will be uniquely identified and stored at a cryogenic storage facility. Transcell 
                                     will retrieve these cells at my request in accordance with the Client Service Agreement.
@@ -1761,7 +1761,7 @@ export class PuppeteerPDFGenerator {
                         <h3 style="font-size: 20px; font-weight: 700; color: #2c3e50; margin: 30px 0 20px 0; text-transform: uppercase; letter-spacing: 0.5px;">3) USE OF STORED UNIT</h3>
                         <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin-bottom: 25px; border-left: 3px solid #3b82f6;">
                             <p style="line-height: 1.7; font-size: 12px;">
-                                I UNDERSTAND that the decision to use or not to use the stem cells stored under the ScellCare service is strictly between me and my physician.
+                                I UNDERSTAND that the decision to use or not to use the stem cells stored under the Scell Care service is strictly between me and my physician.
                             </p>
                         </div>
 
@@ -1775,7 +1775,7 @@ export class PuppeteerPDFGenerator {
                         <h3 style="font-size: 20px; font-weight: 700; color: #2c3e50; margin: 30px 0 20px 0; text-transform: uppercase; letter-spacing: 0.5px;">5) TRANSCELL SERVICE AGREEMENT</h3>
                         <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin-bottom: 25px; border-left: 3px solid #3b82f6;">
                             <p style="line-height: 1.7; font-size: 12px;">
-                                I agree to pay Transcell all fees required for the ScellCare service as outlined in the service agreement between Transcell and the Client (the "Service Agreement"). In the event I default on any on any payments, Transcell will mail a letter to my last address on file providing me with a 14 days period to make the payment. If I do not make the payment within the 14 days period from the date of notification, Transcell may terminate the Service Agreement and the sample will become the property of Transcell. Upon termination of the Service Agreement by Transcell, Transcell will have no further obligations to the Client.
+                                I agree to pay Transcell all fees required for the Scell Care service as outlined in the service agreement between Transcell and the Client (the "Service Agreement"). In the event I default on any on any payments, Transcell will mail a letter to my last address on file providing me with a 14 days period to make the payment. If I do not make the payment within the 14 days period from the date of notification, Transcell may terminate the Service Agreement and the sample will become the property of Transcell. Upon termination of the Service Agreement by Transcell, Transcell will have no further obligations to the Client.
                             </p>
                         </div>
 
@@ -1802,7 +1802,7 @@ export class PuppeteerPDFGenerator {
                             <p style="font-weight: 700; margin-bottom: 15px; font-size: 16px; color: #2c3e50;">Final Certification:</p>
                             <p style="line-height: 1.7; font-size: 12px;">
                                 By completing this form and providing all signatures, I certify that I have read, understood, and 
-                                agree to all the terms and conditions outlined in this Client Agreement, the Scellcare Memorandum, 
+                                agree to all the terms and conditions outlined in this Client Agreement, the Scell Care Memorandum, 
                                 and the Informed Consent.
                             </p>
                         </div>
@@ -2026,7 +2026,7 @@ export class PuppeteerPDFGenerator {
                     
                     <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px; text-align: center;">
                         <div>
-                            <p style="font-weight: 600; color: #2c3e50; margin-bottom: 5px;">ScellCare</p>
+                            <p style="font-weight: 600; color: #2c3e50; margin-bottom: 5px;">Scell Care</p>
                             <p style="font-size: 11px; color: #2c3e50;">Stem Cell Banking Services</p>
                         </div>
                         <div>
@@ -2822,7 +2822,7 @@ export class PuppeteerPDFGenerator {
 <body>
     <!-- PAGE 1: CERTIFICATE FOR STEMCELL STORAGE -->
     <div class="page">
-        ${scellcareReportUri ? `<img src="${scellcareReportUri}" alt="Scellcare Report Header" class="scellcare-header-img" />` : ''}
+        ${scellcareReportUri ? `<img src="${scellcareReportUri}" alt="Scell Care Report Header" class="scellcare-header-img" />` : ''}
         <div class="page-content">
             <div class="title-main">Certificate</div>
             <div class="title-sub">FOR STEMCELL STORAGE</div>

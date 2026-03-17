@@ -24,11 +24,34 @@ class Handler {
 
     async create(req: any, res: any, next: any) {
         try {
-            // let { body, headers } = req
-            let { body } = req
-            // let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+            let { body, headers } = req
+
+            const orConditions: any[] = [];
+            if (body?.email && String(body.email).trim() !== '') {
+                orConditions.push({ email: body.email });
+            }
+            if (body?.mobile_number && String(body.mobile_number).trim() !== '') {
+                orConditions.push({ mobile_number: body.mobile_number });
+            }
+
+            // Only check for duplicates if at least one identifier is provided
+            let user_resp = null;
+            if (orConditions.length > 0) {
+                let get_query = { $or: orConditions };
+                user_resp = await newService.get(get_query);
+            }
+            if (user_resp) {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "User Already Exists",
+                    message: `User Already Exists`
+                }, "User Already Exists"))
+            }
+
+            
+            // let { body } = req
+            let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
             body.is_active = true;
-            // body.created_by_id = decoded.ID;
+            body.created_by_id = decoded.ID;
             body.createdAt = new Date();
             let resp = await newService.create(body)
 
@@ -62,6 +85,28 @@ class Handler {
     async update(req: any, res: any, next: any) {
         try {
             let { body, params } = req
+
+                        const orConditions: any[] = [];
+            if (body?.email && String(body.email).trim() !== '') {
+                orConditions.push({ email: body.email });
+            }
+            if (body?.mobile_number && String(body.mobile_number).trim() !== '') {
+                orConditions.push({ mobile_number: body.mobile_number });
+            }
+
+            // Only check for duplicates if at least one identifier is provided
+            let user_resp:any = null;
+            if (orConditions.length > 0) {
+                let get_query = { $or: orConditions };
+                user_resp = await newService.get(get_query);
+            }
+            if (user_resp && user_resp?.id !== parseInt(params?.id)) {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "User Already Exists",
+                    message: `User Already Exists`
+                }, "User Already Exists"))
+            }
+
             // let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
             // body.updated_by_id = decoded.ID;
             body.updatedAt = new Date();

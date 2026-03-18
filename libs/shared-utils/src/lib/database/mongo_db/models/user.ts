@@ -16,6 +16,7 @@ const userSchemas = new mongoose.Schema(
         scellcare_id: { type: Number },
         pregen_id: { type: Number },
         transvidan_id: { type: Number },
+        created_by_id: { type: Number },
     },
     { _id: true, timestamps: true }
 )

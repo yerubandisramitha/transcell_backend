@@ -637,7 +637,7 @@ class FileUploadService {
                         type: 'date',
                         min: 0,
                         max: 0,
-                        mandatory: true,
+                        mandatory: false,
                         input_info: 'Please enter the Mother Date of Birth (YYYY-MM-DD)',
                         error_info: 'Please enter a valid date in YYYY-MM-DD format',
                         comments: {
@@ -674,7 +674,7 @@ class FileUploadService {
                         type: 'date',
                         min: 0,
                         max: 0,
-                        mandatory: true,
+                        mandatory: false,
                         input_info: 'Please enter the Father Date of Birth (YYYY-MM-DD)',
                         error_info: 'Please enter a valid date in YYYY-MM-DD format',
                         comments: {
@@ -727,7 +727,7 @@ class FileUploadService {
                         type: 'text',
                         min: 5,
                         max: 100,
-                        mandatory: true,
+                        mandatory: false,
                         input_info: 'Please enter the Email',
                         error_info: 'Email should be a valid email address',
                         comments: {
@@ -743,7 +743,7 @@ class FileUploadService {
                         type: 'text',
                         min: 5,
                         max: 500,
-                        mandatory: true,
+                        mandatory: false,
                         input_info: 'Please enter the Address',
                         error_info: 'Address should not exceed 500 characters',
                         comments: {
@@ -780,7 +780,7 @@ class FileUploadService {
                         type: 'text',
                         min: 2,
                         max: 150,
-                        mandatory: true,
+                        mandatory: false,
                         input_info: 'Please enter the Hospital Name',
                         error_info: 'Hospital Name should contain atleast 2 characters',
                         comments: {
@@ -796,7 +796,7 @@ class FileUploadService {
                         type: 'phone',
                         min: 10,
                         max: 10,
-                        mandatory: true,
+                        mandatory: false,
                         input_info: 'Please enter the Hospital Phone Number',
                         error_info: 'Hospital Phone Number should be 10 digits',
                         comments: {
@@ -812,7 +812,7 @@ class FileUploadService {
                         type: 'text',
                         min: 5,
                         max: 120,
-                        mandatory: true,
+                        mandatory: false,
                         input_info: 'Please enter the Hospital Email Id',
                         error_info: 'Hospital Email should be a valid email address',
                         comments: {
@@ -828,7 +828,7 @@ class FileUploadService {
                         type: 'text',
                         min: 5,
                         max: 500,
-                        mandatory: true,
+                        mandatory: false,
                         input_info: 'Please enter the Hospital Address',
                         error_info: 'Hospital Address should not exceed 500 characters',
                         comments: {
@@ -844,7 +844,7 @@ class FileUploadService {
                         type: 'text',
                         min: 2,
                         max: 100,
-                        mandatory: true,
+                        mandatory: false,
                         input_info: 'Please enter the Hospital City',
                         error_info: 'Hospital City should contain atleast 2 characters',
                         comments: {
@@ -860,7 +860,7 @@ class FileUploadService {
                         type: 'text',
                         min: 2,
                         max: 100,
-                        mandatory: true,
+                        mandatory: false,
                         input_info: 'Please enter the Hospital State',
                         error_info: 'Hospital State should contain atleast 2 characters',
                         comments: {
@@ -876,7 +876,7 @@ class FileUploadService {
                         type: 'text',
                         min: 5,
                         max: 10,
-                        mandatory: true,
+                        mandatory: false,
                         input_info: 'Please enter the Hospital Pincode',
                         error_info: 'Hospital Pincode should be between 5 and 10 characters',
                         comments: {
@@ -892,22 +892,7 @@ class FileUploadService {
             {
                 section_name: 'Lead Information',
                 section_fields: [
-                    {
-                        field_name: 'Delivery Due Date',
-                        type: 'date',
-                        min: 0,
-                        max: 0,
-                        mandatory: true,
-                        input_info: 'Please enter the Delivery Due Date (YYYY-MM-DD)',
-                        error_info: 'Please enter a valid date in YYYY-MM-DD format',
-                        comments: {
-                            heading: 'Rules',
-                            comment_text: 'Date format should be YYYY-MM-DD',
-                            key_details: { model: 'scellcare_lead', field_key: 'delivery_due_date' },
-                        },
-                        prompt: 'enter the delivery due date',
-                        dropdown: [],
-                    },
+                    
                     {
                         field_name: 'Lead Type',
                         type: 'dropdown',
@@ -939,6 +924,22 @@ class FileUploadService {
                         },
                         prompt: 'select yes or no',
                         dropdown: ['yes', 'no'],
+                    },
+                    {
+                        field_name: 'Direct Enrollment',
+                        type: 'dropdown',
+                        min: 0,
+                        max: 0,
+                        mandatory: true,
+                        input_info: 'Please select if Direct Enrollment is required',
+                        error_info: 'Please select true or false',
+                        comments: {
+                            heading: 'Rules',
+                            comment_text: 'Select true or false',
+                            key_details: { model: 'scellcare_lead', field_key: 'is_direct_enrollment' },
+                        },
+                        prompt: 'select true or false',
+                        dropdown: ['true', 'false'],
                     },
                     {
                         field_name: 'Remarks',
@@ -1007,6 +1008,12 @@ class FileUploadService {
 
             console.log("excel_to_json length--------", excel_to_json.length);
 
+            const isCellEmpty = (v: any) =>
+                v === undefined ||
+                v === null ||
+                v === '' ||
+                (typeof v === 'string' && v.trim() === '');
+
             // console.log("excel_to_json ----------", JSON.stringify(excel_to_json))
             for (var i = 3; i < excel_to_json.length; i++) {
                 //   console.log("111111111111111111111111111111111111111111",i);
@@ -1021,7 +1028,8 @@ class FileUploadService {
                     // console.log("excel_to_json[i][j]", cellValue);
                     var keyInfo = allScellcareLeadColumnsFromcsvSchema[j]?.comments?.key_details || allScellcareLeadColumnsFromcsvSchema[j]?.comments[0]?.key_details;
                     // console.log("---------2",allScellcareLeadColumnsFromcsvSchema[j]?.field_name,allScellcareLeadColumnsFromcsvSchema[j]?.mandatory)
-                    if (allScellcareLeadColumnsFromcsvSchema[j]?.mandatory == true && (cellValue == undefined || cellValue == null || cellValue == "")) {
+                    // Use strict empty checks: loose `false == ""` is true in JS, so Excel boolean FALSE was wrongly treated as empty.
+                    if (allScellcareLeadColumnsFromcsvSchema[j]?.mandatory == true && isCellEmpty(cellValue)) {
                         // console.log("errrrrrrrrrrrr", allScellcareLeadColumnsFromcsvSchema[j]?.field_name, cellValue);
                         mandatory_flag = true
                         // Mark this specific cell as null in the row so template can highlight it in red
@@ -1035,7 +1043,7 @@ class FileUploadService {
                         })
 
                     } else {
-                        if (cellValue == undefined || cellValue == null || cellValue == "") {
+                        if (isCellEmpty(cellValue)) {
                             cellValue = ""
                         }
                         // Update the Excel row array if needed for consistency
@@ -1045,7 +1053,13 @@ class FileUploadService {
                     }
                     switch (keyInfo?.model) {
                         case "scellcare_lead": {
-                            if (keyInfo?.field_key && cellValue != null && cellValue !== "" && cellValue !== undefined) {
+                            if (
+                                keyInfo?.field_key &&
+                                cellValue !== undefined &&
+                                cellValue !== null &&
+                                cellValue !== '' &&
+                                !(typeof cellValue === 'string' && cellValue.trim() === '')
+                            ) {
                                 lead_row[keyInfo?.field_key] = cellValue;
                             }
                             break;
@@ -1111,15 +1125,23 @@ class FileUploadService {
                     var leadData = scellcareLeadModels[i];
 
                     // First, check if lead already exists (similar to handler logic)
-                    const emailForCheck = extractEmail(leadData.email);
-                    const mobileForCheck = String(leadData.mobile_number || '');
-                    const existingLeadQuery = {
-                        $or: [
-                            { email: emailForCheck },
-                            { mobile_number: mobileForCheck }
-                        ]
-                    };
-                    const existingLead = await getOne(ScellcareLead, existingLeadQuery);
+                    const emailForCheck = extractEmail(leadData.email).trim();
+                    const mobileForCheck = String(leadData.mobile_number || '').trim();
+                    console.log("emailForCheck", emailForCheck);
+                    console.log("mobileForCheck", mobileForCheck);
+
+                    const duplicateConditions: any[] = [];
+                    if (emailForCheck) {
+                        duplicateConditions.push({ email: emailForCheck });
+                    }
+                    if (mobileForCheck) {
+                        duplicateConditions.push({ mobile_number: mobileForCheck });
+                    }
+
+                    const existingLead =
+                        duplicateConditions.length > 0
+                            ? await getOne(ScellcareLead, { $or: duplicateConditions })
+                            : null;
                     if (existingLead) {
                         errors.push({ Row: i, error: 'Lead Already Exists' });
                         create_error_json_data.push({
@@ -1144,6 +1166,17 @@ class FileUploadService {
                         delivery_due_date: formatDate(leadData.delivery_due_date),
                         lead_type: leadData.lead_type || '',
                         tele_calling_required: leadData.tele_calling_required || '',
+                        is_direct_enrollment: (() => {
+                            const v = leadData.is_direct_enrollment;
+                            if (v === true || v === 1) return true;
+                            if (v === false || v === 0) return false;
+                            if (typeof v === 'string') {
+                                const s = v.trim().toLowerCase();
+                                if (s === 'true' || s === 'yes' || s === '1') return true;
+                                if (s === 'false' || s === 'no' || s === '0') return false;
+                            }
+                            return false;
+                        })(),
                         remarks: leadData.remarks || '',
                         amount_approval_status: '',
                         payment_status: 'NOT-PAID',
@@ -4269,6 +4302,7 @@ class FileUploadService {
                     "Client Status": row?.client_status ?? "",
                     "Lead Type": row?.lead_type ?? "",
                     "Tele Calling Required": row?.tele_calling_required ?? "",
+                    "Is Direct Enrollment": row?.is_direct_enrollment === true ? "Yes" : "No",
                     "Call Outcome": row?.call_outcome ?? "",
                     "Follow Up Date": row?.follow_up_date ?? "",
                     "Assigned Sales Executive": assignedSalesExecutiveName,

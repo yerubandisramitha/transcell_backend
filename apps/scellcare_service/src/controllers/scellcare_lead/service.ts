@@ -33,8 +33,15 @@ class ScellcareLeadService {
         try {
             let old_record:any = await getOne(ScellcareLead, query);
 
-            // Generate client_unique_id if payment_status is PAID or PARTIALLY_PAID and client_unique_id is missing
-            if ((data?.payment_status === 'PAID' || data?.payment_status === 'PARTIALLY_PAID')) {
+            // Generate client_unique_id only when update payload has
+            // payment_type as PAY_LATER or payment_status as PAID / PARTIALLY_PAID.
+            const effectivePaymentType = data?.payment_type;
+            const effectivePaymentStatus = data?.payment_status;
+            if (
+                effectivePaymentType === "PAY_LATER" ||
+                effectivePaymentStatus === "PAID" ||
+                effectivePaymentStatus === "PARTIALLY_PAID"
+            ) {
                 const currentClientUniqueId = old_record?.client_unique_id;
                 // Check if client_unique_id is null, undefined, or empty string
                 if (!currentClientUniqueId || currentClientUniqueId === '' || currentClientUniqueId === null || currentClientUniqueId === undefined) {

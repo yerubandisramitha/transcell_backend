@@ -45,11 +45,18 @@ class Handler {
     async update(req: any, res: any, next: any) {
         try {
             let { body, params } = req
+            const roleId = params?.id;
+            if (!roleId || typeof roleId !== "string") {
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Validation Error",
+                    message: "Role id is required"
+                }, "Invalid role id"));
+            }
             // let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
             // body.updated_by_id = decoded.ID;
             body.updatedAt = new Date();
             let query = {
-                "id": params?.id
+                "id": roleId
             }
             let resp = await newService.update(query, body)
 
@@ -62,8 +69,15 @@ class Handler {
     async delete(req: any, res: any, next: any) {
         try {
             let { params } = req
+            const roleId = params?.id;
+            if (!roleId || typeof roleId !== "string") {
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Validation Error",
+                    message: "Role id is required"
+                }, "Invalid role id"));
+            }
             let query = {
-                "id": params?.id
+                "id": roleId
             }
             let resp = await newService.delete(query)
              return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'Role Deleted Successfully'));
@@ -75,8 +89,15 @@ class Handler {
     async get(req: any, res: any, next: any) {
         try {
             let { params } = req
+            const roleId = params?.id;
+            if (!roleId || typeof roleId !== "string") {
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Validation Error",
+                    message: "Role id is required"
+                }, "Invalid role id"));
+            }
             let query = {
-                "id": params?.id
+                "id": roleId
             }
             
             let resp = await newService.get(query)

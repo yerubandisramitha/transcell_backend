@@ -13,6 +13,10 @@ const OptionalAddressSchema = {
 const mesenCollectionSchema = new mongoose.Schema(
   {
     id: { type: Number, unique: true },
+    client_unique_id: { type: String },
+    cell_unique_id: { type: String },
+
+    cell_condition: { type: String },
 
     // Patient Demographics
     patient_name: { type: String },
@@ -21,6 +25,11 @@ const mesenCollectionSchema = new mongoose.Schema(
     gender: { type: String},
     contact_number: { type: String },
     address: { type: OptionalAddressSchema },
+
+    // Recipient Details
+    recipient_name: { type: String },
+    recipient_contact: { type: String },
+    recipient_address: { type: OptionalAddressSchema },
 
     // Hospital Details
     doctor_name: { type: String },
@@ -42,10 +51,11 @@ const mesenCollectionSchema = new mongoose.Schema(
     // Payment & Dispatch
     mode_of_payment: { type: String, enum: ["CASH", "ONLINE"] },
     date_of_dispatch: { type: Date },
+    mode_of_dispatch: { type: String },
     payment_transaction_datetime:{ type: Date },
     payment_transaction_id: { type: String },
     payment_transaction_receipt_url: { type: String },
-    payment_status: { type: String, enum: ["PENDING", "COMPLETED", "FAILED"] },
+    payment_status: { type: String},
   },
   { timestamps: true }
 );

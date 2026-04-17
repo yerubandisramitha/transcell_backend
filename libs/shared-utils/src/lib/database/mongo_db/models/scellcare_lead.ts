@@ -213,6 +213,14 @@ const addressSchema = new mongoose.Schema({
     postal_code: { type: String },
 }, { _id: false });
 
+const paymentDetailsSchema = new mongoose.Schema({
+    payment_mode: { type: String, enum: ["CASH", "ONLINE"] },
+    payment_amount: { type: Number },
+    payment_transaction_id: { type: String },
+    payment_transaction_datetime: { type: String }, // ISO string
+    payment_receipt_link: { type: String },
+}, { _id: false });
+
 const leadSchema = new mongoose.Schema({
     id: { type: Number, unique: true },
     client_unique_id: { type: String },
@@ -239,6 +247,7 @@ const leadSchema = new mongoose.Schema({
     hospital_info: { type: Object },
     lead_type: { type: String, enum: ['in-person', 'social-media', 'referral', 'other'] },
     tele_calling_required: { type: String, enum: ['yes', 'no'] },
+    is_direct_enrollment: { type: Boolean, default: false },
     remarks: { type: String },
     enrollment_date: { type: String },
 
@@ -269,6 +278,10 @@ const leadSchema = new mongoose.Schema({
     payment_status: { type: String,default:'NOT-PAID' },
     remaining_amount: { type: Number },
 
+    initial_payment_mode: { type: String, enum: ["CASH", "ONLINE"] },
+    doctor_collection_charge_mode: { type: String, enum: ["CASH", "ONLINE"] },
+    initial_payment_details: paymentDetailsSchema,
+    doctor_collection_charge_payment_details: paymentDetailsSchema,
 
     documents: documentsDetailsSchema,
 
@@ -299,6 +312,7 @@ const leadSchema = new mongoose.Schema({
     client_status :{type:String}, // sales enagement phase
     client_status_remarks:{type:String},
     created_by_id: { type: Number },
+    created_by_role: { type: String },
     created_at: { type: Date },
     updated_at: { type: Date },
 }, { timestamps: true, _id: true });

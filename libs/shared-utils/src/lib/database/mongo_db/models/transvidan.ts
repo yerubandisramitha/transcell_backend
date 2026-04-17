@@ -34,7 +34,7 @@ const transvidanSchema = new mongoose.Schema(
         mobile_number: { type: String, required: true },
         email: { type: String, required: false },
         gender: { type: String},
-        address: { type: AddressSchema, required: true },
+        address: { type: OptionalAddressSchema, required: false },
 
         // Nominee Details
         nominee_details: {
@@ -193,6 +193,17 @@ const transvidanSchema = new mongoose.Schema(
         },
 
         total_bags: { type: Number },
+        bag_package_allocations: {
+            type: [
+                {
+                    bag_no: { type: Number },
+                    package_id: { type: Number },
+                    amount_applied: { type: Number },
+                    package_name: { type: String },
+                },
+            ],
+            default: [],
+        },
 
         // Terms and Status
         terms_accepted: { type: Boolean, required: false },
@@ -205,6 +216,10 @@ const transvidanSchema = new mongoose.Schema(
         // Metadata
         source: { type: String },
         enrollment_step: { type: String },
+
+        created_by_id: { type: Number },
+        created_at: { type: Date },
+        updated_at: { type: Date },
     },
     { timestamps: true }
 );

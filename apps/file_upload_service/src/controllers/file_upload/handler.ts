@@ -140,9 +140,9 @@ class Handler {
 
     async downloadScellcareLeadExcel  (req:any, res:any) {
       try {
-        // let { body } = req
-        // let resp = await newService.downloadScellcareLeadExcel({},body,{},{})
-        let resp = { url: "https://storage.googleapis.com/transcell-bucket/excel/excel/file-0e52dc9b-817f-49e8-98c5-195812db4d2a.xlsx" }
+        let { body } = req
+        let resp = await newService.downloadScellcareLeadExcel({},body,{},{})
+        // let resp = { url: "https://storage.googleapis.com/transcell-bucket/excel/excel/file-0e52dc9b-817f-49e8-98c5-195812db4d2a.xlsx" }
         res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Downloaded Successfully"));
            
       } catch (err) {

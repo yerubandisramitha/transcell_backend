@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse, JsonWebToken, Transvidan } from "@transcell-backend/shared-utils";
+import { apiResponse, JsonWebToken, Transvidan, User, getOne } from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
 class Handler {
@@ -239,6 +239,17 @@ class Handler {
                 filterQuery = { "$and": and_conditions }
 
             let resp = await newService.list(filterQuery, per_page, page_no, sort)
+
+            for(let i = 0; i < resp?.resp?.length; i++) {
+                let lead_record = resp?.resp[i]
+
+                if(lead_record?.created_by_id) {
+                   const user_record: any = await getOne(User, { id:  lead_record?.created_by_id });
+                    if (user_record && resp && resp.resp && resp.resp[i]) {
+                        resp.resp[i].created_by_name = user_record.first_name + ' ' + user_record.last_name;
+                    }
+                }
+            }
 
             return res.status(200).json(apiResponse.SUCCESS_RESP_WITH_PAGINATION(resp?.pagination, resp?.resp, "Transvidan Cases retrieved Successfully"))
         } catch (err) {

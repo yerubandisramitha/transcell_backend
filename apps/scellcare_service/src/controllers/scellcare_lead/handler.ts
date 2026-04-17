@@ -32,8 +32,10 @@ class Handler {
             }
 
             let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+            let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
             body.is_active = true;
             body.created_by_id = decoded.ID;
+            body.created_by_role = decoded_role;
             body.createdAt = new Date();
             if (!body.lead_unique_id) {
                 const now = new Date();
@@ -234,7 +236,12 @@ class Handler {
                 //     }
                 // })
                 if (userRoleCode !== 'SALES_EXECUTIVE') {
-                    and_conditions.push({ "assigned_sales_executive": decoded.ID });
+                    and_conditions.push({
+                        $or: [
+                            { "assigned_sales_executive": decoded.ID },
+                            { "created_by_id": decoded.ID }
+                        ]
+                    });
                 }
             }
 

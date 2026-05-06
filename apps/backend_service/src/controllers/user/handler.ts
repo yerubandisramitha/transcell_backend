@@ -6,7 +6,7 @@ const jsonWebToken = new JsonWebToken();
 
 import { GlobalEnv } from '../../config/env'
 
-import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
+// import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
 
 // Initialize email service
 // let emailService: EmailService | null = null;
@@ -379,19 +379,19 @@ class Handler {
 
             console.log("Sending LOGIN_OTP to roleCode:", roleCode, "for user ID:", user?.id);
             if(roleCode==="SCELLCARE_LEAD"){
-            SendEmailOrSMS('LOGIN_OTP', roleCode, 0, user?.id, 0,0, otp)
+            // SendEmailOrSMS('LOGIN_OTP', roleCode, 0, user?.id, 0,0, otp)
             }else if(roleCode==="PREGEN"){
-            SendEmailOrSMS('LOGIN_OTP', roleCode, 0, 0, user?.id,0, otp)
+            // SendEmailOrSMS('LOGIN_OTP', roleCode, 0, 0, user?.id,0, otp)
             }else if (role === "Sales executive" || role.toUpperCase() === "SALES_EXECUTIVE") {
                 user = await newService.getSalesExecutive({ email_address: email });
                 if(user){
-                    SendEmailOrSMS('LOGIN_OTP', "ADMIN_SALES_EXECUTIVE", user?.id, 0, 0,0, otp)
+                    // SendEmailOrSMS('LOGIN_OTP', "ADMIN_SALES_EXECUTIVE", user?.id, 0, 0,0, otp)
                 }else{
                     user = await newService.get({ email: email });
-                    SendEmailOrSMS('LOGIN_OTP', roleCode, user?.id, 0, 0,0, otp)
+                    // SendEmailOrSMS('LOGIN_OTP', roleCode, user?.id, 0, 0,0, otp)
                 }
             }else{    
-            SendEmailOrSMS('LOGIN_OTP', roleCode, user?.id, 0, 0,0, otp)
+            // SendEmailOrSMS('LOGIN_OTP', roleCode, user?.id, 0, 0,0, otp)
             }
 
             // SendEmailOrSMS('PAYMENT_PAID','SALES_HEAD',4,57,0,'',{amount:120000,transaction_id:"order_S7RLDiYOueGH9e"})

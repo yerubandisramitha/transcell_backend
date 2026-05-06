@@ -6,6 +6,7 @@ const payoutSchema = new mongoose.Schema(
     id: { type: Number, unique: true },
     payment_transaction_id: { type: String, required: true},
     client_unique_id: { type: String },
+    user_unique_id: { type: String },
     // paid_by: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     amount: { 
       type: Number, 
@@ -29,6 +30,10 @@ const payoutSchema = new mongoose.Schema(
     },
     notes: { type: String },
     created_by_id: { type: Number },
+    created_by_role: { type: String },
+    payment_stage: { type: String },
+    payment_receipt_link: { type: String },
+    loan_id: { type: String },
   },
   { timestamps: true }
 );

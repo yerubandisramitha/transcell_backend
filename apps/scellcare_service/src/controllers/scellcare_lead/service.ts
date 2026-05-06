@@ -1,5 +1,5 @@
 
-import {SalesExecutive, ScellcareLead,User} from '@transcell-backend/shared-utils';
+import {SalesExecutive, ScellcareLead,User, Payout} from '@transcell-backend/shared-utils';
 import {
     createDocument,
     updateDocument,
@@ -29,7 +29,7 @@ class ScellcareLeadService {
             throw err
         }
     }
-    async update(query: any, data: any) {
+    async update(query: any, data: any, token_user_id?: any, token_user_role?: any) {
         try {
             let old_record:any = await getOne(ScellcareLead, query);
 
@@ -40,7 +40,8 @@ class ScellcareLeadService {
             if (
                 effectivePaymentType === "PAY_LATER" ||
                 effectivePaymentStatus === "PAID" ||
-                effectivePaymentStatus === "PARTIALLY_PAID"
+                effectivePaymentStatus === "PARTIALLY_PAID" ||
+                effectivePaymentStatus === "PAID_VIA_EMI"
             ) {
                 const currentClientUniqueId = old_record?.client_unique_id;
                 // Check if client_unique_id is null, undefined, or empty string
@@ -87,6 +88,53 @@ class ScellcareLeadService {
             }
             let update_record = await updateDocument(ScellcareLead, query, data);
 
+            const resolvedLead = update_record || old_record || {};
+            const payoutLeadUniqueId = resolvedLead?.lead_unique_id || old_record?.lead_unique_id || data?.lead_unique_id;
+            const payoutClientUniqueId = resolvedLead?.client_unique_id || old_record?.client_unique_id || data?.client_unique_id;
+            const payoutCreatedById = token_user_id;
+            const payoutCreatedByRole = token_user_role;
+
+            const createPayoutFromPaymentDetails = async (paymentDetails: any, payment_stage: string) => {
+                if (!paymentDetails?.payment_amount || Number(paymentDetails?.payment_amount) <= 0) return;
+                const payout_payload = {
+                    payment_transaction_id: paymentDetails?.payment_transaction_id || '-',
+                    payment_date: paymentDetails?.payment_transaction_datetime,
+                    amount: Number(paymentDetails?.payment_amount) * 100,
+                    client_unique_id: payoutClientUniqueId,
+                    user_unique_id: payoutLeadUniqueId,
+                    payment_status: 'PAID',
+                    payment_type: paymentDetails?.payment_mode,
+                    payment_receipt_link: paymentDetails?.payment_receipt_link || '',
+                    created_by_id: payoutCreatedById,
+                    created_by_role: payoutCreatedByRole,
+                    payment_stage,
+                    category: 'SCELLCARE',
+                };
+                await createDocument(Payout, payout_payload);
+            };
+
+            const createPayoutFromEmiDetails = async (emiDetails: any) => {
+                if (!emiDetails?.amount || Number(emiDetails?.amount) <= 0) return;
+                const payout_payload = {
+                    payment_transaction_id: emiDetails?.loan_id || '-',
+                    payment_date: emiDetails?.date,
+                    amount: Number(emiDetails?.amount) * 100,
+                    client_unique_id: payoutClientUniqueId,
+                    user_unique_id: payoutLeadUniqueId,
+                    payment_status: 'PAID',
+                    payment_type: 'EMI',
+                    created_by_id: payoutCreatedById,
+                    created_by_role: payoutCreatedByRole,
+                    payment_stage: 'EMI',
+                    category: 'SCELLCARE',
+                };
+                await createDocument(Payout, payout_payload);
+            };
+
+            await createPayoutFromPaymentDetails(data?.initial_payment_details, 'INITIAL_PAYMENT');
+            await createPayoutFromPaymentDetails(data?.doctor_collection_charge_payment_details, 'DOCTOR_COLLECTION_CHARGE');
+            await createPayoutFromEmiDetails(data?.emi_payment_details);
+
             // let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
             // SendEmailOrSMS('SALES_HEAD_APPROVAL_REQUEST','SALES_HEAD',sales_head?.id,query?.id,0,'')
 
@@ -111,16 +159,23 @@ class ScellcareLeadService {
 
 
             // Welcome Notifications =============>
-            if(data?.client_status == "interested"){
-                SendEmailOrSMS('WELCOME_SCELLCARE_LEAD', 'SCELLCARE_LEAD', 0, query?.id, 0, 0, '')
+            if(data?.client_status == "accepted"){
+                SendEmailOrSMS('WELCOME_SCELLCARE', 'SCELLCARE_LEAD', 0, query?.id, 0, 0, '')
             }
 
             // appointment Notifications =============>
-            if(data?.appointment_date != "" && data?.appointment_date != null && data?.appointment_date != undefined){
-                SendEmailOrSMS('APPOINTMENT_SCELLCARE_LEAD', 'SCELLCARE_LEAD', 0, query?.id, 0, 0, '')
+            if(
+                old_record?.status === "new" &&
+                data?.status === "Sales Engagement" &&
+                data?.lead_status === "interested" &&
+                data?.appointment_date != "" &&
+                data?.appointment_date != null &&
+                data?.appointment_date != undefined
+            ){
+                SendEmailOrSMS('SCHEDULE_APPOINTMENT_CLIENT', 'SCELLCARE_LEAD', 0, query?.id, 0, 0, '')
                 let sales_executive:any = await getOne(SalesExecutive,{id:data?.assigned_sales_executive})
                 if(sales_executive){
-                    SendEmailOrSMS('APPOINTMENT_SALES_EXECUTIVE', 'ADMIN_SALES_EXECUTIVE', sales_executive?.id, query?.id, 0, 0, '')
+                    SendEmailOrSMS('SCHEDULE_APPOINTMENT_SALES_EXECUTIVE', 'ADMIN_SALES_EXECUTIVE', sales_executive?.id, query?.id, 0, 0, '')
                 }
 
             }
@@ -166,7 +221,13 @@ class ScellcareLeadService {
                 }
             }
 
-            if(old_record?.payment_status != "PAID" && data?.payment_status == "PAID" && old_record?.remaining_amount != 0 && data?.remaining_amount == 0){
+            if(
+                data?.status !== "Documents" &&
+                old_record?.payment_status != "PAID" &&
+                data?.payment_status == "PAID" &&
+                old_record?.remaining_amount != 0 &&
+                data?.remaining_amount == 0
+            ){
                 SendEmailOrSMS('CLIENT_REPORT_GENERATED','SCELLCARE_LEAD',0,query?.id,0, 0, '')
             }
             return update_record;

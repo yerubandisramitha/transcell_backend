@@ -1,6 +1,7 @@
+// import { SendEmailOrSMS } from "../../shared/utils/helpers/email_or_sms";
 import Service from "./service";
 const newService = new Service()
-import { apiResponse ,JsonWebToken,  User, getOne,ScellcareLead} from "@transcell-backend/shared-utils";
+import { apiResponse, JsonWebToken, User, getOne, ScellcareLead, SalesExecutive } from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 class Handler {
@@ -124,7 +125,10 @@ class Handler {
 
     async update(req: any, res: any, next: any) {
         try {
-            let { body, params } = req
+            let { body, params, headers } = req
+
+            let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+            let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
 
             const orConditions: any[] = [];
             if (body?.email && String(body.email).trim() !== '') {
@@ -155,7 +159,7 @@ class Handler {
             let getRecord = await newService.get(query)
              if (getRecord) {
                 body.updatedAt = new Date();
-                let resp = await newService.update(query, body)
+                let resp = await newService.update(query, body, decoded.ID, decoded_role)
                 return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'ScellcareLead Updated Successfully'));
             } else {
                 return res.status(404).json(apiResponse.FAILURE_RESP({}, {
@@ -189,7 +193,7 @@ class Handler {
             let query = {
                 "id": params?.id
             }
-            
+
             let resp = await newService.get(query)
              if (resp) {
                 return res.status(200).json(apiResponse.SUCCESS_RESP(resp, "ScellcareLead Retrieved Successfully"))
@@ -255,9 +259,12 @@ class Handler {
             }
 
             if (decoded_role === 'SALES_HEAD') {
-                // Sales Head can view records where amount_approval_status is not empty
+                // Sales Head can view records where amount_approval_status is not empty or created_by_id matches
                 and_conditions.push({
-                    "amount_approval_status": { $ne: '', $exists: true }
+                    $or: [
+                        { "amount_approval_status": { $ne: '', $exists: true } },
+                        { "created_by_id": decoded.ID }
+                    ]
                 })
             }
 
@@ -330,14 +337,25 @@ class Handler {
             for(let i = 0; i < resp?.resp?.length; i++) {
                 let lead_record = resp?.resp[i]
 
-                if(lead_record?.created_by_id) {
-                   const user_record: any = await getOne(User, { id:  lead_record?.created_by_id });
-                    if (user_record && resp && resp.resp && resp.resp[i]) {
-                        resp.resp[i].created_by_name = user_record.first_name + ' ' + user_record.last_name;
+                if (lead_record?.created_by_id) {
+                    const useSalesExecutive = lead_record?.created_by_role === 'SALES_EXECUTIVE'
+                        && lead_record?.created_by_id === lead_record?.assigned_sales_executive;
+
+                    if (useSalesExecutive) {
+                        const creatorSalesExecutive: any = await getOne(SalesExecutive, { id: lead_record.created_by_id });
+                        const creator: any = Array.isArray(creatorSalesExecutive) ? creatorSalesExecutive[0] : creatorSalesExecutive;
+                        if (creator && resp && resp.resp && resp.resp[i]) {
+                            resp.resp[i].created_by_name = creator.full_name;
+                        }
+                    } else {
+                        const user_record: any = await getOne(User, { id: lead_record.created_by_id });
+                        const creator: any = Array.isArray(user_record) ? user_record[0] : user_record;
+                        if (creator && resp && resp.resp && resp.resp[i]) {
+                            resp.resp[i].created_by_name = creator.first_name + ' ' + (creator.last_name || '');
+                        }
                     }
                 }
             }
-            
 
              return res.status(200).json(apiResponse.SUCCESS_RESP_WITH_PAGINATION(resp?.pagination, resp?.resp, "ScellcareLead retrieved Successfully"))
         } catch (err) {

@@ -221,6 +221,12 @@ const paymentDetailsSchema = new mongoose.Schema({
     payment_receipt_link: { type: String },
 }, { _id: false });
 
+const emiPaymentDetailsSchema = new mongoose.Schema({
+    amount: { type: Number },
+    loan_id: { type: String },
+    date: { type: String },
+}, { _id: false });
+
 const leadSchema = new mongoose.Schema({
     id: { type: Number, unique: true },
     client_unique_id: { type: String },
@@ -282,6 +288,7 @@ const leadSchema = new mongoose.Schema({
     doctor_collection_charge_mode: { type: String, enum: ["CASH", "ONLINE"] },
     initial_payment_details: paymentDetailsSchema,
     doctor_collection_charge_payment_details: paymentDetailsSchema,
+    emi_payment_details: emiPaymentDetailsSchema,
 
     documents: documentsDetailsSchema,
 

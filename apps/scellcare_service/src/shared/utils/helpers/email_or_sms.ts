@@ -42,6 +42,9 @@ const MESSAGE_VARIABLES: Record<string, Record<string, string>> = {
         USER_NAME: "name",
         OTP: "number",
     },
+    WELCOME_SCELLCARE: {
+        USER_NAME: "name",
+    },
     CLIENT_PAYMENT_PAID: {
         CLIENT_NAME: "name",
         TRANSACTION_ID: "alphanumeric",
@@ -104,6 +107,20 @@ const MESSAGE_VARIABLES: Record<string, Record<string, string>> = {
         CLIENT_NAME: "name",
         CLIENT_UNIQUE_ID: "alphanumeric",
         TECHNICAL_REPORT_URL: "url",
+    },
+    SCHEDULE_APPOINTMENT_SALES_EXECUTIVE: {
+        SALES_PERSON_NAME: "name1",
+        DATE: "date",
+        TIME: "time",
+        USER_NAME: "name2",
+        SALES_EXECUTIVE_NUMBER: "number",
+    },
+    SCHEDULE_APPOINTMENT_CLIENT: {
+        USER_NAME: "name",
+        DATE: "date",
+        TIME: "time",
+        SALES_PERSON_NAME: "name2",
+        SALES_EXECUTIVE_NUMBER: "number",
     }
 };
 
@@ -114,7 +131,7 @@ const EMAIL_VARIABLES : Record<string, Record<string, string>> = {
         CURRENT_YEAR: "year",
         USER_EMAIL: "USER_EMAIL"
     },
-    SCELLCARE_WELCOME: {},
+    WELCOME_SCELLCARE: {},
     PREGEN_TRANSVIDHAN_WELCOME: {
         USER_NAME: "name",
         FULL_NAME: "VAR1"
@@ -183,7 +200,27 @@ const EMAIL_VARIABLES : Record<string, Record<string, string>> = {
         CLIENT_UNIQUE_ID: "CLIENT_UNIQUE_ID",
         TECHNICAL_REPORT_URL: "REPORT_LINK",
         CURRENT_YEAR: "year"
-    }
+    },
+    SCHEDULE_APPOINTMENT_CLIENT: {
+        USER_NAME: "USER_NAME",
+        DATE: "Date",
+        TIME: "time",
+        SALES_PERSON_NAME: "Sales_person_Name",
+        SALES_EXECUTIVE_NUMBER: "Number"
+    },
+    SCHEDULE_APPOINTMENT_SALES_EXECUTIVE: {
+        SALES_PERSON_NAME: "SALES_PERSON_NAME",
+        DATE: "Date",
+        TIME: "time",
+        USER_NAME: "USER_NAME",
+        NUMBER: "Number"
+    },
+    CLIENT_REPORT_GENERATED: {
+        CLIENT_NAME: "USER_NAME",
+        CLIENT_UNIQUE_ID: "CLIENT_UNIQUE_ID",
+        TECHNICAL_REPORT_URL: "REPORT_LINK",
+        CURRENT_YEAR: "year"
+    },
 }
 
 // Allow OTP alias to reuse LOGIN_OTP mapping
@@ -510,6 +547,29 @@ const SendEmailOrSMS = async (
                 // let technical_report_link = "report link"
                 // variable_details.technical_report_url = technical_report_link
                 variable_details.technical_report_url = lead_resp?.technical_report_link;
+                variable_details.date = lead_resp?.appointment_date || variable_details?.date;
+                variable_details.time = lead_resp?.appointment_time || variable_details?.time;
+                variable_details.number = lead_resp?.mobile_number || variable_details?.number;
+
+                // Appointment templates need sales executive details
+                if (
+                    template_name === "SCHEDULE_APPOINTMENT_CLIENT" ||
+                    template_name === "SCHEDULE_APPOINTMENT_SALES_EXECUTIVE"
+                ) {
+                    const salesExecutiveId = lead_resp?.assigned_sales_executive;
+                    if (salesExecutiveId) {
+                        const appointmentSalesExecutive: any = await getOne(SalesExecutive, { id: salesExecutiveId });
+                        if (appointmentSalesExecutive) {
+                            variable_details.sales_person_name =
+                                appointmentSalesExecutive?.full_name || variable_details?.sales_person_name;
+                            // For sales executive template, USER_NAME should be lead/client name
+                            variable_details.user_name = lead_resp?.mother_name || variable_details?.user_name;
+                            // Number in template refers to sales executive contact
+                            variable_details.sales_executive_number =
+                                appointmentSalesExecutive?.primary_phone || variable_details?.number;
+                        }
+                    }
+                }
 
                 // PARAMEDIC_ASSIGNMENT: user_name = mother_name, client_name = mother_name,
                 // client_unique_id = client_unique_id, paramedic_name and hospital_name from paramedic_details

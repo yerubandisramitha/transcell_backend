@@ -49,7 +49,7 @@ const mesenCollectionSchema = new mongoose.Schema(
     cost: { type: Number },
 
     // Payment & Dispatch
-    mode_of_payment: { type: String, enum: ["CASH", "ONLINE"] },
+    mode_of_payment: { type: String},
     date_of_dispatch: { type: Date },
     mode_of_dispatch: { type: String },
     payment_transaction_datetime:{ type: Date },

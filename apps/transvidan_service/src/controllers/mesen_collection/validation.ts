@@ -34,7 +34,7 @@ const MesenCollectionSchema = z.object({
   total_cells: z.number().optional(),
   cost: z.number().optional(),
 
-  mode_of_payment: z.enum(['CASH', 'ONLINE']).optional(),
+  mode_of_payment: z.string().optional(),
   date_of_dispatch: z.union([z.string(), z.date()]).optional()
 });
 

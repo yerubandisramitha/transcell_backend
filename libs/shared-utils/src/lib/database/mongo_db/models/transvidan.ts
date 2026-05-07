@@ -148,7 +148,23 @@ const transvidanSchema = new mongoose.Schema(
         payment_receipt_link: { type: String },
         payment_transaction_notes: { type: String },
         payment_status: { type: String },
+        payment_type: { type: String },
+        fully_paid: { type: Boolean },
+        pending_amount: { type: Number },
 
+
+        payment_history: [{
+            amount: { type: Number },
+            payment_mode: { type: String, enum: ["CASH", "ONLINE"] },
+            payment_type: { type: String, enum: ["FULL_PAYMENT", "PARTIAL_PAYMENT", "PAY_LATER"] },
+            payment_online_mode: { type: String },
+            transaction_id: { type: String },
+            transaction_datetime: { type: String },
+            transaction_status: { type: String },
+            receipt_link: { type: String },
+            transaction_notes: { type: String },
+        }],
+  
         // Sample Collection / Processing (optional)
         sample_collection_datetime: { type: Date }, // stored as Date
         sample_received_datetime: { type: Date }, // stored as Date

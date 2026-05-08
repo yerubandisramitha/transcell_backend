@@ -67,7 +67,7 @@ class LookupCodeService {
     async adminDashboard(query: any) {
         try {
             let totalLeads = await ScellcareLead.countDocuments({})
-            let totalTransvidanRecords = await Transvidan.countDocuments({ })
+            let totalTransvidanRecords = await Transvidan.countDocuments({})
 
 
             // Calculate total amount for paid payouts
@@ -135,7 +135,7 @@ class LookupCodeService {
                 ? (totalPayoutAmountResult[0].totalAmount / 100)
                 : 0;
 
-            let reportGenerated = await Pregen.countDocuments({status: "Report Generated" });
+            let reportGenerated = await Pregen.countDocuments({ status: "Report Generated" });
             let completed = reportGenerated; // Same as reportGenerated
 
             let paymentPending = await Pregen.countDocuments({ payment_status: "pending" });
@@ -168,7 +168,7 @@ class LookupCodeService {
         try {
             const totalTransvidanRecords = await Transvidan.countDocuments(query || {});
 
-            
+
             // status is sample-processing OR product-shipment
             let productReceivedCount = await Transvidan.countDocuments({
                 status: { $in: ["sample-processing", "product-shipment"] }
@@ -310,12 +310,36 @@ class LookupCodeService {
         };
     }
 
-    private async buildCounsellorMetrics() {
-        const totalLeads = await ScellcareLead.countDocuments({});
-        const rejectedLeads = await ScellcareLead.countDocuments({ call_outcome: "rejected" });
-        const followUpLeads = await ScellcareLead.countDocuments({ call_outcome: "follow-up" });
-        const notInterestedLeads = await ScellcareLead.countDocuments({ call_outcome: "not-interested" });
-        const interestedLeads = await ScellcareLead.countDocuments({ call_outcome: "interested" });
+    private async buildCounsellorMetrics(userContext: { email?: string | null } = {}) {
+        const email = userContext?.email || "";
+        let baseFilter: any = {};
+        
+        if (email) {
+            const user: any = await getOne(User, { email: email });
+            const userRecord = Array.isArray(user) ? user[0] : user;
+            if (userRecord) {
+                baseFilter = {
+                    created_by_role: 'COUNSELLOR',
+                    created_by_id: userRecord.id
+                };
+            }
+        }
+
+        const totalLeads = await ScellcareLead.countDocuments(baseFilter);
+        const rejectedLeads = await ScellcareLead.countDocuments({
+            $and: [
+                baseFilter,
+                { $or: [{ call_outcome: "rejected" }, { status: "Rejected" }] }
+            ]
+        });
+        const followUpLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "follow-up" });
+        const notInterestedLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "not-interested" });
+        const interestedLeads = await ScellcareLead.countDocuments({
+            $and: [
+                baseFilter,
+                { $or: [{ call_outcome: "interested" }, { client_status: "accepted" }] }
+            ]
+        });
 
         return {
             totalLeads,
@@ -368,16 +392,29 @@ class LookupCodeService {
         } else {
             // If salesExecutive exists, use assigned_sales_executive filter
             const salesExecId = salesExecutive.id;
-            baseFilter = { assigned_sales_executive: salesExecId };
+            baseFilter = {
+                $or: [
+                    { assigned_sales_executive: salesExecId },
+                    { created_by_role: 'SALES_EXECUTIVE', created_by_id: salesExecId }
+                ]
+            };
         }
 
         const totalEnrollments = await ScellcareLead.countDocuments(baseFilter);
-        const interestedLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "interested" });
+        const interestedLeads = await ScellcareLead.countDocuments({
+            $and: [
+                baseFilter,
+                { $or: [{ call_outcome: "interested" }, { client_status: "accepted" }] }
+            ]
+        });
         const notInterestedLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "not-interested" });
         const rejectedLeads = await ScellcareLead.countDocuments({
-            ...baseFilter,
-            $or: [{ call_outcome: "rejected" }, { status: "Rejected" }],
+            $and: [
+                baseFilter,
+                { $or: [{ call_outcome: "rejected" }, { status: "Rejected" }] }
+            ]
         });
+        
         const followUpLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "follow-up" });
 
         const leads = await ScellcareLead.find(
@@ -448,34 +485,34 @@ class LookupCodeService {
         // Get amounts from Payout collection with date filter
         // Amounts are stored as *100, so we sum and divide by 100
         const scellcarePayoutResult = await Payout.aggregate([
-            { 
-                $match: { 
+            {
+                $match: {
                     ...payoutDateFilter,
                     payment_status: 'PAID',
                     category: 'SCELLCARE'
-                } 
+                }
             },
             { $group: { _id: null, totalAmount: { $sum: '$amount' } } }
         ]);
 
         const pregenPayoutResult = await Payout.aggregate([
-            { 
-                $match: { 
+            {
+                $match: {
                     ...payoutDateFilter,
                     payment_status: 'PAID',
                     category: 'PREGEN'
-                } 
+                }
             },
             { $group: { _id: null, totalAmount: { $sum: '$amount' } } }
         ]);
 
         const transvidanPayoutResult = await Payout.aggregate([
-            { 
-                $match: { 
+            {
+                $match: {
                     ...payoutDateFilter,
                     payment_status: 'PAID',
                     category: 'TRANSVIDHAN'
-                } 
+                }
             },
             { $group: { _id: null, totalAmount: { $sum: '$amount' } } }
         ]);
@@ -558,7 +595,7 @@ class LookupCodeService {
             console.log("transvidan------------------", transvidan.payment_status)
             if (paymentStatus === "PAID") {
                 transvidanCompletedCount += 1;
-            } else  {
+            } else {
                 transvidanPendingCount += 1;
             }
         }
@@ -607,7 +644,7 @@ class LookupCodeService {
 
             // COUNSELLOR: only counsellor metrics
             if (roleCode === "COUNSELLOR") {
-                const counsellorMetrics = await this.buildCounsellorMetrics();
+                const counsellorMetrics = await this.buildCounsellorMetrics(userContext);
                 return { counsellorMetrics };
             }
 

@@ -183,8 +183,8 @@ class ScellcareLeadService {
             // Package approval Notifications =============>
 
             if(data?.amount_approval_status == 'PENDING'){
-              let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
-              SendEmailOrSMS('SALES_HEAD_APPROVAL_REQUEST','SALES_HEAD',sales_head?.id,query?.id,0, 0, '')
+                let sales_head:any = await getOne(User,{"role.code":"SALES_HEAD"})
+                SendEmailOrSMS('SALES_HEAD_APPROVAL_REQUEST','SALES_HEAD',sales_head?.id,query?.id,0, 0, '')
             }else if(data?.amount_approval_status == 'APPROVED'){
                 SendEmailOrSMS('SALES_HEAD_APPROVAL','SCELLCARE_LEAD',0,query?.id,0, 0, '')
             }else if(data?.amount_approval_status == 'REJECTED'){
@@ -222,11 +222,11 @@ class ScellcareLeadService {
             }
 
             if(
-                data?.status !== "Documents" &&
-                old_record?.payment_status != "PAID" &&
-                data?.payment_status == "PAID" &&
-                old_record?.remaining_amount != 0 &&
-                data?.remaining_amount == 0
+                data?.status !== "Documents" ||
+                (old_record?.payment_status != "PAID" &&
+                data?.payment_status == "PAID") ||
+                (old_record?.remaining_amount != 0 &&
+                data?.remaining_amount == 0)
             ){
                 SendEmailOrSMS('CLIENT_REPORT_GENERATED','SCELLCARE_LEAD',0,query?.id,0, 0, '')
             }

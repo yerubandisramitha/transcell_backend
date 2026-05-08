@@ -249,6 +249,14 @@ class Handler {
                 }
             }
 
+            if(decoded_role == "COUNSELLOR" || decoded_role == "CHANNEL_PARTNER"){
+                and_conditions.push({
+                    $or: [
+                        { "created_by_id": decoded.ID }
+                    ]
+                })
+            }
+
             if (decoded_role === 'SCELLCARE_TECHNICAL') {
                 // Technical can view: Sample Collection, Technical Processing, Generated PDF
                 and_conditions.push({
@@ -338,20 +346,37 @@ class Handler {
                 let lead_record = resp?.resp[i]
 
                 if (lead_record?.created_by_id) {
-                    const useSalesExecutive = lead_record?.created_by_role === 'SALES_EXECUTIVE'
-                        && lead_record?.created_by_id === lead_record?.assigned_sales_executive;
-
-                    if (useSalesExecutive) {
-                        const creatorSalesExecutive: any = await getOne(SalesExecutive, { id: lead_record.created_by_id });
-                        const creator: any = Array.isArray(creatorSalesExecutive) ? creatorSalesExecutive[0] : creatorSalesExecutive;
-                        if (creator && resp && resp.resp && resp.resp[i]) {
-                            resp.resp[i].created_by_name = creator.full_name;
+                    if (lead_record?.created_by_role === 'SALES_EXECUTIVE' && !lead_record?.assigned_sales_executive) {
+                        const user_record: any = await getOne(User, { id: lead_record.created_by_id });
+                        const user_creator: any = Array.isArray(user_record) ? user_record[0] : user_record;
+                        
+                        if (user_creator && user_creator.role && user_creator.role.code === 'SALES_EXECUTIVE') {
+                            if (resp && resp.resp && resp.resp[i]) {
+                                resp.resp[i].created_by_name = user_creator.first_name + ' ' + (user_creator.last_name || '');
+                            }
+                        } else {
+                            const creatorSalesExecutive: any = await getOne(SalesExecutive, { id: lead_record.created_by_id });
+                            const creator: any = Array.isArray(creatorSalesExecutive) ? creatorSalesExecutive[0] : creatorSalesExecutive;
+                            if (creator && resp && resp.resp && resp.resp[i]) {
+                                resp.resp[i].created_by_name = creator.full_name;
+                            }
                         }
                     } else {
-                        const user_record: any = await getOne(User, { id: lead_record.created_by_id });
-                        const creator: any = Array.isArray(user_record) ? user_record[0] : user_record;
-                        if (creator && resp && resp.resp && resp.resp[i]) {
-                            resp.resp[i].created_by_name = creator.first_name + ' ' + (creator.last_name || '');
+                        const useSalesExecutive = lead_record?.created_by_role === 'SALES_EXECUTIVE'
+                            && lead_record?.created_by_id === lead_record?.assigned_sales_executive;
+
+                        if (useSalesExecutive) {
+                            const creatorSalesExecutive: any = await getOne(SalesExecutive, { id: lead_record.created_by_id });
+                            const creator: any = Array.isArray(creatorSalesExecutive) ? creatorSalesExecutive[0] : creatorSalesExecutive;
+                            if (creator && resp && resp.resp && resp.resp[i]) {
+                                resp.resp[i].created_by_name = creator.full_name;
+                            }
+                        } else {
+                            const user_record: any = await getOne(User, { id: lead_record.created_by_id });
+                            const creator: any = Array.isArray(user_record) ? user_record[0] : user_record;
+                            if (creator && resp && resp.resp && resp.resp[i]) {
+                                resp.resp[i].created_by_name = creator.first_name + ' ' + (creator.last_name || '');
+                            }
                         }
                     }
                 }

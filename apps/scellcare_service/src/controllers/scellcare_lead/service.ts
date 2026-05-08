@@ -91,6 +91,14 @@ class ScellcareLeadService {
             const resolvedLead = update_record || old_record || {};
             const payoutLeadUniqueId = resolvedLead?.lead_unique_id || old_record?.lead_unique_id || data?.lead_unique_id;
             const payoutClientUniqueId = resolvedLead?.client_unique_id || old_record?.client_unique_id || data?.client_unique_id;
+
+            if (data?.client_unique_id) {
+                await Payout.updateMany(
+                    { lead_unique_id: payoutLeadUniqueId },
+                    { $set: { client_unique_id: data.client_unique_id } }
+                );
+            }
+
             const payoutCreatedById = token_user_id;
             const payoutCreatedByRole = token_user_role;
 

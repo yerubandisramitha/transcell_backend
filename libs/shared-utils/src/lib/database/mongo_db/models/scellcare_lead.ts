@@ -266,6 +266,7 @@ const leadSchema = new mongoose.Schema({
     appointment_type: { type: String, enum: ['in-person', 'on-call'] },
     appointment_address: addressSchema,
     call_remarks: { type: String },
+    appointment_history: { type: [Object] },
 
     payment_package: { type: String },
     package_amount: { type: Number },

@@ -188,14 +188,18 @@ class Handler {
             let and_conditions: any = []
             let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
             let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded?.role?.code;
-          
+
             if (!(typeof query?.payment_transaction_id === 'undefined')) {
                 filterQuery.payment_transaction_id = query?.payment_transaction_id
             }
-            console.log("decoded_role------------------", decoded_role)
 
-            if(decoded_role !== 'ADMIN' && decoded_role !== 'MASTER' && decoded_role !== "ACCOUNTS") {
-                console.log("addingg createdby filter")
+            if(decoded_role=="SCELLCARE"){
+                let scellcare:any = await getOne(ScellcareLead, { id: decoded.ID });
+                if(scellcare){
+                    filterQuery.user_unique_id = scellcare?.user_unique_id;
+                    filterQuery.client_unique_id = scellcare?.client_unique_id;
+                }
+            }else if(decoded_role !== 'ADMIN' && decoded_role !== 'MASTER' && decoded_role !== "ACCOUNTS") {
                 filterQuery.created_by_id = decoded.ID
             }
 
@@ -206,13 +210,13 @@ class Handler {
             let date_filter: any = {}
             if (!(typeof query?.from_date === 'undefined' || query?.from_date == "")) {
                 const fromDate = new Date(query?.from_date);
-                fromDate.setHours(0, 0, 0, 0); // Set to the beginning of the day
+                fromDate.setHours(0, 0, 0, 0);
                 date_filter["$gte"] = fromDate;
             }
 
             if (!(typeof query?.to_date === 'undefined' || query?.to_date == "")) {
                 const toDate = new Date(query?.to_date);
-                toDate.setHours(23, 59, 59, 999); // Set to the end of the day
+                toDate.setHours(23, 59, 59, 999);
                 date_filter["$lte"] = toDate;
             }
 
@@ -229,228 +233,70 @@ class Handler {
                 page_no = parseInt(query?.page_no)
             }
 
-            // Keep a copy of requested pagination for grouping scenario
-            const requestedPerPage = per_page;
-            const requestedPageNo = page_no;
-
             if (and_conditions.length > 0)
                 filterQuery = { ...filterQuery, "$and": and_conditions }
 
-            console.log("filterQuery------------------", filterQuery)
-            let resp = await newService.list(filterQuery, per_page, page_no, sort)
+            // SCELLCARE: grouped by user_unique_id with aggregation pagination
+            if (query?.category === 'SCELLCARE') {
+                const scellcareResp = await newService.listScellcareGrouped(filterQuery, per_page, page_no, sort);
+                const groups = scellcareResp?.resp || [];
 
-            // Track which SCELLCARE user_unique_id (lead_unique_id) values appear in this page
-            const scellcareUserUniqueIdSet = new Set<string>();
-
-            for (let i = 0; i < resp?.resp?.length; i++) {
-                let payout = resp?.resp[i]
-                console.log("payout------------------", payout?.created_by_id, payout?.category)
-
-                if (payout?.category === 'SCELLCARE') {
-                    const lead_query: any = payout?.user_unique_id
-                        ? { lead_unique_id: payout.user_unique_id }
-                        : (payout?.client_unique_id ? { client_unique_id: payout.client_unique_id } : null);
-
-                    const lead: any = lead_query ? await getOne(ScellcareLead, lead_query) : null;
-                    if (lead && resp && resp.resp && resp.resp[i]) {
-                        
-                        // resp.resp[i].created_by_name = lead.mother_name;
-                        // resp.resp[i].created_by_mobile = lead.mobile_number;
-                        // resp.resp[i].created_by_email = lead.email;
-                        // resp.resp[i].client_unique_id = lead.client_unique_id;
-                        // resp.resp[i].user_unique_id = lead.lead_unique_id;
-
-                        if (lead.lead_unique_id) {
-                            scellcareUserUniqueIdSet.add(lead.lead_unique_id);
-                        } else if (payout?.user_unique_id) {
-                            scellcareUserUniqueIdSet.add(payout.user_unique_id);
-                        }
-                    }
-
-                    // Only for SCELLCARE: created_by details based on created_by_role
-                    if (payout?.created_by_id && resp && resp.resp && resp.resp[i]) {
-                        if (payout?.created_by_role === 'SCELLCARE_LEAD') {
-                            const creatorLead: any = await getOne(ScellcareLead, { id: payout.created_by_id });
-                            if (creatorLead) {
-                                resp.resp[i].created_by_name = creatorLead.mother_name;
-                                resp.resp[i].created_by_mobile = creatorLead.mobile_number;
-                                resp.resp[i].created_by_email = creatorLead.email;
-                            }
-                        } else if (payout?.created_by_role === 'SALES_EXECUTIVE') {
-                            console.log("fetching sales executive for payout created_by_id", payout.created_by_id)
-                            const creatorSalesExecutive: any = await getOne(SalesExecutive, { id: payout.created_by_id });
-                            if (creatorSalesExecutive) {
-                                resp.resp[i].created_by_name = creatorSalesExecutive.full_name;
-                                resp.resp[i].created_by_mobile = creatorSalesExecutive.primary_phone;
-                                resp.resp[i].created_by_email = creatorSalesExecutive.email_address;
-                            }
-                        } else {
-                            const creatorUser: any = await getOne(User, { id: payout.created_by_id });
-                            if (creatorUser) {
-                                resp.resp[i].created_by_name = creatorUser.first_name + ' ' + (creatorUser.last_name || '');
-                                resp.resp[i].created_by_mobile = creatorUser.mobile_number;
-                                resp.resp[i].created_by_email = creatorUser.email;
-                            }
-                        }
-                    }
-                } else if (payout?.created_by_id && payout?.category === 'PREGEN') {
-                    const pregen: any = await getOne(Pregen, { id: payout?.created_by_id });
-                    if (pregen && resp && resp.resp && resp.resp[i]) {
-                        resp.resp[i].created_by_name = pregen.first_name + ' ' + (pregen.last_name || '');
-                        resp.resp[i].created_by_mobile = pregen.mobile_number;
-                        resp.resp[i].created_by_email = pregen.email;
-                        resp.resp[i].client_unique_id = pregen.client_unique_id;
-                    }
-                } else if (payout?.created_by_id && payout?.category === 'TRANSVIDHAN') {
-                    const user: any = await getOne(User, { id: payout?.created_by_id });
-                    if (user && resp && resp.resp && resp.resp[i]) {
-                        resp.resp[i].created_by_name = user.first_name + ' ' + (user.last_name || '');
-                        resp.resp[i].created_by_mobile = user.mobile_number;
-                        resp.resp[i].created_by_email = user.email;
-
+                for (const group of groups) {
+                    await attachCreatorDetails(group);
+                    const lead: any = group.user_unique_id
+                        ? await getOne(ScellcareLead, { lead_unique_id: group.user_unique_id })
+                        : null;
+                    if (lead) {
+                        group.client_unique_id = lead.client_unique_id || group.client_unique_id;
                     }
                 }
+
+                return res.status(200).json(
+                    apiResponse.SUCCESS_RESP_WITH_PAGINATION(scellcareResp?.pagination, groups, "LookupCode retrieved Successfully")
+                );
             }
 
-            let listPayload: any = resp?.resp;
-            // let paginationPayload: any = resp?.pagination;
+            // TRANSVIDHAN: grouped by client_unique_id with aggregation pagination
+            if (query?.category === 'TRANSVIDHAN') {
+                const transvidhanResp = await newService.listTransvidhanGrouped(filterQuery, per_page, page_no, sort);
+                const groups = transvidhanResp?.resp || [];
 
-            // If any SCELLCARE clients are present on this page, fetch *all* payouts
-            // for those client_unique_id values and group them by client.
-            const scellcareUserUniqueIds = Array.from(scellcareUserUniqueIdSet);
-            if (scellcareUserUniqueIds.length > 0) {
-                const scellcareLeads: any[] = await ScellcareLead.find(
-                    { lead_unique_id: { $in: scellcareUserUniqueIds } },
-                    { id: 1, mother_name: 1, client_unique_id: 1, lead_unique_id: 1, mobile_number: 1, email: 1 }
-                ).lean();
-
-                const leadByUserUniqueId: Map<string, any> = new Map();
-                for (const lead of scellcareLeads || []) {
-                    if (lead?.lead_unique_id) {
-                        leadByUserUniqueId.set(lead.lead_unique_id, lead);
+                for (const group of groups) {
+                    if (group?.created_by_id) {
+                        const user: any = await getOne(User, { id: group.created_by_id });
+                        if (user) {
+                            group.created_by_name = user.first_name + ' ' + (user.last_name || '');
+                            group.created_by_mobile = user.mobile_number;
+                            group.created_by_email = user.email;
+                        }
                     }
                 }
 
-                if (scellcareUserUniqueIds.length > 0) {
-                    const scellcareFilter: any = {
-                        payment_status: "PAID",
-                        user_unique_id: { $in: scellcareUserUniqueIds },
-                    };
+                return res.status(200).json(
+                    apiResponse.SUCCESS_RESP_WITH_PAGINATION(transvidhanResp?.pagination, groups, "LookupCode retrieved Successfully")
+                );
+            }
 
-                    if (!(typeof query?.category === "undefined")) {
-                        scellcareFilter.category = query.category;
-                    } else {
-                        scellcareFilter.category = "SCELLCARE";
-                    }
+            // PREGEN, CELL, and other categories: flat list with normal DB pagination
+            let resp = await newService.list(filterQuery, per_page, page_no, sort)
+            let listPayload: any = resp?.resp;
 
-                    if (and_conditions.length > 0) {
-                        scellcareFilter.$and = and_conditions;
-                    }
-
-                    const allScellcareResp = await newService.list(
-                        scellcareFilter,
-                        -1,
-                        1,
-                        sort
-                    );
-                    const allScellcarePayouts = Array.isArray(allScellcareResp?.resp)
-                        ? allScellcareResp.resp
-                        : [];
-
-                    // Attach lead identifiers and creator details for these payouts
-                    for (let i = 0; i < allScellcarePayouts.length; i++) {
-                        const p = allScellcarePayouts[i];
-                        const lead = p?.user_unique_id ? leadByUserUniqueId.get(p.user_unique_id) : null;
-                        if (lead) {
-                            p.client_unique_id = lead.client_unique_id || p.client_unique_id;
-                            p.user_unique_id = lead.lead_unique_id;
-                        }
-
-                        if (p?.created_by_id) {
-                            if (p?.created_by_role === 'SCELLCARE_LEAD') {
-                                const creatorLead: any = await getOne(ScellcareLead, { id: p.created_by_id });
-                                if (creatorLead) {
-                                    p.created_by_name = creatorLead.mother_name;
-                                    p.created_by_mobile = creatorLead.mobile_number;
-                                    p.created_by_email = creatorLead.email;
-                                }
-                            } else if (p?.created_by_role === 'SALES_EXECUTIVE') {
-                                const creatorSalesExecutive: any = await getOne(SalesExecutive, { id: p.created_by_id });
-                                if (creatorSalesExecutive) {
-                                    p.created_by_name = creatorSalesExecutive.full_name;
-                                    p.created_by_mobile = creatorSalesExecutive.primary_phone;
-                                    p.created_by_email = creatorSalesExecutive.email_address;
-                                }
-                            } else {
-                                const creatorUser: any = await getOne(User, { id: p.created_by_id });
-                                if (creatorUser) {
-                                    p.created_by_name = creatorUser.first_name + ' ' + (creatorUser.last_name || '');
-                                    p.created_by_mobile = creatorUser.mobile_number;
-                                    p.created_by_email = creatorUser.email;
-                                }
-                            }
-                        }
-                    }
-
-                    const byClient: Record<string, { client_unique_id: string; created_by_name: string; created_by_mobile: string; created_by_email: string; category: string; total_amount: number; payout_count: number; payouts: any[]; _latestCreatedAt?: any }> = {};
-                    for (const row of allScellcarePayouts) {
-                        const key = row?.user_unique_id ?? row?.client_unique_id ?? `lead_${row?.created_by_id}`;
-                        if (!byClient[key]) {
-                            byClient[key] = {
-                                client_unique_id: row?.client_unique_id ?? "N/A",
-                                created_by_name: row?.created_by_name ?? "N/A",
-                                created_by_mobile: row?.created_by_mobile ?? "N/A",
-                                created_by_email: row?.created_by_email ?? "N/A",
-                                category: row?.category ?? "N/A",
-                                total_amount: 0,
-                                payout_count: 0,
-                                payouts: [],
-                                _latestCreatedAt: row?.createdAt,
-                            };
-                        }
-                        byClient[key].total_amount += Number(row?.amount ?? 0);
-                        byClient[key].payout_count += 1;
-                        byClient[key].payouts.push(row);
-                    }
-
-                    const groupedArray = Object.values(byClient);
-
-                    // Keep PREGEN / TRANSVIDHAN (and any non-SCELLCARE) rows from the original page
-                    const nonScellcare = Array.isArray(resp?.resp)
-                        ? resp.resp.filter((row: any) => row?.category !== "SCELLCARE")
-                        : [];
-
-                    const combinedArray = [...groupedArray, ...nonScellcare];
-
-                    // Sort combined result by createdAt (or latest payout createdAt for grouped SCELLCARE)
-                    combinedArray.sort((a: any, b: any) => {
-                        const aDate = a._latestCreatedAt || a.createdAt;
-                        const bDate = b._latestCreatedAt || b.createdAt;
-                        const aTime = aDate ? new Date(aDate).getTime() : 0;
-                        const bTime = bDate ? new Date(bDate).getTime() : 0;
-                        return bTime - aTime; // newest first
-                    });
-
-                    if (requestedPerPage > 0) {
-                        const start = (requestedPageNo - 1) * requestedPerPage;
-                        const end = start + requestedPerPage;
-                        listPayload = combinedArray.slice(start, end);
-                       
-                    } else {
-                        // No pagination requested: return all grouped + non-SCELLCARE records
-                        listPayload = combinedArray;
-                      
+            for (let i = 0; i < listPayload?.length; i++) {
+                let payout = listPayload[i];
+                if (payout?.created_by_id && payout?.category === 'PREGEN') {
+                    const pregen: any = await getOne(Pregen, { id: payout.created_by_id });
+                    if (pregen) {
+                        listPayload[i].created_by_name = pregen.first_name + ' ' + (pregen.last_name || '');
+                        listPayload[i].created_by_mobile = pregen.mobile_number;
+                        listPayload[i].created_by_email = pregen.email;
+                        listPayload[i].client_unique_id = pregen.client_unique_id;
                     }
                 }
             }
 
             return res.status(200).json(
-                apiResponse.SUCCESS_RESP_WITH_PAGINATION(
-                    resp?.pagination,
-                    listPayload,
-                    "LookupCode retrieved Successfully"
-                )
-            )
+                apiResponse.SUCCESS_RESP_WITH_PAGINATION(resp?.pagination, listPayload, "LookupCode retrieved Successfully")
+            );
         } catch (err) {
             next(err);
         }
@@ -670,6 +516,32 @@ class Handler {
                 name: "Handler Error",
                 message: `${err}`
             }, "Handler error"))
+        }
+    }
+}
+
+async function attachCreatorDetails(group: any) {
+    if (!group?.created_by_id) return;
+    if (group.created_by_role === 'SCELLCARE_LEAD') {
+        const creatorLead: any = await getOne(ScellcareLead, { id: group.created_by_id });
+        if (creatorLead) {
+            group.created_by_name = creatorLead.mother_name;
+            group.created_by_mobile = creatorLead.mobile_number;
+            group.created_by_email = creatorLead.email;
+        }
+    } else if (group.created_by_role === 'SALES_EXECUTIVE') {
+        const creatorSalesExecutive: any = await getOne(SalesExecutive, { id: group.created_by_id });
+        if (creatorSalesExecutive) {
+            group.created_by_name = creatorSalesExecutive.full_name;
+            group.created_by_mobile = creatorSalesExecutive.primary_phone;
+            group.created_by_email = creatorSalesExecutive.email_address;
+        }
+    } else {
+        const creatorUser: any = await getOne(User, { id: group.created_by_id });
+        if (creatorUser) {
+            group.created_by_name = creatorUser.first_name + ' ' + (creatorUser.last_name || '');
+            group.created_by_mobile = creatorUser.mobile_number;
+            group.created_by_email = creatorUser.email;
         }
     }
 }

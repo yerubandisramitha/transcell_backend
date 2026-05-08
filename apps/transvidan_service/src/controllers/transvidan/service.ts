@@ -32,7 +32,7 @@ class TransvidanService {
         try {
             let old_data: any = await getOne(Transvidan, query);
 
-            if ((data?.payment_status === 'PAID')) {
+            if (['PAID', 'PARTIALLY_PAID', 'PAYMENT_PENDING'].includes(data?.payment_status)) {
                 const currentClientUniqueId = old_data?.client_unique_id;
 
                 // Check if client_unique_id is null, undefined, or empty string
@@ -79,18 +79,23 @@ class TransvidanService {
             }
             let update_record = await updateDocument(Transvidan, query, data);
 
-            if(data?.payment_status === 'PAID'){
-                let payout_payload={
-                    payment_transaction_id: data?.payment_transaction_id || '-',
-                    payment_date: data?.payment_transaction_datetime,
-                    amount: data?.payment_final_amount*100,
-                    client_unique_id:data?.client_unique_id,
+            if (['PAID', 'PARTIALLY_PAID'].includes(data?.payment_status)) {
+                // Extract payment details from the latest entry in history if available (for subsequent payments)
+                const latestPayment = Array.isArray(data.payment_history) && data.payment_history.length > 0 
+                    ? data.payment_history[data.payment_history.length - 1] 
+                    : null;
+
+                let payout_payload = {
+                    payment_transaction_id: latestPayment?.transaction_id || data?.payment_transaction_id || '-',
+                    payment_date: latestPayment?.transaction_datetime || data?.payment_transaction_datetime,
+                    amount: (latestPayment?.amount || data?.payment_final_amount || 0) * 100,
+                    client_unique_id: data?.client_unique_id || old_data?.client_unique_id,
                     payment_status: 'PAID',
-                    payment_type: data?.payment_mode,
+                    payment_type: latestPayment?.payment_mode || data?.payment_mode,
                     created_by_id: user_id,
                     category: 'TRANSVIDHAN',
                 }
-                 await createDocument(Payout, payout_payload);
+                await createDocument(Payout, payout_payload);
             }
 
 

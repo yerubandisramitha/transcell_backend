@@ -42,6 +42,10 @@ const MESSAGE_VARIABLES: Record<string, Record<string, string>> = {
         USER_NAME: "name",
         OTP: "number",
     },
+    PREGEN_LOGIN_OTP: {
+        USER_NAME: "name",
+        OTP: "number",
+    },
     CLIENT_PAYMENT_PAID: {
         CLIENT_NAME: "name",
         TRANSACTION_ID: "alphanumeric",
@@ -109,6 +113,12 @@ const MESSAGE_VARIABLES: Record<string, Record<string, string>> = {
 
 const EMAIL_VARIABLES : Record<string, Record<string, string>> = {
     LOGIN_OTP: {
+        USER_NAME: "USER_NAME",
+         OTP:"OTP",
+        CURRENT_YEAR: "year",
+        USER_EMAIL: "USER_EMAIL"
+    },
+    PREGEN_LOGIN_OTP: {
         USER_NAME: "USER_NAME",
          OTP:"OTP",
         CURRENT_YEAR: "year",

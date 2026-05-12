@@ -229,13 +229,15 @@ class ScellcareLeadService {
                 }
             }
 
-            if(
-                data?.status !== "Documents" ||
-                (old_record?.payment_status != "PAID" &&
-                data?.payment_status == "PAID") ||
-                (old_record?.remaining_amount != 0 &&
-                data?.remaining_amount == 0)
-            ){
+            const isReportAlreadyGenerated =
+                old_record?.status == "Generated PDF" &&
+                old_record?.technical_report_link !== "";
+
+            const isPaymentJustCompleted =
+                (old_record?.payment_status != "PAID" && data?.payment_status == "PAID") ||
+                (old_record?.remaining_amount != 0 && data?.remaining_amount == 0);
+
+            if (isReportAlreadyGenerated && isPaymentJustCompleted) {
                 SendEmailOrSMS('CLIENT_REPORT_GENERATED','SCELLCARE_LEAD',0,query?.id,0, 0, '')
             }
             return update_record;

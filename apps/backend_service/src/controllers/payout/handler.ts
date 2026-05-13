@@ -427,6 +427,13 @@ class Handler {
         };
 
         console.log("razorpay payload", options);
+        let user_unique_id: any = '';
+        if(request['category'] === 'SCELLCARE') {
+            let scellcare_record:any = await getOne(ScellcareLead, { id: decoded.ID });
+            if(scellcare_record) {
+                user_unique_id = scellcare_record?.lead_unique_id
+            }
+        }
 
 
         await razorClient.orders.create(
@@ -444,7 +451,7 @@ class Handler {
                     payment_transaction_id: razorpayOrderDetails?.id,
                     created_by_id: decoded.ID,
                     category: request["category"],
-
+                    user_unique_id: request["category"]=="SCELLCARE"? user_unique_id:""
                 }
                 console.log("----------  payment data--------------", create_payout)
                 let resp = await newService.create(create_payout)

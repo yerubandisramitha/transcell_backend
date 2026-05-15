@@ -2358,12 +2358,12 @@ export class PuppeteerPDFGenerator {
         const formatTestResult = (value: string) => {
             if (!value) return 'N/A';
             const lower = value.toLowerCase();
+            if (lower.includes('non-reactive') || lower.includes('negative')) {
+                return lower.includes('non-reactive') ? 'Non-Reactive' : 'Negative';
+            }
             if (lower.includes('reactive') || lower.includes('positive')) {
                 const text = lower.includes('reactive') ? 'Reactive' : 'Positive';
                 return `<strong>${text}</strong>`;
-            }
-            if (lower.includes('non-reactive') || lower.includes('negative')) {
-                return lower.includes('non-reactive') ? 'Non-Reactive' : 'Negative';
             }
             return value;
         };

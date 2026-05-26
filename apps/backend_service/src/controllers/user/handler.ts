@@ -1,7 +1,7 @@
 
 import Service from "./service";
 const newService = new Service()
-import { apiResponse ,JsonWebToken,generateRandomDigits} from "@transcell-backend/shared-utils";
+import { apiResponse ,JsonWebToken,generateRandomDigits, TerritoryManager, getOne} from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 import { GlobalEnv } from '../../config/env'
@@ -306,6 +306,9 @@ class Handler {
                 user = await newService.getScellcareLead({ email: email });
             }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
                 user = await newService.getPregen({ email: email });
+            }else if (role.toUpperCase() === "TERRITORY_MANAGER" || role.toUpperCase() === "TERRITORY MANAGER") {
+                const tmRecords: any = await getOne(TerritoryManager, { email: email });
+                user = Array.isArray(tmRecords) ? tmRecords[0] : tmRecords;
             }else if (role === "Sales executive" || role.toUpperCase() === "SALES_EXECUTIVE") {
                 user = await newService.getSalesExecutive({ email_address: email });
                 if (!user) {
@@ -371,6 +374,7 @@ class Handler {
                 SCELLCARE_LEAD: 'SCELLCARE_LEAD',
                 PREGEN: 'PREGEN',
                 PREGEN_TECHNICAL: 'PREGEN_TECHNICAL',
+                TERRITORY_MANAGER: 'TERRITORY_MANAGER',
             };
 
             // Normalise role string and map to one of the above codes
@@ -390,6 +394,10 @@ class Handler {
                     user = await newService.get({ email: email });
                     SendEmailOrSMS('LOGIN_OTP', roleCode, user?.id, 0, 0,0, otp)
                 }
+            }else if(roleCode === "TERRITORY_MANAGER"){
+                 const tmRecords: any = await getOne(TerritoryManager, { email: email });
+                 user = Array.isArray(tmRecords) ? tmRecords[0] : tmRecords;
+                SendEmailOrSMS('LOGIN_OTP', roleCode, user?.id, 0, 0,0, otp)
             }else{    
                 SendEmailOrSMS('LOGIN_OTP', roleCode, user?.id, 0, 0,0, otp)
             }
@@ -471,6 +479,14 @@ class Handler {
                 user = await newService.getScellcareLead({ email: email });
             }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
                 user = await newService.getPregen({ email: email });
+            }else if (role.toUpperCase() === "TERRITORY_MANAGER" || role.toUpperCase() === "TERRITORY MANAGER") {
+                const tmRecords: any = await getOne(TerritoryManager, { email: email });
+                user = Array.isArray(tmRecords) ? tmRecords[0] : tmRecords;
+                if (user) {
+                    user.role = "TERRITORY_MANAGER";
+                    final_name = user.name;
+                    // email and mobile_number are already correctly named on TerritoryManager
+                }
             }else if (role === "Sales executive" || role.toUpperCase() === "SALES_EXECUTIVE") {
                 user = await newService.getSalesExecutive({ email_address: email });
                 if (!user) {
@@ -502,6 +518,9 @@ class Handler {
             const data: any = {}
             if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
                 final_name = user.mother_name || "";
+            }else if (role.toUpperCase() === "TERRITORY_MANAGER" || role.toUpperCase() === "TERRITORY MANAGER") {
+                user.role = "TERRITORY_MANAGER";
+                final_name = final_name || user.name || "";
             }else if (role === "Sales executive" || role.toUpperCase() === "SALES_EXECUTIVE") {
                 user.role = "SALES_EXECUTIVE";
                 final_name = final_name; 

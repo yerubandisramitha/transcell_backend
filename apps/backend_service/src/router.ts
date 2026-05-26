@@ -13,6 +13,7 @@ import NotificationTemplateRouter from './controllers/notification_template/rout
 import csvRouter from './controllers/csv/router';
 import userServerSettingsRouter from './controllers/user_server_settings/router';
 import paymentTypeRouter from  './controllers/payment_type/router';
+import territoryManagerRouter from './controllers/territory_manager/router';
 
 const router = express.Router();
 
@@ -29,6 +30,7 @@ router.use('/notification_template', NotificationTemplateRouter);
 router.use('/csv', csvRouter);
 router.use('/user_server_settings', userServerSettingsRouter);
 router.use('/payment_type', paymentTypeRouter);
+router.use('/territory_manager', territoryManagerRouter);
 
 
 export default router;

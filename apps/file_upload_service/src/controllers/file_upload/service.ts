@@ -16,7 +16,8 @@ import {
     Pregen,
     getOne,
     createDocument,
-    ExcelHelper
+    ExcelHelper,
+    TerritoryManager
 } from '@transcell-backend/shared-utils';
 const reportService = new ReportService();
 const excel4node = require('excel4node');
@@ -4190,8 +4191,21 @@ class FileUploadService {
                 const userRecord = Array.isArray(user) ? user[0] : user;
                 const userRoleCode = userRecord?.role?.code;
                 if (userRoleCode !== 'SALES_EXECUTIVE') {
-                    and_conditions.push({ assigned_sales_executive: decoded.ID });
+                    and_conditions.push({
+                        $or: [
+                            { "assigned_sales_executive": decoded.ID },
+                            { "created_by_id": decoded.ID }
+                        ]
+                    });
                 }
+            }
+
+            if(decoded_role == "COUNSELLOR" || decoded_role == "CHANNEL_PARTNER"){
+                and_conditions.push({
+                    $or: [
+                        { "created_by_id": decoded.ID }
+                    ]
+                })
             }
 
             if (decoded_role === 'SCELLCARE_TECHNICAL') {
@@ -4202,11 +4216,24 @@ class FileUploadService {
                 });
             }
 
-            if (decoded_role === 'SALES_HEAD') {
-                and_conditions.push({
-                    amount_approval_status: { $ne: '', $exists: true }
-                });
+            if (decoded_role === 'TERRITORY_MANAGER') {
+                const territoryManager: any = await getOne(TerritoryManager, { id: decoded.ID });
+                const tmRecord = Array.isArray(territoryManager) ? territoryManager[0] : territoryManager;
+                
+                if (tmRecord && tmRecord.assigned_sales_executives && tmRecord.assigned_sales_executives.length > 0) {
+                    and_conditions.push({
+                        "assigned_sales_executive": { $in: tmRecord.assigned_sales_executives }
+                    });
+                } else {
+                    and_conditions.push({ "assigned_sales_executive": { $in: [] } });
+                }
             }
+
+            // if (decoded_role === 'SALES_HEAD') {
+            //     and_conditions.push({
+            //         amount_approval_status: { $ne: '', $exists: true }
+            //     });
+            // }
 
             if (query?.search) {
                 filterQuery.$or = [

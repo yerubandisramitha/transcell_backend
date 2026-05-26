@@ -3,7 +3,7 @@ import {
     sendSMSUsingMSG91, sendEmailUsingMSG91,
 
     getOne, createDocument,
-    ScellcareLead, Payout, SalesExecutive, Pregen, Transvidan
+    ScellcareLead, Payout, SalesExecutive, Pregen, Transvidan, TerritoryManager
 } from '@transcell-backend/shared-utils'
 // import { GetNotificationTemplate } from "../../../controllers/notification_template/dto";
 // import { GetUser } from "../../../controllers/auth/dto";
@@ -414,6 +414,42 @@ const SendEmailOrSMS = async (
                             : sales_executive_resp?.email_address !== ''
                                 ? sales_executive_resp.email_address
                                 : sales_executive_resp.primary_phone;
+
+                    // Apply common mapping for [USER_NAME], [OTP], etc. based on MESSAGE_VARIABLES
+                    template_details.subject = applySMSVariablesToText(
+                        template_name,
+                        template_details.subject,
+                        variable_details
+                    );
+                    template_details.description = applySMSVariablesToText(
+                        template_name,
+                        template_details.description,
+                        variable_details
+                    );
+
+                    template_details.sms_description = applySMSVariablesToText(
+                        template_name,
+                        template_details.sms_description,
+                        variable_details
+                    );
+                }
+            } else if (notification_user_type === 'TERRITORY_MANAGER') {
+                console.log("Fetching Territory Manager details for user id:", core_user_id)
+                const user_query = {
+                    id: core_user_id
+                }
+                const tm_resp: any = await getOne(TerritoryManager, user_query);
+                const territory_manager_resp = Array.isArray(tm_resp) ? tm_resp[0] : tm_resp;
+                if (territory_manager_resp) {
+                    to_email = territory_manager_resp?.email
+                    to_mobile_number = territory_manager_resp?.mobile_number
+
+                    variable_details.user_name =
+                        territory_manager_resp.name && territory_manager_resp.name !== ''
+                            ? territory_manager_resp.name
+                            : territory_manager_resp?.email && territory_manager_resp.email !== ''
+                                ? territory_manager_resp.email
+                                : territory_manager_resp.mobile_number;
 
                     // Apply common mapping for [USER_NAME], [OTP], etc. based on MESSAGE_VARIABLES
                     template_details.subject = applySMSVariablesToText(

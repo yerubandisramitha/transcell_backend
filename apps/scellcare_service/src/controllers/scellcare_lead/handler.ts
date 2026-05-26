@@ -1,7 +1,7 @@
 // import { SendEmailOrSMS } from "../../shared/utils/helpers/email_or_sms";
 import Service from "./service";
 const newService = new Service()
-import { apiResponse, JsonWebToken, User, getOne, ScellcareLead, SalesExecutive } from "@transcell-backend/shared-utils";
+import { apiResponse, JsonWebToken, User, getOne, ScellcareLead, SalesExecutive, TerritoryManager } from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 class Handler {
@@ -266,15 +266,36 @@ class Handler {
                 })
             }
 
-            if (decoded_role === 'SALES_HEAD') {
-                // Sales Head can view records where amount_approval_status is not empty or created_by_id matches
-                and_conditions.push({
-                    $or: [
-                        { "amount_approval_status": { $ne: '', $exists: true } },
-                        { "created_by_id": decoded.ID }
-                    ]
-                })
+            if (decoded_role === 'TERRITORY_MANAGER') {
+                // const user: any = await getOne(User, { id: decoded.ID });
+                // const userRecord = Array.isArray(user) ? user[0] : user;
+                
+                // if (userRecord && userRecord.email) {
+                    const territoryManager: any = await getOne(TerritoryManager, { id: decoded.ID });
+                    const tmRecord = Array.isArray(territoryManager) ? territoryManager[0] : territoryManager;
+                    
+                    if (tmRecord && tmRecord.assigned_sales_executives && tmRecord.assigned_sales_executives.length > 0) {
+                        and_conditions.push({
+                            "assigned_sales_executive": { $in: tmRecord.assigned_sales_executives }
+                        });
+                    } else {
+                        // If no assigned sales executives, fetch nothing
+                        and_conditions.push({ "assigned_sales_executive": { $in: [] } });
+                    }
+                // } else {
+                //     and_conditions.push({ "assigned_sales_executive": { $in: [] } });
+                // }
             }
+
+            // if (decoded_role === 'SALES_HEAD') {
+            //     // Sales Head can view records where amount_approval_status is not empty or created_by_id matches
+            //     and_conditions.push({
+            //         $or: [
+            //             { "amount_approval_status": { $ne: '', $exists: true } },
+            //             { "created_by_id": decoded.ID }
+            //         ]
+            //     })
+            // }
 
             if (query?.search) {
                 filterQuery.$or = [

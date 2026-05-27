@@ -2,14 +2,14 @@ import { z } from 'zod';
 import { apiResponse } from "@transcell-backend/shared-utils";
 
 // Main address schema with all required fields for primary addresses
-const AddressSchema = z.object({
-    street_no: z.string().min(1, "Street No. is required"),
-    block: z.string().min(1, "Block is required"),
-    area: z.string().min(1, "Area is required"),
-    city: z.string().min(1, "City is required"),
-    state: z.string().min(1, "State is required"),
-    pincode: z.string().regex(/^\d{6}$/, "Pincode must be a 6-digit number")
-});
+// const AddressSchema = z.object({
+//     street_no: z.string().min(1, "Street No. is required"),
+//     block: z.string().min(1, "Block is required"),
+//     area: z.string().min(1, "Area is required"),
+//     city: z.string().min(1, "City is required"),
+//     state: z.string().min(1, "State is required"),
+//     pincode: z.string().regex(/^\d{6}$/, "Pincode must be a 6-digit number")
+// });
 
 // Optional address schema - allows partial or empty addresses
 const OptionalAddressSchema = z.object({
@@ -79,7 +79,7 @@ const TransvidanSchema = z.object({
     mobile_number: z.string().optional(),
     email: z.string().optional(),
     gender: z.string().optional(),
-    address: AddressSchema.optional(),
+    address: OptionalAddressSchema.optional(),
     nominee_details: NomineeDetailsSchema.optional(),
     hospital_details: HospitalDetailsSchema.optional(),
     doctor_details: DoctorDetailsSchema.optional(),

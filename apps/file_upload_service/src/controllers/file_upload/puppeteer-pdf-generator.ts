@@ -177,9 +177,9 @@ export class PuppeteerPDFGenerator {
         const salesExecutiveData: any = await getOne(SalesExecutive, { id: lead.assigned_sales_executive });
 
         // Convert background images to base64
-        
+
         const assetsBasePath = path.join(__dirname, '../../assets');
-        
+
         const toDataUri = (filename: string) => {
             const full = path.join(assetsBasePath, filename);
             const ext = (path.extname(full) || '').toLowerCase();
@@ -197,8 +197,8 @@ export class PuppeteerPDFGenerator {
         // const  agreementImage2 = toDataUri('agreementImage2.png');
 
 
-        
-        
+
+
         // // const upperLeftLogoBase64 = fs.readFileSync(upperLeftLogoPath).toString('base64');
         // const upperRightLogoDataUri = fs.readFileSync(upperRightLogoPath).toString('base64');
         // // const lowerLeftLogoBase64 = fs.readFileSync(lowerLeftLogoPath).toString('base64');
@@ -911,23 +911,23 @@ export class PuppeteerPDFGenerator {
                         <div class="form-group full-width">
                             <label>Permanent Address</label>
                             <div class="value" style="font-size: 11px; line-height: 1.4;">
-                                ${mother.permanent_address && typeof mother.permanent_address === 'object' ? 
-                                    Object.entries(mother.permanent_address as Record<string, string>)
-                                        .filter(([key, value]) => value && value.trim())
-                                        .map(([key, value]) => {
-                                            const labels: Record<string, string> = {
-                                                'street_no': 'Street No.',
-                                                'block': 'Block',
-                                                'area': 'Area',
-                                                'city': 'City',
-                                                'state': 'State',
-                                                'postal_code': 'Postal Code'
-                                            };
-                                            return `${labels[key] || key}: ${value}`;
-                                        })
-                                        .join('<br>') : 
-                                    mother.permanent_address || 'N/A'
-                                }
+                                ${mother.permanent_address && typeof mother.permanent_address === 'object' ?
+                Object.entries(mother.permanent_address as Record<string, string>)
+                    .filter(([key, value]) => value && value.trim())
+                    .map(([key, value]) => {
+                        const labels: Record<string, string> = {
+                            'street_no': 'Street No.',
+                            'block': 'Block',
+                            'area': 'Area',
+                            'city': 'City',
+                            'state': 'State',
+                            'postal_code': 'Postal Code'
+                        };
+                        return `${labels[key] || key}: ${value}`;
+                    })
+                    .join('<br>') :
+                mother.permanent_address || 'N/A'
+            }
                             </div>
                         </div>
                     </div>
@@ -2066,7 +2066,7 @@ export class PuppeteerPDFGenerator {
 
         const upperRightLogo = toDataUri('upperRightLogo.png');
         const isoLogo = toDataUri('iso9001.png');
-       
+
         const gmpSeal = toDataUri('gmp.png');
         const signatureUri = toDataUri('Authorized Signature.png');
 
@@ -2120,9 +2120,9 @@ export class PuppeteerPDFGenerator {
       .logo-right { width: 210px; }
       .table-wrap { border: 2px solid #000; padding: 0; }
       table { width: 100%; border-collapse: collapse; }
-      td { border: 1px solid #000; padding: 8px 10px; font-size: 14px; }
+      td { border: 1px solid #000; padding: 4px 8px; font-size: 13px; }
       td.label { width: 45%; font-weight: 700; }
-      td.value { width: 55%; font-weight: 600; }
+      td.value { width: 55%; font-weight: normal; }
       .footer { position: fixed; left: 12mm; right: 12mm; bottom: 10mm; }
       .footer-top { display: flex; justify-content: space-between; align-items: flex-end; }
       .footer-left { display: flex; gap: 14px; align-items: flex-end; }
@@ -2149,7 +2149,7 @@ export class PuppeteerPDFGenerator {
         <tr><td class="label">Client Unique ID</td><td class="value">${clientUniqueId || 'N/A'}</td></tr>
         <tr><td class="label">Patient Name</td><td class="value">${safe(fullName || 'N/A').toUpperCase()}</td></tr>
         <tr><td class="label">Age/Sex</td><td class="value">${safe(ageSex || 'N/A')}</td></tr>
-        <tr><td class="label">Hospital Name &amp; Location</td><td class="value">${safe(hospitalNameLoc || 'N/A' )}</td></tr>
+        <tr><td class="label">Hospital Name &amp; Location</td><td class="value">${safe(hospitalNameLoc || 'N/A')}</td></tr>
         <tr><td class="label">Doctor Name</td><td class="value">${safe(record.hospital_details?.doctor_name || 'N/A')}</td></tr>
         <tr><td class="label">Product Code</td><td class="value">${safe(par.product_code || 'N/A')}</td></tr>
         <tr><td class="label">Sample Source</td><td class="value">${safe(par.sample_source || 'N/A')}</td></tr>
@@ -2162,7 +2162,7 @@ export class PuppeteerPDFGenerator {
         <tr><td class="label">Total CD34 Count</td><td class="value">${safe(par.total_cd34_count_cells_per_ul || 'N/A')} Cells / µL</td></tr>
         <tr><td class="label">Viability of CD34%</td><td class="value">${safe(par.viability_cd34_percent || 'N/A')} %</td></tr>
         <tr><td class="label">Final Product Volume (Inclusive of Cryoprotectant)</td><td class="value">${safe(par.final_product_volume_ml || 'N/A')} mL</td></tr>
-        <tr><td class="label">Number of Bags Stored</td><td class="value">${safe(record.total_cassettes_dispatched || 'N/A')}</td></tr>
+        <tr><td class="label">Number of Bags Stored</td><td class="value">${safe(record.total_bags || 'N/A')}</td></tr>
         <tr><td class="label">Volume / Bag</td><td class="value">${safe(par.volume_per_bag_ml || 'N/A')} mL</td></tr>
         <tr><td class="label">Cryopreservation Expiry Date</td><td class="value">${safe(par.cryopreservation_expiry_date || 'N/A')}</td></tr>
         </table>
@@ -2200,30 +2200,30 @@ export class PuppeteerPDFGenerator {
     private async generateFallbackPDF(lead: any): Promise<Buffer> {
         // Fallback using PDFKit if Puppeteer is not available
         const PDFDocument = require('pdfkit');
-        
+
         return new Promise((resolve, reject) => {
             const doc = new PDFDocument({
                 margin: 50,
                 size: 'A4'
             });
-            
+
             const chunks: Buffer[] = [];
-            
+
             doc.on('data', (chunk: Buffer) => chunks.push(chunk));
             doc.on('end', () => resolve(Buffer.concat(chunks)));
             doc.on('error', reject);
-            
+
             // Header
             doc.fontSize(20).font('Helvetica-Bold').text('CLIENT AGREEMENT FORM', { align: 'center' });
             doc.fontSize(14).font('Helvetica').text('ScellCare - Stem Cell Banking', { align: 'center' });
             doc.moveDown(2);
-            
+
             // Agreement Information
             doc.fontSize(16).font('Helvetica-Bold').text('Agreement Information', { align: 'center' });
             doc.moveDown();
             doc.fontSize(12).font('Helvetica').text(`Agreement Date: ${lead.agreement_date || 'N/A'}`);
             doc.moveDown();
-            
+
             // Client Party Information
             const clientParty = lead.agreement_client_party || {};
             doc.fontSize(16).font('Helvetica-Bold').text('Client Party Information', { align: 'center' });
@@ -2236,7 +2236,7 @@ export class PuppeteerPDFGenerator {
             doc.text(`City: ${clientParty.city || 'N/A'}`);
             doc.text(`State: ${clientParty.state || 'N/A'}`);
             doc.moveDown();
-            
+
             // Mother's Information
             const mother = lead.agreement_mother_details || {};
             doc.fontSize(16).font('Helvetica-Bold').text('Mother\'s Information', { align: 'center' });
@@ -2250,7 +2250,7 @@ export class PuppeteerPDFGenerator {
             doc.text(`Permanent Address: ${mother.permanent_address || 'N/A'}`);
             doc.text(`City: ${mother.city || 'N/A'}, ${mother.state || 'N/A'} ${mother.pincode || 'N/A'}`);
             doc.moveDown();
-            
+
             // Father's Information
             const father = lead.agreement_father_details || {};
             doc.fontSize(16).font('Helvetica-Bold').text('Father\'s Information', { align: 'center' });
@@ -2261,7 +2261,7 @@ export class PuppeteerPDFGenerator {
             doc.text(`Cell Phone: ${father.cell_phone || 'N/A'}`);
             doc.text(`Email: ${father.email_1 || 'N/A'}`);
             doc.moveDown();
-            
+
             // Delivery Information
             const delivery = lead.agreement_delivery_details || {};
             doc.fontSize(16).font('Helvetica-Bold').text('Delivery Information', { align: 'center' });
@@ -2272,7 +2272,7 @@ export class PuppeteerPDFGenerator {
             doc.text(`Contact: ${delivery.contact_no || 'N/A'}`);
             doc.text(`Doctor: ${delivery.doctor_name || 'N/A'}`);
             doc.moveDown();
-            
+
             // Health Questionnaire Summary
             const health = lead.agreement_health_questionnaire || {};
             doc.fontSize(16).font('Helvetica-Bold').text('Health Questionnaire Summary', { align: 'center' });
@@ -2282,7 +2282,7 @@ export class PuppeteerPDFGenerator {
             doc.text(`Complications: ${health.complications_this_pregnancy || 'N/A'}`);
             doc.text(`HIV Test: ${health.hiv_test || 'N/A'}`);
             doc.moveDown();
-            
+
             // Signatures
             const signatures = lead.agreement_signatures || {};
             doc.fontSize(16).font('Helvetica-Bold').text('Signatures', { align: 'center' });
@@ -2291,7 +2291,7 @@ export class PuppeteerPDFGenerator {
             doc.text(`Mother: ${signatures.mother_name || 'N/A'} - ${signatures.mother_signature_date || 'N/A'}`);
             doc.text(`Father: ${signatures.father_name || 'N/A'} - ${signatures.father_signature_date || 'N/A'}`);
             doc.moveDown(2);
-            
+
             // Contact Details
             doc.fontSize(16).font('Helvetica-Bold').text('Contact Details', { align: 'center' });
             doc.moveDown();
@@ -2302,12 +2302,12 @@ export class PuppeteerPDFGenerator {
             doc.text('Email: bank@tran-scell.com');
             doc.text('Web: www.transcell.in');
             doc.moveDown(2);
-            
+
             // Footer
             doc.fontSize(10).font('Helvetica').fillColor('#666666');
             doc.text(`Generated on ${new Date().toLocaleDateString()}`, { align: 'center' });
             doc.text('ScellCare - Stem Cell Banking Services', { align: 'center' });
-            
+
             doc.end();
         });
     }

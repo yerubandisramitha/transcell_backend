@@ -1,4 +1,4 @@
-import { ScellcareLead, Payout, Pregen, Transvidan, SalesExecutive, User } from '@transcell-backend/shared-utils';
+import { ScellcareLead, Payout, Pregen, Transvidan, SalesExecutive, User, TerritoryManager } from '@transcell-backend/shared-utils';
 
 import {
     getOne
@@ -614,13 +614,118 @@ class LookupCodeService {
         };
     }
 
+    private async buildTerritoryManagerMetrics(userContext: { email?: string | null }) {
+        const email = userContext?.email || "";
+
+        if (!email) {
+            return {
+                totalEnrollments: 0,
+                enrolledAmount: 0,
+                interestedLeads: 0,
+                notInterestedLeads: 0,
+                rejectedLeads: 0,
+                followUpLeads: 0,
+                amountCollected: 0,
+                amountPending: 0,
+                totalSampleCollectionRecords: 0,
+                totalTechnicalProcessingRecords: 0,
+                totalReportGeneratedRecords: 0,
+            };
+        }
+
+        const territoryManager: any = await getOne(TerritoryManager, { email: email });
+        const tmRecord = Array.isArray(territoryManager) ? territoryManager[0] : territoryManager;
+
+        let baseFilter: any = {};
+        if (tmRecord && tmRecord.assigned_sales_executives && tmRecord.assigned_sales_executives.length > 0) {
+            baseFilter = {
+                assigned_sales_executive: { $in: tmRecord.assigned_sales_executives }
+            };
+        } else {
+            baseFilter = {
+                assigned_sales_executive: { $in: [] }
+            };
+        }
+
+        const totalEnrollments = await ScellcareLead.countDocuments(baseFilter);
+        const interestedLeads = await ScellcareLead.countDocuments({
+            $and: [
+                baseFilter,
+                { $or: [{ call_outcome: "interested" }, { client_status: "accepted" }] }
+            ]
+        });
+        const notInterestedLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "not-interested" });
+        const rejectedLeads = await ScellcareLead.countDocuments({
+            $and: [
+                baseFilter,
+                { $or: [{ call_outcome: "rejected" }, { status: "Rejected" }] }
+            ]
+        });
+        
+        const followUpLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "follow-up" });
+
+        const totalSampleCollectionRecords = await ScellcareLead.countDocuments({ ...baseFilter, status: "Sample Collection" });
+        const totalTechnicalProcessingRecords = await ScellcareLead.countDocuments({ ...baseFilter, status: "Technical Processing" });
+        const totalReportGeneratedRecords = await ScellcareLead.countDocuments({ ...baseFilter, status: "Generated PDF" });
+
+        const leads = await ScellcareLead.find(
+            baseFilter,
+            {
+                package_amount: 1,
+                package_amount_requested: 1,
+                payment_status: 1,
+                remaining_amount: 1,
+            }
+        ).lean();
+
+        let enrolledAmount = 0;
+        let amountCollected = 0;
+        let amountPending = 0;
+
+        for (const lead of leads || []) {
+            const packageAmount = this.getPackageBaseAmount(lead);
+            const remaining = typeof lead.remaining_amount === "number" ? lead.remaining_amount : 0;
+            const paymentStatus = lead.payment_status || "";
+
+            enrolledAmount += packageAmount;
+
+            if (paymentStatus === "PAID") {
+                amountCollected += packageAmount;
+            } else if (paymentStatus === "PARTIALLY_PAID") {
+                const collectedPart = packageAmount - remaining;
+                if (collectedPart > 0) {
+                    amountCollected += collectedPart;
+                }
+                if (remaining > 0) {
+                    amountPending += remaining;
+                }
+            } else if (paymentStatus === "NOT-PAID") {
+                amountPending += packageAmount;
+            }
+        }
+
+        return {
+            totalEnrollments,
+            enrolledAmount,
+            interestedLeads,
+            notInterestedLeads,
+            rejectedLeads,
+            followUpLeads,
+            amountCollected,
+            amountPending,
+            totalSampleCollectionRecords,
+            totalTechnicalProcessingRecords,
+            totalReportGeneratedRecords,
+        };
+    }
+
     async roleDashboard(role: string | undefined | null, userContext: { email?: string | null } = {}, queryParams: any = {}) {
         try {
             // role is expected to be the canonical role code string (e.g. "ADMIN", "SCELLCARE_TECHNICAL")
             const roleCode = role ? String(role) : "";
 
             // ADMIN / MASTER (and roles that should see full global dashboard) use existing admin metrics
-            if (roleCode === "ADMIN" || roleCode === "MASTER") {
+            if (roleCode === "ADMIN" || roleCode === "MASTER" || roleCode === "SALES_HEAD") {
                 return await this.adminDashboard({});
             }
 
@@ -652,6 +757,18 @@ class LookupCodeService {
             if (roleCode === "SALES_EXECUTIVE") {
                 const salesExecutiveMetrics = await this.buildSalesExecutiveMetrics(userContext);
                 return { salesExecutiveMetrics };
+            }
+
+            // TERRITORY_MANAGER: metrics for the assigned sales executives
+            if (roleCode === "TERRITORY_MANAGER") {
+                const territoryManagerMetrics = await this.buildTerritoryManagerMetrics(userContext);
+                return { 
+                    territoryManagerMetrics,
+                    totalLeads: territoryManagerMetrics.totalEnrollments,
+                    totalSampleCollectionRecords: territoryManagerMetrics.totalSampleCollectionRecords,
+                    totalTechnicalProcessingRecords: territoryManagerMetrics.totalTechnicalProcessingRecords,
+                    totalReportGeneratedRecords: territoryManagerMetrics.totalReportGeneratedRecords
+                };
             }
 
             // Default: no specific metrics defined for this role yet

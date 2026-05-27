@@ -104,6 +104,15 @@ class Handler {
     try {
       const { query } = req;
       const filterQuery: any = {};
+      if (query?.search) {
+        filterQuery.$or = [
+          { "patient_name": { $regex: query.search, $options: "i" } },
+          { "recipient_name": { $regex: query.search, $options: "i" } },
+          { "recipient_contact": { $regex: query.search, $options: "i" } },
+          { "contact_number": { $regex: query.search, $options: "i" } }
+        ]
+        delete query?.search
+      }
       const sort = { createdAt: -1 };
       const per_page = parseInt(query?.per_page) || -1;
       const page_no = parseInt(query?.page_no) || 1;

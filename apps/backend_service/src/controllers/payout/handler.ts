@@ -97,6 +97,9 @@ class Handler {
                     resp.payment_package = lead.payment_package;
                     resp.package_amount = lead.package_amount;
                     resp.final_payment_amount = lead.final_payment_amount;
+                    resp.paid_by_name = lead.mother_name;
+                    resp.paid_by_mobile = lead.mobile_number;
+                    resp.paid_by_email = lead.email;
 
                     let sales_executive: any = await getOne(SalesExecutive, { id: lead.assigned_sales_executive });
                     if (sales_executive) {
@@ -139,6 +142,9 @@ class Handler {
                     resp.created_by_mobile = pregen.mobile_number;
                     resp.payment_package = pregen.payment_package;
                     resp.package_amount = pregen.package_amount;
+                    resp.paid_by_name = pregen.first_name + ' ' + (pregen.last_name || '');
+                    resp.paid_by_mobile = pregen.mobile_number;
+                    resp.paid_by_email = pregen.email;
                 }
             }else if (resp.category === 'TRANSVIDHAN') {
                 console.log("11111", resp.created_by_id);
@@ -162,6 +168,10 @@ class Handler {
                         resp.payment_mode = transvidan.payment_mode;
                         resp.payment_package_duration = transvidan.payment_package_duration;
                         resp.payment_transaction_datetime = transvidan.payment_transaction_datetime;
+
+                        resp.paid_by_name = transvidan.first_name + ' ' + (transvidan.last_name || '');
+                        resp.paid_by_mobile = transvidan.mobile_number;
+                        resp.paid_by_email = transvidan.email;
                        console.log("44444", JSON.stringify(resp));
                     }
                 }
@@ -358,7 +368,7 @@ class Handler {
                 let payout = resp?.resp[i]
 
                 if(payout?.created_by_id && payout?.category === 'SCELLCARE') {
-                   const lead: any = await getOne(ScellcareLead, { id:  payout?.created_by_id });
+                   const lead: any = await getOne(ScellcareLead, { lead_unique_id:  payout?.user_unique_id });
                     if (lead && resp && resp.resp && resp.resp[i]) {
                         resp.resp[i].created_by_name = lead.mother_name;
                         resp.resp[i].client_unique_id = lead.client_unique_id;

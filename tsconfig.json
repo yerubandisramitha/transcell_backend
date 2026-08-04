@@ -23,6 +23,9 @@
     },
     {
       "path": "./apps/transvidan_service"
+    },
+    {
+      "path": "./apps/schedular_service"
     }
   ]
 }

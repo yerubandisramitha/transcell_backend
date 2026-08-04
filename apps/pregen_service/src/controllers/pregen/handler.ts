@@ -337,6 +337,28 @@ class Handler {
             next(err)
         }
     }
+
+    async checkSyncStatus(req: any, res: any, next: any) {
+        try {
+            let { params } = req;
+            let query = { id: params?.id };
+            let resp = await newService.checkSyncStatus(query);
+            return res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Sync status checked successfully"));
+        } catch (err) {
+            next(err);
+        }
+    }
+
+    async confirmSyncStatus(req: any, res: any, next: any) {
+        try {
+            let { params, body } = req;
+            let query = { id: params?.id };
+            let resp = await newService.confirmSyncStatus(query, body);
+            return res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Sync status confirmed and updated successfully"));
+        } catch (err) {
+            next(err);
+        }
+    }
 }
 
 export default Handler

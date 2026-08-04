@@ -116,6 +116,10 @@ const pregenSchema = new mongoose.Schema(
     report_summary: { type: String },
     consent_signature_url: { type: String },
 
+    // Third-party status
+    third_party_status: { type: String },
+    third_party_details: { type: Object },
+
     // Workflow / metadata
     source: { type: String },
     enrollment_step: { type: String },

@@ -41,6 +41,8 @@ export * from './lib/database/mongo_db/models/transvidan';
 export * from './lib/database/mongo_db/models/mesen_collection';
 export * from './lib/database/mongo_db/models/payment_type';
 export * from './lib/database/mongo_db/models/territory_manager';
+export * from './lib/database/mongo_db/models/schedular';
+export * from './lib/database/mongo_db/models/schedular_log';
 
 //repository
 export * from './lib/database/mongo_db/repository/role';

@@ -1,13 +1,21 @@
 import Service from './service';
-import { apiResponse, MesenCollection } from "@transcell-backend/shared-utils";
+import { apiResponse, MesenCollection,JsonWebToken } from "@transcell-backend/shared-utils";
+const jsonWebToken = new JsonWebToken();
 
 const newService = new Service();
 
 class Handler {
   async create(req: any, res: any, next: any) {
     try {
-      const { body } = req;
+      let { body, headers } = req;
+      let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+      let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
+
       body.createdAt = new Date();
+      body.created_by_id = decoded.ID;
+      body.created_by_role = decoded_role;
+
+
       if (!body.cell_unique_id) {
         const now = new Date();
         const year = now.getFullYear();

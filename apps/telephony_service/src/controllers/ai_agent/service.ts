@@ -39,6 +39,7 @@ class AITelecallingService {
             if (delivery_due_date) {
                 updateData.delivery_due_date = delivery_due_date;
                 updateData['ai_qualification_data.edd'] = delivery_due_date;
+                updateData['ai_call_metadata.edd'] = delivery_due_date;
             }
 
             // Update hospital information if provided
@@ -47,10 +48,12 @@ class AITelecallingService {
                 if (hospital_name) {
                     hospitalInfo.name = hospital_name;
                     updateData['ai_qualification_data.hospital_name'] = hospital_name;
+                    updateData['ai_call_metadata.hospital_name'] = hospital_name;
                 }
                 if (hospital_city) {
                     hospitalInfo.city = hospital_city;
                     updateData['ai_qualification_data.hospital_city'] = hospital_city;
+                    updateData['ai_call_metadata.hospital_city'] = hospital_city;
                 }
                 updateData.hospital_info = hospitalInfo;
             }

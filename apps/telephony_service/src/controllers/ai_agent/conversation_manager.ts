@@ -74,10 +74,10 @@ export class ConversationManager {
                 this.telecallingService.addTranscriptMessage(this.leadId, 'ai', text);
             });
 
-            this.aiProvider.setToolCallCallback(async (name: string, params: any) => {
+            this.aiProvider.setToolCallCallback(async (name: string, params: any, id?: string) => {
                 // Tool call from Gemini -> Execute and send result back
-                logger.info(`AI requesting tool: ${name}`);
-                await this.handleToolCall(name, params);
+                logger.info(`AI requesting tool: ${name} with id: ${id}`);
+                await this.handleToolCall(name, params, id);
             });
 
             // Update lead status
@@ -142,7 +142,7 @@ export class ConversationManager {
     /**
      * Handle a single tool call
      */
-    private async handleToolCall(name: string, parameters: any): Promise<void> {
+    private async handleToolCall(name: string, parameters: any, id?: string): Promise<void> {
         try {
             logger.info(`Executing tool: ${name} (asynchronous execution) with params: ${JSON.stringify(parameters)}`);
 
@@ -209,7 +209,7 @@ export class ConversationManager {
             logger.info(`Tool ${name} async trigger done. Returning immediate success response to AI.`);
 
             // Send tool result back to AI immediately
-            await (this.aiProvider as any).sendToolResponse(name, toolResult);
+            await (this.aiProvider as any).sendToolResponse(name, toolResult, id);
 
         } catch (error: any) {
             logger.error(`Error handling tool call: ${error.message}`);
@@ -311,6 +311,31 @@ export class ConversationManager {
                     call_ended_at: endTime,
                     call_duration_seconds: durationSeconds
                 });
+
+                // Fetch fresh copy to get the newly updated call_ended_at and call_duration_seconds
+                const updatedLead = await this.telecallingService.getLeadInfo(this.leadId);
+                if (updatedLead?.ai_call_metadata) {
+                    const currentCallSummary = {
+                        ...updatedLead.ai_call_metadata,
+                        edd: updatedLead.delivery_due_date || updatedLead.ai_call_metadata.edd,
+                        hospital_name: updatedLead.hospital_info?.name || updatedLead.ai_call_metadata.hospital_name,
+                        hospital_city: updatedLead.hospital_info?.city || updatedLead.ai_call_metadata.hospital_city,
+                        timestamp: new Date()
+                    };
+
+                    // Prevent nested recursion of history arrays
+                    if (currentCallSummary.call_history) {
+                        delete currentCallSummary.call_history;
+                    }
+
+                    const callHistory = updatedLead.ai_call_metadata.call_history || [];
+                    callHistory.push(currentCallSummary);
+
+                    await this.telecallingService.updateCallMetadata(this.leadId, {
+                        call_history: callHistory
+                    });
+                    logger.info(`Successfully archived call attempt to call_history (total entries: ${callHistory.length})`);
+                }
             }
 
             // Close AI provider

@@ -53,21 +53,39 @@ class AIAgentHandler {
                 });
             }
 
-            // Check if AI calling is enabled for this lead
+            // Ensure calling_mode is 'ai' or 'hybrid' for this AI call
             if (lead.calling_mode !== 'ai' && lead.calling_mode !== 'hybrid') {
-                return res.status(400).json({
-                    success: false,
-                    error: 'AI calling is not enabled for this lead'
+                logger.info(`Setting calling_mode to 'ai' for lead ${lead_id}`);
+                const { ScellcareLead } = require('@transcell-backend/shared-utils');
+                const { updateDocument } = require('@transcell-backend/shared-utils');
+                await updateDocument(ScellcareLead, { id: lead_id }, {
+                    calling_mode: 'ai',
+                    updated_at: new Date()
                 });
             }
 
             // Generate or get existing room name for this lead
             const roomName = lead.live_room_name || `ai-call-${lead_id}-${Date.now()}`;
 
-            // Update lead with room name
+            // Fetch existing call history first
+            const existingCallHistory = lead.ai_call_metadata?.call_history || [];
+
+            // Reset active call metadata for the new call attempt while preserving call history
             await this.telecallingService.updateCallMetadata(lead_id, {
                 ai_call_status: 'in-progress',
-                call_started_at: new Date()
+                call_started_at: new Date(),
+                conversation_stage: 'greeting',
+                wrong_number: false,
+                call_later_requested: false,
+                brochure_sent: false,
+                assigned_to_human: false,
+                edd: null,
+                hospital_name: null,
+                hospital_city: null,
+                call_ended_at: null,
+                call_duration_seconds: null,
+                transcript: [],
+                call_history: existingCallHistory
             });
 
             // Update lead with room name

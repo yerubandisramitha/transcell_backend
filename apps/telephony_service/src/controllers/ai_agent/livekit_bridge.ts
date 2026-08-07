@@ -32,9 +32,9 @@ const MAX_AUDIO_QUEUE_SIZE = 5000; // Max audio chunks to queue (~200 seconds of
 const FRAME_DURATION_MS = 20; // 20ms frames for lower latency
 
 // Human audio batching constants
-const HUMAN_AUDIO_BATCH_SIZE = 5; // Send every 100ms for low latency
-const SILENCE_THRESHOLD_MS = 800; // 800ms of silence = human stopped talking
-const AUDIO_ENERGY_THRESHOLD = 150; // Speech threshold for VAD and reprompts
+const HUMAN_AUDIO_BATCH_SIZE = 3; // Send every 60ms for low latency
+const SILENCE_THRESHOLD_MS = 500; // 500ms of silence = human stopped talking
+const AUDIO_ENERGY_THRESHOLD = 80; // Speech threshold for VAD and reprompts
 
 export class AILiveKitBridge {
     private room: Room | null = null;
@@ -223,6 +223,28 @@ export class AILiveKitBridge {
                 this.resetRepromptTimer();
             });
 
+            // Set up callback for when Gemini is interrupted by the user
+            this.geminiProvider.setInterruptedCallback(() => {
+                logger.info(`🚨 Gemini interrupted by user - stopping playback and clearing buffers`);
+                
+                // Immediately clear the audio queue and buffer
+                this.audioQueue = [];
+                this.audioBuffer = new Int16Array(0);
+                
+                // Mark AI as not speaking immediately to allow human audio
+                this.isAISpeaking = false;
+                this.turnCompleteSent = false;
+                
+                // Clear any pending speaking timeouts
+                if (this.aiSpeakingTimeout) {
+                    clearTimeout(this.aiSpeakingTimeout);
+                    this.aiSpeakingTimeout = null;
+                }
+                
+                // Start reprompt timer
+                this.resetRepromptTimer();
+            });
+
         } catch (error: any) {
             logger.error(`❌ Error setting up AI audio publishing: ${error.message}`);
             throw error;
@@ -303,11 +325,7 @@ export class AILiveKitBridge {
         if (!this.isActive) return;
 
         try {
-            // 🔇 IGNORE human audio while AI is speaking (echo cancellation)
-            if (this.isAISpeaking) {
-                // Drop frame silently - this is normal during AI speech
-                return;
-            }
+            // Human audio is sent continuously to allow server-side VAD barge-in/interruption detection
 
             let samples48k: Int16Array;
 
@@ -336,6 +354,12 @@ export class AILiveKitBridge {
 
             // Calculate energy level for Voice Activity Detection (VAD)
             const energy = this.calculateAudioEnergy(samples48k);
+
+            // 🔇 If AI is speaking, filter out any human audio below 300 energy (speaker echo/leakage)
+            // to prevent the AI from interrupting itself mid-sentence.
+            if (this.isAISpeaking && energy < 300) {
+                return;
+            }
 
             const isSpeech = energy >= AUDIO_ENERGY_THRESHOLD;
 
@@ -532,7 +556,7 @@ export class AILiveKitBridge {
 
         try {
             const SAMPLES_PER_FRAME = LIVEKIT_SAMPLE_RATE * FRAME_DURATION_MS / 1000; // 960 samples for 20ms at 48kHz
-            let lastFrameTime = Date.now();
+            let targetFrameTime = Date.now();
 
             logger.info(`📊 SAMPLES_PER_FRAME: ${SAMPLES_PER_FRAME}, LIVEKIT_SAMPLE_RATE: ${LIVEKIT_SAMPLE_RATE}, FRAME_DURATION_MS: ${FRAME_DURATION_MS}`);
 
@@ -595,15 +619,15 @@ export class AILiveKitBridge {
                         logger.info(`🎤 Published ${framesPublished} audio frames to LiveKit`);
                     }
 
-                    // Precise timing - wait until next frame time
-                    const now = Date.now();
-                    const elapsed = now - lastFrameTime;
-                    const waitTime = Math.max(0, FRAME_DURATION_MS - elapsed);
-
-                    if (waitTime > 0) {
-                        await new Promise(resolve => setTimeout(resolve, waitTime));
+                    // Precise drift-free timing - target exactly 20ms frame delivery rate
+                    targetFrameTime += FRAME_DURATION_MS;
+                    const delay = targetFrameTime - Date.now();
+                    if (delay > 0) {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    } else if (delay < -100) {
+                        // Reset target time if we fall too far behind (e.g. during CPU spikes)
+                        targetFrameTime = Date.now();
                     }
-                    lastFrameTime = Date.now();
 
                 } catch (frameError: any) {
                     logger.error(`❌ Frame capture error: ${frameError.message}`);
@@ -617,6 +641,24 @@ export class AILiveKitBridge {
         } finally {
             this.isProcessingAudioQueue = false;
             logger.info(`🏁 Finished processing audio queue. Frames published: ${framesPublished}, Total audio: ${totalAudioProcessed} bytes, Remaining: ${this.audioQueue.length} chunks, Buffer: ${this.audioBuffer.length} samples`);
+
+            // Check if AI finished speaking final words and call needs to end
+            if (this.audioQueue.length === 0 && this.audioBuffer.length === 0 && this.conversationManager.shouldEnd() && this.isActive) {
+                logger.info(`🏁 shouldEndCall is true - AI agent initiating clean call end`);
+                setImmediate(async () => {
+                    try {
+                        await this.conversationManager.endConversation();
+                    } catch (err: any) {
+                        logger.error(`Error ending conversation: ${err.message}`);
+                    }
+                    try {
+                        await this.disconnect();
+                    } catch (err: any) {
+                        logger.error(`Error disconnecting bridge: ${err.message}`);
+                    }
+                });
+                return;
+            }
 
             // If more audio arrived while processing, restart
             if (this.audioQueue.length > 0 && this.isActive) {
@@ -722,45 +764,26 @@ export class AILiveKitBridge {
     // }
 
     /**
-     * Upsample 24kHz audio to 48kHz (for LiveKit) using cubic interpolation
-     * Provides much better audio quality than linear interpolation
+     * Upsample 24kHz audio to 48kHz (for LiveKit) using linear interpolation
      */
     private upsample24kTo48k(audio24k: Buffer): Buffer {
-        // Safe copy to avoid any alignment (start offset must be a multiple of 2) or pool allocation issues
-        const copiedBuffer = Buffer.from(audio24k);
-        const samples24k = new Int16Array(copiedBuffer.buffer, copiedBuffer.byteOffset, copiedBuffer.length / 2);
+        // Guarantee 0-offset aligned buffer copy to prevent any RangeError alignment issues
+        const u8 = new Uint8Array(audio24k.length);
+        u8.set(audio24k);
+        const samples24k = new Int16Array(u8.buffer, 0, u8.length / 2);
         const samples48k = new Int16Array(samples24k.length * 2);
 
         for (let i = 0; i < samples24k.length; i++) {
-            // Get surrounding samples for cubic interpolation
-            const x0 = samples24k[Math.max(0, i - 1)];
-            const x1 = samples24k[i];
-            const x2 = samples24k[Math.min(samples24k.length - 1, i + 1)];
-            const x3 = samples24k[Math.min(samples24k.length - 1, i + 2)];
-
-            // Original sample
-            samples48k[i * 2] = x1;
-
-            // Interpolated sample using cubic interpolation (Catmull-Rom spline)
-            // This provides smoother audio transitions than linear interpolation
-            const t = 0.5; // Midpoint between samples
-            const t2 = t * t;
-            const t3 = t2 * t;
-
-            const interpolated = Math.round(
-                0.5 * (
-                    (2 * x1) +
-                    (-x0 + x2) * t +
-                    (2 * x0 - 5 * x1 + 4 * x2 - x3) * t2 +
-                    (-x0 + 3 * x1 - 3 * x2 + x3) * t3
-                )
-            );
-
-            // Clamp to valid Int16 range to prevent clipping
-            samples48k[i * 2 + 1] = Math.max(-32768, Math.min(32767, interpolated));
+            const curr = samples24k[i];
+            samples48k[i * 2] = curr;
+            if (i < samples24k.length - 1) {
+                samples48k[i * 2 + 1] = Math.round((curr + samples24k[i + 1]) / 2);
+            } else {
+                samples48k[i * 2 + 1] = curr;
+            }
         }
 
-        return Buffer.from(samples48k.buffer);
+        return Buffer.from(samples48k.buffer, 0, samples48k.byteLength);
     }
 
     /**

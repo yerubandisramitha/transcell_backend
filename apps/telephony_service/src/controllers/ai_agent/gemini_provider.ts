@@ -36,8 +36,9 @@ export class GeminiProvider extends AIProvider {
     // Audio output callback
     private onAudioOutput: ((audio: Buffer) => void) | null = null;
     private onTextOutput: ((text: string) => void) | null = null;
-    private onToolCall: ((name: string, params: any) => void) | null = null;
+    private onToolCall: ((name: string, params: any, id?: string) => void) | null = null;
     private onTurnComplete: (() => void) | null = null;
+    private onInterrupted: (() => void) | null = null;
 
     constructor(config: AIProviderConfig) {
         super(config);
@@ -83,7 +84,7 @@ export class GeminiProvider extends AIProvider {
                                 speechConfig: {
                                     voiceConfig: {
                                         prebuiltVoiceConfig: {
-                                            voiceName: 'Aoede'  // Female voice (alternatives: Charon, Kore, Fenrir, Puck)
+                                            voiceName: 'Kore'  // Female voice (alternatives: Charon, Aoede, Fenrir, Puck)
                                         }
                                     }
                                 }
@@ -189,6 +190,23 @@ export class GeminiProvider extends AIProvider {
                 return;
             }
 
+            // Handle tool call (function calls) from Gemini Live
+            if (message.toolCall) {
+                const functionCalls = message.toolCall.functionCalls || [];
+                logger.info(`[GEMINI MSG] 🔧 Received toolCall with ${functionCalls.length} function call(s)`);
+
+                for (const fc of functionCalls) {
+                    const { name, args, id } = fc;
+                    logger.info(`[GEMINI MSG] 🔧 Function call: ${name} with id: ${id} and args: ${JSON.stringify(args)}`);
+
+                    if (this.onToolCall) {
+                        this.onToolCall(name, args, id);
+                    } else {
+                        logger.error(`[GEMINI MSG] ❌ No tool call callback registered!`);
+                    }
+                }
+            }
+
             // Handle server content (audio/text responses)
             if (message.serverContent) {
                 const content = message.serverContent;
@@ -248,11 +266,11 @@ export class GeminiProvider extends AIProvider {
 
                         // Function call from Gemini
                         if (part.functionCall) {
-                            const { name, args } = part.functionCall;
-                            logger.info(`Gemini function call: ${name} with args: ${JSON.stringify(args)}`);
-
+                            const { name, args, id } = part.functionCall;
+                            logger.info(`Gemini function call: ${name} with id: ${id} and args: ${JSON.stringify(args)}`);
+ 
                             if (this.onToolCall) {
-                                this.onToolCall(name, args);
+                                this.onToolCall(name, args, id);
                             }
                         }
                     }
@@ -273,6 +291,9 @@ export class GeminiProvider extends AIProvider {
                 // Handle interruption
                 if (content.interrupted) {
                     logger.warn('[GEMINI MSG] ⚠️ Gemini was interrupted');
+                    if (this.onInterrupted) {
+                        this.onInterrupted();
+                    }
                 }
             }
 
@@ -389,7 +410,7 @@ export class GeminiProvider extends AIProvider {
     /**
      * Set callback for tool calls from Gemini
      */
-    setToolCallCallback(callback: (name: string, params: any) => void): void {
+    setToolCallCallback(callback: (name: string, params: any, id?: string) => void): void {
         this.onToolCall = callback;
     }
 
@@ -398,6 +419,13 @@ export class GeminiProvider extends AIProvider {
      */
     setTurnCompleteCallback(callback: () => void): void {
         this.onTurnComplete = callback;
+    }
+
+    /**
+     * Set callback for when AI is interrupted by the user
+     */
+    setInterruptedCallback(callback: () => void): void {
+        this.onInterrupted = callback;
     }
 
     /**
@@ -510,25 +538,26 @@ export class GeminiProvider extends AIProvider {
     /**
      * Send tool response back to Gemini
      */
-    async sendToolResponse(functionName: string, result: any): Promise<void> {
+    async sendToolResponse(functionName: string, result: any, id?: string): Promise<void> {
         if (!this.liveWebSocket || this.liveWebSocket.readyState !== WebSocket.OPEN) {
             logger.warn('Cannot send tool response, WebSocket not open');
             return;
         }
-
+ 
         try {
             const responseMessage = {
                 toolResponse: {
                     functionResponses: [{
                         name: functionName,
-                        response: result
+                        response: result,
+                        id: id
                     }]
                 }
             };
-
+ 
             this.liveWebSocket.send(JSON.stringify(responseMessage));
-            logger.info(`Sent tool response for ${functionName}`);
-
+            logger.info(`Sent tool response for ${functionName} with id: ${id}`);
+ 
         } catch (error: any) {
             logger.error(`Error sending tool response: ${error.message}`);
         }

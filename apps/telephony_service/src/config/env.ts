@@ -13,7 +13,10 @@ interface GlobalEnvConfig {
     API_TOKEN: string;
     APP_ID: string;
     DEFAULT_FROM: string;
-    PUBLIC_HOSTNAME:string;
+    PUBLIC_HOSTNAME: string;
+    // AI Calling Configuration
+    GEMINI_API_KEY: string;
+    GEMINI_MODEL: string;
     // STATUS_CALLBACK: string;
     // TIME_LIMIT: number;
     // TIME_OUT: number;
@@ -43,6 +46,10 @@ export let GlobalEnv: GlobalEnvConfig = {
     APP_ID: "1112834",
     DEFAULT_FROM: "9513886363",
     PUBLIC_HOSTNAME: "35.200.139.58:3005",
+
+    // AI Calling Configuration
+    GEMINI_API_KEY: "AQ.Ab8RN6L2QdjyIq42Lh9i4gkpWU-CV8hNkxHhFvmep1rclhubig",
+    GEMINI_MODEL: "models/gemini-2.5-flash-native-audio-preview-09-2025",  // Use 'live' model for audio streaming
 };
 
 export function setEnv(env_data: GlobalEnvConfig) {

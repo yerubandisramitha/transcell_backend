@@ -4,7 +4,6 @@
  * Flow: Human -> Exotel -> WebSocket -> LiveKit -> Agent -> LiveKit -> WebSocket -> Exotel -> Human
  */
 
-const { performance } = require('perf_hooks');
 const WebSocket = require('ws');
 const { AccessToken, RoomServiceClient } = require('livekit-server-sdk');
 // Replace livekit-client with @livekit/rtc-node for server-side usage
@@ -272,6 +271,10 @@ export class TelephonySession {
 
             this.liveKitRoom.on(RoomEvent.ParticipantDisconnected, (participant:any) => {
                 logger.info(`Participant disconnected: ${participant.identity}`);
+                if (!participant.identity.startsWith('exotel') && !participant.identity.startsWith('telephony')) {
+                    logger.info(`🛑 AI Agent disconnected from room - closing telephony session`);
+                    this.close();
+                }
             });
 
             this.liveKitRoom.on(RoomEvent.Connected, () => {
@@ -425,44 +428,37 @@ export class TelephonySession {
         try {
             logger.debug(`🔊 Processing agent audio frame - size: ${frame.data.length} bytes, samples: ${frame.samplesPerChannel}, channels: ${frame.numberOfChannels}, sampleRate: ${frame.sampleRate}`);
             
-            // LiveKit AudioFrame.data can be Float32Array OR Int16Array
-            // We need to handle both cases properly
-            let audioBuffer;
-
-            logger.debug(`Frame data type: ${frame.data.constructor.name || 'N/A'} | ${typeof frame.data}`);
+            let samples48k: Int16Array;
             
             if (frame.data instanceof Float32Array) {
                 // Convert Float32Array [-1.0, 1.0] to Int16Array [-32768, 32767]
-                const int16Samples = new Int16Array(frame.data.length);
+                samples48k = new Int16Array(frame.data.length);
                 for (let i = 0; i < frame.data.length; i++) {
-                    // Clamp and convert float to int16
                     const sample = Math.max(-1, Math.min(1, frame.data[i]));
-                    int16Samples[i] = sample * 32767;
+                    samples48k[i] = sample * 32767;
                 }
-                audioBuffer = Buffer.from(int16Samples.buffer);
-                logger.debug(`🔊 Converted Float32Array to Int16Array: ${int16Samples.length} samples, ${audioBuffer.length} bytes`);
             } else if (frame.data instanceof Int16Array) {
-                // Already Int16Array - perfect! Just convert to Buffer
-                audioBuffer = Buffer.from(frame.data.buffer);
-                logger.debug(`🔊 Frame data is already Int16Array: ${frame.data.length} samples, ${audioBuffer.length} bytes`);
+                // Safe copy to ensure aligned ArrayBuffer and correct slice
+                samples48k = new Int16Array(frame.data);
+            } else if (frame.data instanceof Uint8Array || Buffer.isBuffer(frame.data)) {
+                // Copy to a fresh Uint8Array to guarantee offset 0 for the Int16Array view
+                const u8 = new Uint8Array(frame.data.length);
+                u8.set(frame.data);
+                samples48k = new Int16Array(u8.buffer, 0, u8.length / 2);
             } else {
-                // Fallback: treat as raw bytes (might be wrong format)
-                audioBuffer = Buffer.from(frame.data);
                 logger.warn(`⚠️ Frame data is unknown type, treating as raw bytes`);
+                return;
             }
             
-            logger.debug(`🔊 Audio buffer created: ${audioBuffer.length} bytes`);
+            logger.debug(`🔊 Audio samples: ${samples48k.length}`);
 
             // Convert LiveKit 48k audio to 8k with simple low-pass (box) filtering
-            // 1) Interpret buffer as Int16 samples
-            const samples48k = new Int16Array(audioBuffer.buffer, audioBuffer.byteOffset, audioBuffer.length / 2);
-
-            // 2) Downsample 48k → 8k with averaging over windows of 6 to reduce aliasing
+            // Downsample 48k → 8k with averaging over windows of 6 to reduce aliasing
             const down8k = this.downsample48kTo8kAverage(samples48k);
             logger.debug(`🔊 Downsampled to 8k: ${down8k.length} samples`);
 
-            // 3) Queue and flush into 20ms packets (160 samples @ 8k) and send immediately
-            await this.queueAndFlushExotelPackets(down8k);
+            // Queue and send into 20ms packets (160 samples @ 8k) immediately
+            await this.queueAndSendExotelPackets(down8k);
         } catch (error:any) {
             logger.error(`❌ Error processing agent audio frame: ${error.message}`);
             logger.error(`❌ Frame details: ${JSON.stringify({
@@ -488,16 +484,19 @@ export class TelephonySession {
         const groups = Math.floor(merged.length / 6);
         const out = new Int16Array(groups);
         let inIdx = 0;
+        
+        // Anti-aliasing low pass IIR filter with cross-chunk state continuity
+        let filtered = (this as any).downsamplePrevFiltered || 0;
+        const alpha = 0.45;
+        
         for (let g = 0; g < groups; g++) {
-            let sum = 0;
-            // average 6 samples
             for (let k = 0; k < 6; k++, inIdx++) {
-                sum += merged[inIdx];
+                filtered = filtered + alpha * (merged[inIdx] - filtered);
             }
-            // round to nearest int16
-            const avg = Math.max(-32768, Math.min(32767, Math.round(sum / 6)));
-            out[g] = avg;
+            out[g] = Math.max(-32768, Math.min(32767, Math.round(filtered)));
         }
+
+        (this as any).downsamplePrevFiltered = filtered;
 
         // Save leftover (<6) samples for next call
         this.resampleCarry = merged.slice(inIdx);
@@ -505,35 +504,39 @@ export class TelephonySession {
     }
 
     /**
-     * Queue downsampled 8k Int16 samples and send as 20ms packets (160 samples @ 8k) immediately.
-     * This maintains low latency and avoids timer-induced jitter/stutter.
+     * Send downsampled 8k Int16 samples immediately as 20ms packets (160 samples @ 8k).
+     * This avoids event-loop/timer-induced jitter, preserving perfect real-time pacing.
      */
-    async queueAndFlushExotelPackets(int16Samples8k:any) {
+    async queueAndSendExotelPackets(int16Samples8k:any) {
         if (!this.isActive || !this.websocket) return;
 
         // Append samples to queue
         if (int16Samples8k.length > 0) {
-            // Push efficiently
             for (let i = 0; i < int16Samples8k.length; i++) this.exotelSampleQueue.push(int16Samples8k[i]);
         }
 
-        // While we have at least 160 samples (20ms), send a packet
+        // While we have at least 160 samples (20ms), send immediately to provider
         while (this.exotelSampleQueue.length >= 160) {
             const packetSamples = this.exotelSampleQueue.splice(0, 160);
-            const int16Packet = new Int16Array(packetSamples);
-            const packetBuffer = Buffer.from(int16Packet.buffer);
-
-            // Push into jitter buffer instead of sending immediately
-            this.jitterBuffer.push(packetBuffer);
-            // Cap jitter buffer
-            if (this.jitterBuffer.length > this.maxJitterPackets) {
-                // Drop oldest if over size (avoid uncontrolled growth)
-                this.jitterBuffer.shift();
+            
+            // Build the packet buffer safely with proper 16-bit encoding
+            const packetBuffer = Buffer.alloc(packetSamples.length * 2);
+            for (let i = 0; i < packetSamples.length; i++) {
+                packetBuffer.writeInt16LE(packetSamples[i], i * 2);
             }
-        }
 
-        // Kick paced sender
-        this.paceSendPackets();
+            // Apply simple gain 0.5 if human is speaking (gentle half-duplex ducking)
+            const humanSpeaking = Date.now() < this.humanSpeakingUntilMs;
+            if (humanSpeaking) {
+                for (let i = 0; i < packetSamples.length; i++) {
+                    const scaled = Math.round(packetSamples[i] * 0.5);
+                    packetBuffer.writeInt16LE(scaled, i * 2);
+                }
+            }
+
+            // Send immediately to provider without introducing setTimeout timer jitter
+            this.sendAudioToProvider(packetBuffer);
+        }
     }
 
     /**
@@ -553,66 +556,7 @@ export class TelephonySession {
         }
     }
 
-    /**
-     * Pace sending of packets from the jitter buffer with drift correction.
-     * Target: 20ms per packet.
-     */
-    async paceSendPackets() {
-        if (!this.isActive || !this.websocket) return;
-        if ((this as any)._paceSending) return; // prevent re-entrancy
-        (this as any)._paceSending = true;
 
-        try {
-            const nowNs = performance.now() * 1e6; // ns
-            const packetDurNs = 20_000_000; // 20ms in ns
-
-            if (this.packetSendTargetNs === 0) {
-                // Initialize target slightly in the future to prebuffer
-                this.packetSendTargetNs = nowNs + packetDurNs;
-            }
-
-            while (this.isActive && this.websocket && this.websocket.readyState === WebSocket.OPEN) {
-                if (this.jitterBuffer.length === 0) break;
-
-                const nowLoopNs = performance.now() * 1e6;
-                const waitNs = this.packetSendTargetNs - nowLoopNs + this.packetDriftNs;
-                if (waitNs > 500_000) {
-                    // >0.5ms early, schedule a micro-wait via setTimeout
-                    const waitMs = Math.min(10, Math.max(0, Math.round(waitNs / 1e6)));
-                    await new Promise(r => setTimeout(r, waitMs));
-                    continue;
-                }
-
-                // If we are late by > 5ms, skip drift forward (but do not drop packets unnecessarily)
-                if (waitNs < -5_000_000) {
-                    this.packetSendTargetNs = nowLoopNs; // catch up baseline
-                    this.packetDriftNs = 0;
-                }
-
-                // Gentle half-duplex ducking: if human is speaking, reduce agent gain by ~50%
-                let packetBuffer = this.jitterBuffer.shift();
-                const humanSpeaking = Date.now() < this.humanSpeakingUntilMs;
-                if (humanSpeaking) {
-                    // apply simple gain 0.5
-                    const int16 = new Int16Array(packetBuffer.buffer, packetBuffer.byteOffset, packetBuffer.length / 2);
-                    for (let i = 0; i < int16.length; i++) int16[i] = Math.round(int16[i] * 0.5);
-                    packetBuffer = Buffer.from(int16.buffer);
-                }
-
-                const ok = await this.sendAudioToProvider(packetBuffer);
-                if (!ok) {
-                    // push back and bail
-                    this.jitterBuffer.unshift(packetBuffer);
-                    break;
-                }
-
-                // Advance target for next packet
-                this.packetSendTargetNs += packetDurNs;
-            }
-        } finally {
-            (this as any)._paceSending = false;
-        }
-    }
 
     /**
      * Start timer to deliver audio at consistent intervals (matching provider expected rate)
@@ -707,7 +651,8 @@ export class TelephonySession {
             const liveKitAudio = this.sessionUpsample8kTo48k(exotelAudio);
 
             // Convert to 16-bit samples for AudioFrame
-            const samples = new Int16Array(liveKitAudio.buffer, liveKitAudio.byteOffset, liveKitAudio.length / 2);
+            const copiedBuffer = Buffer.from(liveKitAudio);
+            const samples = new Int16Array(copiedBuffer.buffer, copiedBuffer.byteOffset, copiedBuffer.length / 2);
 
             // Detect human speech energy (simple VAD) and record speaking window
             let energy = 0;
@@ -735,7 +680,8 @@ export class TelephonySession {
      */
     sessionUpsample8kTo48k(exotelAudio:any) {
         try {
-            const samples = new Int16Array(exotelAudio.buffer, exotelAudio.byteOffset, exotelAudio.length / 2);
+            const copiedBuffer = Buffer.from(exotelAudio);
+            const samples = new Int16Array(copiedBuffer.buffer, copiedBuffer.byteOffset, copiedBuffer.length / 2);
             const upsampled = new Int16Array(samples.length * 6);
             let prev = this.upsamplePrevSample ?? samples[0] ?? 0;
             for (let i = 0; i < samples.length; i++) {

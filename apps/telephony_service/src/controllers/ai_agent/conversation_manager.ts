@@ -144,41 +144,59 @@ export class ConversationManager {
      */
     private async handleToolCall(name: string, parameters: any): Promise<void> {
         try {
-            logger.info(`Executing tool: ${name} with params: ${JSON.stringify(parameters)}`);
+            logger.info(`Executing tool: ${name} (asynchronous execution) with params: ${JSON.stringify(parameters)}`);
 
             // Ensure lead_id is included
             const params: any = { ...parameters, lead_id: this.leadId };
 
-            let toolResult: any;
+            let toolResult: any = { success: true };
 
-            // Execute the appropriate tool
+            // Execute the appropriate tool in the background to eliminate live call latency
             switch (name) {
                 case 'update_lead_details':
-                    toolResult = await this.telecallingService.updateLeadDetails(params);
+                    this.telecallingService.updateLeadDetails(params).catch((err: any) => {
+                        logger.error(`Error in background updateLeadDetails: ${err.message}`);
+                    });
+                    toolResult = { success: true, message: "Lead details updated asynchronously" };
                     break;
 
                 case 'mark_wrong_number':
-                    toolResult = await this.telecallingService.markWrongNumber(params);
+                    this.telecallingService.markWrongNumber(params).catch((err: any) => {
+                        logger.error(`Error in background markWrongNumber: ${err.message}`);
+                    });
                     this.shouldEndCall = true;
+                    toolResult = { success: true, message: "Lead marked as wrong number asynchronously" };
                     break;
 
                 case 'mark_call_later':
-                    toolResult = await this.telecallingService.markCallLater(params);
+                    this.telecallingService.markCallLater(params).catch((err: any) => {
+                        logger.error(`Error in background markCallLater: ${err.message}`);
+                    });
                     this.shouldEndCall = true;
+                    toolResult = { success: true, message: "Lead scheduled to call later asynchronously" };
                     break;
 
                 case 'mark_lead_not_interested':
-                    toolResult = await this.telecallingService.markLeadNotInterested(params);
+                    this.telecallingService.markLeadNotInterested(params).catch((err: any) => {
+                        logger.error(`Error in background markLeadNotInterested: ${err.message}`);
+                    });
                     this.shouldEndCall = true;
+                    toolResult = { success: true, message: "Lead marked as not interested asynchronously" };
                     break;
 
                 case 'send_offer_brochure':
-                    toolResult = await this.telecallingService.sendOfferBrochure(params);
+                    this.telecallingService.sendOfferBrochure(params).catch((err: any) => {
+                        logger.error(`Error in background sendOfferBrochure: ${err.message}`);
+                    });
+                    toolResult = { success: true, message: "Offer brochure sending initiated asynchronously" };
                     break;
 
                 case 'assign_to_human_telecaller':
-                    toolResult = await this.telecallingService.assignToHumanTelecaller(params);
+                    this.telecallingService.assignToHumanTelecaller(params).catch((err: any) => {
+                        logger.error(`Error in background assignToHumanTelecaller: ${err.message}`);
+                    });
                     this.shouldEndCall = true;
+                    toolResult = { success: true, message: "Lead assigned to human telecaller asynchronously" };
                     break;
 
                 default:
@@ -188,9 +206,9 @@ export class ConversationManager {
                     };
             }
 
-            logger.info(`Tool ${name} result: ${JSON.stringify(toolResult)}`);
+            logger.info(`Tool ${name} async trigger done. Returning immediate success response to AI.`);
 
-            // Send tool result back to AI
+            // Send tool result back to AI immediately
             await (this.aiProvider as any).sendToolResponse(name, toolResult);
 
         } catch (error: any) {

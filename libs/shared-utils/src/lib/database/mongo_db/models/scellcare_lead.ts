@@ -323,7 +323,7 @@ const leadSchema = new mongoose.Schema({
     created_by_role: { type: String },
     created_at: { type: Date },
     updated_at: { type: Date },
-}, { timestamps: true, _id: true });
+}, { timestamps: true, _id: true, strict: false });
 
 
 leadSchema.pre("save", async function (next) {

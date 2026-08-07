@@ -23,6 +23,7 @@ const OptionalAddressSchema = {
 const transvidanSchema = new mongoose.Schema(
     {
         id: { type: Number, unique: true },
+        enrollment_id: { type: Number },
         client_unique_id: { type: String },
         transvidan_unique_id: { type: String },
         // Patient Details

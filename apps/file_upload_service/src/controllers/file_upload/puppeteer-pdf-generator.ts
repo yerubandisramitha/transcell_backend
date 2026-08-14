@@ -2086,7 +2086,7 @@ export class PuppeteerPDFGenerator {
                 margin: {
                     top: '12mm',
                     right: '12mm',
-                    bottom: '58mm',
+                    bottom: '12mm',
                     left: '12mm'
                 }
             });
@@ -2124,7 +2124,7 @@ export class PuppeteerPDFGenerator {
                 margin: {
                     top: '12mm',
                     right: '12mm',
-                    bottom: '58mm',
+                    bottom: '12mm',
                     left: '12mm'
                 }
             });
@@ -2193,16 +2193,28 @@ export class PuppeteerPDFGenerator {
     <style>
       * { box-sizing: border-box; }
       body { font-family: "Times New Roman", Times, serif; color: #000; margin: 0; }
-      .page { padding: 12mm; }
+      
+      .header-fixed { position: fixed; top: 0; left: 12mm; right: 12mm; padding-top: 12mm; background: white; }
+      .footer-fixed { position: fixed; bottom: 0; left: 12mm; right: 12mm; padding-bottom: 12mm; background: white; }
+      
+      .header-spacer { height: 26mm; border: none !important; padding: 0 !important; }
+      .footer-spacer { height: 46mm; border: none !important; padding: 0 !important; }
+      
+      .content-table { width: 100%; border-collapse: collapse; border: none; }
+      .content-table > thead > tr > td, .content-table > tbody > tr > td, .content-table > tfoot > tr > td { border: none; padding: 0; }
+      
+      .page { padding: 12mm; padding-top: 0; padding-bottom: 0; }
+      
       .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
       .title { text-align: center; font-weight: 700; font-size: 18px; margin: 6px 0 14px; }
       .logo-right { width: 210px; }
+      
       .table-wrap { border: 2px solid #000; padding: 0; }
-      table { width: 100%; border-collapse: collapse; }
-      td { border: 1px solid #000; padding: 4px 8px; font-size: 13px; }
-      td.label { width: 55%; font-weight: 700; }
-      td.value { width: 45%; font-weight: normal; }
-      .footer { position: fixed; left: 12mm; right: 12mm; bottom: -46mm; }
+      .data-table { width: 100%; border-collapse: collapse; }
+      .data-table td { border: 1px solid #000; padding: 4px 8px; font-size: 13px; }
+      .data-table td.label { width: 55%; font-weight: 700; }
+      .data-table td.value { width: 45%; font-weight: normal; }
+      
       .footer-top { display: flex; justify-content: space-between; align-items: flex-end; }
       .footer-left { display: flex; gap: 14px; align-items: flex-end; }
       .seal { width: 68px; height: auto; }
@@ -2215,14 +2227,46 @@ export class PuppeteerPDFGenerator {
     </style>
   </head>
   <body>
-    <div class="page">
+    <div class="header-fixed">
       <div class="header">
         <div></div>
         <img class="logo-right" src="${upperRightLogo}" />
       </div>
-      <div class="title">CD34 ENRICHMENT ACCOUNTABILITY REPORT</div>
-      <div class="table-wrap">
-        <table>
+    </div>
+    
+    <div class="footer-fixed">
+      <div class="footer-top">
+        <div class="footer-left">
+          <img class="seal" src="${gmpSeal}" />
+          <img class="seal" src="${isoLogo}" />
+        </div>
+        <div style="text-align:right">
+          ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" />` : ''}
+          <div class="footer-signature-name">Dr.Syeda Saba Hashmiya, MD</div>
+          <div class="footer-signature-designation">Designation: Medical Director</div>
+        </div>
+      </div>
+      <div class="footer-line"></div>
+      <div class="footer-bottom">
+        <div class="red-address">
+          Laboratory Address: Plot No:64, Rd Number 5, ALEAP Industrial Estate, Pragathi Nagar,<br/>
+          Hyderabad, Telangana<br/>
+          www.transcell.in
+        </div>
+      </div>
+    </div>
+
+    <div class="page">
+      <table class="content-table">
+        <thead>
+          <tr><td><div class="header-spacer"></div></td></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="title">CD34 ENRICHMENT ACCOUNTABILITY REPORT</div>
+              <div class="table-wrap">
+                <table class="data-table">
         <tr><td class="label">Patient Name</td><td class="value">${safe(fullName)}</td></tr>
         <tr><td class="label">Age / Sex</td><td class="value">${safe(ageSex)}</td></tr>
         <tr><td class="label">Patient Weight (kg)</td><td class="value"></td></tr>
@@ -2251,32 +2295,15 @@ export class PuppeteerPDFGenerator {
         <tr><td class="label">Post Processing CD34+ Viability (%) 7AAD</td><td class="value">${safe(par.post_cd34_viability) ? safe(par.post_cd34_viability) + '%' : ''}</td></tr>
         <tr><td class="label">Post Processing Total CD3 (per µL)</td><td class="value">${safe(par.post_total_cd3)}</td></tr>
         <tr><td class="label">Post Processing Viable CD34+ Cells / Kg<br>Body weight</td><td class="value">${safe(par.post_viable_cd34_kg)}</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="footer">
-      <div class="footer-top">
-        <div class="footer-left">
-          <img class="seal" src="${gmpSeal}" />
-          <img class="seal" src="${isoLogo}" />
-        </div>
-        <div style="text-align:right">
-          ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" />` : ''}
-          <div class="footer-signature-name">Dr.Syeda Saba Hashmiya, MD</div>
-          <div class="footer-signature-designation">Designation: Medical Director</div>
-        </div>
-      </div>
-
-      <div class="footer-line"></div>
-
-      <div class="footer-bottom">
-        <div class="red-address">
-          Laboratory Address: Plot No:64, Rd Number 5, ALEAP Industrial Estate, Pragathi Nagar,<br/>
-          Hyderabad, Telangana<br/>
-          www.transcell.in
-        </div>
-      </div>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr><td><div class="footer-spacer"></div></td></tr>
+        </tfoot>
+      </table>
     </div>
   </body>
 </html>
@@ -2337,16 +2364,28 @@ export class PuppeteerPDFGenerator {
     <style>
       * { box-sizing: border-box; }
       body { font-family: "Times New Roman", Times, serif; color: #000; margin: 0; }
-      .page { padding: 12mm; }
+      
+      .header-fixed { position: fixed; top: 0; left: 12mm; right: 12mm; padding-top: 12mm; background: white; }
+      .footer-fixed { position: fixed; bottom: 0; left: 12mm; right: 12mm; padding-bottom: 12mm; background: white; }
+      
+      .header-spacer { height: 26mm; border: none !important; padding: 0 !important; }
+      .footer-spacer { height: 46mm; border: none !important; padding: 0 !important; }
+      
+      .content-table { width: 100%; border-collapse: collapse; border: none; }
+      .content-table > thead > tr > td, .content-table > tbody > tr > td, .content-table > tfoot > tr > td { border: none; padding: 0; }
+      
+      .page { padding: 12mm; padding-top: 0; padding-bottom: 0; }
+      
       .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
       .title { text-align: center; font-weight: 700; font-size: 16px; margin: 6px 0 14px; }
       .logo-right { width: 210px; }
+      
       .table-wrap { border: 2px solid #000; padding: 0; }
-      table { width: 100%; border-collapse: collapse; }
-      td { border: 1px solid #000; padding: 4px 8px; font-size: 12px; }
-      td.label { width: 60%; font-weight: 700; }
-      td.value { width: 40%; font-weight: normal; }
-      .footer { position: fixed; left: 12mm; right: 12mm; bottom: -46mm; }
+      .data-table { width: 100%; border-collapse: collapse; }
+      .data-table td { border: 1px solid #000; padding: 4px 8px; font-size: 12px; }
+      .data-table td.label { width: 60%; font-weight: 700; }
+      .data-table td.value { width: 40%; font-weight: normal; }
+      
       .footer-top { display: flex; justify-content: space-between; align-items: flex-end; }
       .footer-left { display: flex; gap: 14px; align-items: flex-end; }
       .seal { width: 68px; height: auto; }
@@ -2359,14 +2398,46 @@ export class PuppeteerPDFGenerator {
     </style>
   </head>
   <body>
-    <div class="page">
+    <div class="header-fixed">
       <div class="header">
         <div></div>
         <img class="logo-right" src="${upperRightLogo}" />
       </div>
-      <div class="title">TCR alpha / Beta &amp; CD45 RA Depletion<br><br>ACCOUNTABILITY REPORT</div>
-      <div class="table-wrap">
-        <table>
+    </div>
+    
+    <div class="footer-fixed">
+      <div class="footer-top">
+        <div class="footer-left">
+          <img class="seal" src="${gmpSeal}" />
+          <img class="seal" src="${isoLogo}" />
+        </div>
+        <div style="text-align:right">
+          ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" />` : ''}
+          <div class="footer-signature-name">Dr.Syeda Saba Hashmiya, MD</div>
+          <div class="footer-signature-designation">Designation: Medical Director</div>
+        </div>
+      </div>
+      <div class="footer-line"></div>
+      <div class="footer-bottom">
+        <div class="red-address">
+          Laboratory Address: Plot No:64, Rd Number 5, ALEAP Industrial Estate, Pragathi Nagar,<br/>
+          Hyderabad, Telangana<br/>
+          www.transcell.in
+        </div>
+      </div>
+    </div>
+
+    <div class="page">
+      <table class="content-table">
+        <thead>
+          <tr><td><div class="header-spacer"></div></td></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="title">TCR alpha / Beta &amp; CD45 RA Depletion<br><br>ACCOUNTABILITY REPORT</div>
+              <div class="table-wrap">
+                <table class="data-table">
         <tr><td class="label">Patient Name</td><td class="value">${safe(fullName)}</td></tr>
         <tr><td class="label">Age / Sex</td><td class="value">${safe(ageSex)}</td></tr>
         <tr><td class="label">Patient Weight (kg)</td><td class="value"></td></tr>
@@ -2404,32 +2475,15 @@ export class PuppeteerPDFGenerator {
         <tr><td class="label">Post Processing TCRγδ (per µL)</td><td class="value">${safe(par.post_tcr_gd)}</td></tr>
         <tr><td class="label">Post Processing CD45 RO (per µL)</td><td class="value">${safe(par.post_cd45_ro)}</td></tr>
         <tr><td class="label">Post Processing CD45 RA (per µL)</td><td class="value">${safe(par.post_cd45_ra)}</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="footer">
-      <div class="footer-top">
-        <div class="footer-left">
-          <img class="seal" src="${gmpSeal}" />
-          <img class="seal" src="${isoLogo}" />
-        </div>
-        <div style="text-align:right">
-          ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" />` : ''}
-          <div class="footer-signature-name">Dr.Syeda Saba Hashmiya, MD</div>
-          <div class="footer-signature-designation">Designation: Medical Director</div>
-        </div>
-      </div>
-
-      <div class="footer-line"></div>
-
-      <div class="footer-bottom">
-        <div class="red-address">
-          Laboratory Address: Plot No:64, Rd Number 5, ALEAP Industrial Estate, Pragathi Nagar,<br/>
-          Hyderabad, Telangana<br/>
-          www.transcell.in
-        </div>
-      </div>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr><td><div class="footer-spacer"></div></td></tr>
+        </tfoot>
+      </table>
     </div>
   </body>
 </html>

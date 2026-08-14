@@ -2086,7 +2086,7 @@ export class PuppeteerPDFGenerator {
                 margin: {
                     top: '12mm',
                     right: '12mm',
-                    bottom: '12mm',
+                    bottom: '58mm',
                     left: '12mm'
                 }
             });
@@ -2124,7 +2124,7 @@ export class PuppeteerPDFGenerator {
                 margin: {
                     top: '12mm',
                     right: '12mm',
-                    bottom: '12mm',
+                    bottom: '58mm',
                     left: '12mm'
                 }
             });
@@ -2193,7 +2193,7 @@ export class PuppeteerPDFGenerator {
     <style>
       * { box-sizing: border-box; }
       body { font-family: "Times New Roman", Times, serif; color: #000; margin: 0; }
-      .page { padding: 12mm; padding-bottom: 58mm; }
+      .page { padding: 12mm; }
       .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
       .title { text-align: center; font-weight: 700; font-size: 18px; margin: 6px 0 14px; }
       .logo-right { width: 210px; }
@@ -2202,7 +2202,7 @@ export class PuppeteerPDFGenerator {
       td { border: 1px solid #000; padding: 4px 8px; font-size: 13px; }
       td.label { width: 55%; font-weight: 700; }
       td.value { width: 45%; font-weight: normal; }
-      .footer { position: fixed; left: 12mm; right: 12mm; bottom: 10mm; }
+      .footer { position: fixed; left: 12mm; right: 12mm; bottom: -46mm; }
       .footer-top { display: flex; justify-content: space-between; align-items: flex-end; }
       .footer-left { display: flex; gap: 14px; align-items: flex-end; }
       .seal { width: 68px; height: auto; }
@@ -2337,7 +2337,7 @@ export class PuppeteerPDFGenerator {
     <style>
       * { box-sizing: border-box; }
       body { font-family: "Times New Roman", Times, serif; color: #000; margin: 0; }
-      .page { padding: 12mm; padding-bottom: 58mm; }
+      .page { padding: 12mm; }
       .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
       .title { text-align: center; font-weight: 700; font-size: 16px; margin: 6px 0 14px; }
       .logo-right { width: 210px; }
@@ -2346,7 +2346,7 @@ export class PuppeteerPDFGenerator {
       td { border: 1px solid #000; padding: 4px 8px; font-size: 12px; }
       td.label { width: 60%; font-weight: 700; }
       td.value { width: 40%; font-weight: normal; }
-      .footer { position: fixed; left: 12mm; right: 12mm; bottom: 10mm; }
+      .footer { position: fixed; left: 12mm; right: 12mm; bottom: -46mm; }
       .footer-top { display: flex; justify-content: space-between; align-items: flex-end; }
       .footer-left { display: flex; gap: 14px; align-items: flex-end; }
       .seal { width: 68px; height: auto; }

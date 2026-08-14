@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse, JsonWebToken, TransvidhanEnrollment, Transvidan, MesenCollection, ProcedureCollection, User, getOne, createDocument, updateDocument } from "@transcell-backend/shared-utils";
+import { apiResponse, JsonWebToken, TransvidhanEnrollment, Transvidan, MesenCollection, ProcedureCollection, User, getOne, createDocument } from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
 
@@ -168,10 +168,13 @@ class Handler {
             let filterQuery: any = {}
             let and_conditions: any = []
 
-            if (!(typeof query?.status === 'undefined')) {
-                filterQuery.status = query?.status
-            }
-            
+            if (query?.status) {
+                if (query.status !== 'all' && query.status !== '') {
+                    filterQuery.status = query.status;
+                }
+            } else {
+                filterQuery.status = 'patient-enrollment';
+            }            
             if (!(typeof query?.service_assigned === 'undefined')) {
                 if (query.service_assigned === 'false' || query.service_assigned === false) {
                     filterQuery.assigned_record_id = { $exists: false };
@@ -216,8 +219,13 @@ class Handler {
                 page_no = parseInt(query?.page_no)
             }
 
-            if (and_conditions.length > 0)
-                filterQuery = { "$and": and_conditions }
+            if (and_conditions.length > 0) {
+                if (filterQuery.$and) {
+                    filterQuery.$and = [...filterQuery.$and, ...and_conditions]
+                } else {
+                    filterQuery.$and = and_conditions
+                }
+            }
 
             let resp = await newService.list(filterQuery, per_page, page_no, sort)
 
@@ -251,25 +259,35 @@ class Handler {
                 return res.status(404).json(apiResponse.FAILURE_RESP({}, { name: "Not Found", message: "Enrollment not found" }, "Not Found"));
             }
 
-            if (enrollment.assigned_record_id) {
+            if ((enrollment as any).assigned_record_id) {
                 return res.status(400).json(apiResponse.FAILURE_RESP({}, { name: "Already Assigned", message: "This enrollment is already assigned to a service" }, "Already Assigned"));
             }
 
-            const service_required = body.service_required;
+            let service_required = body.service_required || body.service;
             if (!service_required) {
-                return res.status(400).json(apiResponse.FAILURE_RESP({}, { name: "Bad Request", message: "service_required is required" }, "Bad Request"));
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, { name: "Bad Request", message: "service is required" }, "Bad Request"));
             }
 
+            // Normalize service string
+            const serviceLower = service_required.toLowerCase();
+            if (serviceLower === "cryo-p") service_required = "Cryo-p";
+            else if (serviceLower === "mesen") service_required = "Mesen";
+            else if (serviceLower === "procedure") service_required = "Procedure";
+
             // Strip out properties that shouldn't be duplicated (id, _id, createdAt, updatedAt)
-            const enrollmentData = enrollment.toObject ? enrollment.toObject() : enrollment;
+            const enrollmentData = (enrollment as any).toObject ? (enrollment as any).toObject() : enrollment;
             const { id, _id, createdAt, updatedAt, assigned_record_id, ...demographics } = enrollmentData;
             demographics.enrollment_id = params?.id;
             demographics.created_by_id = user_id;
             demographics.createdAt = new Date();
             demographics.service_required = service_required;
 
-            let targetModel;
-            let prefix;
+            if (body.cell_condition) {
+                demographics.cell_condition = body.cell_condition;
+            }
+
+            let targetModel: any;
+            let prefix: string = '';
             
             if (service_required === "Cryo-p") {
                 targetModel = Transvidan;
@@ -281,7 +299,7 @@ class Handler {
                 targetModel = ProcedureCollection;
                 prefix = 'P';
             } else {
-                return res.status(400).json(apiResponse.FAILURE_RESP({}, { name: "Bad Request", message: "Invalid service_required" }, "Bad Request"));
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, { name: "Bad Request", message: "Invalid service" }, "Bad Request"));
             }
 
             // Generate sequence number for specific model
@@ -327,8 +345,8 @@ class Handler {
             // Create record in specific collection
             let newRecord = await createDocument(targetModel, demographics);
 
-            // Update enrollment record with the selected service and assigned_record_id
-            await newService.update(query, { service_required, assigned_record_id: newRecord.id, updatedAt: new Date() }, user_id);
+            // Update enrollment record with the selected service, assigned_record_id, and update status
+            await newService.update(query, { service_required, assigned_record_id: newRecord.id, status: "service-assigned", updatedAt: new Date() }, user_id);
 
             return res.status(200).json(apiResponse.SUCCESS_RESP(newRecord, 'Service Assigned and Workflow Record Created Successfully'));
 

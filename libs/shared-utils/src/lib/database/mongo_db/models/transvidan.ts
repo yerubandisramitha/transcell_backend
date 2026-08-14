@@ -34,7 +34,7 @@ const transvidanSchema = new mongoose.Schema(
         age: { type: Number, required: false },
         mobile_number: { type: String, required: true },
         email: { type: String, required: false },
-        gender: { type: String},
+        gender: { type: String },
         address: { type: OptionalAddressSchema, required: false },
 
         // Nominee Details
@@ -165,7 +165,7 @@ const transvidanSchema = new mongoose.Schema(
             receipt_link: { type: String },
             transaction_notes: { type: String },
         }],
-  
+
         // Sample Collection / Processing (optional)
         sample_collection_datetime: { type: Date }, // stored as Date
         sample_received_datetime: { type: Date }, // stored as Date
@@ -191,7 +191,7 @@ const transvidanSchema = new mongoose.Schema(
 
                 // Storage
                 volume_per_bag_ml: { type: Number },
-                volume_per_bag_ml_list :{ type: [Number]},
+                volume_per_bag_ml_list: { type: [Number] },
                 cryopreservation_expiry_date: { type: String } // YYYY-MM-DD
             },
             required: false
@@ -204,7 +204,7 @@ const transvidanSchema = new mongoose.Schema(
                 delivery_hospital_details_demographics: { type: String },
                 doctor_details_demographics: { type: String },
                 logistics_details: { type: String },
-                volume_per_bag_ml_list :{ type: [Number]}
+                volume_per_bag_ml_list: { type: [Number] }
             },
             required: false
         },
@@ -227,7 +227,7 @@ const transvidanSchema = new mongoose.Schema(
         consent_signature: { type: String },
         accountability_sheet_link: { type: String },
         raw_data_url: { type: String },
-        status: {type: String},
+        status: { type: String },
         submitted_at: { type: Date },
 
         // Metadata
@@ -235,6 +235,7 @@ const transvidanSchema = new mongoose.Schema(
         enrollment_step: { type: String },
 
         created_by_id: { type: Number },
+        created_by_role : {type:String},
         created_at: { type: Date },
         updated_at: { type: Date },
     },
@@ -242,15 +243,15 @@ const transvidanSchema = new mongoose.Schema(
 );
 
 transvidanSchema.pre("save", async function (next) {
-  if (this.isNew) {
-    try {
-      const latestDocument = await this.constructor.findOne({}, {}, { sort: { id: -1 } });
-      this.id = latestDocument ? latestDocument.id + 1 : 1;
-    } catch (error) {
-      return next(error);
+    if (this.isNew) {
+        try {
+            const latestDocument = await this.constructor.findOne({}, {}, { sort: { id: -1 } });
+            this.id = latestDocument ? latestDocument.id + 1 : 1;
+        } catch (error) {
+            return next(error);
+        }
     }
-  }
-  next();
+    next();
 });
 
 const Transvidan = mongoose.model('transvidan', transvidanSchema);

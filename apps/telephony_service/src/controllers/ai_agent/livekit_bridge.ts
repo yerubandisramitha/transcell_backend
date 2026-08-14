@@ -32,9 +32,19 @@ const MAX_AUDIO_QUEUE_SIZE = 5000; // Max audio chunks to queue (~200 seconds of
 const FRAME_DURATION_MS = 20; // 20ms frames for lower latency
 
 // Human audio batching constants
-const HUMAN_AUDIO_BATCH_SIZE = 3; // Send every 60ms for low latency
-const SILENCE_THRESHOLD_MS = 500; // 500ms of silence = human stopped talking
+const HUMAN_AUDIO_BATCH_SIZE = 1; // Send every 20ms for ultra-low latency (was 3/60ms)
+
+// Adaptive silence detection thresholds (AGGRESSIVE speed optimization)
+const SILENCE_THRESHOLD_SHORT = 400;   // For clear end-of-sentence (400ms - VERY FAST response)
+const SILENCE_THRESHOLD_MEDIUM = 1000; // For mid-sentence pauses (1s)
+const SILENCE_THRESHOLD_LONG = 1800;   // For thinking/searching (1.8s)
+const FILLER_ENERGY_RANGE = [50, 150]; // "umm", "ahh" typically in this range
 const AUDIO_ENERGY_THRESHOLD = 80; // Speech threshold for VAD and reprompts
+
+// Barge-in settings (VERY CONSERVATIVE to prevent cutting off AI mid-sentence)
+const ENABLE_LOCAL_BARGE_IN = true;    // Set to false to disable local barge-in entirely (rely only on Gemini server-side)
+const BARGE_IN_ENERGY_THRESHOLD = 700; // Very high - only LOUD speech triggers
+const BARGE_IN_FRAME_COUNT = 20;       // 400ms sustained speech required
 
 export class AILiveKitBridge {
     private room: Room | null = null;
@@ -55,13 +65,20 @@ export class AILiveKitBridge {
     private turnCompleteSent: boolean = false; // Track if turn complete was already sent
     private silenceCheckInterval: NodeJS.Timeout | null = null;
 
+    // Adaptive silence detection
+    private recentEnergyLevels: number[] = []; // Track last 10 energy levels
+    private fillerSoundDetected: boolean = false; // "umm", "ahh" detection
+    private speechBurstCount: number = 0; // Number of speech bursts in current turn
+    private lastSpeechBurstTime: number = 0; // Time of last speech burst
+
     // AI speaking state (for echo cancellation)
     private isAISpeaking: boolean = false;
     private aiSpeakingTimeout: NodeJS.Timeout | null = null;
+    private bargeInFrames: number = 0; // Tracks sustained high-energy frames during AI speech
 
     // Reprompt / Follow-up Timer
     private repromptTimeout: NodeJS.Timeout | null = null;
-    private readonly REPROMPT_DELAY_MS = 5000; // 5 seconds of silence before reprompting
+    private readonly REPROMPT_DELAY_MS = 8000; // 5 seconds of silence before reprompting
 
     constructor(roomName: string, leadId: number, conversationManager: any) {
         this.roomName = roomName;
@@ -205,42 +222,54 @@ export class AILiveKitBridge {
 
             // Set up callback for when Gemini completes its turn
             this.geminiProvider.setTurnCompleteCallback(() => {
-                // Immediately allow human audio when Gemini completes its turn
-                if (this.isAISpeaking) {
-                    this.isAISpeaking = false;
-                    logger.info(`✅ Gemini turn complete - resuming human audio input immediately`);
-                }
+                // CRITICAL: Gemini says "turn complete" but audio might still be streaming!
+                // We MUST wait for the entire audio queue to finish playing
+                const queueSize = this.audioQueue.length;
+                const bufferSize = this.audioBuffer.length;
+
+                logger.info(`📩 [TURN COMPLETE] Gemini finished generating - Queue: ${queueSize} chunks, Buffer: ${bufferSize} samples`);
+
                 // Clear any pending timeout
                 if (this.aiSpeakingTimeout) {
                     clearTimeout(this.aiSpeakingTimeout);
                     this.aiSpeakingTimeout = null;
                 }
-                // Reset turn complete flag so next human speech can send turn complete
-                this.turnCompleteSent = false;
-                logger.info(`🔄 Turn complete flag reset - ready for next human turn`);
 
-                // Start reprompt timer
-                this.resetRepromptTimer();
+                // DON'T stop AI speaking yet - let audio finish naturally
+                // The processAudioQueue finalizer will handle marking as stopped
+                logger.info(`⏳ [TURN COMPLETE] Waiting for audio queue to drain naturally...`);
+
+                // Just reset the reprompt timer after a delay
+                // Reduced grace period since queue completion is properly handled in processAudioQueue
+                setTimeout(() => {
+                    if (this.audioQueue.length === 0 && this.audioBuffer.length < 100) {
+                        logger.info(`✅ [TURN COMPLETE] Audio queue drained - ready for next turn`);
+                        this.turnCompleteSent = false;
+                        this.resetRepromptTimer();
+                    } else {
+                        logger.info(`⏳ [TURN COMPLETE] Queue still draining: ${this.audioQueue.length} chunks (normal)`);
+                    }
+                }, 300); // Reduced to 300ms - queue drains on its own
             });
 
             // Set up callback for when Gemini is interrupted by the user
             this.geminiProvider.setInterruptedCallback(() => {
                 logger.info(`🚨 Gemini interrupted by user - stopping playback and clearing buffers`);
-                
+
                 // Immediately clear the audio queue and buffer
                 this.audioQueue = [];
                 this.audioBuffer = new Int16Array(0);
-                
+
                 // Mark AI as not speaking immediately to allow human audio
                 this.isAISpeaking = false;
                 this.turnCompleteSent = false;
-                
+
                 // Clear any pending speaking timeouts
                 if (this.aiSpeakingTimeout) {
                     clearTimeout(this.aiSpeakingTimeout);
                     this.aiSpeakingTimeout = null;
                 }
-                
+
                 // Start reprompt timer
                 this.resetRepromptTimer();
             });
@@ -355,22 +384,80 @@ export class AILiveKitBridge {
             // Calculate energy level for Voice Activity Detection (VAD)
             const energy = this.calculateAudioEnergy(samples48k);
 
-            // 🔇 If AI is speaking, filter out any human audio below 300 energy (speaker echo/leakage)
-            // to prevent the AI from interrupting itself mid-sentence.
-            if (this.isAISpeaking && energy < 300) {
-                return;
+            // 🔇 Advanced Barge-In & Echo Cancellation (VERY CONSERVATIVE to avoid false cutoffs)
+            if (this.isAISpeaking && ENABLE_LOCAL_BARGE_IN) {
+                // Only LOUD, sustained human speech should trigger barge-in
+                if (energy < BARGE_IN_ENERGY_THRESHOLD) {
+                    this.bargeInFrames = 0; // Reset counter on low energy (ignore echo)
+                    return;
+                } else {
+                    this.bargeInFrames++;
+                    // Require sustained speech to ensure it's DEFINITELY REAL human speech
+                    if (this.bargeInFrames >= BARGE_IN_FRAME_COUNT) {
+                        logger.info(`🚨 [BARGE-IN] User interrupting (energy: ${energy.toFixed(0)}, sustained ${BARGE_IN_FRAME_COUNT * 20}ms)`);
+
+                        // Clear audio queue and buffer instantly
+                        this.audioQueue = [];
+                        this.audioBuffer = new Int16Array(0);
+
+                        // Mark AI as stopped speaking
+                        this.isAISpeaking = false;
+                        this.turnCompleteSent = false;
+
+                        if (this.aiSpeakingTimeout) {
+                            clearTimeout(this.aiSpeakingTimeout);
+                            this.aiSpeakingTimeout = null;
+                        }
+
+                        this.resetRepromptTimer();
+                        this.bargeInFrames = 0;
+                    } else if (this.bargeInFrames % 5 === 0) {
+                        // Log progress every 5 frames to see if we're getting sustained energy
+                        logger.info(`🔊 [BARGE-IN CHECK] Sustained energy: ${energy.toFixed(0)}, frames: ${this.bargeInFrames}/${BARGE_IN_FRAME_COUNT}`);
+                    }
+                }
+            } else {
+                this.bargeInFrames = 0; // Reset when AI is not speaking or barge-in disabled
             }
 
             const isSpeech = energy >= AUDIO_ENERGY_THRESHOLD;
 
+            // Track recent energy levels for pattern detection (keep last 10 frames)
+            this.recentEnergyLevels.push(energy);
+            if (this.recentEnergyLevels.length > 10) {
+                this.recentEnergyLevels.shift();
+            }
+
+            // Detect filler sounds ("umm", "ahh") - sustained mid-range energy
+            const isFillerSound = energy >= FILLER_ENERGY_RANGE[0] &&
+                                  energy <= FILLER_ENERGY_RANGE[1] &&
+                                  this.recentEnergyLevels.filter(e =>
+                                      e >= FILLER_ENERGY_RANGE[0] && e <= FILLER_ENERGY_RANGE[1]
+                                  ).length >= 3; // At least 3 consecutive frames in filler range
+
+            if (isFillerSound) {
+                this.fillerSoundDetected = true;
+                // Reset after 2 seconds if no more filler sounds
+                setTimeout(() => { this.fillerSoundDetected = false; }, 2000);
+            }
+
             // If human is speaking (energy above threshold), reset the reprompt timer and update last speech time
             if (isSpeech) {
                 this.resetRepromptTimer();
-                this.lastHumanAudioTime = Date.now();
+                const now = Date.now();
+
+                // Detect speech bursts (multiple start/stop patterns = thinking mid-sentence)
+                if (now - this.lastSpeechBurstTime > 300) {
+                    this.speechBurstCount++;
+                    this.lastSpeechBurstTime = now;
+                }
+
+                this.lastHumanAudioTime = now;
 
                 if (!this.isHumanSpeaking) {
                     this.isHumanSpeaking = true;
                     this.turnCompleteSent = false; // Reset turn complete flag for new speech
+                    this.speechBurstCount = 1; // Reset burst counter
                     logger.info(`🎙️  Human started speaking (energy: ${energy.toFixed(0)})`);
                 }
             }
@@ -449,14 +536,40 @@ export class AILiveKitBridge {
 
     /**
      * Check for silence and flush buffer if human stopped speaking
+     * Uses ADAPTIVE thresholds based on speech patterns
      */
     private checkHumanSpeakingState(): void {
         if (!this.isHumanSpeaking) return;
 
         const timeSinceLastAudio = Date.now() - this.lastHumanAudioTime;
 
-        if (timeSinceLastAudio > SILENCE_THRESHOLD_MS) {
-            logger.info(`🤫 Detected silence (${timeSinceLastAudio}ms since last speech)`);
+        // 🧠 ADAPTIVE SILENCE DETECTION
+        let silenceThreshold = SILENCE_THRESHOLD_SHORT; // Default: 800ms
+
+        // CASE 1: Filler sound detected ("umm", "ahh") → User is thinking
+        if (this.fillerSoundDetected) {
+            silenceThreshold = SILENCE_THRESHOLD_LONG; // 2.5s - give them time to think
+            if (Math.random() < 0.1) {
+                logger.info(`🤔 Filler detected - using LONG threshold (${silenceThreshold}ms)`);
+            }
+        }
+        // CASE 2: Multiple speech bursts → Mid-sentence pauses
+        else if (this.speechBurstCount >= 2) {
+            silenceThreshold = SILENCE_THRESHOLD_MEDIUM; // 1.5s - allow pauses between phrases
+            if (Math.random() < 0.1) {
+                logger.info(`💬 Multiple bursts (${this.speechBurstCount}) - using MEDIUM threshold (${silenceThreshold}ms)`);
+            }
+        }
+        // CASE 3: Single continuous speech → Clear sentence end
+        else {
+            silenceThreshold = SILENCE_THRESHOLD_SHORT; // 800ms - fast response
+            if (Math.random() < 0.1) {
+                logger.info(`✅ Continuous speech - using SHORT threshold (${silenceThreshold}ms)`);
+            }
+        }
+
+        if (timeSinceLastAudio > silenceThreshold) {
+            logger.info(`🤫 Detected silence (${timeSinceLastAudio}ms since last speech, threshold: ${silenceThreshold}ms)`);
 
             // Only send turn complete if we haven't already sent one for this turn
             if (!this.turnCompleteSent) {
@@ -474,7 +587,12 @@ export class AILiveKitBridge {
             } else {
                 logger.info(`   Turn complete already sent for this turn, skipping duplicate`);
             }
+
+            // Reset detection state for next turn
             this.isHumanSpeaking = false;
+            this.fillerSoundDetected = false;
+            this.speechBurstCount = 0;
+            this.recentEnergyLevels = [];
         }
     }
 
@@ -489,13 +607,14 @@ export class AILiveKitBridge {
         }
 
         try {
-            logger.info(`🎵 [publishAIAudioToLiveKit] Received ${audioData.length} bytes of audio from Gemini`);
+            const timestamp = Date.now();
+            logger.info(`🎵 [AUDIO IN] ${audioData.length} bytes from Gemini | Queue: ${this.audioQueue.length} | Buffer: ${this.audioBuffer.length} | Time: ${timestamp}`);
 
             // Mark AI as speaking (for echo cancellation)
             const wasNotSpeaking = !this.isAISpeaking;
             if (wasNotSpeaking) {
                 this.isAISpeaking = true;
-                logger.info(`🔇 AI started speaking - muting human audio input`);
+                logger.info(`🔇 [AI START] AI started speaking - muting human audio input`);
                 // Clear any buffered human audio to prevent echo
                 this.humanAudioBuffer = [];
                 // Clear reprompt timer since AI is now speaking
@@ -589,14 +708,13 @@ export class AILiveKitBridge {
 
                 // Exit if no data in buffer
                 if (this.audioBuffer.length < SAMPLES_PER_FRAME) {
-                    logger.info(`⏸️  Buffer too small: ${this.audioBuffer.length} < ${SAMPLES_PER_FRAME}, queue: ${this.audioQueue.length}`);
-                    // Wait a bit for more audio if we're in the middle of streaming
-                    if (this.audioQueue.length > 0 || this.audioBuffer.length > 0) {
-                        await new Promise(resolve => setTimeout(resolve, 5));
+                    if (this.audioQueue.length > 0) {
+                        // More data arrived in queue while we were yielding, process it
                         continue;
                     } else {
-                        logger.info(`✅ No more audio to process, exiting loop`);
-                        break; // No more audio, exit
+                        // Not enough data for a frame, exit loop and wait for next publishAIAudioToLiveKit call
+                        logger.info(`⏸️  Buffer too small: ${this.audioBuffer.length} < ${SAMPLES_PER_FRAME}, queue: ${this.audioQueue.length}, exiting loop`);
+                        break; 
                     }
                 }
 
@@ -641,6 +759,15 @@ export class AILiveKitBridge {
         } finally {
             this.isProcessingAudioQueue = false;
             logger.info(`🏁 Finished processing audio queue. Frames published: ${framesPublished}, Total audio: ${totalAudioProcessed} bytes, Remaining: ${this.audioQueue.length} chunks, Buffer: ${this.audioBuffer.length} samples`);
+
+            // CRITICAL: If queue is truly empty and AI was speaking, mark as stopped
+            // This is the CANONICAL place to stop AI - not in turn complete callback!
+            if (this.audioQueue.length === 0 && this.audioBuffer.length === 0 && this.isAISpeaking) {
+                logger.info(`✅ [QUEUE COMPLETE] All audio played - AI stopped speaking, ready for human input`);
+                this.isAISpeaking = false;
+                this.turnCompleteSent = false;
+                this.resetRepromptTimer();
+            }
 
             // Check if AI finished speaking final words and call needs to end
             if (this.audioQueue.length === 0 && this.audioBuffer.length === 0 && this.conversationManager.shouldEnd() && this.isActive) {
@@ -851,7 +978,7 @@ export class AILiveKitBridge {
      */
     private resetRepromptTimer(): void {
         this.clearRepromptTimer();
-        
+
         if (!this.isActive) return;
 
         logger.info(`⏱️ Starting reprompt timer for ${this.REPROMPT_DELAY_MS}ms`);
@@ -873,11 +1000,11 @@ export class AILiveKitBridge {
 
     private triggerReprompt(): void {
         if (!this.isActive || this.isAISpeaking) return;
-        
+
         logger.info(`⏰ Reprompt timer fired! Forcing AI to speak...`);
-        
+
         const repromptText = `[SYSTEM] The customer has been silent. Please politely prompt them to speak or ask if they can hear you, in a polite telecaller tone.`;
-        
+
         this.geminiProvider.sendReprompt(repromptText).catch((error) => {
             logger.error(`Failed to send reprompt: ${error.message}`);
         });

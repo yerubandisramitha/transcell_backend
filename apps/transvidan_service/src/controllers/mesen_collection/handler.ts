@@ -1,5 +1,5 @@
 import Service from './service';
-import { apiResponse, MesenCollection,JsonWebToken } from "@transcell-backend/shared-utils";
+import { apiResponse, MesenCollection, JsonWebToken, User, TransvidhanHospital, getOne } from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 
 const newService = new Service();
@@ -110,8 +110,17 @@ class Handler {
 
   async list(req: any, res: any, next: any) {
     try {
-      const { query } = req;
+      const { query, headers } = req;
       const filterQuery: any = {};
+      
+      let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+      let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
+
+      if (decoded_role !== 'ADMIN' && decoded_role !== 'MASTER') {
+          // If it's transvidhan hospital (or any other restricted role), filter by created_by_id
+          filterQuery.created_by_id = decoded.ID;
+      }
+
       if (query?.search) {
         filterQuery.$or = [
           { "patient_name": { $regex: query.search, $options: "i" } },
@@ -125,6 +134,25 @@ class Handler {
       const per_page = parseInt(query?.per_page) || -1;
       const page_no = parseInt(query?.page_no) || 1;
       const resp = await newService.list(filterQuery, per_page, page_no, sort);
+      
+      for(let i = 0; i < resp?.resp?.length; i++) {
+          let lead_record = resp?.resp[i]
+
+          if(lead_record?.created_by_id) {
+              if (lead_record.created_by_role === 'TRANSVIDHAN_HOSPITAL' || lead_record.created_by_role === 'transvidhan hospital') {
+                  const hospital_record: any = await getOne(TransvidhanHospital, { id: lead_record?.created_by_id });
+                  if (hospital_record && resp && resp.resp && resp.resp[i]) {
+                      resp.resp[i].created_by_name = hospital_record.hospital_name;
+                  }
+              } else {
+                  const user_record: any = await getOne(User, { id:  lead_record?.created_by_id });
+                  if (user_record && resp && resp.resp && resp.resp[i]) {
+                      resp.resp[i].created_by_name = user_record.first_name + ' ' + user_record.last_name;
+                  }
+              }
+          }
+      }
+
       return res
         .status(200)
         .json(apiResponse.SUCCESS_RESP_WITH_PAGINATION(resp?.pagination, resp?.resp, 'Mesen Collections Retrieved Successfully'));

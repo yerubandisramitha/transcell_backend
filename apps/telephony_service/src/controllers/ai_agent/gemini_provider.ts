@@ -79,7 +79,7 @@ export class GeminiProvider extends AIProvider {
                             model: this.config.model,
                             generationConfig: {
                                 temperature: 0.9,  // Higher temp for more natural speech
-                                maxOutputTokens: 1000,
+                                maxOutputTokens: 280,  // 280 tokens = ~35-45 words = balanced speed/completeness
                                 responseModalities: ['AUDIO'],  // Audio-only responses
                                 speechConfig: {
                                     voiceConfig: {
@@ -92,12 +92,13 @@ export class GeminiProvider extends AIProvider {
                             systemInstruction: {
                                 parts: [{
                                     text: this.config.systemPrompt +
-                                          "\n\n## Audio Conversation Guidelines" +
-                                          "\n- You must respond to EVERY user input with audio speech" +
-                                          "\n- Speak naturally and conversationally" +
-                                          "\n- Keep each response brief (1-2 sentences) to maintain conversation flow" +
-                                          "\n- Never leave the user waiting - always respond" +
-                                          "\n- Listen carefully to the user's audio input and respond appropriately"
+                                          "\n\n## AUDIO RESPONSE GUIDELINES - SPEED IS CRITICAL" +
+                                          "\n- PRIORITY: Respond FAST - keep ALL responses under 25 words (2-3 sentences MAX)" +
+                                          "\n- ALWAYS complete your sentence - no mid-word cutoffs" +
+                                          "\n- Ask ONE question, then STOP immediately" +
+                                          "\n- Be direct and concise - no lengthy explanations" +
+                                          "\n- Example good response: 'What's your delivery date?' (4 words)" +
+                                          "\n- Example bad response: Long paragraph explaining everything (too slow)"
                                 }]
                             },
                             tools: getGeminiTools(),

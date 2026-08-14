@@ -304,6 +304,11 @@ class Handler {
             let user: any;
             if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
                 user = await newService.getScellcareLead({ email: email });
+            }else if (role.toUpperCase() === "TRANSVIDHAN_HOSPITAL" || role.toUpperCase() === "TRANSVIDHAN HOSPITAL") {
+                user = await newService.getTransvidhanHospital({ doctor_email: email });
+                if (!user) {
+                    user = await newService.getTransvidhanHospital({ hospital_email: email });
+                }
             }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
                 user = await newService.getPregen({ email: email });
             }else if (role.toUpperCase() === "TERRITORY_MANAGER" || role.toUpperCase() === "TERRITORY MANAGER") {
@@ -477,6 +482,17 @@ class Handler {
             let final_name = '';
             if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
                 user = await newService.getScellcareLead({ email: email });
+            }else if (role.toUpperCase() === "TRANSVIDHAN_HOSPITAL" || role.toUpperCase() === "TRANSVIDHAN HOSPITAL") {
+                user = await newService.getTransvidhanHospital({ doctor_email: email });
+                if (!user) {
+                    user = await newService.getTransvidhanHospital({ hospital_email: email });
+                }
+                if (user) {
+                    user.role = "TRANSVIDHAN_HOSPITAL";
+                    final_name = user.doctor_name || user.hospital_name || "";
+                    user.email = email;
+                    user.mobile_number = user.doctor_primary_phone || user.hospital_primary_phone || "";
+                }
             }else if (role.toUpperCase() === "PREGEN" || role.toUpperCase() === "Pregen") {
                 user = await newService.getPregen({ email: email });
             }else if (role.toUpperCase() === "TERRITORY_MANAGER" || role.toUpperCase() === "TERRITORY MANAGER") {
@@ -518,6 +534,9 @@ class Handler {
             const data: any = {}
             if (role.toUpperCase() === "SCELLCARE_LEAD" || role.toUpperCase() === "SCELLCARE LEAD") {
                 final_name = user.mother_name || "";
+            }else if (role.toUpperCase() === "TRANSVIDHAN_HOSPITAL" || role.toUpperCase() === "TRANSVIDHAN HOSPITAL") {
+                user.role = "TRANSVIDHAN_HOSPITAL";
+                final_name = final_name;
             }else if (role.toUpperCase() === "TERRITORY_MANAGER" || role.toUpperCase() === "TERRITORY MANAGER") {
                 user.role = "TERRITORY_MANAGER";
                 final_name = final_name || user.name || "";

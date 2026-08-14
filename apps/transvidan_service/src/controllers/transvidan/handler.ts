@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse, JsonWebToken, Transvidan, User, getOne } from "@transcell-backend/shared-utils";
+import { apiResponse, JsonWebToken, Transvidan, User, TransvidhanHospital, getOne } from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
 class Handler {
@@ -31,7 +31,10 @@ class Handler {
                 }, "User Already Exists"))
             }
 
+            let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
+            body.is_active = true;
             body.created_by_id = decoded.ID;
+            body.created_by_role = decoded_role;
             body.source = body.source || 'portal';
             body.status = body.status || 'patient-enrollment';
             body.createdAt = new Date();
@@ -40,20 +43,20 @@ class Handler {
                 const now = new Date();
                 const year = now.getFullYear();
                 const month = String(now.getMonth() + 1).padStart(2, '0');
-                const prefix = `T-${year}-${month}-`;         
+                const prefix = `T-${year}-${month}-`;
                 // Escape special regex characters in prefix for MongoDB regex
-                const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');                  
+                const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
                 // Find all records with transvidan_unique_id matching the current year-month pattern
                 // Allow any number of digits (not just 3) to handle overflow cases
                 const allRecords = await Transvidan.find(
-                    { 
-                        transvidan_unique_id: { 
+                    {
+                        transvidan_unique_id: {
                             $regex: `^${escapedPrefix}\\d+$`,
                             $options: ''
                         }
                     },
                     { transvidan_unique_id: 1 }
-                ).lean();   
+                ).lean();
                 // Extract the highest sequence number (can be any number of digits)
                 let maxSeq = 0;
                 for (const record of allRecords || []) {
@@ -67,19 +70,19 @@ class Handler {
                             }
                         }
                     }
-                }                 
+                }
                 // Generate next sequence number
                 // If maxSeq < 1000, pad to 3 digits; otherwise use as-is (4+ digits)
                 const nextSeqNum = maxSeq + 1;
-                const nextSeq = nextSeqNum < 1000 
-                    ? String(nextSeqNum).padStart(3, '0') 
+                const nextSeq = nextSeqNum < 1000
+                    ? String(nextSeqNum).padStart(3, '0')
                     : String(nextSeqNum);
                 body.transvidan_unique_id = `${prefix}${nextSeq}`;
             }
 
             let resp = await newService.create(body)
 
-            SendEmailOrSMS('PREGEN_TRANSVIDHAN_WELCOME', 'TRANSVIDAN', 0,0,0, resp?.id,'')
+            SendEmailOrSMS('PREGEN_TRANSVIDHAN_WELCOME', 'TRANSVIDAN', 0, 0, 0, resp?.id, '')
 
             return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'Transvidan Case Created Successfully'));
         } catch (err) {
@@ -120,7 +123,7 @@ class Handler {
             }
 
             // Only check for duplicates if at least one identifier is provided
-            let user_resp:any = null;
+            let user_resp: any = null;
             if (orConditions.length > 0) {
                 let user_query = { $or: orConditions };
                 user_resp = await newService.get(user_query);
@@ -132,14 +135,14 @@ class Handler {
                 }, "User Already Exists"))
             }
 
-             let user_id = decoded.ID;
+            let user_id = decoded.ID;
             let query = {
                 "id": params?.id,
             }
             let getRecord = await newService.get(query)
             if (getRecord) {
                 body.updatedAt = new Date();
-                let resp = await newService.update(query, body,user_id)
+                let resp = await newService.update(query, body, user_id)
 
                 return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'Transvidan Case Updated Successfully'));
             } else {
@@ -148,7 +151,7 @@ class Handler {
                     message: `Record Not Found`
                 }, "Record Not Found"))
             }
-            
+
         } catch (err) {
             next(err);
         }
@@ -191,9 +194,17 @@ class Handler {
 
     async list(req: any, res: any, next: any) {
         try {
-            let { query } = req
+            let { query, headers } = req
             let filterQuery: any = {}
             let and_conditions: any = []
+
+            let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+            let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
+
+            if (decoded_role !== 'ADMIN' && decoded_role !== 'MASTER') {
+                // If it's transvidhan hospital (or any other restricted role), filter by created_by_id
+                filterQuery.created_by_id = decoded.ID;
+            }
 
             if (!(typeof query?.status === 'undefined')) {
                 filterQuery.status = query?.status
@@ -238,15 +249,24 @@ class Handler {
             if (and_conditions.length > 0)
                 filterQuery = { "$and": and_conditions }
 
+            console.log("11111111111111",filterQuery )
+
             let resp = await newService.list(filterQuery, per_page, page_no, sort)
 
-            for(let i = 0; i < resp?.resp?.length; i++) {
+            for (let i = 0; i < resp?.resp?.length; i++) {
                 let lead_record = resp?.resp[i]
 
-                if(lead_record?.created_by_id) {
-                   const user_record: any = await getOne(User, { id:  lead_record?.created_by_id });
-                    if (user_record && resp && resp.resp && resp.resp[i]) {
-                        resp.resp[i].created_by_name = user_record.first_name + ' ' + user_record.last_name;
+                if (lead_record?.created_by_id) {
+                    if (lead_record.created_by_role === 'TRANSVIDHAN_HOSPITAL' || lead_record.created_by_role === 'transvidhan hospital') {
+                        const hospital_record: any = await getOne(TransvidhanHospital, { id: lead_record?.created_by_id });
+                        if (hospital_record && resp && resp.resp && resp.resp[i]) {
+                            resp.resp[i].created_by_name = hospital_record.hospital_name;
+                        }
+                    } else {
+                        const user_record: any = await getOne(User, { id: lead_record?.created_by_id });
+                        if (user_record && resp && resp.resp && resp.resp[i]) {
+                            resp.resp[i].created_by_name = user_record.first_name + ' ' + user_record.last_name;
+                        }
                     }
                 }
             }

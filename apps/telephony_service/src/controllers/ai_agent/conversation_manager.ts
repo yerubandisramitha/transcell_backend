@@ -26,6 +26,13 @@ export class ConversationManager {
     private currentStage: ConversationStage;
     private shouldEndCall: boolean = false;
 
+    // PHASE 2: In-memory storage for zero-latency active calls
+    private inMemoryTranscript: Array<{role: 'ai' | 'human', message: string, timestamp: Date}> = [];
+    private inMemoryMetadata: Record<string, any> = {};
+    private pendingDatabaseWrites: Array<() => Promise<void>> = [];
+    private periodicFlushInterval: NodeJS.Timeout | null = null;
+    private flushInProgress: boolean = false;
+
     constructor(apiKey: string, model: string, leadId: number, leadName: string) {
         this.leadId = leadId;
         this.leadName = leadName;
@@ -69,9 +76,9 @@ export class ConversationManager {
             });
 
             this.aiProvider.setTextOutputCallback((text: string) => {
-                // Text from Gemini -> Log and add to transcript
+                // Text from Gemini -> Log and add to transcript (IN-MEMORY)
                 logger.info(`AI text response: ${text}`);
-                this.telecallingService.addTranscriptMessage(this.leadId, 'ai', text);
+                this.addTranscriptMessageToMemory('ai', text);
             });
 
             this.aiProvider.setToolCallCallback(async (name: string, params: any, id?: string) => {
@@ -80,13 +87,19 @@ export class ConversationManager {
                 await this.handleToolCall(name, params, id);
             });
 
-            // Update lead status
+            // Update lead status (initial setup only - not every message)
             await this.telecallingService.updateCallMetadata(this.leadId, {
                 conversation_stage: 'greeting',
-                call_started_at: new Date()
+                call_started_at: new Date(),
+                ai_call_status: 'in-progress'
             });
 
-            logger.info(`Conversation manager initialized for lead ${this.leadId}`);
+            // PHASE 2: Start periodic flush timer (every 15 seconds as backup)
+            this.periodicFlushInterval = setInterval(() => {
+                this.flushToDatabase(false); // Don't clear memory, just backup
+            }, 15000); // 15 seconds
+
+            logger.info(`Conversation manager initialized for lead ${this.leadId} with periodic flush enabled`);
         } catch (error: any) {
             logger.error(`Failed to initialize conversation manager: ${error.message}`);
             throw error;
@@ -104,12 +117,8 @@ export class ConversationManager {
         try {
             logger.info(`Processing user input: "${userText}"`);
 
-            // Add user message to transcript
-            await this.telecallingService.addTranscriptMessage(
-                this.leadId,
-                'human',
-                userText
-            );
+            // Add user message to transcript (IN-MEMORY)
+            this.addTranscriptMessageToMemory('human', userText);
 
             // Send to AI provider
             const response = await this.aiProvider.sendText(userText);
@@ -121,12 +130,8 @@ export class ConversationManager {
 
             // Regular text response
             if (response.text) {
-                // Add AI response to transcript
-                await this.telecallingService.addTranscriptMessage(
-                    this.leadId,
-                    'ai',
-                    response.text
-                );
+                // Add AI response to transcript (IN-MEMORY)
+                this.addTranscriptMessageToMemory('ai', response.text);
 
                 return response.text;
             }
@@ -151,52 +156,125 @@ export class ConversationManager {
 
             let toolResult: any = { success: true };
 
-            // Execute the appropriate tool in the background to eliminate live call latency
+            // Execute the appropriate tool - store in memory immediately, queue DB write
             switch (name) {
                 case 'update_lead_details':
-                    this.telecallingService.updateLeadDetails(params).catch((err: any) => {
-                        logger.error(`Error in background updateLeadDetails: ${err.message}`);
+                    // Store in memory IMMEDIATELY
+                    if (params.delivery_due_date) {
+                        this.inMemoryMetadata.delivery_due_date = params.delivery_due_date;
+                        this.inMemoryMetadata.edd = params.delivery_due_date;
+                    }
+                    if (params.hospital_name) {
+                        this.inMemoryMetadata.hospital_name = params.hospital_name;
+                    }
+                    if (params.hospital_city) {
+                        this.inMemoryMetadata.hospital_city = params.hospital_city;
+                    }
+                    this.inMemoryMetadata.conversation_stage = 'qualification';
+
+                    // Queue database write (non-blocking)
+                    this.pendingDatabaseWrites.push(async () => {
+                        await this.telecallingService.updateLeadDetails(params);
                     });
-                    toolResult = { success: true, message: "Lead details updated asynchronously" };
+
+                    // Echo back stored data to help AI remember (better than generic success)
+                    toolResult = {
+                        success: true,
+                        message: "Details saved",
+                        stored: {
+                            delivery_due_date: params.delivery_due_date || null,
+                            hospital_name: params.hospital_name || null,
+                            hospital_city: params.hospital_city || null
+                        }
+                    };
                     break;
 
                 case 'mark_wrong_number':
-                    this.telecallingService.markWrongNumber(params).catch((err: any) => {
-                        logger.error(`Error in background markWrongNumber: ${err.message}`);
-                    });
+                    // Store in memory IMMEDIATELY
+                    this.inMemoryMetadata.wrong_number = true;
+                    this.inMemoryMetadata.conversation_stage = 'completed';
+                    this.inMemoryMetadata.call_ended_at = new Date();
                     this.shouldEndCall = true;
-                    toolResult = { success: true, message: "Lead marked as wrong number asynchronously" };
+
+                    // Queue database write
+                    this.pendingDatabaseWrites.push(async () => {
+                        await this.telecallingService.markWrongNumber(params);
+                    });
+
+                    toolResult = { success: true, message: "Marked as wrong number" };
                     break;
 
                 case 'mark_call_later':
-                    this.telecallingService.markCallLater(params).catch((err: any) => {
-                        logger.error(`Error in background markCallLater: ${err.message}`);
-                    });
+                    // Store in memory IMMEDIATELY
+                    this.inMemoryMetadata.call_later_requested = true;
+                    this.inMemoryMetadata.follow_up_date = params.follow_up_date;
+                    this.inMemoryMetadata.follow_up_reason = params.reason;
+                    this.inMemoryMetadata.conversation_stage = 'completed';
+                    this.inMemoryMetadata.call_ended_at = new Date();
                     this.shouldEndCall = true;
-                    toolResult = { success: true, message: "Lead scheduled to call later asynchronously" };
+
+                    // Queue database write
+                    this.pendingDatabaseWrites.push(async () => {
+                        await this.telecallingService.markCallLater(params);
+                    });
+
+                    toolResult = {
+                        success: true,
+                        message: "Follow-up scheduled",
+                        scheduled: {
+                            follow_up_date: params.follow_up_date,
+                            reason: params.reason
+                        }
+                    };
                     break;
 
                 case 'mark_lead_not_interested':
-                    this.telecallingService.markLeadNotInterested(params).catch((err: any) => {
-                        logger.error(`Error in background markLeadNotInterested: ${err.message}`);
-                    });
+                    // Store in memory IMMEDIATELY
+                    this.inMemoryMetadata.interested = false;
+                    this.inMemoryMetadata.not_interested_reason = params.reason;
+                    this.inMemoryMetadata.conversation_stage = 'completed';
+                    this.inMemoryMetadata.call_ended_at = new Date();
                     this.shouldEndCall = true;
-                    toolResult = { success: true, message: "Lead marked as not interested asynchronously" };
+
+                    // Queue database write
+                    this.pendingDatabaseWrites.push(async () => {
+                        await this.telecallingService.markLeadNotInterested(params);
+                    });
+
+                    toolResult = {
+                        success: true,
+                        message: "Marked as not interested",
+                        reason: params.reason || "Customer declined"
+                    };
                     break;
 
                 case 'send_offer_brochure':
-                    this.telecallingService.sendOfferBrochure(params).catch((err: any) => {
-                        logger.error(`Error in background sendOfferBrochure: ${err.message}`);
+                    // Store in memory IMMEDIATELY
+                    this.inMemoryMetadata.brochure_sent = true;
+                    this.inMemoryMetadata.conversation_stage = 'consent';
+
+                    // Queue database write
+                    this.pendingDatabaseWrites.push(async () => {
+                        await this.telecallingService.sendOfferBrochure(params);
                     });
-                    toolResult = { success: true, message: "Offer brochure sending initiated asynchronously" };
+
+                    toolResult = { success: true, message: "Brochure will be sent shortly" };
                     break;
 
                 case 'assign_to_human_telecaller':
-                    this.telecallingService.assignToHumanTelecaller(params).catch((err: any) => {
-                        logger.error(`Error in background assignToHumanTelecaller: ${err.message}`);
-                    });
+                    // Store in memory IMMEDIATELY
+                    this.inMemoryMetadata.assigned_to_human = true;
+                    this.inMemoryMetadata.interested = true;
+                    this.inMemoryMetadata.conversation_stage = 'completed';
+                    this.inMemoryMetadata.call_ended_at = new Date();
                     this.shouldEndCall = true;
-                    toolResult = { success: true, message: "Lead assigned to human telecaller asynchronously" };
+
+                    // Queue database write
+                    this.pendingDatabaseWrites.push(async () => {
+                        await this.telecallingService.assignToHumanTelecaller(params);
+                    });
+
+                    toolResult = { success: true, message: "Assigned to human telecaller" };
                     break;
 
                 default:
@@ -232,12 +310,8 @@ export class ConversationManager {
                 if (aiResponse.text) {
                     finalResponse = aiResponse.text;
 
-                    // Add to transcript
-                    await this.telecallingService.addTranscriptMessage(
-                        this.leadId,
-                        'ai',
-                        aiResponse.text
-                    );
+                    // Add to transcript (IN-MEMORY)
+                    this.addTranscriptMessageToMemory('ai', aiResponse.text);
                 }
             }
 
@@ -296,57 +370,171 @@ export class ConversationManager {
         return this.aiProvider.getConversationHistory();
     }
 
-    async endConversation(): Promise<void> {
+    /**
+     * Add transcript message to in-memory storage (ZERO latency)
+     */
+    private addTranscriptMessageToMemory(role: 'ai' | 'human', message: string): void {
         try {
-            logger.info(`Ending conversation for lead ${this.leadId}`);
+            const transcriptEntry = {
+                role,
+                message,
+                timestamp: new Date()
+            };
 
-            // Calculate call duration
-            const lead = await this.telecallingService.getLeadInfo(this.leadId);
-            if (lead?.ai_call_metadata?.call_started_at) {
-                const startTime = new Date(lead.ai_call_metadata.call_started_at);
-                const endTime = new Date();
-                const durationSeconds = Math.floor((endTime.getTime() - startTime.getTime()) / 1000);
+            this.inMemoryTranscript.push(transcriptEntry);
 
-                await this.telecallingService.updateCallMetadata(this.leadId, {
-                    call_ended_at: endTime,
-                    call_duration_seconds: durationSeconds
-                });
+            logger.info(`✅ [IN-MEMORY] ${role} message added (${this.inMemoryTranscript.length} total): "${message.substring(0, 50)}..."`);
 
-                // Fetch fresh copy to get the newly updated call_ended_at and call_duration_seconds
-                const updatedLead = await this.telecallingService.getLeadInfo(this.leadId);
-                if (updatedLead?.ai_call_metadata) {
-                    const currentCallSummary = {
-                        ...updatedLead.ai_call_metadata,
-                        edd: updatedLead.delivery_due_date || updatedLead.ai_call_metadata.edd,
-                        hospital_name: updatedLead.hospital_info?.name || updatedLead.ai_call_metadata.hospital_name,
-                        hospital_city: updatedLead.hospital_info?.city || updatedLead.ai_call_metadata.hospital_city,
-                        timestamp: new Date()
-                    };
+        } catch (error: any) {
+            logger.error(`Error adding message to memory: ${error.message}`);
+        }
+    }
 
-                    // Prevent nested recursion of history arrays
-                    if (currentCallSummary.call_history) {
-                        delete currentCallSummary.call_history;
-                    }
+    /**
+     * Flush in-memory data to database (periodic backup or final save)
+     * @param clearMemory - If true, clears memory after flush (used at call end)
+     */
+    private async flushToDatabase(clearMemory: boolean = false): Promise<void> {
+        // Prevent concurrent flushes
+        if (this.flushInProgress) {
+            logger.info(`⏭️  Flush already in progress, skipping...`);
+            return;
+        }
 
-                    const callHistory = updatedLead.ai_call_metadata.call_history || [];
-                    callHistory.push(currentCallSummary);
+        this.flushInProgress = true;
 
-                    await this.telecallingService.updateCallMetadata(this.leadId, {
-                        call_history: callHistory
-                    });
-                    logger.info(`Successfully archived call attempt to call_history (total entries: ${callHistory.length})`);
+        try {
+            const transcriptLength = this.inMemoryTranscript.length;
+            const metadataKeys = Object.keys(this.inMemoryMetadata).length;
+            const pendingWrites = this.pendingDatabaseWrites.length;
+
+            if (transcriptLength === 0 && metadataKeys === 0 && pendingWrites === 0) {
+                logger.info(`ℹ️  No data to flush`);
+                this.flushInProgress = false;
+                return;
+            }
+
+            logger.info(`🔄 [FLUSH] Starting database flush: ${transcriptLength} messages, ${metadataKeys} metadata fields, ${pendingWrites} pending writes`);
+
+            // 1. Execute all pending database writes (tool actions)
+            if (pendingWrites > 0) {
+                logger.info(`📝 Executing ${pendingWrites} pending database writes...`);
+                await Promise.all(
+                    this.pendingDatabaseWrites.map(fn => fn().catch(e =>
+                        logger.error(`Background DB write failed: ${e.message}`)
+                    ))
+                );
+                if (clearMemory) {
+                    this.pendingDatabaseWrites = [];
                 }
             }
 
-            // Close AI provider
-            await this.aiProvider.close();
+            // 2. Flush transcript and metadata
+            if (transcriptLength > 0 || metadataKeys > 0) {
+                const updateData: any = {
+                    last_flushed_at: new Date()
+                };
 
-            // Close TTS greeting generator
+                if (transcriptLength > 0) {
+                    updateData['ai_call_metadata.transcript'] = this.inMemoryTranscript;
+                }
+
+                // Merge in-memory metadata
+                Object.keys(this.inMemoryMetadata).forEach(key => {
+                    updateData[`ai_call_metadata.${key}`] = this.inMemoryMetadata[key];
+                });
+
+                await this.telecallingService.updateCallMetadata(this.leadId, updateData);
+                logger.info(`✅ [FLUSH] Successfully flushed ${transcriptLength} messages and ${metadataKeys} metadata fields`);
+            }
+
+            // Clear memory if requested (final flush)
+            if (clearMemory) {
+                this.inMemoryTranscript = [];
+                this.inMemoryMetadata = {};
+                logger.info(`🧹 Memory cleared after final flush`);
+            }
+
+        } catch (error: any) {
+            logger.error(`❌ [FLUSH] Error flushing to database: ${error.message}`);
+            // Don't clear memory on error - data preserved for next flush attempt
+        } finally {
+            this.flushInProgress = false;
+        }
+    }
+
+    async endConversation(): Promise<void> {
+        try {
+            logger.info(`🏁 Ending conversation for lead ${this.leadId}`);
+
+            // STEP 1: Stop periodic flush timer
+            if (this.periodicFlushInterval) {
+                clearInterval(this.periodicFlushInterval);
+                this.periodicFlushInterval = null;
+                logger.info(`⏹️  Stopped periodic flush timer`);
+            }
+
+            // STEP 2: Close AI providers first (stop generating new content)
+            logger.info(`🔌 Closing AI providers...`);
+            await this.aiProvider.close();
             await this.ttsGreeting.close();
 
-            logger.info(`Conversation ended for lead ${this.leadId}`);
+            // STEP 3: Get call metadata before final flush
+            const lead = await this.telecallingService.getLeadInfo(this.leadId);
+            let startTime: Date | null = null;
+            let endTime = new Date();
+            let durationSeconds = 0;
+
+            if (lead?.ai_call_metadata?.call_started_at) {
+                startTime = new Date(lead.ai_call_metadata.call_started_at);
+                durationSeconds = Math.floor((endTime.getTime() - startTime.getTime()) / 1000);
+
+                // Store duration in memory for final flush
+                this.inMemoryMetadata.call_ended_at = endTime;
+                this.inMemoryMetadata.call_duration_seconds = durationSeconds;
+                this.inMemoryMetadata.ai_call_status = 'completed';
+            }
+
+            // STEP 4: Final flush - write all in-memory data to database
+            logger.info(`💾 Performing FINAL flush of all in-memory data...`);
+            await this.flushToDatabase(true); // clearMemory = true
+
+            // STEP 5: Archive call to history
+            const updatedLead = await this.telecallingService.getLeadInfo(this.leadId);
+            if (updatedLead?.ai_call_metadata) {
+                const currentCallSummary = {
+                    ...updatedLead.ai_call_metadata,
+                    edd: updatedLead.delivery_due_date || updatedLead.ai_call_metadata.edd,
+                    hospital_name: updatedLead.hospital_info?.name || updatedLead.ai_call_metadata.hospital_name,
+                    hospital_city: updatedLead.hospital_info?.city || updatedLead.ai_call_metadata.hospital_city,
+                    timestamp: new Date()
+                };
+
+                // Prevent nested recursion of history arrays
+                if (currentCallSummary.call_history) {
+                    delete currentCallSummary.call_history;
+                }
+
+                const callHistory = updatedLead.ai_call_metadata.call_history || [];
+                callHistory.push(currentCallSummary);
+
+                await this.telecallingService.updateCallMetadata(this.leadId, {
+                    call_history: callHistory
+                });
+                logger.info(`📚 Archived call to history (total: ${callHistory.length} entries)`);
+            }
+
+            logger.info(`✅ Conversation ended for lead ${this.leadId} | Duration: ${durationSeconds}s | Transcript: ${this.inMemoryTranscript.length} messages`);
         } catch (error: any) {
-            logger.error(`Error ending conversation: ${error.message}`);
+            logger.error(`❌ Error ending conversation: ${error.message}`);
+
+            // Emergency flush attempt if error occurred
+            try {
+                logger.warn(`⚠️  Attempting emergency data flush...`);
+                await this.flushToDatabase(true);
+            } catch (flushError: any) {
+                logger.error(`❌ Emergency flush failed: ${flushError.message}`);
+            }
         }
     }
 }

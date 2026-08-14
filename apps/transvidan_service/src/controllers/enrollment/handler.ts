@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse, JsonWebToken, TransvidhanEnrollment, Transvidan, MesenCollection, ProcedureCollection, User, getOne, createDocument } from "@transcell-backend/shared-utils";
+import { apiResponse, JsonWebToken, TransvidhanEnrollment, Transvidan, MesenCollection, ProcedureCollection, User, TransvidhanHospital, getOne, createDocument } from "@transcell-backend/shared-utils";
 const jsonWebToken = new JsonWebToken();
 import { SendEmailOrSMS } from '../../shared/utils/helpers/email_or_sms';
 
@@ -31,8 +31,10 @@ class Handler {
                     message: `User Already Exists`
                 }, "User Already Exists"))
             }
+            let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
 
             body.created_by_id = decoded.ID;
+            body.created_by_role = decoded_role;
             body.source = body.source || 'portal';
             body.status = body.status || 'patient-enrollment';
             body.createdAt = new Date();
@@ -164,9 +166,17 @@ class Handler {
 
     async list(req: any, res: any, next: any) {
         try {
-            let { query } = req
+            let { query, headers } = req
             let filterQuery: any = {}
             let and_conditions: any = []
+
+            let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+            let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
+
+            if (decoded_role !== 'ADMIN' && decoded_role !== 'MASTER') {
+                // If it's transvidhan hospital (or any other restricted role), filter by created_by_id
+                filterQuery.created_by_id = decoded.ID;
+            }
 
             if (query?.status) {
                 if (query.status !== 'all' && query.status !== '') {
@@ -233,9 +243,16 @@ class Handler {
                 let lead_record = resp?.resp[i]
 
                 if(lead_record?.created_by_id) {
-                   const user_record: any = await getOne(User, { id:  lead_record?.created_by_id });
-                    if (user_record && resp && resp.resp && resp.resp[i]) {
-                        resp.resp[i].created_by_name = user_record.first_name + ' ' + user_record.last_name;
+                    if (lead_record.created_by_role === 'TRANSVIDHAN_HOSPITAL' || lead_record.created_by_role === 'transvidhan hospital') {
+                        const hospital_record: any = await getOne(TransvidhanHospital, { id: lead_record?.created_by_id });
+                        if (hospital_record && resp && resp.resp && resp.resp[i]) {
+                            resp.resp[i].created_by_name = hospital_record.hospital_name;
+                        }
+                    } else {
+                        const user_record: any = await getOne(User, { id:  lead_record?.created_by_id });
+                        if (user_record && resp && resp.resp && resp.resp[i]) {
+                            resp.resp[i].created_by_name = user_record.first_name + ' ' + user_record.last_name;
+                        }
                     }
                 }
             }

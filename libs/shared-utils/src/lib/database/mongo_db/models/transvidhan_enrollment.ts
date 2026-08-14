@@ -141,6 +141,7 @@ const transvidhanEnrollmentSchema = new mongoose.Schema(
         enrollment_step: { type: String },
 
         created_by_id: { type: Number },
+        created_by_role : {type: String},
         created_at: { type: Date },
         updated_at: { type: Date },
 

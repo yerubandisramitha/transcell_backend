@@ -2197,7 +2197,7 @@ export class PuppeteerPDFGenerator {
       .header-fixed { position: fixed; top: 0; left: 12mm; right: 12mm; padding-top: 12mm; background: white; }
       .footer-fixed { position: fixed; bottom: 0; left: 12mm; right: 12mm; padding-bottom: 12mm; background: white; }
       
-      .header-spacer { height: 26mm; border: none !important; padding: 0 !important; }
+      .header-spacer { height: 50mm; border: none !important; padding: 0 !important; }
       .footer-spacer { height: 46mm; border: none !important; padding: 0 !important; }
       
       .content-table { width: 100%; border-collapse: collapse; border: none; }
@@ -2232,6 +2232,7 @@ export class PuppeteerPDFGenerator {
         <div></div>
         <img class="logo-right" src="${upperRightLogo}" />
       </div>
+      <div class="title">CD34 ENRICHMENT ACCOUNTABILITY REPORT</div>
     </div>
     
     <div class="footer-fixed">
@@ -2264,7 +2265,6 @@ export class PuppeteerPDFGenerator {
         <tbody>
           <tr>
             <td>
-              <div class="title">CD34 ENRICHMENT ACCOUNTABILITY REPORT</div>
               <div class="table-wrap">
                 <table class="data-table">
         <tr><td class="label">Patient Name</td><td class="value">${safe(fullName)}</td></tr>
@@ -2403,6 +2403,7 @@ export class PuppeteerPDFGenerator {
         <div></div>
         <img class="logo-right" src="${upperRightLogo}" />
       </div>
+      <div class="title">TCR alpha / Beta &amp; CD45 RA Depletion<br><br>ACCOUNTABILITY REPORT</div>
     </div>
     
     <div class="footer-fixed">
@@ -2435,7 +2436,6 @@ export class PuppeteerPDFGenerator {
         <tbody>
           <tr>
             <td>
-              <div class="title">TCR alpha / Beta &amp; CD45 RA Depletion<br><br>ACCOUNTABILITY REPORT</div>
               <div class="table-wrap">
                 <table class="data-table">
         <tr><td class="label">Patient Name</td><td class="value">${safe(fullName)}</td></tr>

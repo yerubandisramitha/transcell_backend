@@ -12,6 +12,8 @@ router.get('/sellcare_lead/:lead_id/generate_report', authentication, newHandler
 router.get('/scellcare_lead/:lead_id/generate_agreement', authentication, newHandler.generateClientAgreement)
 router.get('/transvidan/:case_id/product_accountability_report', authentication, newHandler.generateProductAccountabilityRecordPDF)
 
+router.get('/procedure-collection/:case_id/product_accountability_report/cd34', authentication, newHandler.generateCD34AccountabilityRecordPDF)
+router.get('/procedure-collection/:case_id/product_accountability_report/tcr', authentication, newHandler.generateTCRAccountabilityRecordPDF)
 
 router.post('/scellcare_lead_create/download_excel',authentication,newHandler.downloadScellcareLeadExcel);
 router.post('/scellcare_lead_create/upload_excel',authentication,newHandler.UploadScellcareLeadExcel);

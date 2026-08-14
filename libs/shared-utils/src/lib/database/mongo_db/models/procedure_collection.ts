@@ -192,7 +192,35 @@ const procedureCollectionSchema = new mongoose.Schema(
                 // Storage
                 volume_per_bag_ml: { type: Number },
                 volume_per_bag_ml_list :{ type: [Number]},
-                cryopreservation_expiry_date: { type: String } // YYYY-MM-DD
+                cryopreservation_expiry_date: { type: String }, // YYYY-MM-DD
+                
+                // CD34 and TCR Alpha/Beta Accountability Record additions
+                date_of_procedure: { type: String },
+                product_volume: { type: Number },
+                product_volume_tcr: { type: Number },
+                product_volume_cd45ra: { type: Number },
+                pre_wbc: { type: Number },
+                pre_total_cd34: { type: Number },
+                pre_viable_cd34: { type: Number },
+                pre_viable_cd45: { type: Number },
+                pre_cd34_viability: { type: Number },
+                pre_total_cd3: { type: Number },
+                pre_viable_cd34_kg: { type: Number },
+                pre_tcr_ab: { type: Number },
+                pre_tcr_gd: { type: Number },
+                pre_cd45_ro: { type: Number },
+                pre_cd45_ra: { type: Number },
+                post_wbc: { type: Number },
+                post_total_cd34: { type: Number },
+                post_viable_cd34: { type: Number },
+                post_viable_cd45: { type: Number },
+                post_cd34_viability: { type: Number },
+                post_total_cd3: { type: Number },
+                post_viable_cd34_kg: { type: Number },
+                post_tcr_ab: { type: Number },
+                post_tcr_gd: { type: Number },
+                post_cd45_ro: { type: Number },
+                post_cd45_ra: { type: Number }
             },
             required: false
         },

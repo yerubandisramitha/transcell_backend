@@ -138,6 +138,68 @@ class Handler {
         }
     }
 
+    async generateCD34AccountabilityRecordPDF(req: any, res: any, next: any) {
+        try {
+            const { case_id } = req.params;
+
+            if (!case_id) {
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Missing Case ID",
+                    message: "case_id is required in params"
+                }, "Missing Case ID"));
+            }
+
+            const result = await newService.generateAndUploadCD34AccountabilityRecord(case_id);
+
+            return res.status(200).json({
+                "meta": {
+                    "status": true,
+                    "message": "CD34 Accountability Record PDF generated successfully"
+                },
+                "data": {
+                    "link": result.details.link,
+                    "filename": result.details.filename
+                }
+            });
+        } catch (err: any) {
+            return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                name: "Error occurred during PDF generation",
+                message: err.message || err
+            }, "Error occurred during PDF generation"));
+        }
+    }
+
+    async generateTCRAccountabilityRecordPDF(req: any, res: any, next: any) {
+        try {
+            const { case_id } = req.params;
+
+            if (!case_id) {
+                return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Missing Case ID",
+                    message: "case_id is required in params"
+                }, "Missing Case ID"));
+            }
+
+            const result = await newService.generateAndUploadTCRAccountabilityRecord(case_id);
+
+            return res.status(200).json({
+                "meta": {
+                    "status": true,
+                    "message": "TCR Accountability Record PDF generated successfully"
+                },
+                "data": {
+                    "link": result.details.link,
+                    "filename": result.details.filename
+                }
+            });
+        } catch (err: any) {
+            return res.status(400).json(apiResponse.FAILURE_RESP({}, {
+                name: "Error occurred during PDF generation",
+                message: err.message || err
+            }, "Error occurred during PDF generation"));
+        }
+    }
+
     async downloadScellcareLeadExcel  (req:any, res:any) {
       try {
         let { body } = req

@@ -170,9 +170,19 @@ export class PuppeteerPDFGenerator {
         const clientParty = lead.agreement_client_party || {};
         const mother = lead.agreement_mother_details || {};
         const father = lead.agreement_father_details || {};
-        const delivery = lead.agreement_delivery_details || {};
         const health = lead.agreement_health_questionnaire || {};
         const signatures = lead.agreement_signatures || {};
+        const delivery = lead.agreement_delivery_details || {};
+        
+        const address = lead.address || {};
+        const fullResidenceAddress = [
+            address.street_no,
+            address.block,
+            address.area,
+            address.city,
+            address.state,
+            address.postal_code
+        ].filter(val => val && String(val).trim()).join(', ') || clientParty.residence || 'N/A';
 
         const salesExecutiveData: any = await getOne(SalesExecutive, { id: lead.assigned_sales_executive });
 
@@ -843,7 +853,7 @@ export class PuppeteerPDFGenerator {
                         </div>
                         <div class="form-group full-width">
                             <label>Residence</label>
-                            <div class="value">${clientParty.residence || 'N/A'}</div>
+                            <div class="value">${fullResidenceAddress}</div>
                         </div>
                         <div class="form-group">
                             <label>City</label>
@@ -1138,7 +1148,7 @@ export class PuppeteerPDFGenerator {
                                 <p><strong>Title:</strong> ${clientParty.client_title || 'N/A'}</p>
                                 <p><strong>Full Name:</strong> ${clientParty.client_full_name || 'N/A'}</p>
                                 <p><strong>Relation:</strong> ${clientParty.relation_title || 'N/A'} ${clientParty.relation_name || 'N/A'}</p>
-                                <p><strong>Residence:</strong> ${clientParty.residence || 'N/A'}</p>
+                                <p><strong>Residence:</strong> ${fullResidenceAddress}</p>
                                 <p><strong>City:</strong> ${clientParty.city || 'N/A'}, ${clientParty.state || 'N/A'}</p>
                             </div>
                             <p style="font-style: italic; margin-top: 10px; font-size: 12px;">
@@ -2053,6 +2063,269 @@ export class PuppeteerPDFGenerator {
         return { html, upperRightLogoDataUri, lowerRightLogoDataUri };
     }
 
+    async generateCD34AccountabilityRecordPDF(record: any): Promise<Buffer> {
+        if (!puppeteer) {
+            return this.generateFallbackPDF(record);
+        }
+
+        let browser: any;
+        try {
+            browser = await puppeteer.launch({
+                headless: true,
+                args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu']
+            });
+
+            const page = await browser.newPage();
+            const html = this.generateCD34AccountabilityRecordHTML(record);
+
+            await page.setContent(html, { waitUntil: 'domcontentloaded', timeout: 0 });
+
+            const pdfBuffer = await page.pdf({
+                format: 'A4',
+                printBackground: true,
+                margin: {
+                    top: '12mm',
+                    right: '12mm',
+                    bottom: '12mm',
+                    left: '12mm'
+                }
+            });
+            return Buffer.from(pdfBuffer);
+        } catch (err) {
+            console.error('Error generating PDF with Puppeteer:', err);
+            throw new Error('Failed to generate PDF');
+        } finally {
+            if (browser) {
+                await browser.close().catch((e: any) => console.error('Error closing browser:', e));
+            }
+        }
+    }
+
+    async generateTCRAccountabilityRecordPDF(record: any): Promise<Buffer> {
+        if (!puppeteer) {
+            return this.generateFallbackPDF(record);
+        }
+
+        let browser: any;
+        try {
+            browser = await puppeteer.launch({
+                headless: true,
+                args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu']
+            });
+
+            const page = await browser.newPage();
+            const html = this.generateTCRAccountabilityRecordHTML(record);
+
+            await page.setContent(html, { waitUntil: 'domcontentloaded', timeout: 0 });
+
+            const pdfBuffer = await page.pdf({
+                format: 'A4',
+                printBackground: true,
+                margin: {
+                    top: '12mm',
+                    right: '12mm',
+                    bottom: '12mm',
+                    left: '12mm'
+                }
+            });
+            return Buffer.from(pdfBuffer);
+        } catch (err) {
+            console.error('Error generating PDF with Puppeteer:', err);
+            throw new Error('Failed to generate PDF');
+        } finally {
+            if (browser) {
+                await browser.close().catch((e: any) => console.error('Error closing browser:', e));
+            }
+        }
+    }
+
+    private generateCD34AccountabilityRecordHTML(record: any): string {
+        const safe = (v: any) => (v === null || typeof v === 'undefined' ? '' : String(v));
+        const fmtDateTime = (v: any) => {
+            if (!v) return '';
+            const d = new Date(v);
+            if (Number.isNaN(d.getTime())) return safe(v);
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            let hh = d.getHours();
+            const mi = String(d.getMinutes()).padStart(2, '0');
+            const ampm = hh >= 12 ? 'PM' : 'AM';
+            hh = hh % 12;
+            hh = hh ? hh : 12; // the hour '0' should be '12'
+            const hhStr = String(hh).padStart(2, '0');
+            return `${dd}-${mm}-${yyyy} ${hhStr}:${mi} ${ampm}`;
+        };
+
+        const fullName = [record.first_name, record.middle_name, record.last_name].filter(Boolean).join(' ');
+        const ageSex = `${safe(record.age || '')} / ${safe(record.gender || '')}`.trim();
+        const hospitalName = safe(record.hospital_details?.name || '');
+        const hospitalAddress = (() => {
+            const h = record.hospital_details || {};
+            const a = (h.address || {});
+            return [a.street_no, a.block, a.area, a.city, a.state].filter((x: any) => x && String(x).trim() !== '').join(', ');
+        })();
+
+        const par = record.product_accountability_record || {};
+        const clientUniqueId = safe(record.client_unique_id || '');
+        const procedureUniqueId = safe(record.procedure_unique_id || '');
+
+        return `
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { box-sizing: border-box; }
+      body { font-family: "Arial", sans-serif; color: #000; margin: 0; }
+      .page { padding: 12mm; }
+      .title { text-align: center; font-weight: 700; font-size: 18px; margin: 6px 0 20px; }
+      .table-wrap { border: 1px solid #000; padding: 0; }
+      table { width: 100%; border-collapse: collapse; }
+      td { border: 1px solid #000; padding: 6px 8px; font-size: 13px; }
+      td.label { width: 55%; font-weight: 700; }
+      td.value { width: 45%; font-weight: normal; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="title">CD34 Enrichment Accountability Report</div>
+      <div class="table-wrap">
+        <table>
+        <tr><td class="label">Patient Name</td><td class="value">${safe(fullName)}</td></tr>
+        <tr><td class="label">Age / Sex</td><td class="value">${safe(ageSex)}</td></tr>
+        <tr><td class="label">Patient Weight (kg)</td><td class="value"></td></tr>
+        <tr><td class="label">Patient Unique ID</td><td class="value">${clientUniqueId}</td></tr>
+        <tr><td class="label">Hospital Name</td><td class="value">${hospitalName}</td></tr>
+        <tr><td class="label">Hospital Address</td><td class="value">${hospitalAddress}</td></tr>
+        <tr><td class="label">Patient Hospital UID</td><td class="value">${procedureUniqueId}</td></tr>
+        <tr><td class="label">Doctor Name</td><td class="value">${safe(record.doctor_details?.name || record.hospital_details?.doctor_name)}</td></tr>
+        <tr><td class="label">Procedure Code</td><td class="value">${safe(par.product_code)}</td></tr>
+        <tr><td class="label">Sample Source</td><td class="value">${safe(par.sample_source)}</td></tr>
+        <tr><td class="label">Sample Collection Date &amp; Time</td><td class="value">${fmtDateTime(record.sample_collection_datetime)}</td></tr>
+        <tr><td class="label">Sample Received Date &amp; Time</td><td class="value">${fmtDateTime(record.sample_received_datetime)}</td></tr>
+        <tr><td class="label">Date of Procedure</td><td class="value">${safe(par.date_of_procedure)}</td></tr>
+        <tr><td class="label">Product Volume (ml)</td><td class="value">${safe(par.product_volume)}</td></tr>
+        <tr><td class="label">Pre Processing WBC (per µL)</td><td class="value">${safe(par.pre_wbc)}</td></tr>
+        <tr><td class="label">Pre Processing Total CD34 (per µL)</td><td class="value">${safe(par.pre_total_cd34)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD34 (per µL)</td><td class="value">${safe(par.pre_viable_cd34)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD45+ Cells (per µL)</td><td class="value">${safe(par.pre_viable_cd45)}</td></tr>
+        <tr><td class="label">Pre Processing CD34+ Viability (%) 7AAD</td><td class="value">${safe(par.pre_cd34_viability) ? safe(par.pre_cd34_viability) + '%' : ''}</td></tr>
+        <tr><td class="label">Pre Processing Total CD3 (per µL)</td><td class="value">${safe(par.pre_total_cd3)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD34+ Cells / Kg<br>Body weight</td><td class="value">${safe(par.pre_viable_cd34_kg)}</td></tr>
+        <tr><td class="label">Post Processing WBC (per µL)</td><td class="value">${safe(par.post_wbc)}</td></tr>
+        <tr><td class="label">Post Processing Total CD34 (per µL)</td><td class="value">${safe(par.post_total_cd34)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD34 (per µL)</td><td class="value">${safe(par.post_viable_cd34)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD45+ Cells (per µL)</td><td class="value">${safe(par.post_viable_cd45)}</td></tr>
+        <tr><td class="label">Post Processing CD34+ Viability (%) 7AAD</td><td class="value">${safe(par.post_cd34_viability) ? safe(par.post_cd34_viability) + '%' : ''}</td></tr>
+        <tr><td class="label">Post Processing Total CD3 (per µL)</td><td class="value">${safe(par.post_total_cd3)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD34+ Cells / Kg<br>Body weight</td><td class="value">${safe(par.post_viable_cd34_kg)}</td></tr>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
+        `;
+    }
+
+    private generateTCRAccountabilityRecordHTML(record: any): string {
+        const safe = (v: any) => (v === null || typeof v === 'undefined' ? '' : String(v));
+        const fmtDateTime = (v: any) => {
+            if (!v) return '';
+            const d = new Date(v);
+            if (Number.isNaN(d.getTime())) return safe(v);
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            let hh = d.getHours();
+            const mi = String(d.getMinutes()).padStart(2, '0');
+            const ampm = hh >= 12 ? 'PM' : 'AM';
+            hh = hh % 12;
+            hh = hh ? hh : 12; // the hour '0' should be '12'
+            const hhStr = String(hh).padStart(2, '0');
+            return `${dd}-${mm}-${yyyy} ${hhStr}:${mi} ${ampm}`;
+        };
+
+        const fullName = [record.first_name, record.middle_name, record.last_name].filter(Boolean).join(' ');
+        const ageSex = `${safe(record.age || '')} / ${safe(record.gender || '')}`.trim();
+        const hospitalName = safe(record.hospital_details?.name || '');
+        const hospitalAddress = (() => {
+            const h = record.hospital_details || {};
+            const a = (h.address || {});
+            return [a.street_no, a.block, a.area, a.city, a.state].filter((x: any) => x && String(x).trim() !== '').join(', ');
+        })();
+
+        const par = record.product_accountability_record || {};
+        const clientUniqueId = safe(record.client_unique_id || '');
+        const procedureUniqueId = safe(record.procedure_unique_id || '');
+
+        return `
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { box-sizing: border-box; }
+      body { font-family: "Arial", sans-serif; color: #000; margin: 0; }
+      .page { padding: 12mm; }
+      .title { text-align: center; font-weight: 700; font-size: 16px; margin: 6px 0 20px; }
+      .table-wrap { border: 1px solid #000; padding: 0; }
+      table { width: 100%; border-collapse: collapse; }
+      td { border: 1px solid #000; padding: 6px 8px; font-size: 12px; }
+      td.label { width: 60%; font-weight: 700; }
+      td.value { width: 40%; font-weight: normal; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="title">TCR alpha / Beta &amp; CD45 RA Depletion<br><br>Accountability Report</div>
+      <div class="table-wrap">
+        <table>
+        <tr><td class="label">Patient Name</td><td class="value">${safe(fullName)}</td></tr>
+        <tr><td class="label">Age / Sex</td><td class="value">${safe(ageSex)}</td></tr>
+        <tr><td class="label">Patient Weight (kg)</td><td class="value"></td></tr>
+        <tr><td class="label">Patient Unique ID</td><td class="value">${clientUniqueId}</td></tr>
+        <tr><td class="label">Hospital Name</td><td class="value">${hospitalName}</td></tr>
+        <tr><td class="label">Hospital Address</td><td class="value">${hospitalAddress}</td></tr>
+        <tr><td class="label">Patient Hospital UID</td><td class="value">${procedureUniqueId}</td></tr>
+        <tr><td class="label">Doctor Name</td><td class="value">${safe(record.doctor_details?.name || record.hospital_details?.doctor_name)}</td></tr>
+        <tr><td class="label">Procedure Code</td><td class="value">${safe(par.product_code)}</td></tr>
+        <tr><td class="label">Sample Source</td><td class="value">${safe(par.sample_source)}</td></tr>
+        <tr><td class="label">Sample Collection Date &amp; Time</td><td class="value">${fmtDateTime(record.sample_collection_datetime)}</td></tr>
+        <tr><td class="label">Sample Received Date &amp; Time</td><td class="value">${fmtDateTime(record.sample_received_datetime)}</td></tr>
+        <tr><td class="label">Date of Procedure</td><td class="value">${safe(par.date_of_procedure)}</td></tr>
+        <tr><td class="label">Product Volume (ml) for TCR DEPLETION</td><td class="value">${safe(par.product_volume_tcr)}</td></tr>
+        <tr><td class="label">Product Volume (ml) for CD45RA DEPLETION</td><td class="value">${safe(par.product_volume_cd45ra)}</td></tr>
+        <tr><td class="label">Pre Processing WBC (per µL)</td><td class="value">${safe(par.pre_wbc)}</td></tr>
+        <tr><td class="label">Pre Processing Total CD34 (per µL)</td><td class="value">${safe(par.pre_total_cd34)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD34 (per µL)</td><td class="value">${safe(par.pre_viable_cd34)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD45+ Cells (per µL)</td><td class="value">${safe(par.pre_viable_cd45)}</td></tr>
+        <tr><td class="label">Pre Processing CD34+ Viability (%) 7AAD</td><td class="value">${safe(par.pre_cd34_viability) ? safe(par.pre_cd34_viability) + '%' : ''}</td></tr>
+        <tr><td class="label">Pre Processing Total CD3 (per µL)</td><td class="value">${safe(par.pre_total_cd3)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD34+ Cells / Kg<br>Body weight</td><td class="value">${safe(par.pre_viable_cd34_kg)}</td></tr>
+        <tr><td class="label">Pre Processing TCR αβ (per µL)</td><td class="value">${safe(par.pre_tcr_ab)}</td></tr>
+        <tr><td class="label">Pre Processing TCRγδ (per µL)</td><td class="value">${safe(par.pre_tcr_gd)}</td></tr>
+        <tr><td class="label">Pre Processing CD45 RO (per µL)</td><td class="value">${safe(par.pre_cd45_ro)}</td></tr>
+        <tr><td class="label">Pre Processing CD45 RA (per µL)</td><td class="value">${safe(par.pre_cd45_ra)}</td></tr>
+        <tr><td class="label">Post Processing WBC (per µL)</td><td class="value">${safe(par.post_wbc)}</td></tr>
+        <tr><td class="label">Post Processing Total CD34 (per µL)</td><td class="value">${safe(par.post_total_cd34)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD34 (per µL)</td><td class="value">${safe(par.post_viable_cd34)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD45+ Cells (per µL)</td><td class="value">${safe(par.post_viable_cd45)}</td></tr>
+        <tr><td class="label">Post Processing CD34+ Viability (%) 7AAD</td><td class="value">${safe(par.post_cd34_viability) ? safe(par.post_cd34_viability) + '%' : ''}</td></tr>
+        <tr><td class="label">Post Processing Total CD3 (per µL)</td><td class="value">${safe(par.post_total_cd3)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD34+ Cells / Kg<br>Body weight</td><td class="value">${safe(par.post_viable_cd34_kg)}</td></tr>
+        <tr><td class="label">Post Processing TCR αβ (per µL)</td><td class="value">${safe(par.post_tcr_ab)}</td></tr>
+        <tr><td class="label">Post Processing TCRγδ (per µL)</td><td class="value">${safe(par.post_tcr_gd)}</td></tr>
+        <tr><td class="label">Post Processing CD45 RO (per µL)</td><td class="value">${safe(par.post_cd45_ro)}</td></tr>
+        <tr><td class="label">Post Processing CD45 RA (per µL)</td><td class="value">${safe(par.post_cd45_ra)}</td></tr>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
+        `;
+    }
+
     private generateProductAccountabilityRecordHTML(record: any): string {
         const assetsBasePath = path.join(__dirname, '../../assets');
 
@@ -2226,13 +2499,23 @@ export class PuppeteerPDFGenerator {
 
             // Client Party Information
             const clientParty = lead.agreement_client_party || {};
+            const address = lead.address || {};
+            const fullResidenceAddress = [
+                address.street_no,
+                address.block,
+                address.area,
+                address.city,
+                address.state,
+                address.postal_code
+            ].filter(val => val && String(val).trim()).join(', ') || clientParty.residence || 'N/A';
+            
             doc.fontSize(16).font('Helvetica-Bold').text('Client Party Information', { align: 'center' });
             doc.moveDown();
             doc.fontSize(12).font('Helvetica');
             doc.text(`Client Title: ${clientParty.client_title || 'N/A'}`);
             doc.text(`Client Full Name: ${clientParty.client_full_name || 'N/A'}`);
             doc.text(`Relation: ${clientParty.relation_title || 'N/A'} ${clientParty.relation_name || 'N/A'}`);
-            doc.text(`Residence: ${clientParty.residence || 'N/A'}`);
+            doc.text(`Residence: ${fullResidenceAddress}`);
             doc.text(`City: ${clientParty.city || 'N/A'}`);
             doc.text(`State: ${clientParty.state || 'N/A'}`);
             doc.moveDown();

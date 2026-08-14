@@ -40,6 +40,7 @@ export * from './lib/database/mongo_db/models/user_server_settings';
 export * from './lib/database/mongo_db/models/transvidan';
 export * from './lib/database/mongo_db/models/mesen_collection';
 export * from './lib/database/mongo_db/models/transvidhan_enrollment';
+export * from './lib/database/mongo_db/models/transvidhan_hospitals';
 export * from './lib/database/mongo_db/models/procedure_collection';
 export * from './lib/database/mongo_db/models/payment_type';
 export * from './lib/database/mongo_db/models/territory_manager';

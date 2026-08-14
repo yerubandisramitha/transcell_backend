@@ -12,6 +12,7 @@ import {
     Hospital,
     Transvidan,
     MesenCollection,
+    ProcedureCollection,
     Payout,
     Pregen,
     getOne,
@@ -305,6 +306,118 @@ class FileUploadService {
             };
         } catch (err) {
             console.error('Product Accountability Record Upload Error ======================', err);
+            throw err;
+        }
+    }
+
+    async generateCD34AccountabilityRecordPDF(case_id: string): Promise<Buffer> {
+        try {
+            const trimmed = String(case_id).trim();
+            const isNumeric = /^[0-9]+$/.test(trimmed);
+
+            const query = isNumeric ? { id: Number(trimmed) } : { _id: trimmed };
+            const record: any = await getOne(ProcedureCollection, query);
+
+            if (!record || Array.isArray(record)) {
+                throw new Error(`Procedure case not found with id: ${case_id}`);
+            }
+
+            return await this.pdfGenerator.generateCD34AccountabilityRecordPDF(record);
+        } catch (err) {
+            console.error('CD34 Accountability Record PDF Generation Error:', err);
+            throw err;
+        }
+    }
+
+    async generateAndUploadCD34AccountabilityRecord(case_id: string) {
+        try {
+            if (!case_id) {
+                throw new Error('case_id is required');
+            }
+
+            const pdfBuffer = await this.generateCD34AccountabilityRecordPDF(case_id);
+
+            const BUCKET_NAME = `${GlobalEnv.BUCKET_NAME}`;
+            const BUCKET_ACCESS_URL = `${GlobalEnv.BUCKET_ACCESS_URL}`;
+            const storage = new Storage({
+                credentials: GlobalEnv?.BUCKET_CREDENTIALS,
+            });
+            const bucket = storage.bucket(BUCKET_NAME);
+
+            const uniqueId = uuidv4();
+            const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+            const filename = `CD34_Accountability_Record_${case_id}_${timestamp}_${uniqueId}.pdf`;
+
+            const file = bucket.file(`reports/procedure/${filename}`);
+            await file.save(pdfBuffer);
+
+            const link = `${BUCKET_ACCESS_URL}reports/procedure/${filename}`;
+
+            return {
+                status_code: 200,
+                details: {
+                    link,
+                    filename
+                }
+            };
+        } catch (err) {
+            console.error('CD34 Accountability Record Upload Error ======================', err);
+            throw err;
+        }
+    }
+
+    async generateTCRAccountabilityRecordPDF(case_id: string): Promise<Buffer> {
+        try {
+            const trimmed = String(case_id).trim();
+            const isNumeric = /^[0-9]+$/.test(trimmed);
+
+            const query = isNumeric ? { id: Number(trimmed) } : { _id: trimmed };
+            const record: any = await getOne(ProcedureCollection, query);
+
+            if (!record || Array.isArray(record)) {
+                throw new Error(`Procedure case not found with id: ${case_id}`);
+            }
+
+            return await this.pdfGenerator.generateTCRAccountabilityRecordPDF(record);
+        } catch (err) {
+            console.error('TCR Accountability Record PDF Generation Error:', err);
+            throw err;
+        }
+    }
+
+    async generateAndUploadTCRAccountabilityRecord(case_id: string) {
+        try {
+            if (!case_id) {
+                throw new Error('case_id is required');
+            }
+
+            const pdfBuffer = await this.generateTCRAccountabilityRecordPDF(case_id);
+
+            const BUCKET_NAME = `${GlobalEnv.BUCKET_NAME}`;
+            const BUCKET_ACCESS_URL = `${GlobalEnv.BUCKET_ACCESS_URL}`;
+            const storage = new Storage({
+                credentials: GlobalEnv?.BUCKET_CREDENTIALS,
+            });
+            const bucket = storage.bucket(BUCKET_NAME);
+
+            const uniqueId = uuidv4();
+            const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+            const filename = `TCR_Accountability_Record_${case_id}_${timestamp}_${uniqueId}.pdf`;
+
+            const file = bucket.file(`reports/procedure/${filename}`);
+            await file.save(pdfBuffer);
+
+            const link = `${BUCKET_ACCESS_URL}reports/procedure/${filename}`;
+
+            return {
+                status_code: 200,
+                details: {
+                    link,
+                    filename
+                }
+            };
+        } catch (err) {
+            console.error('TCR Accountability Record Upload Error ======================', err);
             throw err;
         }
     }

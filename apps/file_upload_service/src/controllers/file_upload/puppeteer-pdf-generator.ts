@@ -2154,6 +2154,7 @@ export class PuppeteerPDFGenerator {
         const isoLogo = toDataUri('iso9001.png');
         const gmpSeal = toDataUri('gmp.png');
         const signatureUri = toDataUri('Authorized Signature.png');
+        const papaRaoSignatureUri = toDataUri('papa_rao.png');
 
         const safe = (v: any) => (v === null || typeof v === 'undefined' ? '' : String(v));
         const fmtDateTime = (v: any) => {
@@ -2222,7 +2223,7 @@ export class PuppeteerPDFGenerator {
       .footer-signature-name { font-size: 11px; font-weight: 700; color: #000; }
       .footer-signature-designation { font-size: 10px; color: #000; font-style: italic; }
       .footer-line { margin-top: 10px; border-top: 2px solid #2f67b2; }
-      .footer-bottom { display: flex; justify-content: flex-end; margin-top: 8px; }
+      .footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; }
       .red-address { font-size: 10px; line-height: 1.35; color: #b04747; text-align: right; }
     </style>
   </head>
@@ -2237,9 +2238,8 @@ export class PuppeteerPDFGenerator {
     
     <div class="footer-fixed">
       <div class="footer-top">
-        <div class="footer-left">
-          <img class="seal" src="${gmpSeal}" />
-          <img class="seal" src="${isoLogo}" />
+        <div style="text-align:left">
+          ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" />` : ''}
         </div>
         <div style="text-align:right">
           ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" />` : ''}
@@ -2249,6 +2249,10 @@ export class PuppeteerPDFGenerator {
       </div>
       <div class="footer-line"></div>
       <div class="footer-bottom">
+        <div class="footer-left">
+          <img class="seal" src="${gmpSeal}" />
+          <img class="seal" src="${isoLogo}" />
+        </div>
         <div class="red-address">
           Laboratory Address: Plot No:64, Rd Number 5, ALEAP Industrial Estate, Pragathi Nagar,<br/>
           Hyderabad, Telangana<br/>
@@ -2325,6 +2329,7 @@ export class PuppeteerPDFGenerator {
         const isoLogo = toDataUri('iso9001.png');
         const gmpSeal = toDataUri('gmp.png');
         const signatureUri = toDataUri('Authorized Signature.png');
+        const papaRaoSignatureUri = toDataUri('papa_rao.png');
 
         const safe = (v: any) => (v === null || typeof v === 'undefined' ? '' : String(v));
         const fmtDateTime = (v: any) => {
@@ -2393,7 +2398,7 @@ export class PuppeteerPDFGenerator {
       .footer-signature-name { font-size: 11px; font-weight: 700; color: #000; }
       .footer-signature-designation { font-size: 10px; color: #000; font-style: italic; }
       .footer-line { margin-top: 10px; border-top: 2px solid #2f67b2; }
-      .footer-bottom { display: flex; justify-content: flex-end; margin-top: 8px; }
+      .footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; }
       .red-address { font-size: 10px; line-height: 1.35; color: #b04747; text-align: right; }
     </style>
   </head>
@@ -2408,9 +2413,8 @@ export class PuppeteerPDFGenerator {
     
     <div class="footer-fixed">
       <div class="footer-top">
-        <div class="footer-left">
-          <img class="seal" src="${gmpSeal}" />
-          <img class="seal" src="${isoLogo}" />
+        <div style="text-align:left">
+          ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" />` : ''}
         </div>
         <div style="text-align:right">
           ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" />` : ''}
@@ -2420,6 +2424,10 @@ export class PuppeteerPDFGenerator {
       </div>
       <div class="footer-line"></div>
       <div class="footer-bottom">
+        <div class="footer-left">
+          <img class="seal" src="${gmpSeal}" />
+          <img class="seal" src="${isoLogo}" />
+        </div>
         <div class="red-address">
           Laboratory Address: Plot No:64, Rd Number 5, ALEAP Industrial Estate, Pragathi Nagar,<br/>
           Hyderabad, Telangana<br/>
@@ -2506,6 +2514,7 @@ export class PuppeteerPDFGenerator {
 
         const gmpSeal = toDataUri('gmp.png');
         const signatureUri = toDataUri('Authorized Signature.png');
+        const papaRaoSignatureUri = toDataUri('papa_rao.png');
 
         const safe = (v: any) => (v === null || typeof v === 'undefined' ? '' : String(v));
         const fmtDateTime = (v: any) => {
@@ -2551,16 +2560,16 @@ export class PuppeteerPDFGenerator {
       * { box-sizing: border-box; }
       body { font-family: "Times New Roman", Times, serif; color: #000; margin: 0; }
       /* keep space so fixed footer doesn't overlap the table */
-      .page { padding: 12mm; padding-bottom: 58mm; }
-      .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-      .title { text-align: center; font-weight: 700; font-size: 18px; margin: 6px 0 14px; }
-      .logo-right { width: 210px; }
+      .page { padding: 10mm; padding-bottom: 45mm; }
+      .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+      .title { text-align: center; font-weight: 700; font-size: 16px; margin: 4px 0 10px; }
+      .logo-right { width: 180px; }
       .table-wrap { border: 2px solid #000; padding: 0; }
       table { width: 100%; border-collapse: collapse; }
-      td { border: 1px solid #000; padding: 4px 8px; font-size: 13px; }
+      td { border: 1px solid #000; padding: 3px 6px; font-size: 12px; }
       td.label { width: 45%; font-weight: 700; }
       td.value { width: 55%; font-weight: normal; }
-      .footer { position: fixed; left: 12mm; right: 12mm; bottom: 10mm; }
+      .footer { position: fixed; left: 10mm; right: 10mm; bottom: 10mm; }
       .footer-top { display: flex; justify-content: space-between; align-items: flex-end; }
       .footer-left { display: flex; gap: 14px; align-items: flex-end; }
       .seal { width: 68px; height: auto; }
@@ -2568,7 +2577,7 @@ export class PuppeteerPDFGenerator {
       .footer-signature-name { font-size: 11px; font-weight: 700; color: #000; }
       .footer-signature-designation { font-size: 10px; color: #000; font-style: italic; }
       .footer-line { margin-top: 10px; border-top: 2px solid #2f67b2; }
-      .footer-bottom { display: flex; justify-content: flex-end; margin-top: 8px; }
+      .footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; }
       .red-address { font-size: 10px; line-height: 1.35; color: #b04747; text-align: right; }
     </style>
   </head>
@@ -2608,9 +2617,8 @@ export class PuppeteerPDFGenerator {
 
     <div class="footer">
       <div class="footer-top">
-        <div class="footer-left">
-          <img class="seal" src="${gmpSeal}" />
-          <img class="seal" src="${isoLogo}" />
+        <div style="text-align:left">
+          ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" />` : ''}
         </div>
         <div style="text-align:right">
           ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" />` : ''}
@@ -2622,6 +2630,10 @@ export class PuppeteerPDFGenerator {
       <div class="footer-line"></div>
 
       <div class="footer-bottom">
+        <div class="footer-left">
+          <img class="seal" src="${gmpSeal}" />
+          <img class="seal" src="${isoLogo}" />
+        </div>
         <div class="red-address">
           Laboratory Address: Plot No:64, Rd Number 5, ALEAP Industrial Estate, Pragathi Nagar,<br/>
           Hyderabad, Telangana<br/>

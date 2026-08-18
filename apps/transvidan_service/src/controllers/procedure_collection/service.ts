@@ -93,7 +93,7 @@ class ProcedureService {
                     payment_status: 'PAID',
                     payment_type: latestPayment?.payment_mode || data?.payment_mode,
                     created_by_id: user_id,
-                    category: 'TRANSVIDHAN',
+                    category: 'PROCEDURE',
                 }
                 await createDocument(Payout, payout_payload);
             }

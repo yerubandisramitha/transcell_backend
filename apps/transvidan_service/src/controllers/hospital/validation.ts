@@ -41,7 +41,7 @@ export const updateHospitalSchema = z.object({
     state: z.string().optional(),
     postal_code: z.string().optional(),
     full_address: z.string().optional(),
-  }),
+  }).optional(),
   departments: z.string().optional(),
   doctor_name: z.string().optional(),
   doctor_email: z.string().optional().refine((val) => !val || val === "" || z.string().email().safeParse(val).success, {
@@ -58,6 +58,8 @@ export const updateHospitalSchema = z.object({
   }),
   doctor_alternate_phone: z.string().optional(),
   
-  hospital_email: z.string().email("Hospital email is required and must be valid"),
+  hospital_email: z.string().optional().refine((val) => !val || val === "" || z.string().email().safeParse(val).success, {
+    message: "Invalid email format"
+  }),
   is_active: z.boolean().optional(),
 });

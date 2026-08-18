@@ -182,9 +182,7 @@ class Handler {
                 if (query.status !== 'all' && query.status !== '') {
                     filterQuery.status = query.status;
                 }
-            } else {
-                filterQuery.status = 'patient-enrollment';
-            }            
+            }
             if (!(typeof query?.service_assigned === 'undefined')) {
                 if (query.service_assigned === 'false' || query.service_assigned === false) {
                     filterQuery.assigned_record_id = { $exists: false };

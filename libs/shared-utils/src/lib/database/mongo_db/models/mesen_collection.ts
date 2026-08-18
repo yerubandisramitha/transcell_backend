@@ -158,6 +158,7 @@ const mesenCollectionSchema = new mongoose.Schema(
     payment_transaction_id: { type: String },
     payment_transaction_receipt_url: { type: String },
     payment_status: { type: String},
+    transplant_type: { type: String },
 
     created_by_id: { type: Number },
     created_by_role: { type: String },

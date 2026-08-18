@@ -61,6 +61,7 @@ class Handler {
 
             const userContext = {
                 email: decoded?.email || null,
+                id: decoded?.ID || decoded?.id || null,
             };
 
             const queryParams = req.query || {};
@@ -131,9 +132,20 @@ class Handler {
 
     async tranvidanCountSummary(req: any, res: any, next: any) {
         try {
-            let { query } = req;
+            let { query, headers } = req;
+            let filterQuery: any = { ...query };
+
+            if (headers && headers.authorization) {
+                let decoded: any = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+                let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
+
+                if (decoded_role !== 'ADMIN' && decoded_role !== 'MASTER') {
+                    // If it's transvidhan hospital (or any other restricted role), filter by created_by_id
+                    filterQuery.created_by_id = decoded.ID || decoded.id;
+                }
+            }
             
-            let resp = await newService.tranvidanCountSummary(query);
+            let resp = await newService.tranvidanCountSummary(filterQuery);
              if (resp) {
                 return res.status(200).json(apiResponse.SUCCESS_RESP(resp, "Transvidan summary retrieved successfully"));
             } else {

@@ -12,6 +12,7 @@
     "axios": "^1.6.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
     "excel4node": "^1.8.2",
     "exceljs": "^4.4.0",
     "express": "^4.21.2",

@@ -134,6 +134,7 @@ const transvidhanEnrollmentSchema = new mongoose.Schema(
         terms_accepted: { type: Boolean, required: false },
         consent_signature: { type: String },
         status: {type: String},
+        transplant_type: { type: String },
         submitted_at: { type: Date },
 
         // Metadata

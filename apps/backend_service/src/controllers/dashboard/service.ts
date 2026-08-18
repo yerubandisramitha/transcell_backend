@@ -1,4 +1,4 @@
-import { ScellcareLead, Payout, Pregen, Transvidan, SalesExecutive, User, TerritoryManager } from '@transcell-backend/shared-utils';
+import { ScellcareLead, Payout, Pregen, Transvidan, SalesExecutive, User, TerritoryManager, MesenCollection, ProcedureCollection, TransvidhanEnrollment } from '@transcell-backend/shared-utils';
 
 import {
     getOne
@@ -166,31 +166,94 @@ class LookupCodeService {
 
     async tranvidanCountSummary(query: any) {
         try {
-            const totalTransvidanRecords = await Transvidan.countDocuments(query || {});
+            const baseQuery = query || {};
 
+            // Transvidan Counts
+            const totalTransvidanRecords = await Transvidan.countDocuments(baseQuery);
 
-            // status is sample-processing OR product-shipment
-            let productReceivedCount = await Transvidan.countDocuments({
-                status: { $in: ["sample-processing", "product-shipment"] }
-            })
+            // Existing logic
+            // let productReceivedCount = await Transvidan.countDocuments({
+            //     ...baseQuery,
+            //     status: { $in: ["sample-processing", "product-shipment"] }
+            // });
+            // let productDispatchedCount = await Transvidan.countDocuments({
+            //     ...baseQuery,
+            //     status: "product-shipment",
+            //     remaining_cassettes_cryo_preserved: { $gt: 0 }
+            // });
+            // let productCompletedCount = await Transvidan.countDocuments({
+            //     ...baseQuery,
+            //     status: "product-shipment",
+            //     remaining_cassettes_cryo_preserved: 0
+            // });
 
-            // status is product-shipment AND remaining_cassettes_cryo_preserved > 0
-            let productDispatchedCount = await Transvidan.countDocuments({
-                status: "product-shipment",
-                remaining_cassettes_cryo_preserved: { $gt: 0 }
-            })
+            // Specific status counts
+            let transvidanPatientEnrollmentCount = await Transvidan.countDocuments({ ...baseQuery, status: "patient-enrollment" });
+            let transvidanPartiallyPaidCount = await Transvidan.countDocuments({ ...baseQuery, status: "partially-paid" });
+            let transvidanPaymentPendingCount = await Transvidan.countDocuments({ ...baseQuery, status: "payment-pending" });
+            let transvidanPaymentCompletedCount = await Transvidan.countDocuments({ ...baseQuery, status: "payment-completed" });
+            let transvidanSampleProcessingCount = await Transvidan.countDocuments({ ...baseQuery, status: "sample-processing" });
+            let transvidanProductShipmentCount = await Transvidan.countDocuments({ ...baseQuery, status: "product-shipment" });
 
-            // status is product-shipment AND remaining_cassettes_cryo_preserved == 0
-            let productCompletedCount = await Transvidan.countDocuments({
-                status: "product-shipment",
-                remaining_cassettes_cryo_preserved: 0
-            })
+            // Mesen Counts
+            const totalMesenRecords = await MesenCollection.countDocuments(baseQuery);
+            let autologousCount = await MesenCollection.countDocuments({
+                ...baseQuery,
+                transplant_type: { $regex: /autologous/i }
+            });
+            let allogenicCount = await MesenCollection.countDocuments({
+                ...baseQuery,
+                transplant_type: { $regex: /allogenic/i }
+            });
+            let minus_80_celsiusCount = await MesenCollection.countDocuments({
+                ...baseQuery,
+                cell_condition: "minus_80_celsius"
+            });
+            let two_8_celsiusCount = await MesenCollection.countDocuments({
+                ...baseQuery,
+                cell_condition: "2_8_celsius"
+            });
+
+            // Procedure Counts
+            const totalProcedureRecords = await ProcedureCollection.countDocuments(baseQuery);
+            let patientEnrollmentCount = await TransvidhanEnrollment.countDocuments(baseQuery);
+
+            let procedurePatientEnrollmentStatusCount = await ProcedureCollection.countDocuments({ ...baseQuery, status: "patient-enrollment" });
+            let procedurePartiallyPaidCount = await ProcedureCollection.countDocuments({ ...baseQuery, status: "partially-paid" });
+            let procedurePaymentPendingCount = await ProcedureCollection.countDocuments({ ...baseQuery, status: "payment-pending" });
+            let procedurePaymentCompletedCount = await ProcedureCollection.countDocuments({ ...baseQuery, status: "payment-completed" });
+            let procedureSampleProcessingCount = await ProcedureCollection.countDocuments({ ...baseQuery, status: "sample-processing" });
+            let procedureProductShipmentCount = await ProcedureCollection.countDocuments({ ...baseQuery, status: "product-shipment" });
 
             let response = {
-                totalTransvidanRecords: totalTransvidanRecords,
-                productReceivedCount: productReceivedCount,
-                productDispatchedCount: productDispatchedCount,
-                productCompletedCount: productCompletedCount,
+                // Transvidan
+                totalTransvidanRecords,
+                // productReceivedCount,
+                // productDispatchedCount,
+                // productCompletedCount,
+                transvidanPatientEnrollmentCount,
+                transvidanPartiallyPaidCount,
+                transvidanPaymentPendingCount,
+                transvidanPaymentCompletedCount,
+                transvidanSampleProcessingCount,
+                transvidanProductShipmentCount,
+
+                // Mesen
+                totalMesenRecords,
+                autologousCount,
+                allogenicCount,
+                minus_80_celsiusCount,
+                two_8_celsiusCount,
+
+                // Procedure
+                totalProcedureRecords,
+                patientEnrollmentCount,
+                procedurePatientEnrollmentStatusCount,
+                procedurePartiallyPaidCount,
+                procedurePaymentPendingCount,
+                procedurePaymentCompletedCount,
+                procedureSampleProcessingCount,
+                procedureProductShipmentCount,
             }
             return response;
         } catch (err) {
@@ -313,7 +376,7 @@ class LookupCodeService {
     private async buildCounsellorMetrics(userContext: { email?: string | null } = {}) {
         const email = userContext?.email || "";
         let baseFilter: any = {};
-        
+
         if (email) {
             const user: any = await getOne(User, { email: email });
             const userRecord = Array.isArray(user) ? user[0] : user;
@@ -414,7 +477,7 @@ class LookupCodeService {
                 { $or: [{ call_outcome: "rejected" }, { status: "Rejected" }] }
             ]
         });
-        
+
         const followUpLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "follow-up" });
 
         const leads = await ScellcareLead.find(
@@ -661,7 +724,7 @@ class LookupCodeService {
                 { $or: [{ call_outcome: "rejected" }, { status: "Rejected" }] }
             ]
         });
-        
+
         const followUpLeads = await ScellcareLead.countDocuments({ ...baseFilter, call_outcome: "follow-up" });
 
         const totalSampleCollectionRecords = await ScellcareLead.countDocuments({ ...baseFilter, status: "Sample Collection" });
@@ -719,7 +782,7 @@ class LookupCodeService {
         };
     }
 
-    async roleDashboard(role: string | undefined | null, userContext: { email?: string | null } = {}, queryParams: any = {}) {
+    async roleDashboard(role: string | undefined | null, userContext: { email?: string | null, id?: number | null } = {}, queryParams: any = {}) {
         try {
             // role is expected to be the canonical role code string (e.g. "ADMIN", "SCELLCARE_TECHNICAL")
             const roleCode = role ? String(role) : "";
@@ -762,13 +825,25 @@ class LookupCodeService {
             // TERRITORY_MANAGER: metrics for the assigned sales executives
             if (roleCode === "TERRITORY_MANAGER") {
                 const territoryManagerMetrics = await this.buildTerritoryManagerMetrics(userContext);
-                return { 
+                return {
                     territoryManagerMetrics,
                     totalLeads: territoryManagerMetrics.totalEnrollments,
                     totalSampleCollectionRecords: territoryManagerMetrics.totalSampleCollectionRecords,
                     totalTechnicalProcessingRecords: territoryManagerMetrics.totalTechnicalProcessingRecords,
                     totalReportGeneratedRecords: territoryManagerMetrics.totalReportGeneratedRecords
                 };
+            }
+
+            // TRANSVIDHAN_HOSPITAL: Transvidhan Summary metrics
+            if (roleCode === "TRANSVIDHAN_HOSPITAL" || roleCode === "TRANSVIDAN_TECHNICAL") {
+                let transvidhanQuery = { ...queryParams };
+                if (userContext.id && roleCode === "TRANSVIDHAN_HOSPITAL") {
+                    transvidhanQuery.created_by_id = userContext.id;
+                }
+                const transvidanCountSummaryData = await this.tranvidanCountSummary(transvidhanQuery);
+                // Return it flat if frontend expects it, or inside an object. 
+                // Since frontend references transvidanCountSummaryData.xyz, let's wrap it.
+                return { transvidanCountSummaryData };
             }
 
             // Default: no specific metrics defined for this role yet

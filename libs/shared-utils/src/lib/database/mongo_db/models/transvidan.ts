@@ -228,6 +228,7 @@ const transvidanSchema = new mongoose.Schema(
         accountability_sheet_link: { type: String },
         raw_data_url: { type: String },
         status: { type: String },
+        transplant_type: { type: String },
         submitted_at: { type: Date },
 
         // Metadata

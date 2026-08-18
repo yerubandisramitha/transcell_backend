@@ -2212,7 +2212,7 @@ export class PuppeteerPDFGenerator {
       
       .table-wrap { border: 2px solid #000; padding: 0; }
       .data-table { width: 100%; border-collapse: collapse; }
-      .data-table td { border: 1px solid #000; padding: 2px 4px; font-size: 10px; }
+      .data-table td { border: 1px solid #000; padding: 3px 5px; font-size: 11px; }
       .data-table td.label { width: 55%; font-weight: 700; }
       .data-table td.value { width: 45%; font-weight: normal; }
       
@@ -2239,10 +2239,14 @@ export class PuppeteerPDFGenerator {
     <div class="footer-fixed">
       <div class="footer-top">
         <div style="text-align:left">
-          ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" />` : ''}
+          <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Prepared by:</div>
+          ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" style="margin-left:0; margin-right:auto;" />` : ''}
+          <div class="footer-signature-name">Paparao Bolimera</div>
+          <div class="footer-signature-designation">Designation: Operations Head</div>
         </div>
         <div style="text-align:right">
-          ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" />` : ''}
+          <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Authorized Signature:</div>
+          ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" style="margin-left:auto; margin-right:0;" />` : ''}
           <div class="footer-signature-name">Dr.Syeda Saba Hashmiya, MD</div>
           <div class="footer-signature-designation">Designation: Medical Director</div>
         </div>
@@ -2387,7 +2391,7 @@ export class PuppeteerPDFGenerator {
       
       .table-wrap { border: 2px solid #000; padding: 0; }
       .data-table { width: 100%; border-collapse: collapse; }
-      .data-table td { border: 1px solid #000; padding: 2px 4px; font-size: 10px; }
+      .data-table td { border: 1px solid #000; padding: 3px 5px; font-size: 11px; }
       .data-table td.label { width: 60%; font-weight: 700; }
       .data-table td.value { width: 40%; font-weight: normal; }
       
@@ -2414,10 +2418,14 @@ export class PuppeteerPDFGenerator {
     <div class="footer-fixed">
       <div class="footer-top">
         <div style="text-align:left">
-          ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" />` : ''}
+          <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Prepared by:</div>
+          ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" style="margin-left:0; margin-right:auto;" />` : ''}
+          <div class="footer-signature-name">Paparao Bolimera</div>
+          <div class="footer-signature-designation">Designation: Operations Head</div>
         </div>
         <div style="text-align:right">
-          ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" />` : ''}
+          <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Authorized Signature:</div>
+          ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" style="margin-left:auto; margin-right:0;" />` : ''}
           <div class="footer-signature-name">Dr.Syeda Saba Hashmiya, MD</div>
           <div class="footer-signature-designation">Designation: Medical Director</div>
         </div>
@@ -2618,10 +2626,14 @@ export class PuppeteerPDFGenerator {
     <div class="footer">
       <div class="footer-top">
         <div style="text-align:left">
-          ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" />` : ''}
+          <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Prepared by:</div>
+          ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" style="margin-left:0; margin-right:auto;" />` : ''}
+          <div class="footer-signature-name">Paparao Bolimera</div>
+          <div class="footer-signature-designation">Designation: Operations Head</div>
         </div>
         <div style="text-align:right">
-          ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" />` : ''}
+          <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Authorized Signature:</div>
+          ${signatureUri ? `<img src="${signatureUri}" alt="Authorized Signature" class="footer-signature-img" style="margin-left:auto; margin-right:0;" />` : ''}
           <div class="footer-signature-name">Dr.Syeda Saba Hashmiya, MD</div>
           <div class="footer-signature-designation">Designation: Medical Director</div>
         </div>

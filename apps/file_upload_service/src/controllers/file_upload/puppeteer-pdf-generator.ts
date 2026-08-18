@@ -2377,7 +2377,7 @@ export class PuppeteerPDFGenerator {
       .header-fixed { position: fixed; top: 0; left: 10mm; right: 10mm; padding-top: 0; background: white; }
       .footer-fixed { position: fixed; bottom: 0; left: 10mm; right: 10mm; padding-bottom: 0; background: white; }
       
-      .header-spacer { height: 32mm; border: none !important; padding: 0 !important; }
+      .header-spacer { height: 28mm; border: none !important; padding: 0 !important; }
       .footer-spacer { height: 35mm; border: none !important; padding: 0 !important; }
       
       .content-table { width: 100%; border-collapse: collapse; border: none; }
@@ -2391,7 +2391,7 @@ export class PuppeteerPDFGenerator {
       
       .table-wrap { border: 2px solid #000; padding: 0; }
       .data-table { width: 100%; border-collapse: collapse; }
-      .data-table td { border: 1px solid #000; padding: 3px 5px; font-size: 11px; }
+      .data-table td { border: 1px solid #000; padding: 2px 4px; font-size: 10px; }
       .data-table td.label { width: 60%; font-weight: 700; }
       .data-table td.value { width: 40%; font-weight: normal; }
       

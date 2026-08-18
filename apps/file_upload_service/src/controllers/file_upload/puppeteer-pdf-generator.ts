@@ -2195,36 +2195,36 @@ export class PuppeteerPDFGenerator {
       * { box-sizing: border-box; }
       body { font-family: "Times New Roman", Times, serif; color: #000; margin: 0; }
       
-      .header-fixed { position: fixed; top: 0; left: 12mm; right: 12mm; padding-top: 12mm; background: white; }
-      .footer-fixed { position: fixed; bottom: 0; left: 12mm; right: 12mm; padding-bottom: 12mm; background: white; }
+      .header-fixed { position: fixed; top: 0; left: 10mm; right: 10mm; padding-top: 0; background: white; }
+      .footer-fixed { position: fixed; bottom: 0; left: 10mm; right: 10mm; padding-bottom: 0; background: white; }
       
-      .header-spacer { height: 50mm; border: none !important; padding: 0 !important; }
-      .footer-spacer { height: 46mm; border: none !important; padding: 0 !important; }
+      .header-spacer { height: 32mm; border: none !important; padding: 0 !important; }
+      .footer-spacer { height: 35mm; border: none !important; padding: 0 !important; }
       
       .content-table { width: 100%; border-collapse: collapse; border: none; }
       .content-table > thead > tr > td, .content-table > tbody > tr > td, .content-table > tfoot > tr > td { border: none; padding: 0; }
       
-      .page { padding: 12mm; padding-top: 0; padding-bottom: 0; }
+      .page { padding: 10mm; padding-top: 0; padding-bottom: 0; }
       
-      .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-      .title { text-align: center; font-weight: 700; font-size: 18px; margin: 6px 0 14px; }
-      .logo-right { width: 210px; }
+      .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; }
+      .title { text-align: center; font-weight: 700; font-size: 14px; margin: 0 0 5px; }
+      .logo-right { width: 160px; }
       
       .table-wrap { border: 2px solid #000; padding: 0; }
       .data-table { width: 100%; border-collapse: collapse; }
-      .data-table td { border: 1px solid #000; padding: 4px 8px; font-size: 13px; }
+      .data-table td { border: 1px solid #000; padding: 2px 4px; font-size: 10px; }
       .data-table td.label { width: 55%; font-weight: 700; }
       .data-table td.value { width: 45%; font-weight: normal; }
       
       .footer-top { display: flex; justify-content: space-between; align-items: flex-end; }
       .footer-left { display: flex; gap: 14px; align-items: flex-end; }
-      .seal { width: 68px; height: auto; }
-      .footer-signature-img { width: 100px; height: auto; display: block; margin-bottom: 2px; }
-      .footer-signature-name { font-size: 11px; font-weight: 700; color: #000; }
-      .footer-signature-designation { font-size: 10px; color: #000; font-style: italic; }
-      .footer-line { margin-top: 10px; border-top: 2px solid #2f67b2; }
-      .footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; }
-      .red-address { font-size: 10px; line-height: 1.35; color: #b04747; text-align: right; }
+      .seal { width: 55px; height: auto; }
+      .footer-signature-img { width: 80px; height: auto; display: block; margin-bottom: 2px; }
+      .footer-signature-name { font-size: 10px; font-weight: 700; color: #000; }
+      .footer-signature-designation { font-size: 9px; color: #000; font-style: italic; }
+      .footer-line { margin-top: 5px; border-top: 2px solid #2f67b2; }
+      .footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 5px; }
+      .red-address { font-size: 9px; line-height: 1.2; color: #b04747; text-align: right; }
     </style>
   </head>
   <body>
@@ -2285,19 +2285,19 @@ export class PuppeteerPDFGenerator {
         <tr><td class="label">Sample Received Date &amp; Time</td><td class="value">${fmtDateTime(record.sample_received_datetime)}</td></tr>
         <tr><td class="label">Date of Procedure</td><td class="value">${safe(par.date_of_procedure)}</td></tr>
         <tr><td class="label">Product Volume (ml)</td><td class="value">${safe(par.product_volume)}</td></tr>
-        <tr><td class="label">Pre Processing WBC (per µL)</td><td class="value">${safe(par.pre_wbc)}</td></tr>
-        <tr><td class="label">Pre Processing Total CD34 (per µL)</td><td class="value">${safe(par.pre_total_cd34)}</td></tr>
-        <tr><td class="label">Pre Processing Viable CD34 (per µL)</td><td class="value">${safe(par.pre_viable_cd34)}</td></tr>
-        <tr><td class="label">Pre Processing Viable CD45+ Cells (per µL)</td><td class="value">${safe(par.pre_viable_cd45)}</td></tr>
-        <tr><td class="label">Pre Processing CD34+ Viability (%) 7AAD</td><td class="value">${safe(par.pre_cd34_viability) ? safe(par.pre_cd34_viability) + '%' : ''}</td></tr>
-        <tr><td class="label">Pre Processing Total CD3 (per µL)</td><td class="value">${safe(par.pre_total_cd3)}</td></tr>
+        <tr><td class="label">Pre Processing WBC (per µL) Count</td><td class="value">${safe(par.pre_wbc)}</td></tr>
+        <tr><td class="label">Pre Processing Total CD34 (per µL) Cells</td><td class="value">${safe(par.pre_total_cd34)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD34 (per µL) Cells</td><td class="value">${safe(par.pre_viable_cd34)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD45+ Cells (per µL) Cells</td><td class="value">${safe(par.pre_viable_cd45)}</td></tr>
+        <tr><td class="label">Pre Processing CD34+ Viability (%) 7AAD Cells</td><td class="value">${safe(par.pre_cd34_viability) ? safe(par.pre_cd34_viability) + '%' : ''}</td></tr>
+        <tr><td class="label">Pre Processing Total CD3 (per µL) Cells</td><td class="value">${safe(par.pre_total_cd3)}</td></tr>
         <tr><td class="label">Pre Processing Viable CD34+ Cells / Kg<br>Body weight</td><td class="value">${safe(par.pre_viable_cd34_kg)}</td></tr>
-        <tr><td class="label">Post Processing WBC (per µL)</td><td class="value">${safe(par.post_wbc)}</td></tr>
-        <tr><td class="label">Post Processing Total CD34 (per µL)</td><td class="value">${safe(par.post_total_cd34)}</td></tr>
-        <tr><td class="label">Post Processing Viable CD34 (per µL)</td><td class="value">${safe(par.post_viable_cd34)}</td></tr>
-        <tr><td class="label">Post Processing Viable CD45+ Cells (per µL)</td><td class="value">${safe(par.post_viable_cd45)}</td></tr>
-        <tr><td class="label">Post Processing CD34+ Viability (%) 7AAD</td><td class="value">${safe(par.post_cd34_viability) ? safe(par.post_cd34_viability) + '%' : ''}</td></tr>
-        <tr><td class="label">Post Processing Total CD3 (per µL)</td><td class="value">${safe(par.post_total_cd3)}</td></tr>
+        <tr><td class="label">Post Processing WBC (per µL) Count</td><td class="value">${safe(par.post_wbc)}</td></tr>
+        <tr><td class="label">Post Processing Total CD34 (per µL) Cells</td><td class="value">${safe(par.post_total_cd34)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD34 (per µL) Cells</td><td class="value">${safe(par.post_viable_cd34)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD45+ Cells (per µL) Cells</td><td class="value">${safe(par.post_viable_cd45)}</td></tr>
+        <tr><td class="label">Post Processing CD34+ Viability (%) 7AAD Cells</td><td class="value">${safe(par.post_cd34_viability) ? safe(par.post_cd34_viability) + '%' : ''}</td></tr>
+        <tr><td class="label">Post Processing Total CD3 (per µL) Cells</td><td class="value">${safe(par.post_total_cd3)}</td></tr>
         <tr><td class="label">Post Processing Viable CD34+ Cells / Kg<br>Body weight</td><td class="value">${safe(par.post_viable_cd34_kg)}</td></tr>
                 </table>
               </div>
@@ -2370,36 +2370,36 @@ export class PuppeteerPDFGenerator {
       * { box-sizing: border-box; }
       body { font-family: "Times New Roman", Times, serif; color: #000; margin: 0; }
       
-      .header-fixed { position: fixed; top: 0; left: 12mm; right: 12mm; padding-top: 12mm; background: white; }
-      .footer-fixed { position: fixed; bottom: 0; left: 12mm; right: 12mm; padding-bottom: 12mm; background: white; }
+      .header-fixed { position: fixed; top: 0; left: 10mm; right: 10mm; padding-top: 0; background: white; }
+      .footer-fixed { position: fixed; bottom: 0; left: 10mm; right: 10mm; padding-bottom: 0; background: white; }
       
-      .header-spacer { height: 26mm; border: none !important; padding: 0 !important; }
-      .footer-spacer { height: 46mm; border: none !important; padding: 0 !important; }
+      .header-spacer { height: 32mm; border: none !important; padding: 0 !important; }
+      .footer-spacer { height: 35mm; border: none !important; padding: 0 !important; }
       
       .content-table { width: 100%; border-collapse: collapse; border: none; }
       .content-table > thead > tr > td, .content-table > tbody > tr > td, .content-table > tfoot > tr > td { border: none; padding: 0; }
       
-      .page { padding: 12mm; padding-top: 0; padding-bottom: 0; }
+      .page { padding: 10mm; padding-top: 0; padding-bottom: 0; }
       
-      .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-      .title { text-align: center; font-weight: 700; font-size: 16px; margin: 6px 0 14px; }
-      .logo-right { width: 210px; }
+      .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; }
+      .title { text-align: center; font-weight: 700; font-size: 14px; margin: 0 0 5px; }
+      .logo-right { width: 160px; }
       
       .table-wrap { border: 2px solid #000; padding: 0; }
       .data-table { width: 100%; border-collapse: collapse; }
-      .data-table td { border: 1px solid #000; padding: 4px 8px; font-size: 12px; }
+      .data-table td { border: 1px solid #000; padding: 2px 4px; font-size: 10px; }
       .data-table td.label { width: 60%; font-weight: 700; }
       .data-table td.value { width: 40%; font-weight: normal; }
       
       .footer-top { display: flex; justify-content: space-between; align-items: flex-end; }
       .footer-left { display: flex; gap: 14px; align-items: flex-end; }
-      .seal { width: 68px; height: auto; }
-      .footer-signature-img { width: 100px; height: auto; display: block; margin-bottom: 2px; }
-      .footer-signature-name { font-size: 11px; font-weight: 700; color: #000; }
-      .footer-signature-designation { font-size: 10px; color: #000; font-style: italic; }
-      .footer-line { margin-top: 10px; border-top: 2px solid #2f67b2; }
-      .footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; }
-      .red-address { font-size: 10px; line-height: 1.35; color: #b04747; text-align: right; }
+      .seal { width: 55px; height: auto; }
+      .footer-signature-img { width: 80px; height: auto; display: block; margin-bottom: 2px; }
+      .footer-signature-name { font-size: 10px; font-weight: 700; color: #000; }
+      .footer-signature-designation { font-size: 9px; color: #000; font-style: italic; }
+      .footer-line { margin-top: 5px; border-top: 2px solid #2f67b2; }
+      .footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 5px; }
+      .red-address { font-size: 9px; line-height: 1.2; color: #b04747; text-align: right; }
     </style>
   </head>
   <body>
@@ -2459,30 +2459,30 @@ export class PuppeteerPDFGenerator {
         <tr><td class="label">Sample Collection Date &amp; Time</td><td class="value">${fmtDateTime(record.sample_collection_datetime)}</td></tr>
         <tr><td class="label">Sample Received Date &amp; Time</td><td class="value">${fmtDateTime(record.sample_received_datetime)}</td></tr>
         <tr><td class="label">Date of Procedure</td><td class="value">${safe(par.date_of_procedure)}</td></tr>
-        <tr><td class="label">Product Volume (ml) for TCR DEPLETION</td><td class="value">${safe(par.product_volume_tcr)}</td></tr>
+        <tr><td class="label">Product Volume (ml) for TCR alpha / Beta DEPLETION</td><td class="value">${safe(par.product_volume_tcr)}</td></tr>
         <tr><td class="label">Product Volume (ml) for CD45RA DEPLETION</td><td class="value">${safe(par.product_volume_cd45ra)}</td></tr>
-        <tr><td class="label">Pre Processing WBC (per µL)</td><td class="value">${safe(par.pre_wbc)}</td></tr>
-        <tr><td class="label">Pre Processing Total CD34 (per µL)</td><td class="value">${safe(par.pre_total_cd34)}</td></tr>
-        <tr><td class="label">Pre Processing Viable CD34 (per µL)</td><td class="value">${safe(par.pre_viable_cd34)}</td></tr>
-        <tr><td class="label">Pre Processing Viable CD45+ Cells (per µL)</td><td class="value">${safe(par.pre_viable_cd45)}</td></tr>
-        <tr><td class="label">Pre Processing CD34+ Viability (%) 7AAD</td><td class="value">${safe(par.pre_cd34_viability) ? safe(par.pre_cd34_viability) + '%' : ''}</td></tr>
-        <tr><td class="label">Pre Processing Total CD3 (per µL)</td><td class="value">${safe(par.pre_total_cd3)}</td></tr>
+        <tr><td class="label">Pre Processing WBC (per µL) Count</td><td class="value">${safe(par.pre_wbc)}</td></tr>
+        <tr><td class="label">Pre Processing Total CD34 (per µL) Cells</td><td class="value">${safe(par.pre_total_cd34)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD34 (per µL) Cells</td><td class="value">${safe(par.pre_viable_cd34)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD45+ Cells (per µL) Cells</td><td class="value">${safe(par.pre_viable_cd45)}</td></tr>
+        <tr><td class="label">Pre Processing CD34+ Viability (%) 7AAD Cells</td><td class="value">${safe(par.pre_cd34_viability) ? safe(par.pre_cd34_viability) + '%' : ''}</td></tr>
+        <tr><td class="label">Pre Processing Total CD3 (per µL) Cells</td><td class="value">${safe(par.pre_total_cd3)}</td></tr>
         <tr><td class="label">Pre Processing Viable CD34+ Cells / Kg<br>Body weight</td><td class="value">${safe(par.pre_viable_cd34_kg)}</td></tr>
-        <tr><td class="label">Pre Processing TCR αβ (per µL)</td><td class="value">${safe(par.pre_tcr_ab)}</td></tr>
-        <tr><td class="label">Pre Processing TCRγδ (per µL)</td><td class="value">${safe(par.pre_tcr_gd)}</td></tr>
-        <tr><td class="label">Pre Processing CD45 RO (per µL)</td><td class="value">${safe(par.pre_cd45_ro)}</td></tr>
-        <tr><td class="label">Pre Processing CD45 RA (per µL)</td><td class="value">${safe(par.pre_cd45_ra)}</td></tr>
-        <tr><td class="label">Post Processing WBC (per µL)</td><td class="value">${safe(par.post_wbc)}</td></tr>
-        <tr><td class="label">Post Processing Total CD34 (per µL)</td><td class="value">${safe(par.post_total_cd34)}</td></tr>
-        <tr><td class="label">Post Processing Viable CD34 (per µL)</td><td class="value">${safe(par.post_viable_cd34)}</td></tr>
-        <tr><td class="label">Post Processing Viable CD45+ Cells (per µL)</td><td class="value">${safe(par.post_viable_cd45)}</td></tr>
-        <tr><td class="label">Post Processing CD34+ Viability (%) 7AAD</td><td class="value">${safe(par.post_cd34_viability) ? safe(par.post_cd34_viability) + '%' : ''}</td></tr>
-        <tr><td class="label">Post Processing Total CD3 (per µL)</td><td class="value">${safe(par.post_total_cd3)}</td></tr>
+        <tr><td class="label">Pre Processing TCR αβ (per µL) Cells</td><td class="value">${safe(par.pre_tcr_ab)}</td></tr>
+        <tr><td class="label">Pre Processing TCRγδ (per µL) Cells</td><td class="value">${safe(par.pre_tcr_gd)}</td></tr>
+        <tr><td class="label">Pre Processing CD45 RO (per µL) Cells</td><td class="value">${safe(par.pre_cd45_ro)}</td></tr>
+        <tr><td class="label">Pre Processing CD45 RA (per µL) Cells</td><td class="value">${safe(par.pre_cd45_ra)}</td></tr>
+        <tr><td class="label">Post Processing WBC (per µL) Count</td><td class="value">${safe(par.post_wbc)}</td></tr>
+        <tr><td class="label">Post Processing Total CD34 (per µL) Cells</td><td class="value">${safe(par.post_total_cd34)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD34 (per µL) Cells</td><td class="value">${safe(par.post_viable_cd34)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD45+ Cells (per µL) Cells</td><td class="value">${safe(par.post_viable_cd45)}</td></tr>
+        <tr><td class="label">Post Processing CD34+ Viability (%) 7AAD Cells</td><td class="value">${safe(par.post_cd34_viability) ? safe(par.post_cd34_viability) + '%' : ''}</td></tr>
+        <tr><td class="label">Post Processing Total CD3 (per µL) Cells</td><td class="value">${safe(par.post_total_cd3)}</td></tr>
         <tr><td class="label">Post Processing Viable CD34+ Cells / Kg<br>Body weight</td><td class="value">${safe(par.post_viable_cd34_kg)}</td></tr>
-        <tr><td class="label">Post Processing TCR αβ (per µL)</td><td class="value">${safe(par.post_tcr_ab)}</td></tr>
-        <tr><td class="label">Post Processing TCRγδ (per µL)</td><td class="value">${safe(par.post_tcr_gd)}</td></tr>
-        <tr><td class="label">Post Processing CD45 RO (per µL)</td><td class="value">${safe(par.post_cd45_ro)}</td></tr>
-        <tr><td class="label">Post Processing CD45 RA (per µL)</td><td class="value">${safe(par.post_cd45_ra)}</td></tr>
+        <tr><td class="label">Post Processing TCR αβ (per µL) Cells</td><td class="value">${safe(par.post_tcr_ab)}</td></tr>
+        <tr><td class="label">Post Processing TCRγδ (per µL) Cells</td><td class="value">${safe(par.post_tcr_gd)}</td></tr>
+        <tr><td class="label">Post Processing CD45 RO (per µL) Cells</td><td class="value">${safe(par.post_cd45_ro)}</td></tr>
+        <tr><td class="label">Post Processing CD45 RA (per µL) Cells</td><td class="value">${safe(par.post_cd45_ra)}</td></tr>
                 </table>
               </div>
             </td>

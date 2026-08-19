@@ -2242,7 +2242,7 @@ export class PuppeteerPDFGenerator {
           <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Prepared by:</div>
           ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" style="margin-left:0; margin-right:auto;" />` : ''}
           <div class="footer-signature-name">Paparao Bolimera</div>
-          <div class="footer-signature-designation">Designation: Operations Head</div>
+          <div class="footer-signature-designation">Designation: Technician</div>
         </div>
         <div style="text-align:right">
           <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Authorized Signature:</div>
@@ -2289,19 +2289,19 @@ export class PuppeteerPDFGenerator {
         <tr><td class="label">Sample Received Date &amp; Time</td><td class="value">${fmtDateTime(record.sample_received_datetime)}</td></tr>
         <tr><td class="label">Date of Procedure</td><td class="value">${safe(par.date_of_procedure)}</td></tr>
         <tr><td class="label">Product Volume (ml)</td><td class="value">${safe(par.product_volume)}</td></tr>
-        <tr><td class="label">Pre Processing WBC (per µL) Count</td><td class="value">${safe(par.pre_wbc)}</td></tr>
-        <tr><td class="label">Pre Processing Total CD34 (per µL) Cells</td><td class="value">${safe(par.pre_total_cd34)}</td></tr>
-        <tr><td class="label">Pre Processing Viable CD34 (per µL) Cells</td><td class="value">${safe(par.pre_viable_cd34)}</td></tr>
-        <tr><td class="label">Pre Processing Viable CD45+ Cells (per µL) Cells</td><td class="value">${safe(par.pre_viable_cd45)}</td></tr>
-        <tr><td class="label">Pre Processing CD34+ Viability (%) 7AAD Cells</td><td class="value">${safe(par.pre_cd34_viability) ? safe(par.pre_cd34_viability) + '%' : ''}</td></tr>
-        <tr><td class="label">Pre Processing Total CD3 (per µL) Cells</td><td class="value">${safe(par.pre_total_cd3)}</td></tr>
+        <tr><td class="label">Pre Processing WBC Count (per µL)</td><td class="value">${safe(par.pre_wbc)}</td></tr>
+        <tr><td class="label">Pre Processing Total CD34 Cells (per µL)</td><td class="value">${safe(par.pre_total_cd34)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD34 Cells (per µL)</td><td class="value">${safe(par.pre_viable_cd34)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD45+ Cells (per µL)</td><td class="value">${safe(par.pre_viable_cd45)}</td></tr>
+        <tr><td class="label">Pre Processing CD34+ Viability (%) 7AAD</td><td class="value">${safe(par.pre_cd34_viability) ? safe(par.pre_cd34_viability) + '%' : ''}</td></tr>
+        <tr><td class="label">Pre Processing Total CD3 Cells (per µL)</td><td class="value">${safe(par.pre_total_cd3)}</td></tr>
         <tr><td class="label">Pre Processing Viable CD34+ Cells / Kg<br>Body weight</td><td class="value">${safe(par.pre_viable_cd34_kg)}</td></tr>
-        <tr><td class="label">Post Processing WBC (per µL) Count</td><td class="value">${safe(par.post_wbc)}</td></tr>
-        <tr><td class="label">Post Processing Total CD34 (per µL) Cells</td><td class="value">${safe(par.post_total_cd34)}</td></tr>
-        <tr><td class="label">Post Processing Viable CD34 (per µL) Cells</td><td class="value">${safe(par.post_viable_cd34)}</td></tr>
-        <tr><td class="label">Post Processing Viable CD45+ Cells (per µL) Cells</td><td class="value">${safe(par.post_viable_cd45)}</td></tr>
-        <tr><td class="label">Post Processing CD34+ Viability (%) 7AAD Cells</td><td class="value">${safe(par.post_cd34_viability) ? safe(par.post_cd34_viability) + '%' : ''}</td></tr>
-        <tr><td class="label">Post Processing Total CD3 (per µL) Cells</td><td class="value">${safe(par.post_total_cd3)}</td></tr>
+        <tr><td class="label">Post Processing WBC Count (per µL)</td><td class="value">${safe(par.post_wbc)}</td></tr>
+        <tr><td class="label">Post Processing Total CD34 Cells (per µL)</td><td class="value">${safe(par.post_total_cd34)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD34 Cells (per µL)</td><td class="value">${safe(par.post_viable_cd34)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD45+ Cells (per µL)</td><td class="value">${safe(par.post_viable_cd45)}</td></tr>
+        <tr><td class="label">Post Processing CD34+ Viability (%) 7AAD</td><td class="value">${safe(par.post_cd34_viability) ? safe(par.post_cd34_viability) + '%' : ''}</td></tr>
+        <tr><td class="label">Post Processing Total CD3 Cells (per µL)</td><td class="value">${safe(par.post_total_cd3)}</td></tr>
         <tr><td class="label">Post Processing Viable CD34+ Cells / Kg<br>Body weight</td><td class="value">${safe(par.post_viable_cd34_kg)}</td></tr>
                 </table>
               </div>
@@ -2421,7 +2421,7 @@ export class PuppeteerPDFGenerator {
           <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Prepared by:</div>
           ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" style="margin-left:0; margin-right:auto;" />` : ''}
           <div class="footer-signature-name">Paparao Bolimera</div>
-          <div class="footer-signature-designation">Designation: Operations Head</div>
+          <div class="footer-signature-designation">Designation: Technician</div>
         </div>
         <div style="text-align:right">
           <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Authorized Signature:</div>
@@ -2469,28 +2469,28 @@ export class PuppeteerPDFGenerator {
         <tr><td class="label">Date of Procedure</td><td class="value">${safe(par.date_of_procedure)}</td></tr>
         <tr><td class="label">Product Volume (ml) for TCR alpha / Beta DEPLETION</td><td class="value">${safe(par.product_volume_tcr)}</td></tr>
         <tr><td class="label">Product Volume (ml) for CD45RA DEPLETION</td><td class="value">${safe(par.product_volume_cd45ra)}</td></tr>
-        <tr><td class="label">Pre Processing WBC (per µL) Count</td><td class="value">${safe(par.pre_wbc)}</td></tr>
-        <tr><td class="label">Pre Processing Total CD34 (per µL) Cells</td><td class="value">${safe(par.pre_total_cd34)}</td></tr>
-        <tr><td class="label">Pre Processing Viable CD34 (per µL) Cells</td><td class="value">${safe(par.pre_viable_cd34)}</td></tr>
-        <tr><td class="label">Pre Processing Viable CD45+ Cells (per µL) Cells</td><td class="value">${safe(par.pre_viable_cd45)}</td></tr>
-        <tr><td class="label">Pre Processing CD34+ Viability (%) 7AAD Cells</td><td class="value">${safe(par.pre_cd34_viability) ? safe(par.pre_cd34_viability) + '%' : ''}</td></tr>
-        <tr><td class="label">Pre Processing Total CD3 (per µL) Cells</td><td class="value">${safe(par.pre_total_cd3)}</td></tr>
+        <tr><td class="label">Pre Processing WBC Count (per µL)</td><td class="value">${safe(par.pre_wbc)}</td></tr>
+        <tr><td class="label">Pre Processing Total CD34 Cells (per µL)</td><td class="value">${safe(par.pre_total_cd34)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD34 Cells (per µL)</td><td class="value">${safe(par.pre_viable_cd34)}</td></tr>
+        <tr><td class="label">Pre Processing Viable CD45+ Cells (per µL)</td><td class="value">${safe(par.pre_viable_cd45)}</td></tr>
+        <tr><td class="label">Pre Processing CD34+ Viability (%) 7AAD</td><td class="value">${safe(par.pre_cd34_viability) ? safe(par.pre_cd34_viability) + '%' : ''}</td></tr>
+        <tr><td class="label">Pre Processing Total CD3 Cells (per µL)</td><td class="value">${safe(par.pre_total_cd3)}</td></tr>
         <tr><td class="label">Pre Processing Viable CD34+ Cells / Kg<br>Body weight</td><td class="value">${safe(par.pre_viable_cd34_kg)}</td></tr>
-        <tr><td class="label">Pre Processing TCR αβ (per µL) Cells</td><td class="value">${safe(par.pre_tcr_ab)}</td></tr>
-        <tr><td class="label">Pre Processing TCRγδ (per µL) Cells</td><td class="value">${safe(par.pre_tcr_gd)}</td></tr>
-        <tr><td class="label">Pre Processing CD45 RO (per µL) Cells</td><td class="value">${safe(par.pre_cd45_ro)}</td></tr>
-        <tr><td class="label">Pre Processing CD45 RA (per µL) Cells</td><td class="value">${safe(par.pre_cd45_ra)}</td></tr>
-        <tr><td class="label">Post Processing WBC (per µL) Count</td><td class="value">${safe(par.post_wbc)}</td></tr>
-        <tr><td class="label">Post Processing Total CD34 (per µL) Cells</td><td class="value">${safe(par.post_total_cd34)}</td></tr>
-        <tr><td class="label">Post Processing Viable CD34 (per µL) Cells</td><td class="value">${safe(par.post_viable_cd34)}</td></tr>
-        <tr><td class="label">Post Processing Viable CD45+ Cells (per µL) Cells</td><td class="value">${safe(par.post_viable_cd45)}</td></tr>
-        <tr><td class="label">Post Processing CD34+ Viability (%) 7AAD Cells</td><td class="value">${safe(par.post_cd34_viability) ? safe(par.post_cd34_viability) + '%' : ''}</td></tr>
-        <tr><td class="label">Post Processing Total CD3 (per µL) Cells</td><td class="value">${safe(par.post_total_cd3)}</td></tr>
+        <tr><td class="label">Pre Processing TCR αβ Cells (per µL)</td><td class="value">${safe(par.pre_tcr_ab)}</td></tr>
+        <tr><td class="label">Pre Processing TCRγδ Cells (per µL)</td><td class="value">${safe(par.pre_tcr_gd)}</td></tr>
+        <tr><td class="label">Pre Processing CD45 RO Cells (per µL)</td><td class="value">${safe(par.pre_cd45_ro)}</td></tr>
+        <tr><td class="label">Pre Processing CD45 RA Cells (per µL)</td><td class="value">${safe(par.pre_cd45_ra)}</td></tr>
+        <tr><td class="label">Post Processing WBC Count (per µL)</td><td class="value">${safe(par.post_wbc)}</td></tr>
+        <tr><td class="label">Post Processing Total CD34 Cells (per µL)</td><td class="value">${safe(par.post_total_cd34)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD34 Cells (per µL)</td><td class="value">${safe(par.post_viable_cd34)}</td></tr>
+        <tr><td class="label">Post Processing Viable CD45+ Cells (per µL)</td><td class="value">${safe(par.post_viable_cd45)}</td></tr>
+        <tr><td class="label">Post Processing CD34+ Viability (%) 7AAD</td><td class="value">${safe(par.post_cd34_viability) ? safe(par.post_cd34_viability) + '%' : ''}</td></tr>
+        <tr><td class="label">Post Processing Total CD3 Cells (per µL)</td><td class="value">${safe(par.post_total_cd3)}</td></tr>
         <tr><td class="label">Post Processing Viable CD34+ Cells / Kg<br>Body weight</td><td class="value">${safe(par.post_viable_cd34_kg)}</td></tr>
-        <tr><td class="label">Post Processing TCR αβ (per µL) Cells</td><td class="value">${safe(par.post_tcr_ab)}</td></tr>
-        <tr><td class="label">Post Processing TCRγδ (per µL) Cells</td><td class="value">${safe(par.post_tcr_gd)}</td></tr>
-        <tr><td class="label">Post Processing CD45 RO (per µL) Cells</td><td class="value">${safe(par.post_cd45_ro)}</td></tr>
-        <tr><td class="label">Post Processing CD45 RA (per µL) Cells</td><td class="value">${safe(par.post_cd45_ra)}</td></tr>
+        <tr><td class="label">Post Processing TCR αβ Cells (per µL)</td><td class="value">${safe(par.post_tcr_ab)}</td></tr>
+        <tr><td class="label">Post Processing TCRγδ Cells (per µL)</td><td class="value">${safe(par.post_tcr_gd)}</td></tr>
+        <tr><td class="label">Post Processing CD45 RO Cells (per µL)</td><td class="value">${safe(par.post_cd45_ro)}</td></tr>
+        <tr><td class="label">Post Processing CD45 RA Cells (per µL)</td><td class="value">${safe(par.post_cd45_ra)}</td></tr>
                 </table>
               </div>
             </td>
@@ -2629,7 +2629,7 @@ export class PuppeteerPDFGenerator {
           <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Prepared by:</div>
           ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" style="margin-left:0; margin-right:auto;" />` : ''}
           <div class="footer-signature-name">Paparao Bolimera</div>
-          <div class="footer-signature-designation">Designation: Operations Head</div>
+          <div class="footer-signature-designation">Designation: Technician</div>
         </div>
         <div style="text-align:right">
           <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Authorized Signature:</div>

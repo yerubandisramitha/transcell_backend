@@ -136,13 +136,14 @@ class Handler {
             }
 
             let user_id = decoded.ID;
+            let user_role = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
             let query = {
                 "id": params?.id,
             }
             let getRecord = await newService.get(query)
             if (getRecord) {
                 body.updatedAt = new Date();
-                let resp = await newService.update(query, body, user_id)
+                let resp = await newService.update(query, body, user_id, user_role)
 
                 return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'Transvidan Case Updated Successfully'));
             } else {
@@ -201,7 +202,7 @@ class Handler {
             let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
             let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
 
-            if (decoded_role !== 'ADMIN' && decoded_role !== 'MASTER') {
+            if (decoded_role !== 'ADMIN' && decoded_role !== 'MASTER' && decoded_role !== 'TRANSVIDAN_TECHNICAL') {
                 // If it's transvidhan hospital (or any other restricted role), filter by created_by_id
                 filterQuery.created_by_id = decoded.ID;
             }

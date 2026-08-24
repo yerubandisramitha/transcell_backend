@@ -17,6 +17,7 @@ const userSchemas = new mongoose.Schema(
         pregen_id: { type: Number },
         transvidan_id: { type: Number },
         created_by_id: { type: Number },
+        is_active:{ type: Boolean}
     },
     { _id: true, timestamps: true }
 )

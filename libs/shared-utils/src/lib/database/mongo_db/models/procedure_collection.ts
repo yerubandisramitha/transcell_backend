@@ -164,6 +164,7 @@ const procedureCollectionSchema = new mongoose.Schema(
             transaction_status: { type: String },
             receipt_link: { type: String },
             transaction_notes: { type: String },
+            cash_remarks: { type: String },
         }],
   
         // Sample Collection / Processing (optional)
@@ -258,6 +259,7 @@ const procedureCollectionSchema = new mongoose.Schema(
         status: {type: String},
         transplant_type: { type: String },
         submitted_at: { type: Date },
+        cash_remarks: { type: String },
 
         // Metadata
         source: { type: String },

@@ -29,6 +29,10 @@ const hospitalSchema = new mongoose.Schema(
     doctor_alternate_phone: { type: String },
 
     hospital_email: { type: String },
+    cd34_actual_amount: { type: Number, default: 0 },
+    cd34_final_amount: { type: Number, default: 0 },
+    tcr_actual_amount: { type: Number, default: 0 },
+    tcr_final_amount: { type: Number, default: 0 },
 
     is_active: { type: Boolean, default: true },
     isAdminCreated: { type: Boolean, default: false },

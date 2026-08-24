@@ -149,6 +149,7 @@ const mesenCollectionSchema = new mongoose.Schema(
     no_of_million_cells_required: { type: Number },
     total_cells: { type: Number },
     cost: { type: Number },
+    consent_signature: { type: String },
 
     // Payment & Dispatch (Mesen Specific)
     mode_of_payment: { type: String},

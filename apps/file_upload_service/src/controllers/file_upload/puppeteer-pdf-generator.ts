@@ -2241,8 +2241,8 @@ export class PuppeteerPDFGenerator {
         <div style="text-align:left">
           <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Prepared by:</div>
           ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" style="margin-left:0; margin-right:auto;" />` : ''}
-          <div class="footer-signature-name">Paparao Bolimera</div>
-          <div class="footer-signature-designation">Designation: Technician</div>
+          <div class="footer-signature-name">Dr.Paparao Bolimera</div>
+          <div class="footer-signature-designation">Designation: Technical Head</div>
         </div>
         <div style="text-align:right">
           <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Authorized Signature:</div>
@@ -2420,8 +2420,8 @@ export class PuppeteerPDFGenerator {
         <div style="text-align:left">
           <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Prepared by:</div>
           ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" style="margin-left:0; margin-right:auto;" />` : ''}
-          <div class="footer-signature-name">Paparao Bolimera</div>
-          <div class="footer-signature-designation">Designation: Technician</div>
+          <div class="footer-signature-name">Dr.Paparao Bolimera</div>
+          <div class="footer-signature-designation">Designation: Technical Head</div>
         </div>
         <div style="text-align:right">
           <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Authorized Signature:</div>
@@ -2628,8 +2628,8 @@ export class PuppeteerPDFGenerator {
         <div style="text-align:left">
           <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Prepared by:</div>
           ${papaRaoSignatureUri ? `<img src="${papaRaoSignatureUri}" alt="Papa Rao Signature" class="footer-signature-img" style="margin-left:0; margin-right:auto;" />` : ''}
-          <div class="footer-signature-name">Paparao Bolimera</div>
-          <div class="footer-signature-designation">Designation: Technician</div>
+          <div class="footer-signature-name">Dr.Paparao Bolimera</div>
+          <div class="footer-signature-designation">Designation: Technical Head</div>
         </div>
         <div style="text-align:right">
           <div class="footer-signature-heading" style="margin-bottom:4px; font-size:10px; font-weight:700;">Authorized Signature:</div>

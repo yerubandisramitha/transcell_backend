@@ -28,7 +28,7 @@ class ProcedureService {
             throw err
         }
     }
-    async update(query: any, data: any, user_id: any) {
+    async update(query: any, data: any, user_id?: any, user_role?: any) {
         try {
             let old_data: any = await getOne(ProcedureCollection, query);
 
@@ -92,7 +92,9 @@ class ProcedureService {
                     client_unique_id: data?.client_unique_id || old_data?.client_unique_id,
                     payment_status: 'PAID',
                     payment_type: latestPayment?.payment_mode || data?.payment_mode,
+                    remarks:latestPayment?.cash_remarks || '',
                     created_by_id: user_id,
+                    created_by_role: user_role,
                     category: 'PROCEDURE',
                 }
                 await createDocument(Payout, payout_payload);

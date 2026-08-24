@@ -34,6 +34,7 @@ const payoutSchema = new mongoose.Schema(
     payment_stage: { type: String },
     payment_receipt_link: { type: String },
     loan_id: { type: String },
+    remarks: { type: String },
   },
   { timestamps: true }
 );

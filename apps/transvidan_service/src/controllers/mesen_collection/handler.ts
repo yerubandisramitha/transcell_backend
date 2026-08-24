@@ -65,12 +65,16 @@ class Handler {
 
   async update(req: any, res: any, next: any) {
     try {
-      const { body, params } = req;
+      const { body, params, headers } = req;
+      let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
+      let user_id = decoded.ID;
+      let user_role = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
+
       const query = { id: params?.id };
       const getRecord = await newService.get(query);
       if (getRecord) {
         body.updatedAt = new Date();
-        const resp = await newService.update(query, body);
+        const resp = await newService.update(query, body, user_id, user_role);
         return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'Mesen Collection Updated Successfully'));
       }
       return res.status(404).json(
@@ -116,7 +120,7 @@ class Handler {
       let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
       let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded.role?.code;
 
-      if (decoded_role !== 'ADMIN' && decoded_role !== 'MASTER') {
+      if (decoded_role !== 'ADMIN' && decoded_role !== 'MASTER' && decoded_role !== 'TRANSVIDAN_TECHNICAL') {
           // If it's transvidhan hospital (or any other restricted role), filter by created_by_id
           filterQuery.created_by_id = decoded.ID;
       }

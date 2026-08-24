@@ -580,6 +580,28 @@ class LookupCodeService {
             { $group: { _id: null, totalAmount: { $sum: '$amount' } } }
         ]);
 
+        const cellPayoutResult = await Payout.aggregate([
+            {
+                $match: {
+                    ...payoutDateFilter,
+                    payment_status: 'PAID',
+                    category: 'CELL'
+                }
+            },
+            { $group: { _id: null, totalAmount: { $sum: '$amount' } } }
+        ]);
+
+        const procedurePayoutResult = await Payout.aggregate([
+            {
+                $match: {
+                    ...payoutDateFilter,
+                    payment_status: 'PAID',
+                    category: 'PROCEDURE'
+                }
+            },
+            { $group: { _id: null, totalAmount: { $sum: '$amount' } } }
+        ]);
+
         const totalScellcareAmount = scellcarePayoutResult.length > 0
             ? (scellcarePayoutResult[0].totalAmount / 100)
             : 0;
@@ -592,7 +614,15 @@ class LookupCodeService {
             ? (transvidanPayoutResult[0].totalAmount / 100)
             : 0;
 
-        const totalAmount = totalScellcareAmount + totalPregenAmount + totalTransvidanAmount;
+        const totalCellAmount = cellPayoutResult.length > 0
+            ? (cellPayoutResult[0].totalAmount / 100)
+            : 0;
+
+        const totalProcedureAmount = procedurePayoutResult.length > 0
+            ? (procedurePayoutResult[0].totalAmount / 100)
+            : 0;
+
+        const totalAmount = totalScellcareAmount + totalPregenAmount + totalTransvidanAmount + totalCellAmount + totalProcedureAmount;
 
         // Get counts and remaining amount WITHOUT date filter (all-time)
         // Fetch all Scellcare leads for counts and remaining amount
@@ -613,6 +643,20 @@ class LookupCodeService {
         ).lean();
 
         const transvidanRecords = await Transvidan.find(
+            {},
+            {
+                payment_status: 1,
+            }
+        ).lean();
+
+        const mesenRecords = await MesenCollection.find(
+            {},
+            {
+                payment_status: 1,
+            }
+        ).lean();
+
+        const procedureRecords = await ProcedureCollection.find(
             {},
             {
                 payment_status: 1,
@@ -652,28 +696,55 @@ class LookupCodeService {
         }
         let transvidanCompletedCount = 0;
         let transvidanPendingCount = 0;
-        console.log("transvidanRecords------------------", transvidanRecords.length)
         for (const transvidan of transvidanRecords || []) {
             const paymentStatus = transvidan.payment_status || "";
-            console.log("transvidan------------------", transvidan.payment_status)
             if (paymentStatus === "PAID") {
                 transvidanCompletedCount += 1;
             } else {
                 transvidanPendingCount += 1;
             }
         }
+
+        let cellCompletedCount = 0;
+        let cellPendingCount = 0;
+        for (const cell of mesenRecords || []) {
+            const paymentStatus = cell.payment_status || "";
+            if (paymentStatus === "PAID") {
+                cellCompletedCount += 1;
+            } else {
+                cellPendingCount += 1;
+            }
+        }
+
+        let procedureCompletedCount = 0;
+        let procedurePendingCount = 0;
+        for (const procedure of procedureRecords || []) {
+            const paymentStatus = procedure.payment_status || "";
+            if (paymentStatus === "PAID") {
+                procedureCompletedCount += 1;
+            } else {
+                procedurePendingCount += 1;
+            }
+        }
+
         return {
             totalAmount,
             totalScellcareAmount,
             scellcareRemainingAmount,
             totalPregenAmount,
             totalTransvidanAmount,
+            totalCellAmount,
+            totalProcedureAmount,
             scellcareCompletedCount,
             scellcarePendingCount,
             pregenCompletedCount,
             pregenPendingCount,
             transvidanCompletedCount,
             transvidanPendingCount,
+            cellCompletedCount,
+            cellPendingCount,
+            procedureCompletedCount,
+            procedurePendingCount,
         };
     }
 

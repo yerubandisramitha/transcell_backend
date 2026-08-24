@@ -1,6 +1,6 @@
 import Service from "./service";
 const newService = new Service()
-import { apiResponse, JsonWebToken, ScellcareLead, getOne, User, Pregen, SalesExecutive, Transvidan, UserServerSettings } from "@transcell-backend/shared-utils";
+import { apiResponse, JsonWebToken, ScellcareLead, getOne, User, Pregen, SalesExecutive, Transvidan, UserServerSettings, MesenCollection, ProcedureCollection, TransvidhanHospital } from "@transcell-backend/shared-utils";
 // import { GlobalEnv } from "../../config/env";
 import { v4 as uuidv4 } from 'uuid';
 import razorpay from 'razorpay'
@@ -147,33 +147,99 @@ class Handler {
                     resp.paid_by_email = pregen.email;
                 }
             }else if (resp.category === 'TRANSVIDHAN') {
-                console.log("11111", resp.created_by_id);
-                const user: any = await getOne(User, { id: resp.created_by_id });
-                if (user) {
-                    console.log("22222")
-                    resp.created_by_name = user.first_name + ' ' + (user.last_name || '');
-                    // resp.client_unique_id = user.client_unique_id;
-                    resp.created_by_email = user.email;
-
-                    let transvidan: any = await getOne(Transvidan, { client_unique_id: resp.client_unique_id });
-                    if (transvidan) {
-                        console.log("33333")
-                        console.log("transvidan", JSON.stringify(transvidan));
-                        resp.payment_package = transvidan.payment_package_type;
-                        resp.package_amount = transvidan.payment_package_amount;
-                        resp.additional_package_amount = transvidan.additional_package_amount;
-                        resp.payment_additional_package_amount = transvidan.payment_additional_package_amount;
-                        resp.final_payment_amount = transvidan.payment_final_amount;
-                        resp.payment_actual_final_amount = transvidan.payment_actual_final_amount;
-                        resp.payment_mode = transvidan.payment_mode;
-                        resp.payment_package_duration = transvidan.payment_package_duration;
-                        resp.payment_transaction_datetime = transvidan.payment_transaction_datetime;
-
-                        resp.paid_by_name = transvidan.first_name + ' ' + (transvidan.last_name || '');
-                        resp.paid_by_mobile = transvidan.mobile_number;
-                        resp.paid_by_email = transvidan.email;
-                       console.log("44444", JSON.stringify(resp));
+                if (resp.created_by_role === 'TRANSVIDHAN_HOSPITAL' || resp.created_by_role === 'transvidhan hospital') {
+                    const hospital: any = await getOne(TransvidhanHospital, { id: resp.created_by_id });
+                    if (hospital) {
+                        resp.created_by_name = hospital.hospital_name;
+                        resp.created_by_email = hospital.hospital_email || hospital.doctor_email;
+                        resp.created_by_mobile = hospital.hospital_primary_phone || hospital.doctor_primary_phone;
                     }
+                } else {
+                    const user: any = await getOne(User, { id: resp.created_by_id });
+                    if (user) {
+                        resp.created_by_name = user.first_name + ' ' + (user.last_name || '');
+                        resp.created_by_email = user.email;
+                        resp.created_by_mobile = user.mobile_number;
+                    }
+                }
+
+                let transvidan: any = await getOne(Transvidan, { client_unique_id: resp.client_unique_id });
+                if (transvidan) {
+                    resp.payment_package = transvidan.payment_package_type;
+                    resp.package_amount = transvidan.payment_package_amount;
+                    resp.additional_package_amount = transvidan.additional_package_amount;
+                    resp.payment_additional_package_amount = transvidan.payment_additional_package_amount;
+                    resp.final_payment_amount = transvidan.payment_final_amount;
+                    resp.payment_actual_final_amount = transvidan.payment_actual_final_amount;
+                    resp.payment_mode = transvidan.payment_mode;
+                    resp.payment_package_duration = transvidan.payment_package_duration;
+                    resp.payment_transaction_datetime = transvidan.payment_transaction_datetime;
+
+                    resp.paid_by_name = transvidan.first_name + ' ' + (transvidan.last_name || '');
+                    resp.paid_by_mobile = transvidan.mobile_number;
+                    resp.paid_by_email = transvidan.email;
+                }
+            } else if (resp.category === 'CELL') {
+                if (resp.created_by_role === 'TRANSVIDHAN_HOSPITAL' || resp.created_by_role === 'transvidhan hospital') {
+                    const hospital: any = await getOne(TransvidhanHospital, { id: resp.created_by_id });
+                    if (hospital) {
+                        resp.created_by_name = hospital.hospital_name;
+                        resp.created_by_email = hospital.hospital_email || hospital.doctor_email;
+                        resp.created_by_mobile = hospital.hospital_primary_phone || hospital.doctor_primary_phone;
+                    }
+                } else {
+                    const user: any = await getOne(User, { id: resp.created_by_id });
+                    if (user) {
+                        resp.created_by_name = user.first_name + ' ' + (user.last_name || '');
+                        resp.created_by_email = user.email;
+                        resp.created_by_mobile = user.mobile_number;
+                    }
+                }
+
+                let mesen: any = await getOne(MesenCollection, { client_unique_id: resp.client_unique_id });
+                if (mesen) {
+                    resp.payment_package = 'CELL'; // Or appropriate field if it exists
+                    resp.package_amount = mesen.cost;
+                    resp.final_payment_amount = mesen.cost;
+                    resp.payment_mode = mesen.mode_of_payment;
+                    resp.payment_transaction_datetime = mesen.payment_transaction_datetime;
+
+                    resp.paid_by_name = mesen.first_name + ' ' + (mesen.last_name || '');
+                    resp.paid_by_mobile = mesen.mobile_number;
+                    resp.paid_by_email = mesen.email;
+                }
+            } else if (resp.category === 'PROCEDURE') {
+                if (resp.created_by_role === 'TRANSVIDHAN_HOSPITAL' || resp.created_by_role === 'transvidhan hospital') {
+                    const hospital: any = await getOne(TransvidhanHospital, { id: resp.created_by_id });
+                    if (hospital) {
+                        resp.created_by_name = hospital.hospital_name;
+                        resp.created_by_email = hospital.hospital_email || hospital.doctor_email;
+                        resp.created_by_mobile = hospital.hospital_primary_phone || hospital.doctor_primary_phone;
+                    }
+                } else {
+                    const user: any = await getOne(User, { id: resp.created_by_id });
+                    if (user) {
+                        resp.created_by_name = user.first_name + ' ' + (user.last_name || '');
+                        resp.created_by_email = user.email;
+                        resp.created_by_mobile = user.mobile_number;
+                    }
+                }
+
+                let procedure: any = await getOne(ProcedureCollection, { client_unique_id: resp.client_unique_id });
+                if (procedure) {
+                    resp.payment_package = procedure.payment_package_type;
+                    resp.package_amount = procedure.payment_package_amount;
+                    resp.additional_package_amount = procedure.additional_package_amount;
+                    resp.payment_additional_package_amount = procedure.payment_additional_package_amount;
+                    resp.final_payment_amount = procedure.payment_final_amount;
+                    resp.payment_actual_final_amount = procedure.payment_actual_final_amount;
+                    resp.payment_mode = procedure.payment_mode;
+                    resp.payment_package_duration = procedure.payment_package_duration;
+                    resp.payment_transaction_datetime = procedure.payment_transaction_datetime;
+
+                    resp.paid_by_name = procedure.first_name + ' ' + (procedure.last_name || '');
+                    resp.paid_by_mobile = procedure.mobile_number;
+                    resp.paid_by_email = procedure.email;
                 }
             }
                 return res.status(200).json(apiResponse.SUCCESS_RESP(resp, "LookupCode Retrieved Successfully"))
@@ -273,11 +339,20 @@ class Handler {
 
                 for (const group of groups) {
                     if (group?.created_by_id) {
-                        const user: any = await getOne(User, { id: group.created_by_id });
-                        if (user) {
-                            group.created_by_name = user.first_name + ' ' + (user.last_name || '');
-                            group.created_by_mobile = user.mobile_number;
-                            group.created_by_email = user.email;
+                        if (group.created_by_role === 'TRANSVIDHAN_HOSPITAL' || group.created_by_role === 'transvidhan hospital') {
+                            const hospital: any = await getOne(TransvidhanHospital, { id: group.created_by_id });
+                            if (hospital) {
+                                group.created_by_name = hospital.hospital_name;
+                                group.created_by_mobile = hospital.hospital_primary_phone || hospital.doctor_primary_phone;
+                                group.created_by_email = hospital.hospital_email || hospital.doctor_email;
+                            }
+                        } else {
+                            const user: any = await getOne(User, { id: group.created_by_id });
+                            if (user) {
+                                group.created_by_name = user.first_name + ' ' + (user.last_name || '');
+                                group.created_by_mobile = user.mobile_number;
+                                group.created_by_email = user.email;
+                            }
                         }
                     }
                 }
@@ -300,6 +375,22 @@ class Handler {
                         listPayload[i].created_by_mobile = pregen.mobile_number;
                         listPayload[i].created_by_email = pregen.email;
                         listPayload[i].client_unique_id = pregen.client_unique_id;
+                    }
+                } else if (payout?.created_by_id && (payout?.category === 'CELL' || payout?.category === 'PROCEDURE')) {
+                    if (payout.created_by_role === 'TRANSVIDHAN_HOSPITAL' || payout.created_by_role === 'transvidhan hospital') {
+                        const hospital: any = await getOne(TransvidhanHospital, { id: payout.created_by_id });
+                        if (hospital) {
+                            listPayload[i].created_by_name = hospital.hospital_name;
+                            listPayload[i].created_by_mobile = hospital.hospital_primary_phone || hospital.doctor_primary_phone;
+                            listPayload[i].created_by_email = hospital.hospital_email || hospital.doctor_email;
+                        }
+                    } else {
+                        const user: any = await getOne(User, { id: payout.created_by_id });
+                        if (user) {
+                            listPayload[i].created_by_name = user.first_name + ' ' + (user.last_name || '');
+                            listPayload[i].created_by_mobile = user.mobile_number;
+                            listPayload[i].created_by_email = user.email;
+                        }
                     }
                 }
             }
@@ -333,7 +424,7 @@ class Handler {
                 filterQuery.category = query?.category
             }
 
-                        let date_filter: any = {}
+            let date_filter: any = {}
             if (!(typeof query?.from_date === 'undefined' || query?.from_date == "")) {
                 const fromDate = new Date(query?.from_date);
                 fromDate.setHours(0, 0, 0, 0); // Set to the beginning of the day
@@ -379,11 +470,18 @@ class Handler {
                         resp.resp[i].created_by_name = pregen.first_name + ' ' + (pregen.last_name || '');
                         resp.resp[i].client_unique_id = pregen.client_unique_id;
                     } 
-                }else if(payout?.created_by_id && payout?.category === 'TRANSVIDHAN') {
-                   const userData: any = await getOne(User, { id:  payout?.created_by_id }); 
-                    if (userData && resp && resp.resp && resp.resp[i]) {
-                        resp.resp[i].created_by_name = userData.first_name + ' ' + (userData.last_name || '');
-                    } 
+                }else if(payout?.created_by_id && (payout?.category === 'TRANSVIDHAN' || payout?.category === 'CELL' || payout?.category === 'PROCEDURE')) {
+                    if (payout.created_by_role === 'TRANSVIDHAN_HOSPITAL' || payout.created_by_role === 'transvidhan hospital') {
+                        const hospital: any = await getOne(TransvidhanHospital, { id: payout.created_by_id });
+                        if (hospital && resp && resp.resp && resp.resp[i]) {
+                            resp.resp[i].created_by_name = hospital.hospital_name;
+                        }
+                    } else {
+                        const userData: any = await getOne(User, { id:  payout?.created_by_id }); 
+                        if (userData && resp && resp.resp && resp.resp[i]) {
+                            resp.resp[i].created_by_name = userData.first_name + ' ' + (userData.last_name || '');
+                        } 
+                    }
                 }
             }
 

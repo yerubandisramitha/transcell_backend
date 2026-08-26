@@ -8,6 +8,7 @@ const paymentTypeSchema = new mongoose.Schema(
     bag_type: { type: String },
     description: { type: String },
     amount: { type: Number },
+    actual_amount: { type: Number },
     duration: { type: String },
     category_type: { type: String },
     is_active: { type: Boolean, default: true },

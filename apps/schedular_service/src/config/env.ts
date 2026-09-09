@@ -9,7 +9,7 @@ interface GlobalEnvConfig {
 }
 
 export let GlobalEnv: GlobalEnvConfig = {
-    PORT: 3004,
+    PORT: 3007,
     DB_CONNECTION_STRING: "mongodb://mZYsnZRt:uAhi3ddXxJy@localhost:27020/transcell_server",
     THIRD_PARTY_API_URL: "https://mcqwjpqf07.execute-api.ap-south-1.amazonaws.com/api",
     THIRD_PARTY_API_KEY: "bHMjTixQd0QMUUE_VY1zzVzjWq43hocAQcXqiheTL7c",

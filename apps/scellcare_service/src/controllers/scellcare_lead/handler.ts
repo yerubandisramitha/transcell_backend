@@ -174,6 +174,29 @@ class Handler {
         }
     }
 
+    async clientUpdate(req: any, res: any, next: any) {
+        try {
+            let { body, params } = req
+            // let { params } = req
+            let query = {
+                "id": params?.id
+            }
+
+            let resp = await newService.clientUpdate(query, body)
+            if (resp) {
+                return res.status(200).json(apiResponse.SUCCESS_RESP(resp, "ScellcareLead Updated Successfully"))
+            } else {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Record Not Found Error",
+                    message: `Record Not Found`
+                }, "Record Not Found"))
+            }
+          
+        } catch (err) {
+            next(err);
+        }
+    }
+
     async delete(req: any, res: any, next: any) {
         try {
             let { params } = req

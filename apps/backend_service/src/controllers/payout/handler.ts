@@ -57,7 +57,16 @@ class Handler {
             let query = {
                 "id": params?.id
             }
-            let resp = await newService.update(query, body)
+             let resp:any = await newService.get(query)
+            if (resp) {
+
+                 resp = await newService.update(query, body)
+            }else {
+                return res.status(404).json(apiResponse.FAILURE_RESP({}, {
+                    name: "Record Not Found Error",
+                    message: `Record Not Found`
+                }, "Record Not Found"))
+            }
 
             return res.status(200).json(apiResponse.SUCCESS_RESP(resp, 'LookupCode Updated Successfully'));
         } catch (err) {
@@ -264,6 +273,15 @@ class Handler {
             let and_conditions: any = []
             let decoded = await jsonWebToken.verify((headers.authorization).split(" ")[1]);
             let decoded_role: any = (typeof decoded.role === 'string') ? decoded.role : decoded?.role?.code;
+
+            if (query?.search) {
+                filterQuery.$or = [
+                    { "payment_transaction_id": { $regex: query.search, $options: "i" } },
+                    { "user_unique_id": { $regex: query.search, $options: "i" } },
+                    { "client_unique_id": { $regex: query.search, $options: "i" } }
+                ]
+                delete query?.search
+            }
 
             if (!(typeof query?.payment_transaction_id === 'undefined')) {
                 filterQuery.payment_transaction_id = query?.payment_transaction_id

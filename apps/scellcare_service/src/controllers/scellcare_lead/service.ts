@@ -246,6 +246,16 @@ class ScellcareLeadService {
             throw err
         }
     }
+
+    async clientUpdate(query: any, data: any) {
+        try {
+            return await updateDocument(ScellcareLead, query, data);
+        } catch (err) {
+            console.log("Error ====>>>", err);
+            throw err
+        }
+    }
+
     async delete(query: any) {
         try {
             return await deleteDocument(ScellcareLead, query);
